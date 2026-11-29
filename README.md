@@ -9,11 +9,30 @@
 📝 **Contribute knowledge:** https://ashubagri.github.io/Varta/contribute.html  
 🔐 **Join or sign in:** https://ashubagri.github.io/Varta/login.html
 
+## Public knowledge library
+
+These are important public editorial pages for readers and search engines. The canonical sitemap is available at [sitemap.xml](https://ashubagri.github.io/Varta/sitemap.xml).
+
+- [Science & Technology](https://ashubagri.github.io/Varta/science.html)
+- [Indian Knowledge](https://ashubagri.github.io/Varta/indian-knowledge.html)
+- [Sound & NADA](https://ashubagri.github.io/Varta/sound-nada.html)
+- [Culture & Nature](https://ashubagri.github.io/Varta/culture-nature.html)
+- [World Affairs](https://ashubagri.github.io/Varta/world-affairs.html)
+- [Resources](https://ashubagri.github.io/Varta/resources.html)
+- [Hydrogen Awakening Knowledge Archive](https://ashubagri.github.io/Varta/hydrogen-awakening-archive.html)
+- [VARTA Knowledge Graph](https://ashubagri.github.io/Varta/knowledge-graph.html)
+- [Consciousness & Sound](https://ashubagri.github.io/Varta/consciousness-sound-ancient-wisdom.html)
+- [Shiva–Shakti, Attraction, Energy & Matter](https://ashubagri.github.io/Varta/shiva-shakti-attraction-energy-matter.html)
+- [Vedic Fire Rituals & Agnihotra](https://ashubagri.github.io/Varta/vedic-fire-rituals-agnihotra.html)
+- [Sunrise Agnihotra](https://ashubagri.github.io/Varta/sunrise-agnihotra-ritual-mantra.html)
+- [Nada Yoga and Inner Sound](https://ashubagri.github.io/Varta/nada-yoga-inner-sound.html)
+- [Vedic Sound, Mantra & NADA Science](https://ashubagri.github.io/Varta/vedic-sound-mantra-nada-science.html)
+
 ## Grow VARTA
 
 A practical, zero-budget launch and community-growth checklist is maintained in [GROWTH_PLAN.md](GROWTH_PLAN.md). It focuses on reliability, useful recurring discussions, genuine community participation, and search discoverability—not vanity metrics or paid promotion.
 
-Public crawl guidance and a sitemap are provided in [`robots.txt`](robots.txt) and [`sitemap.xml`](sitemap.xml). Sitemap submission is a hint to search engines, not a guarantee of indexing.
+Public crawl guidance and a sitemap are provided in [robots.txt](robots.txt) and [sitemap.xml](sitemap.xml). Sitemap submission is a hint to search engines, not a guarantee of indexing.
 
 ## Project goals
 
@@ -34,7 +53,7 @@ The repository currently includes a static web frontend hosted with GitHub Pages
 - Follow and unfollow controls.
 - Member discovery and keyword search across profiles and posts.
 - Activity and notification pages.
-- Member reporting for posts, replies, and profiles, with private report records and a documented owner review workflow (`MODERATION.md`).
+- Member reporting for posts, replies, and profiles, with private report records and a documented owner review workflow ([MODERATION.md](MODERATION.md)).
 - Member knowledge suggestions for new guides, sources, corrections and discussion questions, with private submission history and a moderator-only editorial review queue.
 - Responsive page layouts and shared navigation.
 
@@ -43,6 +62,8 @@ This is an evolving project. Feature availability and production readiness shoul
 ## Main pages and files
 
 - `index.html` — public homepage and project introduction.
+- `science.html`, `indian-knowledge.html`, `sound-nada.html`, `culture-nature.html`, `world-affairs.html` — public subject hubs.
+- `hydrogen-awakening-archive.html`, `knowledge-graph.html` — knowledge archive and topic connections.
 - `login.html` — registration, sign-in and password-reset request.
 - `posts.html` — community feed and post interactions.
 - `profile.html` — signed-in member profile editing.
@@ -51,6 +72,8 @@ This is an evolving project. Feature availability and production readiness shoul
 - `search.html` — search for posts and profiles.
 - `activity.html` — community activity.
 - `notifications.html` — member notifications.
+- `sitemap.xml` — canonical list of public URLs submitted to search engines.
+- `robots.txt` — crawler access guidance.
 - `js/supabase-client.js` — browser-side Supabase client configuration.
 - `css/style.css` — shared styles.
 
