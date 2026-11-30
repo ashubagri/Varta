@@ -2,7 +2,8 @@
 
 **Project:** VARTA Hydrogen Awakening Knowledge Archive  
 **Creator:** Ashu Bagri  
-**Source channel:** https://youtube.com/@hydrogenawakening  
+**Current channel identity:** VARTA Awakening — https://www.youtube.com/@VartaAwakening  
+**Historical channel identity:** Hydrogen Awakening (same channel ID)  
 **Channel ID:** UCP04RXz7t6dRm6u48g-vedA  
 **Purpose:** Track public source videos before developing original, researched VARTA articles.
 
@@ -1470,3 +1471,18 @@ Public timed-text endpoints were tested for English manual captions and English 
 - `PIBzhSlxL5E` remains one existing Nāda/Rāga/Chakra record; repeat submissions do not create another entry.
 - `W4ekQt-pGSg` and `kzOrX6nFX8A` remain YouTube Music page-level leads. Their YouTube Music pages display Hydrogen Awakening, but this feed refresh did not establish canonical channel-ID provenance or playlist membership. Do not count either as a verified original composition or a transcript-reviewed knowledge source.
 - Playlist-first reconciliation remains mandatory. No playlist is marked fully studied in this batch because its complete item list and pagination were not retrieved.
+
+
+## Discovery refresh — 2026-11-30 (public channel RSS)
+
+The official channel RSS feed for channel ID `UCP04RXz7t6dRm6u48g-vedA` was checked on 2026-11-30. It returned recent uploads dated 2026-11-27 to 2026-11-29. These are discovery leads only; titles and descriptions have not yet been independently transcript-reviewed.
+
+| Video | Published | Review status |
+|---|---:|---|
+| [जुग सहस्र जोजन पर भानु: 9.6 करोड़ मील का गणित](https://www.youtube.com/watch?v=MXpF-ZM5Pfc) | 2026-11-29 | RSS-confirmed channel upload; mathematical and historical claims require independent checking |
+| [NASA से 400 साल पहले सूर्य की दूरी कैसे नापी?](https://www.youtube.com/watch?v=K1CrrB2spfM) | 2026-11-29 | RSS-confirmed channel upload; review pending |
+| [The Hidden Math Inside Hanuman Chalisa](https://www.youtube.com/watch?v=k2SxjMcYxco) | 2026-11-29 | RSS-confirmed channel upload; review pending |
+| [96 Million Miles in Hanuman Chalisa? The Science Behind the Verse](https://www.youtube.com/watch?v=cQj6wSN2TKg) | 2026-11-28 | RSS-confirmed channel upload; description includes a numerical interpretation and comparison with modern astronomy; review pending |
+| [Hanuman Chalisa Reveals the Distance to the Sun? — Ancient Indian Knowledge & Modern Science](https://www.youtube.com/watch?v=3TrnPu-ZgKQ) | 2026-11-28 | RSS-confirmed channel upload; review pending |
+
+**Method note:** RSS confirms that these items belong to the channel, not that their claims are correct. Any derived article must check the underlying text, arithmetic, historical sources and current scientific measurements separately. The feed is a recent-upload window, not a complete inventory; playlist reconciliation remains open.
