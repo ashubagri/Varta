@@ -1486,3 +1486,55 @@ The official channel RSS feed for channel ID `UCP04RXz7t6dRm6u48g-vedA` was chec
 | [Hanuman Chalisa Reveals the Distance to the Sun? — Ancient Indian Knowledge & Modern Science](https://www.youtube.com/watch?v=3TrnPu-ZgKQ) | 2026-11-28 | RSS-confirmed channel upload; review pending |
 
 **Method note:** RSS confirms that these items belong to the channel, not that their claims are correct. Any derived article must check the underlying text, arithmetic, historical sources and current scientific measurements separately. The feed is a recent-upload window, not a complete inventory; playlist reconciliation remains open.
+
+
+## Discovery refresh and editorial review — 2026-11-30 (public channel RSS)
+
+The official RSS feed for channel ID `UCP04RXz7t6dRm6u48g-vedA` was checked again on 2026-11-30. The recent-upload window returned 15 entries dated 2026-11-26 to 2026-11-29. RSS establishes channel membership for these IDs; it does not establish the accuracy of their claims or provide complete historical coverage.
+
+### Current 15-entry RSS window
+
+| Video | Published | Initial classification / review |
+|---|---:|---|
+| [जुग सहस्र जोजन पर भानु: 9.6 करोड़ मील का गणित](https://www.youtube.com/watch?v=MXpF-ZM5Pfc) · `MXpF-ZM5Pfc` | 2026-11-29 | Hanuman Chalisa / Sun-distance Short; title and short description reviewed; no transcript retrieved. |
+| [NASA से 400 साल पहले सूर्य की दूरी कैसे नापी?](https://www.youtube.com/watch?v=K1CrrB2spfM) · `K1CrrB2spfM` | 2026-11-29 | Same subject cluster; Hindi Short; title confirmed by RSS, full description/transcript not retrieved. |
+| [The Hidden Math Inside Hanuman Chalisa](https://www.youtube.com/watch?v=k2SxjMcYxco) · `k2SxjMcYxco` | 2026-11-29 | English Hanuman / numerical-interpretation cluster; title and partial page metadata reviewed; transcript not retrieved. |
+| [96 Million Miles in Hanuman Chalisa? The Science Behind the Verse](https://www.youtube.com/watch?v=cQj6wSN2TKg) · `cQj6wSN2TKg` | 2026-11-28 | Long-form Hanuman / Sun-distance cluster; RSS title and upload time reviewed; public page extraction did not expose a usable transcript. |
+| [Hanuman Chalisa Reveals the Distance to the Sun? — Ancient Indian Knowledge & Modern Science](https://www.youtube.com/watch?v=3TrnPu-ZgKQ) · `3TrnPu-ZgKQ` | 2026-11-28 | Long-form source; RSS description and chapter markers reviewed. Description frames the calculation as a question and lists textual, arithmetic, astronomy and historical-limitations sections; no usable transcript retrieved. |
+| [Griha Pravesh Havan Vidhi & Mantras — Space Purification & Vastu Harmony](https://www.youtube.com/watch?v=0UO0kvuYfJg) · `0UO0kvuYfJg` | 2026-11-27 | Griha Pravesh / Vastu Shanti ritual sequence; description and mantra list reviewed. |
+| [Dogfight](https://www.youtube.com/watch?v=VbUZpBE7Z1M) · `VbUZpBE7Z1M` | 2026-11-27 | RSS-confirmed upload; title only. Topic and relation to the knowledge archive remain unclassified. |
+| [Why Lord Shiva Has No Birth or Death Story](https://www.youtube.com/watch?v=31H4kuj5Hvk) · `31H4kuj5Hvk` | 2026-11-27 | Shiva / timelessness cluster; description and chapter outline reviewed. Near-duplicate candidate with the next two IDs. |
+| [The Hidden Meaning Behind Why Shiva Has No Birth Or Death Story](https://www.youtube.com/watch?v=D9ViZOGdORM) · `D9ViZOGdORM` | 2026-11-27 | Same Shiva subject and substantially matching description/chapter outline; probable repackaged or alternate upload, not confirmed exact duplicate. |
+| [The Ancient Secret Behind Why Shiva Was Never Born](https://www.youtube.com/watch?v=Bs5mduo6w1I) · `Bs5mduo6w1I` | 2026-11-27 | Same Shiva subject and matching RSS description/chapter outline; probable repackaged or alternate upload, not confirmed exact duplicate. |
+| [Sunset Agnihotra Mantra with Daily Evening Havan](https://www.youtube.com/watch?v=_C9AmdmPgJU) · `_C9AmdmPgJU` | 2026-11-27 | Sunset Agnihotra audio/chant; mantra text and practice description reviewed. Complementary to sunrise recording, not a duplicate. |
+| [Sunrise Mantra with Daily Morning Havan — Agnihotra Chanting](https://www.youtube.com/watch?v=Nw8KCtDl1NY) · `Nw8KCtDl1NY` | 2026-11-27 | Sunrise Agnihotra audio/chant; mantra and practice description reviewed. Complementary to sunset recording, not a duplicate. |
+| [नए घर की ऊर्जा कैसे शुद्ध करें? — Griha Pravesh Havan](https://www.youtube.com/watch?v=y2QEf3veSQM) · `y2QEf3veSQM` | 2026-11-27 | Hindi Griha Pravesh / Vastu Shanti candidate; possibly a language or alternate edit of the English Griha Pravesh upload, pending media comparison. |
+| [Offering at First Light](https://www.youtube.com/watch?v=pcQ_nHQEmG4) · `pcQ_nHQEmG4` | 2026-11-26 | Devotional / Agnihotra reflection; description reviewed; related to, but not a duplicate of, the ritual-instruction videos. |
+| [इदं न मम](https://www.youtube.com/watch?v=v_mdQVN6hAQ) · `v_mdQVN6hAQ` | 2026-11-26 | Short devotional reflection on the meaning of idam na mama; description reviewed; related concept, not a duplicate of the Agnihotra chant recordings. |
+
+### Duplicate and relationship decisions
+
+- `cQj6wSN2TKg` and `3TrnPu-ZgKQ` are a **probable near-duplicate / alternate long-form pair**: same subject, closely spaced upload times on 28 November and very similar framing. The actual video/audio tracks have not been compared, so neither ID is deleted or marked an exact duplicate.
+- `31H4kuj5Hvk`, `D9ViZOGdORM` and `Bs5mduo6w1I` form a **strong near-duplicate cluster**: the RSS descriptions repeat the same core explanation and chapter outline while titles differ. Retain all IDs until frame/audio comparison confirms whether they are edits, re-uploads or separate versions.
+- `MXpF-ZM5Pfc`, `K1CrrB2spfM` and `k2SxjMcYxco` are related Hanuman / Sun-distance uploads, but are not treated as duplicates solely because they share a topic.
+- `0UO0kvuYfJg` and `y2QEf3veSQM` may be English/Hindi Griha Pravesh variants; comparison remains pending.
+- Sunrise and sunset Agnihotra recordings are complementary, not duplicates. “Offering at First Light” and “Idam Na Mama” are related devotional reflections, not interchangeable source records.
+
+### Transcript and description status
+
+Public descriptions and RSS metadata were reviewed for the strongest Hanuman / Sun-distance cluster. The description for `3TrnPu-ZgKQ` includes chapter markers and states the numerical interpretation (approximately 154.5 million km) beside the modern average (approximately 149.6 million km). A usable spoken transcript or caption track was not retrieved in this pass. A “Transcript” heading or recommendation panel on a YouTube page is not evidence that caption text was obtained. No dialogue, quotation or timestamped spoken claim is attributed to the creator in the article.
+
+### Published article — Hanuman Chalisa and the Sun's distance
+
+[Hanuman Chalisa and the Sun's Distance: What the Numbers Can—and Cannot—Prove](https://ashubagri.github.io/Varta/hanuman-chalisa-sun-distance-fact-check.html)
+
+**Creator attribution:** Ashu Bagri / Hydrogen Awakening, the same channel now publishing as VARTA Awakening.  
+**Supporting source IDs:** `MXpF-ZM5Pfc`, `K1CrrB2spfM`, `k2SxjMcYxco`, `cQj6wSN2TKg`, `3TrnPu-ZgKQ`.  
+**Source status:** Official RSS confirms the channel uploads; titles, public descriptions and available chapter markers were reviewed. No usable transcript retrieved.  
+**Editorial distinction:** The Hanuman Chalisa is treated as an Awadhi devotional text; the 96-million-mile reading is treated as a modern numerical interpretation. The article separately checks the yuga and yojana assumptions, NASA/IAU astronomical values, historical Indian astronomy and the 17th-century measurement history. It does not claim that Tulsidas measured or encoded the modern astronomical unit.  
+**Research references:** NASA Earth facts; IAU 2012 Resolution B2; Pustakalaya volumes on yojana and Purāṇic cosmic time; the IIT Gandhinagar study of the traditional Indian planetary model; NASA's history of the agency's 1958 founding.  
+**Publication:** New original VARTA article in Indian Knowledge, cross-linked from Science & Technology and the Hydrogen Awakening archive hub.
+
+### Coverage note
+
+This RSS snapshot is a 15-entry recent-upload window, not a complete channel inventory. The catalogue now records the current batch and its duplicate candidates, but full playlist pagination, historical channel reconciliation and transcript recovery remain open. No complete channel coverage is claimed.
