@@ -10,6 +10,10 @@
 📝 **Contribute knowledge:** https://ashubagri.github.io/Varta/contribute.html  
 🔐 **Join or sign in:** https://ashubagri.github.io/Varta/login.html
 
+## Official media and reference kit
+
+- [VARTA Awakening Media & Reference Kit](https://ashubagri.github.io/Varta/press.html) — official project description, editorial principles, founder profile and verified links.
+
 ## Public knowledge library
 
 These are important public editorial pages for readers and search engines. The canonical sitemap is available at [sitemap.xml](https://ashubagri.github.io/Varta/sitemap.xml).
