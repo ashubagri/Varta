@@ -1,8 +1,9 @@
-# VARTA — India's Knowledge & Conversation Network
+# VARTA Awakening — India's Knowledge & Conversation Network
 
-**VARTA** is an early-stage Indian community platform for sharing ideas and having thoughtful conversations about science, Indian knowledge, sound and NADA, culture, nature, and world affairs.
+**VARTA Awakening** is an independent Indian knowledge and conversation network for sharing ideas and having thoughtful conversations about science, Indian knowledge, sound and NADA, culture, nature, and world affairs.
 
 🌐 **Live site:** https://ashubagri.github.io/Varta/  
+▶️ **Official YouTube:** https://www.youtube.com/@VartaAwakening  
 🔎 **Search:** https://ashubagri.github.io/Varta/search.html  
 👥 **Discover members:** https://ashubagri.github.io/Varta/discover.html  
 💬 **Community posts:** https://ashubagri.github.io/Varta/posts.html  
