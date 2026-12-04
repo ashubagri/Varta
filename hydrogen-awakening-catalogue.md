@@ -1793,3 +1793,7 @@ Updated primary-cluster counts across 397 unique video IDs:
 | Unclassified / manual review | 2 |
 
 The index records the classification version, confidence, and provisional review status on each video record. Playlist memberships and distinct YouTube video IDs remain unchanged. See [hydrogen-awakening-playlist-index.json](hydrogen-awakening-playlist-index.json).
+
+## Evidence review log — 4 December 2026
+
+A separate [Hydrogen Awakening Evidence Review Log](hydrogen-awakening-evidence-review.md) has been started. Its first two cases cover the creator's public pages for the Atomic Trinity analogy and the Hindi hydrogen/oxygen-in-Vedas video. The Atomic Trinity page's description supports treating its particle mapping as a modern symbolic analogy, not an established scientific equivalence. The Hindi video's title and partial description do not identify a specific Vedic passage, so its textual claim remains unverified. Transcript retrieval remains incomplete; neither case is marked fully transcript-reviewed.
