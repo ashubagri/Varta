@@ -1801,3 +1801,7 @@ A separate [Hydrogen Awakening Evidence Review Log](hydrogen-awakening-evidence-
 ### Evidence review expansion — 4 December 2026
 
 The evidence log now also includes a limited public-page review of “नाद योग का असली सच” against *Haṭha Yoga Pradīpikā* chapter 4, and a topic-level note on “स्मृति, नाद और चेतना”. The classical text supports nāda-anusandhāna as a traditional inner-listening practice; it does not by itself establish a modern neuroscience or quantum-physics mechanism. Both creator videos remain narration-unreviewed because accessible transcripts were not obtained. See [the evidence review log](hydrogen-awakening-evidence-review.md).
+
+### Specific Rigveda citation audit — 4 December 2026
+
+The evidence log now checks the exact citation Rigveda 1.2.7 used in a modern secondary claim equating Mitra/Agni with oxygen and Soma/Varuna with hydrogen. The cited mantra invokes Mitra and Varuna and speaks of lucid understanding; the inspected Sanskrit and interlinear translation do not mention water, hydrogen, oxygen, or chemical composition. The modern equation is therefore not supported as a literal translation of Rigveda 1.2.7. This conclusion applies to that citation only, not to all Vedic literature. See the detailed Sanskrit and source comparison in the [Evidence Review Log](hydrogen-awakening-evidence-review.md).
