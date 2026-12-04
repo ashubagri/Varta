@@ -1724,3 +1724,40 @@ The first structured index now contains **765 deduplicated playlist-position mem
 The JSON retains each membership's playlist ID, playlist title, original position, video ID, video title, source and retrieval date. It also records playlist-level API counts and unresolved responses. The 18 IDs in the working catalogue are represented in the status register; three IDs returned 404, and two playlists with nonzero metadata counts still returned no item objects. The API status table records three page requests for the 312-entry playlist, while the membership list contains only its 312 unique positions.
 
 **Important limitation:** 397 is the unique-ID count within the item lists retrieved in this pass, not the full channel video count. This index is a playlist inventory, not a transcript-reviewed or rights-cleared content catalogue.
+
+
+## Provisional subject clustering and duplicate-title audit — 2026-12-04
+
+The 397 unique video IDs in the playlist index have now been assigned provisional subject clusters using title-keyword rules. This is a routing aid only; it does **not** establish what a video actually contains.
+
+| Provisional primary cluster | Video IDs |
+|---|---:|
+| Vedic texts, philosophy & Indian knowledge | 101 |
+| Hydrogen & energy | 78 |
+| Health, biology & longevity | 47 |
+| Nāda, music & sound | 45 |
+| Consciousness, mind & self-inquiry | 37 |
+| World affairs, geopolitics & sports | 15 |
+| Culture, festivals & history | 14 |
+| Nature, cosmology & astronomy | 11 |
+| Relationships, emotion & life reflections | 3 |
+| Unclassified / manual review | 46 |
+| **Total** | **397** |
+
+A title may have secondary cluster tags in the JSON index. The 46 unclassified entries include Hindi-only titles and titles whose subject is not reliably inferable from wording. They are deliberately left for manual review rather than guessed.
+
+### Duplicate-title candidates
+
+The index identifies **40 exact-title groups** containing more than one distinct YouTube video ID. Examples include repeated title variants in the Nāda/sound, hydrogen-energy and geopolitics collections. These are **not automatically duplicates**: distinct IDs may represent alternate edits, reposts, language versions, or separate uploads. Keep each video ID as its own record until the actual video content is compared.
+
+A further **165 video IDs occur in multiple playlist positions or memberships**. Playlist repetition is not a separate video and must not inflate the unique-video count. The JSON index preserves those placements.
+
+### Editorial priority for the next review pass
+
+1. Start with Hydrogen & energy and Health/biology titles, but verify each claim independently and treat medical claims cautiously.
+2. Review Nāda/music and consciousness titles against primary Indian texts, musicology and relevant neuroscience; do not treat traditional correspondences as established biomedical mechanisms.
+3. Review Vedic and Indian-knowledge titles against the named source texts and reliable historical scholarship.
+4. Route geopolitics, sports, cinema and unrelated music to separate VARTA content collections rather than forcing them into the Hydrogen science archive.
+5. Obtain actual caption text before marking any video transcript-reviewed. Titles, descriptions and playlist placement are not transcripts.
+
+**Machine-readable source:** [Hydrogen Awakening playlist index](https://github.com/ashubagri/Varta/blob/main/hydrogen-awakening-playlist-index.json). The index records primary and secondary provisional clusters, exact-title duplicate candidates, playlist memberships and retrieval metadata.
