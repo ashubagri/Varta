@@ -1797,3 +1797,7 @@ The index records the classification version, confidence, and provisional review
 ## Evidence review log — 4 December 2026
 
 A separate [Hydrogen Awakening Evidence Review Log](hydrogen-awakening-evidence-review.md) has been started. Its first two cases cover the creator's public pages for the Atomic Trinity analogy and the Hindi hydrogen/oxygen-in-Vedas video. The Atomic Trinity page's description supports treating its particle mapping as a modern symbolic analogy, not an established scientific equivalence. The Hindi video's title and partial description do not identify a specific Vedic passage, so its textual claim remains unverified. Transcript retrieval remains incomplete; neither case is marked fully transcript-reviewed.
+
+### Evidence review expansion — 4 December 2026
+
+The evidence log now also includes a limited public-page review of “नाद योग का असली सच” against *Haṭha Yoga Pradīpikā* chapter 4, and a topic-level note on “स्मृति, नाद और चेतना”. The classical text supports nāda-anusandhāna as a traditional inner-listening practice; it does not by itself establish a modern neuroscience or quantum-physics mechanism. Both creator videos remain narration-unreviewed because accessible transcripts were not obtained. See [the evidence review log](hydrogen-awakening-evidence-review.md).
