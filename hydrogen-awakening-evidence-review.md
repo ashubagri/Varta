@@ -76,3 +76,30 @@ The public description identifies the topic as “Why Old Songs Never Die” and
 
 **Editorial treatment:** If the video makes claims about memory, brain chemistry, dementia, or therapeutic effects of music, verify each claim against appropriate peer-reviewed research before presenting it as fact.
 
+## Case 4 — Checking the specific citation “Rigveda 1.2.7” for hydrogen and oxygen
+
+**Claim located in modern secondary material:** Saroj Bala's page “Knowledge of Sciences in Vedas” states that water consists of “Oxygen i.e. agni or mitra” and “Hydrogen i.e. som, jal or aapah”, citing “Rig/1/2/7”. The page is a modern interpretive source, not the primary Vedic text:
+- https://sarojbala.com/overview-of-sciences-in-vedas
+- https://rigvedatorobotics.com/overview-of-sciences-in-vedas
+
+**Primary-text check:** The cited Rigveda reference is Mandala 1, Sukta 2, Rik 7. The Sanskrit text displayed by the VMLT Rigveda reference is:
+
+मित्रं हुवे पूतदक्षं वरुणं च रिशादसं ।
+धियं घृताचीं साधंता ॥
+
+IAST: *mitraṃ huve pūtadakṣaṃ varuṇaṃ ca riśādasam | dhiyaṃ ghṛtācīṃ sādhantā ||*
+
+The same source's interlinear rendering reads: “{I} call Mitra, having pure discernment, and Varuna, destroying enemies, {both of them who} make perfect thought full of lucidity.” It parses the verse as an invocation of Mitra and Varuna and a reference to lucid thought. It does not mention water, hydrogen, oxygen, or the chemical composition of water.
+
+**Independent cross-check:** Sri Aurobindo's Rigveda 1.2 page identifies verses 7–9 as addressed to Mitra and Varuna and translates 1.2.7 as an invocation of Mitra and Varuna accomplishing clear understanding. It does not translate the verse as a statement about chemical elements:
+- https://sri-aurobindo.co.in/workings/matherials/rigveda/01/01-002.htm
+- https://vmlt.in/rigveda/01/002/7
+
+**Finding:** The specific citation Rigveda 1.2.7 does not support the stated literal claim that water consists of oxygen and hydrogen. That chemical identification is an interpretive overlay found in the modern secondary page, not the wording of the cited mantra. This finding is limited to the specific citation and does not make a claim about every Vedic passage or every possible traditional interpretation.
+
+**Historical/scientific context:** A 5 October 2018 *Hindustan Times* report on the book *Bharatiya Vidya Saar* describes public controversy over claims that Agastya invented a voltaic cell and electrolysis. It quotes critics calling for evidence and reports that such claims should not be taught as established scientific fact without proof:
+- https://www.hindustantimes.com/pune-news/is-inclusion-of-book-on-ancient-indian-science-bharatiya-vidya-saar-in-engineering-course-acceptable/story-iv2K4hTq0EZidz7zQGsakJ-amp.html
+
+**Editorial treatment:** Do not publish the statement “Rigveda 1.2.7 describes water as hydrogen and oxygen” as a factual translation. If discussing Saroj Bala's reading, attribute it explicitly as a modern interpretation and place the actual Sanskrit and a standard translation beside it. For any further Vedic-science comparison, require a precise mantra reference and word-by-word linguistic argument before drawing a chemistry conclusion.
+
+**Status:** Exact cited mantra inspected in Sanskrit and interlinear translation; modern interpretive claim located; this particular citation assessed. This is not a complete review of the whole video or of all Vedic chemistry claims.
