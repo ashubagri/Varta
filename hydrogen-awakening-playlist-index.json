@@ -19,7 +19,11 @@
       "World affairs, geopolitics & sports": 15,
       "Relationships, emotion & life reflections": 3
     },
-    "classification_note": "Provisional title-keyword routing only; not a review of video content, transcripts, scientific claims, or rights."
+    "classification_note": "Provisional title-keyword routing only; not a review of video content, transcripts, scientific claims, or rights.",
+    "exact_duplicate_title_groups": 40,
+    "videos_with_multiple_playlist_memberships": 165,
+    "videos_in_more_than_one_playlist_or_position": 165,
+    "unclassified_title_count": 46
   },
   "notes": [
     "Playlist memberships retain source playlist and original item position.",
@@ -15500,6 +15504,341 @@
       ],
       "classification_basis": "title-keyword heuristic only",
       "review_status": "not content-verified"
+    }
+  ],
+  "duplicate_title_groups": [
+    {
+      "normalized_title": "shiva, sound & atoms: the hidden science of vibration",
+      "video_ids": [
+        "PEd0qA2Emuc",
+        "hhzk2bba2fc",
+        "TH5QTvTI-tI"
+      ],
+      "review_status": "title match only; compare video content before merging"
+    },
+    {
+      "normalized_title": "ragas, chakras & planets: the secret science of nāda yoga hidden in india",
+      "video_ids": [
+        "PIBzhSlxL5E",
+        "5Bu4E-huwLw"
+      ],
+      "review_status": "title match only; compare video content before merging"
+    },
+    {
+      "normalized_title": "namō bhagavatē vāsudevāya | the most powerful sanskrit mantra ever",
+      "video_ids": [
+        "83L40x70hoQ",
+        "-o3S7_k_xaI"
+      ],
+      "review_status": "title match only; compare video content before merging"
+    },
+    {
+      "normalized_title": "shiva’s damru & krishna’s flute: the cosmic sound of love, silence & vibration",
+      "video_ids": [
+        "eztQUyPuBpw",
+        "GSyhiIDBIJk"
+      ],
+      "review_status": "title match only; compare video content before merging"
+    },
+    {
+      "normalized_title": "nada brahman: the shiva frequency hidden in indian music | vishuddha chakra & cosmic sound",
+      "video_ids": [
+        "BHzzA8_j7u8",
+        "Bk478mPnd_U",
+        "b4_gelFDsJw"
+      ],
+      "review_status": "title match only; compare video content before merging"
+    },
+    {
+      "normalized_title": "hum mahadeva – calm your mind with shiva energy",
+      "video_ids": [
+        "feMqI-t5GpA",
+        "RY402Nr2QK4"
+      ],
+      "review_status": "title match only; compare video content before merging"
+    },
+    {
+      "normalized_title": "shiva – the sound of silence | deep meditation chant",
+      "video_ids": [
+        "KOcj5nDJ0ws",
+        "XxsvMdBC5dI"
+      ],
+      "review_status": "title match only; compare video content before merging"
+    },
+    {
+      "normalized_title": "mmmmm meditation for deep relaxation 🌊 | ocean waves, rain sounds, flute & inner silence | 2 hours",
+      "video_ids": [
+        "qf1Zdpes51o",
+        "ARmahHZBrng"
+      ],
+      "review_status": "title match only; compare video content before merging"
+    },
+    {
+      "normalized_title": "one heart one game | official song for global football championship 2026",
+      "video_ids": [
+        "JSGvZfrBIUk",
+        "_6lsHOIdwLk",
+        "8DnUZ7TUVWc",
+        "8y8quKl2shc"
+      ],
+      "review_status": "title match only; compare video content before merging"
+    },
+    {
+      "normalized_title": "why tanpura calms the mind | the science & spiritual power of akasha (space element)",
+      "video_ids": [
+        "m2UQ0HokFAw",
+        "jJr59cGdZGU"
+      ],
+      "review_status": "title match only; compare video content before merging"
+    },
+    {
+      "normalized_title": "unlock the power of vishnu & shiva with this sound chant | yam hum mantra #shorts",
+      "video_ids": [
+        "woBCv__kLwc",
+        "LSK8o7EDjuo"
+      ],
+      "review_status": "title match only; compare video content before merging"
+    },
+    {
+      "normalized_title": "bts: why the world feels their energy | science, spirituality & army power",
+      "video_ids": [
+        "UOwxsn8ehsY",
+        "gxvAGGxIZVg"
+      ],
+      "review_status": "title match only; compare video content before merging"
+    },
+    {
+      "normalized_title": "why hydrogen could become the electricity storage system of the planet",
+      "video_ids": [
+        "n2qoHAG4Op0",
+        "83aKDwvSO3A"
+      ],
+      "review_status": "title match only; compare video content before merging"
+    },
+    {
+      "normalized_title": "the thar desert: india’s future hydrogen oil field",
+      "video_ids": [
+        "AuXJIjocYqM",
+        "9R8xvFrlYtQ"
+      ],
+      "review_status": "title match only; compare video content before merging"
+    },
+    {
+      "normalized_title": "why hydrogen could break the global oil power structure",
+      "video_ids": [
+        "9evj91Cq2uI",
+        "d9v-swxnkps"
+      ],
+      "review_status": "title match only; compare video content before merging"
+    },
+    {
+      "normalized_title": "hydrogen vs oil: can india break us & gulf energy control?",
+      "video_ids": [
+        "b-LyEcEgoyY",
+        "CcwghuHbfA0",
+        "myqKTUUBU1Y"
+      ],
+      "review_status": "title match only; compare video content before merging"
+    },
+    {
+      "normalized_title": "why the u.s. is quietly replacing saudi arabia as the world’s biggest lpg exporter.",
+      "video_ids": [
+        "5fOWI3XAi4g",
+        "ZhuPYzW2qus"
+      ],
+      "review_status": "title match only; compare video content before merging"
+    },
+    {
+      "normalized_title": "the 70-year grudge: why america and iran finally went to war | the 2026 endgame",
+      "video_ids": [
+        "JnOBhh_0WEw",
+        "VHhikIuuGKY"
+      ],
+      "review_status": "title match only; compare video content before merging"
+    },
+    {
+      "normalized_title": "why are humans not worshipped? a deep spiritual insight",
+      "video_ids": [
+        "t9fyi9q3MKs",
+        "ctg5_6jBoeI"
+      ],
+      "review_status": "title match only; compare video content before merging"
+    },
+    {
+      "normalized_title": "ahmedabad plane crash 2025: hidden vimana shastra secret revealed | ancient warning ignored?",
+      "video_ids": [
+        "p_Bln7ssspk",
+        "Y64C1ZPbIRM",
+        "WfrLQg8zJJQ",
+        "KsyMVm56kFk"
+      ],
+      "review_status": "title match only; compare video content before merging"
+    },
+    {
+      "normalized_title": "\"yama's court vs. indian courts: justice in 1 year, why not for us?\"",
+      "video_ids": [
+        "V0gngmyhs10",
+        "KSXiC-GDQSQ"
+      ],
+      "review_status": "title match only; compare video content before merging"
+    },
+    {
+      "normalized_title": "kali’s tongue is not just a symbol of rage—it’s a cosmic truth. 🔥",
+      "video_ids": [
+        "10U2tbPKz5A",
+        "fsd3EkVICRE"
+      ],
+      "review_status": "title match only; compare video content before merging"
+    },
+    {
+      "normalized_title": "\"india is exploring the future of energy with hydrogen isotopes! from seawater extraction to fusion",
+      "video_ids": [
+        "f2_R1MNRgTI",
+        "o3AvnMjc_Vg"
+      ],
+      "review_status": "title match only; compare video content before merging"
+    },
+    {
+      "normalized_title": "kailash mansarovar yatra 2025: sacred journey resumes via nathula pass after 5 years",
+      "video_ids": [
+        "ZmD9srWhzNc",
+        "kl1duZfnmY0",
+        "1dXzV0KtaXM"
+      ],
+      "review_status": "title match only; compare video content before merging"
+    },
+    {
+      "normalized_title": "kailash mansarovar yatra resumes: ancient secrets & vedic science revealed | hidden mysteries",
+      "video_ids": [
+        "lHWtAGKGfAA",
+        "69wjDmnyiZ4"
+      ],
+      "review_status": "title match only; compare video content before merging"
+    },
+    {
+      "normalized_title": "chanakya’s secret plan to control china | hidden vedic science revealed",
+      "video_ids": [
+        "aO3fqUYdt2k",
+        "Ez1AUte1ffI",
+        "aL-HJ9N5I7E"
+      ],
+      "review_status": "title match only; compare video content before merging"
+    },
+    {
+      "normalized_title": "hidden secrets of the vedas: science, future & consciousness",
+      "video_ids": [
+        "5-0zCur1Zsw",
+        "_o6YDf3SDPM"
+      ],
+      "review_status": "title match only; compare video content before merging"
+    },
+    {
+      "normalized_title": "5 ancient secrets hidden in the vedas | future, science & hidden knowledge",
+      "video_ids": [
+        "KSG83ApYe8c",
+        "re01wxCl848",
+        "y9_UGOVgwv4"
+      ],
+      "review_status": "title match only; compare video content before merging"
+    },
+    {
+      "normalized_title": "india’s secret plan to control china | hidden chanakya’s vedic science revealed",
+      "video_ids": [
+        "K53SpPx41mg",
+        "fkA5f60hG6Q"
+      ],
+      "review_status": "title match only; compare video content before merging"
+    },
+    {
+      "normalized_title": "why earthquakes are increasing: hidden science & vedic secrets revealed!",
+      "video_ids": [
+        "RpJJOu0dUds",
+        "SEqRMvPPDps",
+        "UPYqmM1fIog"
+      ],
+      "review_status": "title match only; compare video content before merging"
+    },
+    {
+      "normalized_title": "hinglaj mata temple: hidden vedic energy vortex in pakistan | science & secrets revealed",
+      "video_ids": [
+        "OZo4HjEkWh8",
+        "XWIJ13FgId0"
+      ],
+      "review_status": "title match only; compare video content before merging"
+    },
+    {
+      "normalized_title": "the vedic code: science behind ancient temples | never told secrets hidden in the vedas",
+      "video_ids": [
+        "hkh4e8npVhg",
+        "Jh4OLnaVKzU"
+      ],
+      "review_status": "title match only; compare video content before merging"
+    },
+    {
+      "normalized_title": "human body is shivling? vedic secret revealed!",
+      "video_ids": [
+        "JGIcVT3scyU",
+        "tvDDzl9vTHk"
+      ],
+      "review_status": "title match only; compare video content before merging"
+    },
+    {
+      "normalized_title": "why akshaya tritiya is spiritually powerful | vedic secrets revealed",
+      "video_ids": [
+        "r5Mqwr2KqCk",
+        "mrfox1MhE_E"
+      ],
+      "review_status": "title match only; compare video content before merging"
+    },
+    {
+      "normalized_title": "guided mantra journey: from body to soul",
+      "video_ids": [
+        "Q3YN1eRjrgI",
+        "TT7C1mUAgOQ"
+      ],
+      "review_status": "title match only; compare video content before merging"
+    },
+    {
+      "normalized_title": "the hidden meaning of trishul & triangle | body, mind & soul explained",
+      "video_ids": [
+        "nCRXo7jl1FY",
+        "k4xGx9vRRnk",
+        "WaK7UH-huVI"
+      ],
+      "review_status": "title match only; compare video content before merging"
+    },
+    {
+      "normalized_title": "mind, body, soul: the trimurti wisdom hidden in nature",
+      "video_ids": [
+        "3lTUhh2czq8",
+        "FTjk3vpQDho",
+        "Oj669NwlHEk"
+      ],
+      "review_status": "title match only; compare video content before merging"
+    },
+    {
+      "normalized_title": "why does a baby cry at birth? the soul remembers…",
+      "video_ids": [
+        "UFNQRCvvt6M",
+        "1NvG1b7Jlck"
+      ],
+      "review_status": "title match only; compare video content before merging"
+    },
+    {
+      "normalized_title": "was michael jackson dissolving into brahman? a hidden spiritual journey",
+      "video_ids": [
+        "ReMT-2QP0CY",
+        "ERVznOWSg10"
+      ],
+      "review_status": "title match only; compare video content before merging"
+    },
+    {
+      "normalized_title": "quantum physics & spirituality: the hidden science of consciousness",
+      "video_ids": [
+        "TSW53QLaGGQ",
+        "pciMobU_qO4"
+      ],
+      "review_status": "title match only; compare video content before merging"
     }
   ]
 }
