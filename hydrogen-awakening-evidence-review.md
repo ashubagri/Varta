@@ -52,3 +52,27 @@ The public YouTube page extraction returned usable details for the Atomic Trinit
 2. For each hydrogen/oxygen claim, identify the exact Vedic passage before assessing it.
 3. Review Nāda Yoga claims against named traditional sources, distinguishing textual teaching from modern acoustic or neuroscience claims.
 4. Expand the log only when source evidence is available; keep unresolved claims marked unresolved.
+
+## Case 3 — नाद योग का असली सच
+
+**Video:** https://www.youtube.com/watch?v=Rrrbym9WgW8  
+**Public page observations:** The accessible YouTube Shorts page displays the title “नाद योग का असली सच”, creator Varta Awakening, a short description encouraging viewers interested in Vedic science, quantum consciousness, and ancient wisdom to subscribe, and an “Made with AI” disclosure. The page extraction did not expose the spoken narration or transcript.
+
+**Traditional textual cross-check:** The *Haṭha Yoga Pradīpikā*, chapter 4, explicitly treats nāda-anusandhāna (attention to/listening for inner sound) as a yogic practice in its discussion of laya and samādhi. Verse 4.13 describes a yogi listening with one-pointed attention to an inner sound; verse 4.29 links the dissolution of mind to nāda. See the Sanskrit and translation at:
+- https://vedicpupil.in/library/books/hatha-yoga-pradipika/chapter-4
+- https://www.wisdomlib.org/hinduism/book/hatha-yoga-pradipika-english/d/doc7977.html
+- https://ayi.info/en/insights/source-texts-and-mantra/hatha-pradipika/chapter-4
+
+**Assessment:** The classical text supports the statement that inner sound and listening practice are part of the *Haṭha Yoga Pradīpikā*'s account of yoga and samādhi. It does not, by itself, establish that nāda is a measurable external acoustic wave, a particular brainwave frequency, or a proven neuroscience mechanism. Nor can the video's precise teaching be assessed without its narration.
+
+**Editorial treatment:** Explain nāda in the context of the named yogic text and identify the verse/translation. If comparing it with modern acoustics, auditory perception, meditation research, or neuroscience, present those as separate questions requiring independent evidence. Avoid claiming that quantum physics proves nāda yoga.
+
+**Status:** Public title and limited description reviewed; traditional text cross-checked; video narration not reviewed.
+
+## Additional page observation — स्मृति, नाद और चेतना
+
+**Video:** https://www.youtube.com/watch?v=ZCVEp-becDw  
+The public description identifies the topic as “Why Old Songs Never Die” and asks why songs from the 1960s–1990s remain emotionally meaningful. This supports classifying the video as a music, memory, and emotion topic. It does not establish a specific neurological mechanism or a scientific explanation for autobiographical musical memory. No transcript was available in the page extraction.
+
+**Editorial treatment:** If the video makes claims about memory, brain chemistry, dementia, or therapeutic effects of music, verify each claim against appropriate peer-reviewed research before presenting it as fact.
+
