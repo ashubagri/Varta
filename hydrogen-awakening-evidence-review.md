@@ -1,0 +1,54 @@
+# Hydrogen Awakening — Evidence Review Log
+
+**Updated:** 4 December 2026  
+**Scope:** Initial source-based review of selected public video pages. This is a working evidence log, not a complete audit of the channel. A YouTube title or description is not treated as proof of the video's full argument. Where transcript or full narration was unavailable, the record is explicitly marked partial.
+
+## Review standard
+
+- Separate (1) what the creator's public page says, (2) what reliable scientific or historical sources support, and (3) analogy, interpretation, or speculation.
+- A spiritual analogy can be meaningful as philosophy or creative interpretation, but must not be presented as an established scientific identity or as proof that an ancient text anticipated a modern discovery.
+- Do not infer a video's full argument from its title or a truncated description.
+- Health, physics, and historical claims require claim-level sources before publication as factual statements.
+
+## Case 1 — The Atomic Trinity: Vishnu as Proton, Brahma as Neutron, Shiva as Electron
+
+**Video:** https://www.youtube.com/watch?v=mbb9W5UXZH4  
+**Public page observations:** The page identifies the creator as Varta Awakening and gives the title above. Its description explicitly proposes aligning Brahma, Vishnu, and Shiva with protons, neutrons, and electrons, and describes this as a connection between ancient wisdom and atomic science. The public page also labels the production as made with AI. The available page extraction did not provide a usable narration transcript.
+
+**Scientific cross-check:** OpenStax explains that an atom has a nucleus surrounded by electrons; protons and neutrons form the nucleus, while protons determine the element. Protons and neutrons are themselves composed of quarks. Source: https://openstax.org/books/physics/pages/23-introduction
+
+**Religious/historical cross-check:** Oxford Bibliographies describes the Trimūrti as a theological grouping of Brahma, Vishnu, and Shiva associated with creation, preservation, and dissolution, and notes its development as a theological synthesis after the second century CE. Source: https://academic.oup.com/reference/62357/reference-article-abstract/554513340
+
+**Assessment:** The public description supports classifying this as a creator-made symbolic analogy. The sources above do not establish any scientific equivalence between a deity and a subatomic particle, nor do they show that the Trimūrti was originally a model of atomic structure. The particle mapping is not a claim of established physics.
+
+**Editorial treatment:** Retain only if framed explicitly as a modern spiritual/philosophical analogy. State the scientific atomic structure separately and accurately. Do not say that protons are Vishnu, neutrons Brahma, or electrons Shiva as a scientific fact; do not claim the Vedas predicted the Standard Model on the basis of this analogy.
+
+**Status:** Public description reviewed; transcript not reviewed; claim assessment limited to the explicit title and description.
+
+## Case 2 — प्राचीन वेदों में विज्ञान की झलक: हाइड्रोजन और ऑक्सीजन का रहस्य
+
+**Video:** https://www.youtube.com/watch?v=l_0VtaMpNKI  
+**Public page observations:** The title is visible. The extracted description begins by saying the video interprets ancient Vedic texts and their deities, but the remaining text was truncated by the page extraction. No narration transcript or exact Sanskrit passage was available.
+
+**Assessment:** The title alone is insufficient to identify which Vedic passage is being discussed or to verify a claimed relationship to hydrogen and oxygen. No conclusion is made about whether the video accurately quotes or interprets a particular text.
+
+**Editorial treatment:** Before presenting a Vedic-science connection as factual, identify the exact text, hymn/mantra, Sanskrit wording, translation, edition, and interpretive steps. Then separately explain the modern chemistry being compared. If the connection is symbolic rather than literal, label it as interpretation.
+
+**Status:** Title and partial description reviewed only; transcript and textual evidence not reviewed.
+
+## Scientific reference used in this first pass
+
+- OpenStax, *Physics*, Chapter 23 introduction — atomic structure, nucleus, electrons, protons, neutrons, quarks: https://openstax.org/books/physics/pages/23-introduction
+- OpenStax, *Anatomy and Physiology 2e*, section 2.1 — introductory description of protons, neutrons, and electrons: https://openstax.org/books/anatomy-and-physiology-2e/pages/2-1-elements-and-atoms-the-building-blocks-of-matter
+- Greg Bailey, Oxford Bibliographies in Hinduism, “Trimūrti” — historical and theological context: https://academic.oup.com/reference/62357/reference-article-abstract/554513340
+
+## Retrieval limitations
+
+The public YouTube page extraction returned usable details for the Atomic Trinity page but only limited title/description data for several other sample pages. A transcript was not retrieved in this pass. The Invidious caption endpoint had previously returned HTTP 403 and a prior yt-dlp attempt encountered HTTP 429. Therefore no video in this log is marked as fully transcript-reviewed.
+
+## Next review queue
+
+1. Retrieve full narration/captions for the two cases above if an accessible public source becomes available.
+2. For each hydrogen/oxygen claim, identify the exact Vedic passage before assessing it.
+3. Review Nāda Yoga claims against named traditional sources, distinguishing textual teaching from modern acoustic or neuroscience claims.
+4. Expand the log only when source evidence is available; keep unresolved claims marked unresolved.
