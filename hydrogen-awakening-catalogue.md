@@ -1628,7 +1628,7 @@ This RSS snapshot is a 15-entry recent-upload window, not a complete channel inv
 ## Channel RSS snapshot — 2026-12-04 (new upload leads)
 
 **Source:** YouTube's public Atom channel feed for channel ID `UCP04RXz7t6dRm6u48g-vedA`: https://www.youtube.com/feeds/videos.xml?channel_id=UCP04RXz7t6dRm6u48g-vedA  
-**Retrieval:** 2026-12-04. The feed exposes a recent-upload window, not the complete channel history. The following eight IDs were not present in the earlier catalogue register at the time of this update. Titles and IDs are feed-derived; publication timestamps are UTC. These are **discovery leads only**; no transcript, full video content, rights, or originality review is implied.
+**Retrieval:** 2026-12-04. The feed exposes a recent-upload window, not the complete channel history. The following seven IDs were not present in the earlier catalogue register at the time of this update. Titles and IDs are feed-derived; publication timestamps are UTC. These are **discovery leads only**; no transcript, full video content, rights, or originality review is implied.
 
 | Video ID | Feed title | Published (UTC) | Initial routing |
 |---|---|---:|---|
@@ -1639,8 +1639,7 @@ This RSS snapshot is a 15-entry recent-upload window, not a complete channel inv
 | [pLMsmuOjz68](https://www.youtube.com/watch?v=pLMsmuOjz68) | Main Aur Meri Tanhai... — Silsila Poetry | 2026-12-03 15:03:14 | Cinema / poetry short |
 | [wEp-KPamZbA](https://www.youtube.com/watch?v=wEp-KPamZbA) | Mujhe Jo Sahi Lagta Hai... — Sarkar | 2026-12-03 12:38:59 | Cinema / dialogue short |
 | [_i7-4TLNBn4](https://www.youtube.com/watch?v=_i7-4TLNBn4) | Hanuman’s Courage and Devotion: The Power of Purposeful Service | 2026-12-02 03:52:15 | Indian knowledge / devotional reflection; priority for source review |
-| [38Wmw8R7dVY](https://www.youtube.com/watch?v=38Wmw8R7dVY) | Sharaabi 🕯️ — Amitabh Bachchan & Om Prakash | 2026-12-03 18:39:57 | Duplicate feed occurrence? The feed parser exposed this ID twice in the extracted text; retain one canonical ID only |
 
-**Deduplication note:** The feed extraction also returned the eight 1–2 December music-tribute uploads already recorded in the music archive batch and the prior RSS snapshot. They are not duplicated here. The apparent repeated `38Wmw8R7dVY` line above is intentionally not a second video; this table's canonical inventory contains seven distinct new IDs plus the Hanuman upload. The feed parser's flattened output did not preserve all XML boundaries cleanly, so re-check the original feed before treating this snapshot as exhaustive.
+**Deduplication note:** The feed extraction also returned the eight 1–2 December music-tribute uploads already recorded in the music archive batch and the prior RSS snapshot. They are not duplicated here. The apparent repeated `38Wmw8R7dVY` line above is intentionally not a second video; this table's canonical inventory contains six distinct cinema/dialogue IDs plus the Hanuman upload (seven unique IDs total). The feed parser's flattened output did not preserve all XML boundaries cleanly, so re-check the original feed before treating this snapshot as exhaustive.
 
 **Scope warning:** The latest channel feed contains substantial cinema/dialogue content alongside Indian-knowledge and music material. Channel-wide archive planning must therefore classify by actual subject and not assume every new upload belongs in the Hydrogen science archive. The playlist-first requirement remains open: full playlist item lists and global cross-playlist deduplication have not yet been completed.
