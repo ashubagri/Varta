@@ -1761,3 +1761,14 @@ A further **165 video IDs occur in multiple playlist positions or memberships**.
 5. Obtain actual caption text before marking any video transcript-reviewed. Titles, descriptions and playlist placement are not transcripts.
 
 **Machine-readable source:** [Hydrogen Awakening playlist index](https://github.com/ashubagri/Varta/blob/main/hydrogen-awakening-playlist-index.json). The index records primary and secondary provisional clusters, exact-title duplicate candidates, playlist memberships and retrieval metadata.
+
+
+## Free caption-retrieval probe — 2026-12-04
+
+A public Invidious-compatible API caption route was identified from the Invidious API documentation: `/api/v1/captions/{video_id}`. A test was made against priority source videos, alongside the public video-metadata route `/api/v1/videos/{video_id}`.
+
+**Result:** The extraction service received HTTP 403 for both routes on the tested `inv.nadeko.net` instance. No caption text was retrieved, and no video is newly marked transcript-reviewed. This is an access restriction on this retrieval route, not evidence that captions do not exist.
+
+**Next free-method options:** retry through an accessible public Invidious instance if one becomes reachable; use YouTube's own transcript interface where available; or use creator-side YouTube Studio captions. The earlier local yt-dlp attempt was rate-limited (HTTP 429), so do not repeatedly retry it or mislabel request failures as missing captions.
+
+**Current editorial status:** Playlist membership and provisional title-based clusters are now machine-readable. Actual transcript-based claim review remains outstanding.
