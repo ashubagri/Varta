@@ -6,7 +6,20 @@
     "api_responses": 20,
     "membership_records": 765,
     "unique_video_ids": 397,
-    "playlists_with_item_data": 13
+    "playlists_with_item_data": 13,
+    "title_based_primary_clusters": {
+      "Unclassified / manual review": 46,
+      "Hydrogen & energy": 78,
+      "Nāda, music & sound": 45,
+      "Consciousness, mind & self-inquiry": 37,
+      "Vedic texts, philosophy & Indian knowledge": 101,
+      "Health, biology & longevity": 47,
+      "Nature, cosmology & astronomy": 11,
+      "Culture, festivals & history": 14,
+      "World affairs, geopolitics & sports": 15,
+      "Relationships, emotion & life reflections": 3
+    },
+    "classification_note": "Provisional title-keyword routing only; not a review of video content, transcripts, scientific claims, or rights."
   },
   "notes": [
     "Playlist memberships retain source playlist and original item position.",
@@ -7059,7 +7072,11 @@
           "playlist_title": "Hydrogen Science, Health & Longevity | The Molecule of Life",
           "position": 272
         }
-      ]
+      ],
+      "primary_cluster": "Unclassified / manual review",
+      "secondary_clusters": [],
+      "classification_basis": "title-keyword heuristic only",
+      "review_status": "not content-verified"
     },
     {
       "video_id": "mbb9W5UXZH4",
@@ -7085,7 +7102,13 @@
           "playlist_title": "Hydrogen Science, Health & Longevity | The Molecule of Life",
           "position": 274
         }
-      ]
+      ],
+      "primary_cluster": "Hydrogen & energy",
+      "secondary_clusters": [
+        "Vedic texts, philosophy & Indian knowledge"
+      ],
+      "classification_basis": "title-keyword heuristic only",
+      "review_status": "not content-verified"
     },
     {
       "video_id": "i9aeXbZcKy0",
@@ -7106,7 +7129,14 @@
           "playlist_title": "Hydrogen Science, Health & Longevity | The Molecule of Life",
           "position": 102
         }
-      ]
+      ],
+      "primary_cluster": "Hydrogen & energy",
+      "secondary_clusters": [
+        "Consciousness, mind & self-inquiry",
+        "Nature, cosmology & astronomy"
+      ],
+      "classification_basis": "title-keyword heuristic only",
+      "review_status": "not content-verified"
     },
     {
       "video_id": "V-hLcudJajc",
@@ -7132,7 +7162,15 @@
           "playlist_title": "Hydrogen Science, Health & Longevity | The Molecule of Life",
           "position": 96
         }
-      ]
+      ],
+      "primary_cluster": "Hydrogen & energy",
+      "secondary_clusters": [
+        "Health, biology & longevity",
+        "Vedic texts, philosophy & Indian knowledge",
+        "Nāda, music & sound"
+      ],
+      "classification_basis": "title-keyword heuristic only",
+      "review_status": "not content-verified"
     },
     {
       "video_id": "pj-FdERSTSw",
@@ -7158,7 +7196,16 @@
           "playlist_title": "Music of India",
           "position": 35
         }
-      ]
+      ],
+      "primary_cluster": "Hydrogen & energy",
+      "secondary_clusters": [
+        "Nāda, music & sound",
+        "Consciousness, mind & self-inquiry",
+        "World affairs, geopolitics & sports",
+        "Relationships, emotion & life reflections"
+      ],
+      "classification_basis": "title-keyword heuristic only",
+      "review_status": "not content-verified"
     },
     {
       "video_id": "jmv5aY98WtA",
@@ -7184,7 +7231,16 @@
           "playlist_title": "Music of India",
           "position": 36
         }
-      ]
+      ],
+      "primary_cluster": "Hydrogen & energy",
+      "secondary_clusters": [
+        "Nāda, music & sound",
+        "Consciousness, mind & self-inquiry",
+        "World affairs, geopolitics & sports",
+        "Relationships, emotion & life reflections"
+      ],
+      "classification_basis": "title-keyword heuristic only",
+      "review_status": "not content-verified"
     },
     {
       "video_id": "Ls2QZYs2l5w",
@@ -7210,7 +7266,16 @@
           "playlist_title": "Music of India",
           "position": 37
         }
-      ]
+      ],
+      "primary_cluster": "Hydrogen & energy",
+      "secondary_clusters": [
+        "Nāda, music & sound",
+        "Consciousness, mind & self-inquiry",
+        "World affairs, geopolitics & sports",
+        "Relationships, emotion & life reflections"
+      ],
+      "classification_basis": "title-keyword heuristic only",
+      "review_status": "not content-verified"
     },
     {
       "video_id": "Qenc4EP4b0A",
@@ -7236,7 +7301,14 @@
           "playlist_title": "Music of India",
           "position": 38
         }
-      ]
+      ],
+      "primary_cluster": "Nāda, music & sound",
+      "secondary_clusters": [
+        "World affairs, geopolitics & sports",
+        "Relationships, emotion & life reflections"
+      ],
+      "classification_basis": "title-keyword heuristic only",
+      "review_status": "not content-verified"
     },
     {
       "video_id": "DP3DnWB5pak",
@@ -7262,7 +7334,14 @@
           "playlist_title": "Music of India",
           "position": 39
         }
-      ]
+      ],
+      "primary_cluster": "Nāda, music & sound",
+      "secondary_clusters": [
+        "World affairs, geopolitics & sports",
+        "Relationships, emotion & life reflections"
+      ],
+      "classification_basis": "title-keyword heuristic only",
+      "review_status": "not content-verified"
     },
     {
       "video_id": "-TSSggkBlLY",
@@ -7288,7 +7367,14 @@
           "playlist_title": "Music of India",
           "position": 40
         }
-      ]
+      ],
+      "primary_cluster": "Nāda, music & sound",
+      "secondary_clusters": [
+        "World affairs, geopolitics & sports",
+        "Relationships, emotion & life reflections"
+      ],
+      "classification_basis": "title-keyword heuristic only",
+      "review_status": "not content-verified"
     },
     {
       "video_id": "E-e8KZGaeNM",
@@ -7314,7 +7400,13 @@
           "playlist_title": "Music of India",
           "position": 41
         }
-      ]
+      ],
+      "primary_cluster": "Nāda, music & sound",
+      "secondary_clusters": [
+        "World affairs, geopolitics & sports"
+      ],
+      "classification_basis": "title-keyword heuristic only",
+      "review_status": "not content-verified"
     },
     {
       "video_id": "oUypYYX92_A",
@@ -7340,7 +7432,13 @@
           "playlist_title": "Music of India",
           "position": 24
         }
-      ]
+      ],
+      "primary_cluster": "Consciousness, mind & self-inquiry",
+      "secondary_clusters": [
+        "Relationships, emotion & life reflections"
+      ],
+      "classification_basis": "title-keyword heuristic only",
+      "review_status": "not content-verified"
     },
     {
       "video_id": "TfsaSPDmMAM",
@@ -7366,7 +7464,14 @@
           "playlist_title": "Music of India",
           "position": 25
         }
-      ]
+      ],
+      "primary_cluster": "Consciousness, mind & self-inquiry",
+      "secondary_clusters": [
+        "Nature, cosmology & astronomy",
+        "Relationships, emotion & life reflections"
+      ],
+      "classification_basis": "title-keyword heuristic only",
+      "review_status": "not content-verified"
     },
     {
       "video_id": "bubczkkleVU",
@@ -7392,7 +7497,13 @@
           "playlist_title": "Music of India",
           "position": 23
         }
-      ]
+      ],
+      "primary_cluster": "Nāda, music & sound",
+      "secondary_clusters": [
+        "Relationships, emotion & life reflections"
+      ],
+      "classification_basis": "title-keyword heuristic only",
+      "review_status": "not content-verified"
     },
     {
       "video_id": "59B0wUVS724",
@@ -7408,7 +7519,11 @@
           "playlist_title": "Music of India",
           "position": 26
         }
-      ]
+      ],
+      "primary_cluster": "Consciousness, mind & self-inquiry",
+      "secondary_clusters": [],
+      "classification_basis": "title-keyword heuristic only",
+      "review_status": "not content-verified"
     },
     {
       "video_id": "pF1uoVyfcA0",
@@ -7424,7 +7539,11 @@
           "playlist_title": "Music of India",
           "position": 32
         }
-      ]
+      ],
+      "primary_cluster": "Consciousness, mind & self-inquiry",
+      "secondary_clusters": [],
+      "classification_basis": "title-keyword heuristic only",
+      "review_status": "not content-verified"
     },
     {
       "video_id": "PEd0qA2Emuc",
@@ -7445,7 +7564,13 @@
           "playlist_title": "Music of India",
           "position": 0
         }
-      ]
+      ],
+      "primary_cluster": "Vedic texts, philosophy & Indian knowledge",
+      "secondary_clusters": [
+        "Nāda, music & sound"
+      ],
+      "classification_basis": "title-keyword heuristic only",
+      "review_status": "not content-verified"
     },
     {
       "video_id": "3XR7PxpUsd0",
@@ -7471,7 +7596,13 @@
           "playlist_title": "Sound Chant – The Sacred Science of Vibration | ध्वनि और कंपन का रहस्य",
           "position": 32
         }
-      ]
+      ],
+      "primary_cluster": "Nāda, music & sound",
+      "secondary_clusters": [
+        "Culture, festivals & history"
+      ],
+      "classification_basis": "title-keyword heuristic only",
+      "review_status": "not content-verified"
     },
     {
       "video_id": "SVPkLoZ3FIk",
@@ -7497,7 +7628,15 @@
           "playlist_title": "Sound Chant – The Sacred Science of Vibration | ध्वनि और कंपन का रहस्य",
           "position": 27
         }
-      ]
+      ],
+      "primary_cluster": "Hydrogen & energy",
+      "secondary_clusters": [
+        "Health, biology & longevity",
+        "Consciousness, mind & self-inquiry",
+        "Relationships, emotion & life reflections"
+      ],
+      "classification_basis": "title-keyword heuristic only",
+      "review_status": "not content-verified"
     },
     {
       "video_id": "PIBzhSlxL5E",
@@ -7523,7 +7662,15 @@
           "playlist_title": "Sound Chant – The Sacred Science of Vibration | ध्वनि और कंपन का रहस्य",
           "position": 26
         }
-      ]
+      ],
+      "primary_cluster": "Vedic texts, philosophy & Indian knowledge",
+      "secondary_clusters": [
+        "Nāda, music & sound",
+        "Nature, cosmology & astronomy",
+        "Culture, festivals & history"
+      ],
+      "classification_basis": "title-keyword heuristic only",
+      "review_status": "not content-verified"
     },
     {
       "video_id": "kzOrX6nFX8A",
@@ -7549,7 +7696,13 @@
           "playlist_title": "Sound Chant – The Sacred Science of Vibration | ध्वनि और कंपन का रहस्य",
           "position": 25
         }
-      ]
+      ],
+      "primary_cluster": "Vedic texts, philosophy & Indian knowledge",
+      "secondary_clusters": [
+        "Nāda, music & sound"
+      ],
+      "classification_basis": "title-keyword heuristic only",
+      "review_status": "not content-verified"
     },
     {
       "video_id": "83L40x70hoQ",
@@ -7575,7 +7728,13 @@
           "playlist_title": "Sound Chant – The Sacred Science of Vibration | ध्वनि और कंपन का रहस्य",
           "position": 24
         }
-      ]
+      ],
+      "primary_cluster": "Vedic texts, philosophy & Indian knowledge",
+      "secondary_clusters": [
+        "Nāda, music & sound"
+      ],
+      "classification_basis": "title-keyword heuristic only",
+      "review_status": "not content-verified"
     },
     {
       "video_id": "k-gQ1ZdiXM4",
@@ -7601,7 +7760,11 @@
           "playlist_title": "Sound Chant – The Sacred Science of Vibration | ध्वनि और कंपन का रहस्य",
           "position": 23
         }
-      ]
+      ],
+      "primary_cluster": "Nāda, music & sound",
+      "secondary_clusters": [],
+      "classification_basis": "title-keyword heuristic only",
+      "review_status": "not content-verified"
     },
     {
       "video_id": "Q2B-mMgZgOc",
@@ -7627,7 +7790,11 @@
           "playlist_title": "Sound Chant – The Sacred Science of Vibration | ध्वनि और कंपन का रहस्य",
           "position": 22
         }
-      ]
+      ],
+      "primary_cluster": "Vedic texts, philosophy & Indian knowledge",
+      "secondary_clusters": [],
+      "classification_basis": "title-keyword heuristic only",
+      "review_status": "not content-verified"
     },
     {
       "video_id": "eztQUyPuBpw",
@@ -7648,7 +7815,15 @@
           "playlist_title": "Music of India",
           "position": 9
         }
-      ]
+      ],
+      "primary_cluster": "Vedic texts, philosophy & Indian knowledge",
+      "secondary_clusters": [
+        "Nāda, music & sound",
+        "Nature, cosmology & astronomy",
+        "Relationships, emotion & life reflections"
+      ],
+      "classification_basis": "title-keyword heuristic only",
+      "review_status": "not content-verified"
     },
     {
       "video_id": "GSyhiIDBIJk",
@@ -7669,7 +7844,15 @@
           "playlist_title": "Music of India",
           "position": 10
         }
-      ]
+      ],
+      "primary_cluster": "Vedic texts, philosophy & Indian knowledge",
+      "secondary_clusters": [
+        "Nāda, music & sound",
+        "Nature, cosmology & astronomy",
+        "Relationships, emotion & life reflections"
+      ],
+      "classification_basis": "title-keyword heuristic only",
+      "review_status": "not content-verified"
     },
     {
       "video_id": "vOpfJ41wK1s",
@@ -7690,7 +7873,15 @@
           "playlist_title": "Music of India",
           "position": 11
         }
-      ]
+      ],
+      "primary_cluster": "Vedic texts, philosophy & Indian knowledge",
+      "secondary_clusters": [
+        "Nāda, music & sound",
+        "Consciousness, mind & self-inquiry",
+        "Culture, festivals & history"
+      ],
+      "classification_basis": "title-keyword heuristic only",
+      "review_status": "not content-verified"
     },
     {
       "video_id": "BHzzA8_j7u8",
@@ -7711,7 +7902,15 @@
           "playlist_title": "Music of India",
           "position": 12
         }
-      ]
+      ],
+      "primary_cluster": "Vedic texts, philosophy & Indian knowledge",
+      "secondary_clusters": [
+        "Nāda, music & sound",
+        "Nature, cosmology & astronomy",
+        "Culture, festivals & history"
+      ],
+      "classification_basis": "title-keyword heuristic only",
+      "review_status": "not content-verified"
     },
     {
       "video_id": "Bk478mPnd_U",
@@ -7737,7 +7936,15 @@
           "playlist_title": "Sound Chant – The Sacred Science of Vibration | ध्वनि और कंपन का रहस्य",
           "position": 17
         }
-      ]
+      ],
+      "primary_cluster": "Vedic texts, philosophy & Indian knowledge",
+      "secondary_clusters": [
+        "Nāda, music & sound",
+        "Nature, cosmology & astronomy",
+        "Culture, festivals & history"
+      ],
+      "classification_basis": "title-keyword heuristic only",
+      "review_status": "not content-verified"
     },
     {
       "video_id": "LSO6ao4FqU8",
@@ -7758,7 +7965,14 @@
           "playlist_title": "Music of India",
           "position": 17
         }
-      ]
+      ],
+      "primary_cluster": "Vedic texts, philosophy & Indian knowledge",
+      "secondary_clusters": [
+        "Nāda, music & sound",
+        "Consciousness, mind & self-inquiry"
+      ],
+      "classification_basis": "title-keyword heuristic only",
+      "review_status": "not content-verified"
     },
     {
       "video_id": "CDB9U_iOQfE",
@@ -7779,7 +7993,14 @@
           "playlist_title": "Music of India",
           "position": 18
         }
-      ]
+      ],
+      "primary_cluster": "Vedic texts, philosophy & Indian knowledge",
+      "secondary_clusters": [
+        "Nāda, music & sound",
+        "Consciousness, mind & self-inquiry"
+      ],
+      "classification_basis": "title-keyword heuristic only",
+      "review_status": "not content-verified"
     },
     {
       "video_id": "OTXGFUUp8-Y",
@@ -7800,7 +8021,13 @@
           "playlist_title": "Music of India",
           "position": 19
         }
-      ]
+      ],
+      "primary_cluster": "Vedic texts, philosophy & Indian knowledge",
+      "secondary_clusters": [
+        "Nature, cosmology & astronomy"
+      ],
+      "classification_basis": "title-keyword heuristic only",
+      "review_status": "not content-verified"
     },
     {
       "video_id": "GW6TlB_-m-k",
@@ -7826,7 +8053,14 @@
           "playlist_title": "Sound Chant – The Sacred Science of Vibration | ध्वनि और कंपन का रहस्य",
           "position": 9
         }
-      ]
+      ],
+      "primary_cluster": "Vedic texts, philosophy & Indian knowledge",
+      "secondary_clusters": [
+        "Nāda, music & sound",
+        "Consciousness, mind & self-inquiry"
+      ],
+      "classification_basis": "title-keyword heuristic only",
+      "review_status": "not content-verified"
     },
     {
       "video_id": "feMqI-t5GpA",
@@ -7852,7 +8086,13 @@
           "playlist_title": "Sound Chant – The Sacred Science of Vibration | ध्वनि और कंपन का रहस्य",
           "position": 6
         }
-      ]
+      ],
+      "primary_cluster": "Vedic texts, philosophy & Indian knowledge",
+      "secondary_clusters": [
+        "Consciousness, mind & self-inquiry"
+      ],
+      "classification_basis": "title-keyword heuristic only",
+      "review_status": "not content-verified"
     },
     {
       "video_id": "KOcj5nDJ0ws",
@@ -7878,7 +8118,14 @@
           "playlist_title": "Sound Chant – The Sacred Science of Vibration | ध्वनि और कंपन का रहस्य",
           "position": 5
         }
-      ]
+      ],
+      "primary_cluster": "Vedic texts, philosophy & Indian knowledge",
+      "secondary_clusters": [
+        "Nāda, music & sound",
+        "Consciousness, mind & self-inquiry"
+      ],
+      "classification_basis": "title-keyword heuristic only",
+      "review_status": "not content-verified"
     },
     {
       "video_id": "Cydhr-Yxq60",
@@ -7904,7 +8151,11 @@
           "playlist_title": "Sound Chant – The Sacred Science of Vibration | ध्वनि और कंपन का रहस्य",
           "position": 43
         }
-      ]
+      ],
+      "primary_cluster": "Unclassified / manual review",
+      "secondary_clusters": [],
+      "classification_basis": "title-keyword heuristic only",
+      "review_status": "not content-verified"
     },
     {
       "video_id": "GVhlXBJQ86s",
@@ -7925,7 +8176,13 @@
           "playlist_title": "Music of India",
           "position": 28
         }
-      ]
+      ],
+      "primary_cluster": "Hydrogen & energy",
+      "secondary_clusters": [
+        "Consciousness, mind & self-inquiry"
+      ],
+      "classification_basis": "title-keyword heuristic only",
+      "review_status": "not content-verified"
     },
     {
       "video_id": "qf1Zdpes51o",
@@ -7946,7 +8203,13 @@
           "playlist_title": "Music of India",
           "position": 29
         }
-      ]
+      ],
+      "primary_cluster": "Nāda, music & sound",
+      "secondary_clusters": [
+        "Consciousness, mind & self-inquiry"
+      ],
+      "classification_basis": "title-keyword heuristic only",
+      "review_status": "not content-verified"
     },
     {
       "video_id": "ARmahHZBrng",
@@ -7967,7 +8230,13 @@
           "playlist_title": "Music of India",
           "position": 30
         }
-      ]
+      ],
+      "primary_cluster": "Nāda, music & sound",
+      "secondary_clusters": [
+        "Consciousness, mind & self-inquiry"
+      ],
+      "classification_basis": "title-keyword heuristic only",
+      "review_status": "not content-verified"
     },
     {
       "video_id": "3iCPoybBXzQ",
@@ -7988,7 +8257,15 @@
           "playlist_title": "Music of India",
           "position": 33
         }
-      ]
+      ],
+      "primary_cluster": "Health, biology & longevity",
+      "secondary_clusters": [
+        "Nāda, music & sound",
+        "Consciousness, mind & self-inquiry",
+        "Nature, cosmology & astronomy"
+      ],
+      "classification_basis": "title-keyword heuristic only",
+      "review_status": "not content-verified"
     },
     {
       "video_id": "r-OpFclZNPM",
@@ -8009,7 +8286,14 @@
           "playlist_title": "Music of India",
           "position": 34
         }
-      ]
+      ],
+      "primary_cluster": "Nāda, music & sound",
+      "secondary_clusters": [
+        "Consciousness, mind & self-inquiry",
+        "Relationships, emotion & life reflections"
+      ],
+      "classification_basis": "title-keyword heuristic only",
+      "review_status": "not content-verified"
     },
     {
       "video_id": "AWdnSdbw_iw",
@@ -8030,7 +8314,11 @@
           "playlist_title": "Music of India",
           "position": 42
         }
-      ]
+      ],
+      "primary_cluster": "Unclassified / manual review",
+      "secondary_clusters": [],
+      "classification_basis": "title-keyword heuristic only",
+      "review_status": "not content-verified"
     },
     {
       "video_id": "w-pFGc0bMkc",
@@ -8051,7 +8339,11 @@
           "playlist_title": "Music of India",
           "position": 43
         }
-      ]
+      ],
+      "primary_cluster": "Nāda, music & sound",
+      "secondary_clusters": [],
+      "classification_basis": "title-keyword heuristic only",
+      "review_status": "not content-verified"
     },
     {
       "video_id": "JSGvZfrBIUk",
@@ -8072,7 +8364,14 @@
           "playlist_title": "Music of India",
           "position": 44
         }
-      ]
+      ],
+      "primary_cluster": "Nāda, music & sound",
+      "secondary_clusters": [
+        "World affairs, geopolitics & sports",
+        "Relationships, emotion & life reflections"
+      ],
+      "classification_basis": "title-keyword heuristic only",
+      "review_status": "not content-verified"
     },
     {
       "video_id": "_6lsHOIdwLk",
@@ -8093,7 +8392,14 @@
           "playlist_title": "Music of India",
           "position": 45
         }
-      ]
+      ],
+      "primary_cluster": "Nāda, music & sound",
+      "secondary_clusters": [
+        "World affairs, geopolitics & sports",
+        "Relationships, emotion & life reflections"
+      ],
+      "classification_basis": "title-keyword heuristic only",
+      "review_status": "not content-verified"
     },
     {
       "video_id": "8DnUZ7TUVWc",
@@ -8114,7 +8420,14 @@
           "playlist_title": "Music of India",
           "position": 46
         }
-      ]
+      ],
+      "primary_cluster": "Nāda, music & sound",
+      "secondary_clusters": [
+        "World affairs, geopolitics & sports",
+        "Relationships, emotion & life reflections"
+      ],
+      "classification_basis": "title-keyword heuristic only",
+      "review_status": "not content-verified"
     },
     {
       "video_id": "8y8quKl2shc",
@@ -8135,7 +8448,14 @@
           "playlist_title": "Music of India",
           "position": 47
         }
-      ]
+      ],
+      "primary_cluster": "Nāda, music & sound",
+      "secondary_clusters": [
+        "World affairs, geopolitics & sports",
+        "Relationships, emotion & life reflections"
+      ],
+      "classification_basis": "title-keyword heuristic only",
+      "review_status": "not content-verified"
     },
     {
       "video_id": "n3ZAlkfCtXE",
@@ -8156,7 +8476,11 @@
           "playlist_title": "Sound Chant – The Sacred Science of Vibration | ध्वनि और कंपन का रहस्य",
           "position": 44
         }
-      ]
+      ],
+      "primary_cluster": "Unclassified / manual review",
+      "secondary_clusters": [],
+      "classification_basis": "title-keyword heuristic only",
+      "review_status": "not content-verified"
     },
     {
       "video_id": "QCaHIfcT2ts",
@@ -8177,7 +8501,15 @@
           "playlist_title": "Sound Chant – The Sacred Science of Vibration | ध्वनि और कंपन का रहस्य",
           "position": 45
         }
-      ]
+      ],
+      "primary_cluster": "Vedic texts, philosophy & Indian knowledge",
+      "secondary_clusters": [
+        "Consciousness, mind & self-inquiry",
+        "Culture, festivals & history",
+        "Cinema, dialogue & poetry"
+      ],
+      "classification_basis": "title-keyword heuristic only",
+      "review_status": "not content-verified"
     },
     {
       "video_id": "m2UQ0HokFAw",
@@ -8203,7 +8535,13 @@
           "playlist_title": "Sound Chant – The Sacred Science of Vibration | ध्वनि और कंपन का रहस्य",
           "position": 46
         }
-      ]
+      ],
+      "primary_cluster": "Consciousness, mind & self-inquiry",
+      "secondary_clusters": [
+        "Nature, cosmology & astronomy"
+      ],
+      "classification_basis": "title-keyword heuristic only",
+      "review_status": "not content-verified"
     },
     {
       "video_id": "jJr59cGdZGU",
@@ -8224,7 +8562,13 @@
           "playlist_title": "Sound Chant – The Sacred Science of Vibration | ध्वनि और कंपन का रहस्य",
           "position": 47
         }
-      ]
+      ],
+      "primary_cluster": "Consciousness, mind & self-inquiry",
+      "secondary_clusters": [
+        "Nature, cosmology & astronomy"
+      ],
+      "classification_basis": "title-keyword heuristic only",
+      "review_status": "not content-verified"
     },
     {
       "video_id": "P1F3zI15K7w",
@@ -8245,7 +8589,14 @@
           "playlist_title": "Music of India",
           "position": 51
         }
-      ]
+      ],
+      "primary_cluster": "Vedic texts, philosophy & Indian knowledge",
+      "secondary_clusters": [
+        "Nāda, music & sound",
+        "Cinema, dialogue & poetry"
+      ],
+      "classification_basis": "title-keyword heuristic only",
+      "review_status": "not content-verified"
     },
     {
       "video_id": "Xqi9cniqU94",
@@ -8266,7 +8617,11 @@
           "playlist_title": "Music of India",
           "position": 52
         }
-      ]
+      ],
+      "primary_cluster": "Vedic texts, philosophy & Indian knowledge",
+      "secondary_clusters": [],
+      "classification_basis": "title-keyword heuristic only",
+      "review_status": "not content-verified"
     },
     {
       "video_id": "n-cJ4hwdLF8",
@@ -8287,7 +8642,13 @@
           "playlist_title": "Sound Chant – The Sacred Science of Vibration | ध्वनि और कंपन का रहस्य",
           "position": 48
         }
-      ]
+      ],
+      "primary_cluster": "Nāda, music & sound",
+      "secondary_clusters": [
+        "Nature, cosmology & astronomy"
+      ],
+      "classification_basis": "title-keyword heuristic only",
+      "review_status": "not content-verified"
     },
     {
       "video_id": "8DV8-DQKZdc",
@@ -8313,7 +8674,14 @@
           "playlist_title": "Sound Chant – The Sacred Science of Vibration | ध्वनि और कंपन का रहस्य",
           "position": 49
         }
-      ]
+      ],
+      "primary_cluster": "Nāda, music & sound",
+      "secondary_clusters": [
+        "Consciousness, mind & self-inquiry",
+        "Nature, cosmology & astronomy"
+      ],
+      "classification_basis": "title-keyword heuristic only",
+      "review_status": "not content-verified"
     },
     {
       "video_id": "FzrL2Go2MqI",
@@ -8339,7 +8707,14 @@
           "playlist_title": "Sound Chant – The Sacred Science of Vibration | ध्वनि और कंपन का रहस्य",
           "position": 50
         }
-      ]
+      ],
+      "primary_cluster": "Nāda, music & sound",
+      "secondary_clusters": [
+        "Consciousness, mind & self-inquiry",
+        "Nature, cosmology & astronomy"
+      ],
+      "classification_basis": "title-keyword heuristic only",
+      "review_status": "not content-verified"
     },
     {
       "video_id": "Nr-BE5Sy2is",
@@ -8360,7 +8735,11 @@
           "playlist_title": "Music of India",
           "position": 56
         }
-      ]
+      ],
+      "primary_cluster": "Consciousness, mind & self-inquiry",
+      "secondary_clusters": [],
+      "classification_basis": "title-keyword heuristic only",
+      "review_status": "not content-verified"
     },
     {
       "video_id": "BhtZ54klyrM",
@@ -8381,7 +8760,13 @@
           "playlist_title": "Music of India",
           "position": 57
         }
-      ]
+      ],
+      "primary_cluster": "Nāda, music & sound",
+      "secondary_clusters": [
+        "World affairs, geopolitics & sports"
+      ],
+      "classification_basis": "title-keyword heuristic only",
+      "review_status": "not content-verified"
     },
     {
       "video_id": "yCBSIqAIyws",
@@ -8402,7 +8787,13 @@
           "playlist_title": "Music of India",
           "position": 58
         }
-      ]
+      ],
+      "primary_cluster": "Vedic texts, philosophy & Indian knowledge",
+      "secondary_clusters": [
+        "Culture, festivals & history"
+      ],
+      "classification_basis": "title-keyword heuristic only",
+      "review_status": "not content-verified"
     },
     {
       "video_id": "oqq7ATxRCsM",
@@ -8423,7 +8814,14 @@
           "playlist_title": "Music of India",
           "position": 59
         }
-      ]
+      ],
+      "primary_cluster": "Vedic texts, philosophy & Indian knowledge",
+      "secondary_clusters": [
+        "Nāda, music & sound",
+        "Culture, festivals & history"
+      ],
+      "classification_basis": "title-keyword heuristic only",
+      "review_status": "not content-verified"
     },
     {
       "video_id": "_dDMyAmOimc",
@@ -8444,7 +8842,13 @@
           "playlist_title": "Music of India",
           "position": 60
         }
-      ]
+      ],
+      "primary_cluster": "Consciousness, mind & self-inquiry",
+      "secondary_clusters": [
+        "Nature, cosmology & astronomy"
+      ],
+      "classification_basis": "title-keyword heuristic only",
+      "review_status": "not content-verified"
     },
     {
       "video_id": "niDqWcMtlBE",
@@ -8465,7 +8869,14 @@
           "playlist_title": "Music of India",
           "position": 61
         }
-      ]
+      ],
+      "primary_cluster": "Vedic texts, philosophy & Indian knowledge",
+      "secondary_clusters": [
+        "Nāda, music & sound",
+        "Culture, festivals & history"
+      ],
+      "classification_basis": "title-keyword heuristic only",
+      "review_status": "not content-verified"
     },
     {
       "video_id": "ZCVEp-becDw",
@@ -8486,7 +8897,11 @@
           "playlist_title": "Music of India",
           "position": 62
         }
-      ]
+      ],
+      "primary_cluster": "Unclassified / manual review",
+      "secondary_clusters": [],
+      "classification_basis": "title-keyword heuristic only",
+      "review_status": "not content-verified"
     },
     {
       "video_id": "QANCbEgT-gw",
@@ -8507,7 +8922,11 @@
           "playlist_title": "Music of India",
           "position": 63
         }
-      ]
+      ],
+      "primary_cluster": "Nāda, music & sound",
+      "secondary_clusters": [],
+      "classification_basis": "title-keyword heuristic only",
+      "review_status": "not content-verified"
     },
     {
       "video_id": "eC5HZBm5Zug",
@@ -8528,7 +8947,11 @@
           "playlist_title": "Music of India",
           "position": 64
         }
-      ]
+      ],
+      "primary_cluster": "Nāda, music & sound",
+      "secondary_clusters": [],
+      "classification_basis": "title-keyword heuristic only",
+      "review_status": "not content-verified"
     },
     {
       "video_id": "_EYOBWXnQNg",
@@ -8549,7 +8972,14 @@
           "playlist_title": "Music of India",
           "position": 65
         }
-      ]
+      ],
+      "primary_cluster": "Hydrogen & energy",
+      "secondary_clusters": [
+        "Nāda, music & sound",
+        "Consciousness, mind & self-inquiry"
+      ],
+      "classification_basis": "title-keyword heuristic only",
+      "review_status": "not content-verified"
     },
     {
       "video_id": "vldYWKsiTOc",
@@ -8570,7 +9000,11 @@
           "playlist_title": "Music of India",
           "position": 66
         }
-      ]
+      ],
+      "primary_cluster": "Unclassified / manual review",
+      "secondary_clusters": [],
+      "classification_basis": "title-keyword heuristic only",
+      "review_status": "not content-verified"
     },
     {
       "video_id": "TtPVCfYKHA4",
@@ -8596,7 +9030,14 @@
           "playlist_title": "Sound Chant – The Sacred Science of Vibration | ध्वनि और कंपन का रहस्य",
           "position": 51
         }
-      ]
+      ],
+      "primary_cluster": "Nāda, music & sound",
+      "secondary_clusters": [
+        "Consciousness, mind & self-inquiry",
+        "World affairs, geopolitics & sports"
+      ],
+      "classification_basis": "title-keyword heuristic only",
+      "review_status": "not content-verified"
     },
     {
       "video_id": "OcOgaIJItR0",
@@ -8607,7 +9048,11 @@
           "playlist_title": "Music of Asia",
           "position": 62
         }
-      ]
+      ],
+      "primary_cluster": "Unclassified / manual review",
+      "secondary_clusters": [],
+      "classification_basis": "title-keyword heuristic only",
+      "review_status": "not content-verified"
     },
     {
       "video_id": "Rrrbym9WgW8",
@@ -8618,7 +9063,11 @@
           "playlist_title": "Music of Asia",
           "position": 63
         }
-      ]
+      ],
+      "primary_cluster": "Unclassified / manual review",
+      "secondary_clusters": [],
+      "classification_basis": "title-keyword heuristic only",
+      "review_status": "not content-verified"
     },
     {
       "video_id": "hDCh56TRrO8",
@@ -8629,7 +9078,11 @@
           "playlist_title": "Music of Asia",
           "position": 64
         }
-      ]
+      ],
+      "primary_cluster": "Unclassified / manual review",
+      "secondary_clusters": [],
+      "classification_basis": "title-keyword heuristic only",
+      "review_status": "not content-verified"
     },
     {
       "video_id": "RFpPg-E50RI",
@@ -8650,7 +9103,13 @@
           "playlist_title": "Music of India",
           "position": 68
         }
-      ]
+      ],
+      "primary_cluster": "Nāda, music & sound",
+      "secondary_clusters": [
+        "Relationships, emotion & life reflections"
+      ],
+      "classification_basis": "title-keyword heuristic only",
+      "review_status": "not content-verified"
     },
     {
       "video_id": "gOsGd0WvQbU",
@@ -8671,7 +9130,11 @@
           "playlist_title": "Music of India",
           "position": 69
         }
-      ]
+      ],
+      "primary_cluster": "Unclassified / manual review",
+      "secondary_clusters": [],
+      "classification_basis": "title-keyword heuristic only",
+      "review_status": "not content-verified"
     },
     {
       "video_id": "8rpd3U-a1KM",
@@ -8692,7 +9155,13 @@
           "playlist_title": "Music of India",
           "position": 70
         }
-      ]
+      ],
+      "primary_cluster": "Nāda, music & sound",
+      "secondary_clusters": [
+        "Relationships, emotion & life reflections"
+      ],
+      "classification_basis": "title-keyword heuristic only",
+      "review_status": "not content-verified"
     },
     {
       "video_id": "4COEoAPyIhA",
@@ -8713,7 +9182,11 @@
           "playlist_title": "Music of India",
           "position": 71
         }
-      ]
+      ],
+      "primary_cluster": "Unclassified / manual review",
+      "secondary_clusters": [],
+      "classification_basis": "title-keyword heuristic only",
+      "review_status": "not content-verified"
     },
     {
       "video_id": "zsfgsztl3s0",
@@ -8734,7 +9207,14 @@
           "playlist_title": "Music of India",
           "position": 72
         }
-      ]
+      ],
+      "primary_cluster": "Hydrogen & energy",
+      "secondary_clusters": [
+        "Nāda, music & sound",
+        "Consciousness, mind & self-inquiry"
+      ],
+      "classification_basis": "title-keyword heuristic only",
+      "review_status": "not content-verified"
     },
     {
       "video_id": "QuZEIsG1-qI",
@@ -8755,7 +9235,11 @@
           "playlist_title": "Music of India",
           "position": 73
         }
-      ]
+      ],
+      "primary_cluster": "Nāda, music & sound",
+      "secondary_clusters": [],
+      "classification_basis": "title-keyword heuristic only",
+      "review_status": "not content-verified"
     },
     {
       "video_id": "Y6k_wXRjaxc",
@@ -8776,7 +9260,13 @@
           "playlist_title": "Music of India",
           "position": 74
         }
-      ]
+      ],
+      "primary_cluster": "Nāda, music & sound",
+      "secondary_clusters": [
+        "Consciousness, mind & self-inquiry"
+      ],
+      "classification_basis": "title-keyword heuristic only",
+      "review_status": "not content-verified"
     },
     {
       "video_id": "O45KdZ9BC-0",
@@ -8797,7 +9287,14 @@
           "playlist_title": "Music of India",
           "position": 75
         }
-      ]
+      ],
+      "primary_cluster": "Nāda, music & sound",
+      "secondary_clusters": [
+        "Culture, festivals & history",
+        "Relationships, emotion & life reflections"
+      ],
+      "classification_basis": "title-keyword heuristic only",
+      "review_status": "not content-verified"
     },
     {
       "video_id": "kH4CZP3iCWw",
@@ -8818,7 +9315,13 @@
           "playlist_title": "Music of India",
           "position": 76
         }
-      ]
+      ],
+      "primary_cluster": "Nāda, music & sound",
+      "secondary_clusters": [
+        "Culture, festivals & history"
+      ],
+      "classification_basis": "title-keyword heuristic only",
+      "review_status": "not content-verified"
     },
     {
       "video_id": "5Bu4E-huwLw",
@@ -8834,7 +9337,15 @@
           "playlist_title": "Sound Chant – The Sacred Science of Vibration | ध्वनि और कंपन का रहस्य",
           "position": 18
         }
-      ]
+      ],
+      "primary_cluster": "Vedic texts, philosophy & Indian knowledge",
+      "secondary_clusters": [
+        "Nāda, music & sound",
+        "Nature, cosmology & astronomy",
+        "Culture, festivals & history"
+      ],
+      "classification_basis": "title-keyword heuristic only",
+      "review_status": "not content-verified"
     },
     {
       "video_id": "b4_gelFDsJw",
@@ -8850,7 +9361,15 @@
           "playlist_title": "Sound Chant – The Sacred Science of Vibration | ध्वनि और कंपन का रहस्य",
           "position": 16
         }
-      ]
+      ],
+      "primary_cluster": "Vedic texts, philosophy & Indian knowledge",
+      "secondary_clusters": [
+        "Nāda, music & sound",
+        "Nature, cosmology & astronomy",
+        "Culture, festivals & history"
+      ],
+      "classification_basis": "title-keyword heuristic only",
+      "review_status": "not content-verified"
     },
     {
       "video_id": "Xb5kavB9cR4",
@@ -8861,7 +9380,13 @@
           "playlist_title": "Music of India",
           "position": 15
         }
-      ]
+      ],
+      "primary_cluster": "Nāda, music & sound",
+      "secondary_clusters": [
+        "Culture, festivals & history"
+      ],
+      "classification_basis": "title-keyword heuristic only",
+      "review_status": "not content-verified"
     },
     {
       "video_id": "_ygBfSfRJzw",
@@ -8877,7 +9402,15 @@
           "playlist_title": "Sound Chant – The Sacred Science of Vibration | ध्वनि और कंपन का रहस्य",
           "position": 12
         }
-      ]
+      ],
+      "primary_cluster": "Nāda, music & sound",
+      "secondary_clusters": [
+        "Consciousness, mind & self-inquiry",
+        "Culture, festivals & history",
+        "World affairs, geopolitics & sports"
+      ],
+      "classification_basis": "title-keyword heuristic only",
+      "review_status": "not content-verified"
     },
     {
       "video_id": "6caGCzZoveE",
@@ -8888,7 +9421,11 @@
           "playlist_title": "Music of India",
           "position": 31
         }
-      ]
+      ],
+      "primary_cluster": "Unclassified / manual review",
+      "secondary_clusters": [],
+      "classification_basis": "title-keyword heuristic only",
+      "review_status": "not content-verified"
     },
     {
       "video_id": "zdqUWeJeEVo",
@@ -8899,7 +9436,14 @@
           "playlist_title": "Sound Chant – The Sacred Science of Vibration | ध्वनि और कंपन का रहस्य",
           "position": 0
         }
-      ]
+      ],
+      "primary_cluster": "Vedic texts, philosophy & Indian knowledge",
+      "secondary_clusters": [
+        "Nāda, music & sound",
+        "Culture, festivals & history"
+      ],
+      "classification_basis": "title-keyword heuristic only",
+      "review_status": "not content-verified"
     },
     {
       "video_id": "woBCv__kLwc",
@@ -8910,7 +9454,13 @@
           "playlist_title": "Sound Chant – The Sacred Science of Vibration | ध्वनि और कंपन का रहस्य",
           "position": 1
         }
-      ]
+      ],
+      "primary_cluster": "Vedic texts, philosophy & Indian knowledge",
+      "secondary_clusters": [
+        "Nāda, music & sound"
+      ],
+      "classification_basis": "title-keyword heuristic only",
+      "review_status": "not content-verified"
     },
     {
       "video_id": "LSK8o7EDjuo",
@@ -8921,7 +9471,13 @@
           "playlist_title": "Sound Chant – The Sacred Science of Vibration | ध्वनि और कंपन का रहस्य",
           "position": 2
         }
-      ]
+      ],
+      "primary_cluster": "Vedic texts, philosophy & Indian knowledge",
+      "secondary_clusters": [
+        "Nāda, music & sound"
+      ],
+      "classification_basis": "title-keyword heuristic only",
+      "review_status": "not content-verified"
     },
     {
       "video_id": "fASVD3M0_F4",
@@ -8932,7 +9488,14 @@
           "playlist_title": "Sound Chant – The Sacred Science of Vibration | ध्वनि और कंपन का रहस्य",
           "position": 3
         }
-      ]
+      ],
+      "primary_cluster": "Vedic texts, philosophy & Indian knowledge",
+      "secondary_clusters": [
+        "Nāda, music & sound",
+        "World affairs, geopolitics & sports"
+      ],
+      "classification_basis": "title-keyword heuristic only",
+      "review_status": "not content-verified"
     },
     {
       "video_id": "juBZEROGJGM",
@@ -8943,7 +9506,14 @@
           "playlist_title": "Sound Chant – The Sacred Science of Vibration | ध्वनि और कंपन का रहस्य",
           "position": 4
         }
-      ]
+      ],
+      "primary_cluster": "Health, biology & longevity",
+      "secondary_clusters": [
+        "Consciousness, mind & self-inquiry",
+        "Relationships, emotion & life reflections"
+      ],
+      "classification_basis": "title-keyword heuristic only",
+      "review_status": "not content-verified"
     },
     {
       "video_id": "RY402Nr2QK4",
@@ -8954,7 +9524,13 @@
           "playlist_title": "Sound Chant – The Sacred Science of Vibration | ध्वनि और कंपन का रहस्य",
           "position": 7
         }
-      ]
+      ],
+      "primary_cluster": "Vedic texts, philosophy & Indian knowledge",
+      "secondary_clusters": [
+        "Consciousness, mind & self-inquiry"
+      ],
+      "classification_basis": "title-keyword heuristic only",
+      "review_status": "not content-verified"
     },
     {
       "video_id": "XxsvMdBC5dI",
@@ -8965,7 +9541,14 @@
           "playlist_title": "Sound Chant – The Sacred Science of Vibration | ध्वनि और कंपन का रहस्य",
           "position": 8
         }
-      ]
+      ],
+      "primary_cluster": "Vedic texts, philosophy & Indian knowledge",
+      "secondary_clusters": [
+        "Nāda, music & sound",
+        "Consciousness, mind & self-inquiry"
+      ],
+      "classification_basis": "title-keyword heuristic only",
+      "review_status": "not content-verified"
     },
     {
       "video_id": "BWJ_gDY75Jk",
@@ -8976,7 +9559,15 @@
           "playlist_title": "Sound Chant – The Sacred Science of Vibration | ध्वनि और कंपन का रहस्य",
           "position": 10
         }
-      ]
+      ],
+      "primary_cluster": "Health, biology & longevity",
+      "secondary_clusters": [
+        "Vedic texts, philosophy & Indian knowledge",
+        "Nāda, music & sound",
+        "Culture, festivals & history"
+      ],
+      "classification_basis": "title-keyword heuristic only",
+      "review_status": "not content-verified"
     },
     {
       "video_id": "JrE96zoeQCQ",
@@ -8987,7 +9578,11 @@
           "playlist_title": "Sound Chant – The Sacred Science of Vibration | ध्वनि और कंपन का रहस्य",
           "position": 11
         }
-      ]
+      ],
+      "primary_cluster": "Nāda, music & sound",
+      "secondary_clusters": [],
+      "classification_basis": "title-keyword heuristic only",
+      "review_status": "not content-verified"
     },
     {
       "video_id": "QaJGgihMyc8",
@@ -8998,7 +9593,11 @@
           "playlist_title": "Sound Chant – The Sacred Science of Vibration | ध्वनि और कंपन का रहस्य",
           "position": 13
         }
-      ]
+      ],
+      "primary_cluster": "Nāda, music & sound",
+      "secondary_clusters": [],
+      "classification_basis": "title-keyword heuristic only",
+      "review_status": "not content-verified"
     },
     {
       "video_id": "OZmmfNkzF_8",
@@ -9009,7 +9608,11 @@
           "playlist_title": "Sound Chant – The Sacred Science of Vibration | ध्वनि और कंपन का रहस्य",
           "position": 14
         }
-      ]
+      ],
+      "primary_cluster": "Nāda, music & sound",
+      "secondary_clusters": [],
+      "classification_basis": "title-keyword heuristic only",
+      "review_status": "not content-verified"
     },
     {
       "video_id": "R6Y3-HbUZaM",
@@ -9020,7 +9623,11 @@
           "playlist_title": "Sound Chant – The Sacred Science of Vibration | ध्वनि और कंपन का रहस्य",
           "position": 15
         }
-      ]
+      ],
+      "primary_cluster": "Nāda, music & sound",
+      "secondary_clusters": [],
+      "classification_basis": "title-keyword heuristic only",
+      "review_status": "not content-verified"
     },
     {
       "video_id": "ptHas4Yv5fQ",
@@ -9031,7 +9638,14 @@
           "playlist_title": "Sound Chant – The Sacred Science of Vibration | ध्वनि और कंपन का रहस्य",
           "position": 19
         }
-      ]
+      ],
+      "primary_cluster": "Vedic texts, philosophy & Indian knowledge",
+      "secondary_clusters": [
+        "Nāda, music & sound",
+        "Culture, festivals & history"
+      ],
+      "classification_basis": "title-keyword heuristic only",
+      "review_status": "not content-verified"
     },
     {
       "video_id": "WPgQD7Rkx5c",
@@ -9042,7 +9656,13 @@
           "playlist_title": "Sound Chant – The Sacred Science of Vibration | ध्वनि और कंपन का रहस्य",
           "position": 20
         }
-      ]
+      ],
+      "primary_cluster": "Nāda, music & sound",
+      "secondary_clusters": [
+        "Culture, festivals & history"
+      ],
+      "classification_basis": "title-keyword heuristic only",
+      "review_status": "not content-verified"
     },
     {
       "video_id": "NEldA-t-zWs",
@@ -9053,7 +9673,16 @@
           "playlist_title": "Sound Chant – The Sacred Science of Vibration | ध्वनि और कंपन का रहस्य",
           "position": 21
         }
-      ]
+      ],
+      "primary_cluster": "Vedic texts, philosophy & Indian knowledge",
+      "secondary_clusters": [
+        "Nāda, music & sound",
+        "Consciousness, mind & self-inquiry",
+        "Nature, cosmology & astronomy",
+        "World affairs, geopolitics & sports"
+      ],
+      "classification_basis": "title-keyword heuristic only",
+      "review_status": "not content-verified"
     },
     {
       "video_id": "GLUwjhz2rT4",
@@ -9064,7 +9693,14 @@
           "playlist_title": "Sound Chant – The Sacred Science of Vibration | ध्वनि और कंपन का रहस्य",
           "position": 28
         }
-      ]
+      ],
+      "primary_cluster": "Vedic texts, philosophy & Indian knowledge",
+      "secondary_clusters": [
+        "Nāda, music & sound",
+        "Nature, cosmology & astronomy"
+      ],
+      "classification_basis": "title-keyword heuristic only",
+      "review_status": "not content-verified"
     },
     {
       "video_id": "W4ekQt-pGSg",
@@ -9075,7 +9711,13 @@
           "playlist_title": "Sound Chant – The Sacred Science of Vibration | ध्वनि और कंपन का रहस्य",
           "position": 29
         }
-      ]
+      ],
+      "primary_cluster": "Nāda, music & sound",
+      "secondary_clusters": [
+        "Consciousness, mind & self-inquiry"
+      ],
+      "classification_basis": "title-keyword heuristic only",
+      "review_status": "not content-verified"
     },
     {
       "video_id": "3oTq5Hdt91c",
@@ -9086,7 +9728,13 @@
           "playlist_title": "Sound Chant – The Sacred Science of Vibration | ध्वनि और कंपन का रहस्य",
           "position": 30
         }
-      ]
+      ],
+      "primary_cluster": "Nāda, music & sound",
+      "secondary_clusters": [
+        "Nature, cosmology & astronomy"
+      ],
+      "classification_basis": "title-keyword heuristic only",
+      "review_status": "not content-verified"
     },
     {
       "video_id": "Q7zIKaR21eU",
@@ -9097,7 +9745,11 @@
           "playlist_title": "Sound Chant – The Sacred Science of Vibration | ध्वनि और कंपन का रहस्य",
           "position": 31
         }
-      ]
+      ],
+      "primary_cluster": "Nature, cosmology & astronomy",
+      "secondary_clusters": [],
+      "classification_basis": "title-keyword heuristic only",
+      "review_status": "not content-verified"
     },
     {
       "video_id": "UOwxsn8ehsY",
@@ -9108,7 +9760,11 @@
           "playlist_title": "Sound Chant – The Sacred Science of Vibration | ध्वनि और कंपन का रहस्य",
           "position": 33
         }
-      ]
+      ],
+      "primary_cluster": "Consciousness, mind & self-inquiry",
+      "secondary_clusters": [],
+      "classification_basis": "title-keyword heuristic only",
+      "review_status": "not content-verified"
     },
     {
       "video_id": "9KWJ4n8yvx4",
@@ -9119,7 +9775,11 @@
           "playlist_title": "Sound Chant – The Sacred Science of Vibration | ध्वनि और कंपन का रहस्य",
           "position": 34
         }
-      ]
+      ],
+      "primary_cluster": "Consciousness, mind & self-inquiry",
+      "secondary_clusters": [],
+      "classification_basis": "title-keyword heuristic only",
+      "review_status": "not content-verified"
     },
     {
       "video_id": "LnQGEtCQkog",
@@ -9130,7 +9790,14 @@
           "playlist_title": "Sound Chant – The Sacred Science of Vibration | ध्वनि और कंपन का रहस्य",
           "position": 35
         }
-      ]
+      ],
+      "primary_cluster": "Hydrogen & energy",
+      "secondary_clusters": [
+        "Nāda, music & sound",
+        "Consciousness, mind & self-inquiry"
+      ],
+      "classification_basis": "title-keyword heuristic only",
+      "review_status": "not content-verified"
     },
     {
       "video_id": "hhzk2bba2fc",
@@ -9141,7 +9808,13 @@
           "playlist_title": "Sound Chant – The Sacred Science of Vibration | ध्वनि और कंपन का रहस्य",
           "position": 36
         }
-      ]
+      ],
+      "primary_cluster": "Vedic texts, philosophy & Indian knowledge",
+      "secondary_clusters": [
+        "Nāda, music & sound"
+      ],
+      "classification_basis": "title-keyword heuristic only",
+      "review_status": "not content-verified"
     },
     {
       "video_id": "gxvAGGxIZVg",
@@ -9152,7 +9825,11 @@
           "playlist_title": "Sound Chant – The Sacred Science of Vibration | ध्वनि और कंपन का रहस्य",
           "position": 37
         }
-      ]
+      ],
+      "primary_cluster": "Consciousness, mind & self-inquiry",
+      "secondary_clusters": [],
+      "classification_basis": "title-keyword heuristic only",
+      "review_status": "not content-verified"
     },
     {
       "video_id": "TH5QTvTI-tI",
@@ -9163,7 +9840,13 @@
           "playlist_title": "Sound Chant – The Sacred Science of Vibration | ध्वनि और कंपन का रहस्य",
           "position": 38
         }
-      ]
+      ],
+      "primary_cluster": "Vedic texts, philosophy & Indian knowledge",
+      "secondary_clusters": [
+        "Nāda, music & sound"
+      ],
+      "classification_basis": "title-keyword heuristic only",
+      "review_status": "not content-verified"
     },
     {
       "video_id": "09XKaYHvEvw",
@@ -9174,7 +9857,14 @@
           "playlist_title": "Sound Chant – The Sacred Science of Vibration | ध्वनि और कंपन का रहस्य",
           "position": 39
         }
-      ]
+      ],
+      "primary_cluster": "Vedic texts, philosophy & Indian knowledge",
+      "secondary_clusters": [
+        "Nāda, music & sound",
+        "Culture, festivals & history"
+      ],
+      "classification_basis": "title-keyword heuristic only",
+      "review_status": "not content-verified"
     },
     {
       "video_id": "HFjhZxyDMH0",
@@ -9185,7 +9875,11 @@
           "playlist_title": "Sound Chant – The Sacred Science of Vibration | ध्वनि और कंपन का रहस्य",
           "position": 40
         }
-      ]
+      ],
+      "primary_cluster": "Unclassified / manual review",
+      "secondary_clusters": [],
+      "classification_basis": "title-keyword heuristic only",
+      "review_status": "not content-verified"
     },
     {
       "video_id": "Hgmajz8ONh4",
@@ -9196,7 +9890,14 @@
           "playlist_title": "Sound Chant – The Sacred Science of Vibration | ध्वनि और कंपन का रहस्य",
           "position": 41
         }
-      ]
+      ],
+      "primary_cluster": "Vedic texts, philosophy & Indian knowledge",
+      "secondary_clusters": [
+        "Nāda, music & sound",
+        "Nature, cosmology & astronomy"
+      ],
+      "classification_basis": "title-keyword heuristic only",
+      "review_status": "not content-verified"
     },
     {
       "video_id": "zH9L7huWu6s",
@@ -9207,7 +9908,11 @@
           "playlist_title": "Sound Chant – The Sacred Science of Vibration | ध्वनि और कंपन का रहस्य",
           "position": 42
         }
-      ]
+      ],
+      "primary_cluster": "Unclassified / manual review",
+      "secondary_clusters": [],
+      "classification_basis": "title-keyword heuristic only",
+      "review_status": "not content-verified"
     },
     {
       "video_id": "4XnQCVVeSLI",
@@ -9218,7 +9923,13 @@
           "playlist_title": "Sound Chant – The Sacred Science of Vibration | ध्वनि और कंपन का रहस्य",
           "position": 52
         }
-      ]
+      ],
+      "primary_cluster": "Nāda, music & sound",
+      "secondary_clusters": [
+        "Culture, festivals & history"
+      ],
+      "classification_basis": "title-keyword heuristic only",
+      "review_status": "not content-verified"
     },
     {
       "video_id": "aSLJgqpRumU",
@@ -9229,7 +9940,11 @@
           "playlist_title": "Sound Chant – The Sacred Science of Vibration | ध्वनि और कंपन का रहस्य",
           "position": 53
         }
-      ]
+      ],
+      "primary_cluster": "Nāda, music & sound",
+      "secondary_clusters": [],
+      "classification_basis": "title-keyword heuristic only",
+      "review_status": "not content-verified"
     },
     {
       "video_id": "V91VHQEEKo8",
@@ -9240,7 +9955,14 @@
           "playlist_title": "Sound Chant – The Sacred Science of Vibration | ध्वनि और कंपन का रहस्य",
           "position": 54
         }
-      ]
+      ],
+      "primary_cluster": "Vedic texts, philosophy & Indian knowledge",
+      "secondary_clusters": [
+        "Consciousness, mind & self-inquiry",
+        "Nature, cosmology & astronomy"
+      ],
+      "classification_basis": "title-keyword heuristic only",
+      "review_status": "not content-verified"
     },
     {
       "video_id": "ssCLnjRiH9Q",
@@ -9251,7 +9973,14 @@
           "playlist_title": "Sound Chant – The Sacred Science of Vibration | ध्वनि और कंपन का रहस्य",
           "position": 55
         }
-      ]
+      ],
+      "primary_cluster": "Vedic texts, philosophy & Indian knowledge",
+      "secondary_clusters": [
+        "Nāda, music & sound",
+        "Nature, cosmology & astronomy"
+      ],
+      "classification_basis": "title-keyword heuristic only",
+      "review_status": "not content-verified"
     },
     {
       "video_id": "7GuE_o3UMTs",
@@ -9262,7 +9991,11 @@
           "playlist_title": "Sound Chant – The Sacred Science of Vibration | ध्वनि और कंपन का रहस्य",
           "position": 56
         }
-      ]
+      ],
+      "primary_cluster": "Unclassified / manual review",
+      "secondary_clusters": [],
+      "classification_basis": "title-keyword heuristic only",
+      "review_status": "not content-verified"
     },
     {
       "video_id": "GqBIep7jIn0",
@@ -9273,7 +10006,13 @@
           "playlist_title": "Energy Wars & The Future of Energy",
           "position": 0
         }
-      ]
+      ],
+      "primary_cluster": "Hydrogen & energy",
+      "secondary_clusters": [
+        "World affairs, geopolitics & sports"
+      ],
+      "classification_basis": "title-keyword heuristic only",
+      "review_status": "not content-verified"
     },
     {
       "video_id": "BQn4m6OfHnY",
@@ -9284,7 +10023,13 @@
           "playlist_title": "Energy Wars & The Future of Energy",
           "position": 1
         }
-      ]
+      ],
+      "primary_cluster": "Hydrogen & energy",
+      "secondary_clusters": [
+        "Nature, cosmology & astronomy"
+      ],
+      "classification_basis": "title-keyword heuristic only",
+      "review_status": "not content-verified"
     },
     {
       "video_id": "n2qoHAG4Op0",
@@ -9295,7 +10040,13 @@
           "playlist_title": "Energy Wars & The Future of Energy",
           "position": 2
         }
-      ]
+      ],
+      "primary_cluster": "Hydrogen & energy",
+      "secondary_clusters": [
+        "Nature, cosmology & astronomy"
+      ],
+      "classification_basis": "title-keyword heuristic only",
+      "review_status": "not content-verified"
     },
     {
       "video_id": "83aKDwvSO3A",
@@ -9306,7 +10057,13 @@
           "playlist_title": "Energy Wars & The Future of Energy",
           "position": 3
         }
-      ]
+      ],
+      "primary_cluster": "Hydrogen & energy",
+      "secondary_clusters": [
+        "Nature, cosmology & astronomy"
+      ],
+      "classification_basis": "title-keyword heuristic only",
+      "review_status": "not content-verified"
     },
     {
       "video_id": "AuXJIjocYqM",
@@ -9317,7 +10074,13 @@
           "playlist_title": "Energy Wars & The Future of Energy",
           "position": 4
         }
-      ]
+      ],
+      "primary_cluster": "Hydrogen & energy",
+      "secondary_clusters": [
+        "Culture, festivals & history"
+      ],
+      "classification_basis": "title-keyword heuristic only",
+      "review_status": "not content-verified"
     },
     {
       "video_id": "9R8xvFrlYtQ",
@@ -9328,7 +10091,13 @@
           "playlist_title": "Energy Wars & The Future of Energy",
           "position": 5
         }
-      ]
+      ],
+      "primary_cluster": "Hydrogen & energy",
+      "secondary_clusters": [
+        "Culture, festivals & history"
+      ],
+      "classification_basis": "title-keyword heuristic only",
+      "review_status": "not content-verified"
     },
     {
       "video_id": "C4SfzB0EdDw",
@@ -9339,7 +10108,13 @@
           "playlist_title": "Energy Wars & The Future of Energy",
           "position": 6
         }
-      ]
+      ],
+      "primary_cluster": "Hydrogen & energy",
+      "secondary_clusters": [
+        "Nature, cosmology & astronomy"
+      ],
+      "classification_basis": "title-keyword heuristic only",
+      "review_status": "not content-verified"
     },
     {
       "video_id": "MEc7qpP2r4g",
@@ -9350,7 +10125,13 @@
           "playlist_title": "Energy Wars & The Future of Energy",
           "position": 7
         }
-      ]
+      ],
+      "primary_cluster": "Hydrogen & energy",
+      "secondary_clusters": [
+        "Nature, cosmology & astronomy"
+      ],
+      "classification_basis": "title-keyword heuristic only",
+      "review_status": "not content-verified"
     },
     {
       "video_id": "9evj91Cq2uI",
@@ -9361,7 +10142,13 @@
           "playlist_title": "Energy Wars & The Future of Energy",
           "position": 8
         }
-      ]
+      ],
+      "primary_cluster": "Hydrogen & energy",
+      "secondary_clusters": [
+        "World affairs, geopolitics & sports"
+      ],
+      "classification_basis": "title-keyword heuristic only",
+      "review_status": "not content-verified"
     },
     {
       "video_id": "d9v-swxnkps",
@@ -9372,7 +10159,13 @@
           "playlist_title": "Energy Wars & The Future of Energy",
           "position": 9
         }
-      ]
+      ],
+      "primary_cluster": "Hydrogen & energy",
+      "secondary_clusters": [
+        "World affairs, geopolitics & sports"
+      ],
+      "classification_basis": "title-keyword heuristic only",
+      "review_status": "not content-verified"
     },
     {
       "video_id": "b-LyEcEgoyY",
@@ -9383,7 +10176,13 @@
           "playlist_title": "Energy Wars & The Future of Energy",
           "position": 10
         }
-      ]
+      ],
+      "primary_cluster": "Hydrogen & energy",
+      "secondary_clusters": [
+        "Culture, festivals & history"
+      ],
+      "classification_basis": "title-keyword heuristic only",
+      "review_status": "not content-verified"
     },
     {
       "video_id": "CcwghuHbfA0",
@@ -9394,7 +10193,13 @@
           "playlist_title": "Energy Wars & The Future of Energy",
           "position": 11
         }
-      ]
+      ],
+      "primary_cluster": "Hydrogen & energy",
+      "secondary_clusters": [
+        "Culture, festivals & history"
+      ],
+      "classification_basis": "title-keyword heuristic only",
+      "review_status": "not content-verified"
     },
     {
       "video_id": "myqKTUUBU1Y",
@@ -9405,7 +10210,13 @@
           "playlist_title": "Energy Wars & The Future of Energy",
           "position": 12
         }
-      ]
+      ],
+      "primary_cluster": "Hydrogen & energy",
+      "secondary_clusters": [
+        "Culture, festivals & history"
+      ],
+      "classification_basis": "title-keyword heuristic only",
+      "review_status": "not content-verified"
     },
     {
       "video_id": "5fOWI3XAi4g",
@@ -9416,7 +10227,11 @@
           "playlist_title": "Energy Wars & The Future of Energy",
           "position": 13
         }
-      ]
+      ],
+      "primary_cluster": "Unclassified / manual review",
+      "secondary_clusters": [],
+      "classification_basis": "title-keyword heuristic only",
+      "review_status": "not content-verified"
     },
     {
       "video_id": "ZhuPYzW2qus",
@@ -9427,7 +10242,11 @@
           "playlist_title": "Energy Wars & The Future of Energy",
           "position": 14
         }
-      ]
+      ],
+      "primary_cluster": "Unclassified / manual review",
+      "secondary_clusters": [],
+      "classification_basis": "title-keyword heuristic only",
+      "review_status": "not content-verified"
     },
     {
       "video_id": "ZKVUH2jALU4",
@@ -9438,7 +10257,11 @@
           "playlist_title": "Energy Wars & The Future of Energy",
           "position": 15
         }
-      ]
+      ],
+      "primary_cluster": "Unclassified / manual review",
+      "secondary_clusters": [],
+      "classification_basis": "title-keyword heuristic only",
+      "review_status": "not content-verified"
     },
     {
       "video_id": "YYh_RltUC_w",
@@ -9449,7 +10272,11 @@
           "playlist_title": "Energy Wars & The Future of Energy",
           "position": 16
         }
-      ]
+      ],
+      "primary_cluster": "Culture, festivals & history",
+      "secondary_clusters": [],
+      "classification_basis": "title-keyword heuristic only",
+      "review_status": "not content-verified"
     },
     {
       "video_id": "RCkDa2GdWVg",
@@ -9460,7 +10287,11 @@
           "playlist_title": "Energy Wars & The Future of Energy",
           "position": 17
         }
-      ]
+      ],
+      "primary_cluster": "Unclassified / manual review",
+      "secondary_clusters": [],
+      "classification_basis": "title-keyword heuristic only",
+      "review_status": "not content-verified"
     },
     {
       "video_id": "Kx3m2A4QcHo",
@@ -9471,7 +10302,11 @@
           "playlist_title": "Energy Wars & The Future of Energy",
           "position": 18
         }
-      ]
+      ],
+      "primary_cluster": "Unclassified / manual review",
+      "secondary_clusters": [],
+      "classification_basis": "title-keyword heuristic only",
+      "review_status": "not content-verified"
     },
     {
       "video_id": "ogt-S_eSP_E",
@@ -9482,7 +10317,13 @@
           "playlist_title": "Energy Wars & The Future of Energy",
           "position": 19
         }
-      ]
+      ],
+      "primary_cluster": "Hydrogen & energy",
+      "secondary_clusters": [
+        "Nature, cosmology & astronomy"
+      ],
+      "classification_basis": "title-keyword heuristic only",
+      "review_status": "not content-verified"
     },
     {
       "video_id": "XuFe5rvvEuU",
@@ -9493,7 +10334,11 @@
           "playlist_title": "Energy Wars & The Future of Energy",
           "position": 20
         }
-      ]
+      ],
+      "primary_cluster": "World affairs, geopolitics & sports",
+      "secondary_clusters": [],
+      "classification_basis": "title-keyword heuristic only",
+      "review_status": "not content-verified"
     },
     {
       "video_id": "LPpZz6e9KYI",
@@ -9504,7 +10349,11 @@
           "playlist_title": "Energy Wars & The Future of Energy",
           "position": 21
         }
-      ]
+      ],
+      "primary_cluster": "Unclassified / manual review",
+      "secondary_clusters": [],
+      "classification_basis": "title-keyword heuristic only",
+      "review_status": "not content-verified"
     },
     {
       "video_id": "ZZSmHJfhcdI",
@@ -9515,7 +10364,13 @@
           "playlist_title": "Energy Wars & The Future of Energy",
           "position": 22
         }
-      ]
+      ],
+      "primary_cluster": "Nāda, music & sound",
+      "secondary_clusters": [
+        "Nature, cosmology & astronomy"
+      ],
+      "classification_basis": "title-keyword heuristic only",
+      "review_status": "not content-verified"
     },
     {
       "video_id": "fl73Rz6w3LA",
@@ -9526,7 +10381,11 @@
           "playlist_title": "Energy Wars & The Future of Energy",
           "position": 23
         }
-      ]
+      ],
+      "primary_cluster": "Hydrogen & energy",
+      "secondary_clusters": [],
+      "classification_basis": "title-keyword heuristic only",
+      "review_status": "not content-verified"
     },
     {
       "video_id": "v2aSQq1lMlg",
@@ -9537,7 +10396,11 @@
           "playlist_title": "Energy Wars & The Future of Energy",
           "position": 24
         }
-      ]
+      ],
+      "primary_cluster": "Unclassified / manual review",
+      "secondary_clusters": [],
+      "classification_basis": "title-keyword heuristic only",
+      "review_status": "not content-verified"
     },
     {
       "video_id": "SabvZ0dSXJA",
@@ -9548,7 +10411,11 @@
           "playlist_title": "Energy Wars & The Future of Energy",
           "position": 25
         }
-      ]
+      ],
+      "primary_cluster": "Unclassified / manual review",
+      "secondary_clusters": [],
+      "classification_basis": "title-keyword heuristic only",
+      "review_status": "not content-verified"
     },
     {
       "video_id": "pPA9OyFgqV8",
@@ -9559,7 +10426,11 @@
           "playlist_title": "Energy Wars & The Future of Energy",
           "position": 26
         }
-      ]
+      ],
+      "primary_cluster": "World affairs, geopolitics & sports",
+      "secondary_clusters": [],
+      "classification_basis": "title-keyword heuristic only",
+      "review_status": "not content-verified"
     },
     {
       "video_id": "olqZaUPN5wE",
@@ -9570,7 +10441,11 @@
           "playlist_title": "Energy Wars & The Future of Energy",
           "position": 27
         }
-      ]
+      ],
+      "primary_cluster": "Nature, cosmology & astronomy",
+      "secondary_clusters": [],
+      "classification_basis": "title-keyword heuristic only",
+      "review_status": "not content-verified"
     },
     {
       "video_id": "YK1XT3SVNB8",
@@ -9581,7 +10456,11 @@
           "playlist_title": "Energy Wars & The Future of Energy",
           "position": 28
         }
-      ]
+      ],
+      "primary_cluster": "World affairs, geopolitics & sports",
+      "secondary_clusters": [],
+      "classification_basis": "title-keyword heuristic only",
+      "review_status": "not content-verified"
     },
     {
       "video_id": "cF6FM4d_yzk",
@@ -9592,7 +10471,11 @@
           "playlist_title": "Energy Wars & The Future of Energy",
           "position": 29
         }
-      ]
+      ],
+      "primary_cluster": "Nature, cosmology & astronomy",
+      "secondary_clusters": [],
+      "classification_basis": "title-keyword heuristic only",
+      "review_status": "not content-verified"
     },
     {
       "video_id": "7V3P-Djhs-Y",
@@ -9603,7 +10486,11 @@
           "playlist_title": "Energy Wars & The Future of Energy",
           "position": 30
         }
-      ]
+      ],
+      "primary_cluster": "World affairs, geopolitics & sports",
+      "secondary_clusters": [],
+      "classification_basis": "title-keyword heuristic only",
+      "review_status": "not content-verified"
     },
     {
       "video_id": "geCe2NGmWp0",
@@ -9614,7 +10501,11 @@
           "playlist_title": "Energy Wars & The Future of Energy",
           "position": 31
         }
-      ]
+      ],
+      "primary_cluster": "Culture, festivals & history",
+      "secondary_clusters": [],
+      "classification_basis": "title-keyword heuristic only",
+      "review_status": "not content-verified"
     },
     {
       "video_id": "I5p6qsRbQPA",
@@ -9625,7 +10516,11 @@
           "playlist_title": "Energy Wars & The Future of Energy",
           "position": 32
         }
-      ]
+      ],
+      "primary_cluster": "Culture, festivals & history",
+      "secondary_clusters": [],
+      "classification_basis": "title-keyword heuristic only",
+      "review_status": "not content-verified"
     },
     {
       "video_id": "xabHIuoFACE",
@@ -9636,7 +10531,13 @@
           "playlist_title": "Energy Wars & The Future of Energy",
           "position": 33
         }
-      ]
+      ],
+      "primary_cluster": "Culture, festivals & history",
+      "secondary_clusters": [
+        "World affairs, geopolitics & sports"
+      ],
+      "classification_basis": "title-keyword heuristic only",
+      "review_status": "not content-verified"
     },
     {
       "video_id": "xvWgdiYTZ_U",
@@ -9647,7 +10548,11 @@
           "playlist_title": "Energy Wars & The Future of Energy",
           "position": 34
         }
-      ]
+      ],
+      "primary_cluster": "World affairs, geopolitics & sports",
+      "secondary_clusters": [],
+      "classification_basis": "title-keyword heuristic only",
+      "review_status": "not content-verified"
     },
     {
       "video_id": "IgV5K72ReKc",
@@ -9658,7 +10563,11 @@
           "playlist_title": "Energy Wars & The Future of Energy",
           "position": 35
         }
-      ]
+      ],
+      "primary_cluster": "Unclassified / manual review",
+      "secondary_clusters": [],
+      "classification_basis": "title-keyword heuristic only",
+      "review_status": "not content-verified"
     },
     {
       "video_id": "EMCFmhCLB_A",
@@ -9669,7 +10578,11 @@
           "playlist_title": "Energy Wars & The Future of Energy",
           "position": 36
         }
-      ]
+      ],
+      "primary_cluster": "Unclassified / manual review",
+      "secondary_clusters": [],
+      "classification_basis": "title-keyword heuristic only",
+      "review_status": "not content-verified"
     },
     {
       "video_id": "aUT8xmPucCs",
@@ -9680,7 +10593,11 @@
           "playlist_title": "Energy Wars & The Future of Energy",
           "position": 37
         }
-      ]
+      ],
+      "primary_cluster": "World affairs, geopolitics & sports",
+      "secondary_clusters": [],
+      "classification_basis": "title-keyword heuristic only",
+      "review_status": "not content-verified"
     },
     {
       "video_id": "FUpGx1gWOkg",
@@ -9691,7 +10608,11 @@
           "playlist_title": "Energy Wars & The Future of Energy",
           "position": 38
         }
-      ]
+      ],
+      "primary_cluster": "Unclassified / manual review",
+      "secondary_clusters": [],
+      "classification_basis": "title-keyword heuristic only",
+      "review_status": "not content-verified"
     },
     {
       "video_id": "bWLzdOnBqeg",
@@ -9702,7 +10623,11 @@
           "playlist_title": "Energy Wars & The Future of Energy",
           "position": 39
         }
-      ]
+      ],
+      "primary_cluster": "Unclassified / manual review",
+      "secondary_clusters": [],
+      "classification_basis": "title-keyword heuristic only",
+      "review_status": "not content-verified"
     },
     {
       "video_id": "Rj2tJKa2z7I",
@@ -9713,7 +10638,11 @@
           "playlist_title": "Energy Wars & The Future of Energy",
           "position": 40
         }
-      ]
+      ],
+      "primary_cluster": "Unclassified / manual review",
+      "secondary_clusters": [],
+      "classification_basis": "title-keyword heuristic only",
+      "review_status": "not content-verified"
     },
     {
       "video_id": "K5tuSJeI5OA",
@@ -9724,7 +10653,11 @@
           "playlist_title": "Energy Wars & The Future of Energy",
           "position": 41
         }
-      ]
+      ],
+      "primary_cluster": "World affairs, geopolitics & sports",
+      "secondary_clusters": [],
+      "classification_basis": "title-keyword heuristic only",
+      "review_status": "not content-verified"
     },
     {
       "video_id": "dkTl_qxJcUo",
@@ -9735,7 +10668,11 @@
           "playlist_title": "Energy Wars & The Future of Energy",
           "position": 42
         }
-      ]
+      ],
+      "primary_cluster": "World affairs, geopolitics & sports",
+      "secondary_clusters": [],
+      "classification_basis": "title-keyword heuristic only",
+      "review_status": "not content-verified"
     },
     {
       "video_id": "IlLF2WIhZAk",
@@ -9746,7 +10683,11 @@
           "playlist_title": "Energy Wars & The Future of Energy",
           "position": 43
         }
-      ]
+      ],
+      "primary_cluster": "World affairs, geopolitics & sports",
+      "secondary_clusters": [],
+      "classification_basis": "title-keyword heuristic only",
+      "review_status": "not content-verified"
     },
     {
       "video_id": "_W2a0LVwT0M",
@@ -9757,7 +10698,11 @@
           "playlist_title": "Energy Wars & The Future of Energy",
           "position": 44
         }
-      ]
+      ],
+      "primary_cluster": "Unclassified / manual review",
+      "secondary_clusters": [],
+      "classification_basis": "title-keyword heuristic only",
+      "review_status": "not content-verified"
     },
     {
       "video_id": "qlN1qE4kdx4",
@@ -9768,7 +10713,11 @@
           "playlist_title": "Energy Wars & The Future of Energy",
           "position": 45
         }
-      ]
+      ],
+      "primary_cluster": "Unclassified / manual review",
+      "secondary_clusters": [],
+      "classification_basis": "title-keyword heuristic only",
+      "review_status": "not content-verified"
     },
     {
       "video_id": "0hSS02kvVak",
@@ -9779,7 +10728,11 @@
           "playlist_title": "Energy Wars & The Future of Energy",
           "position": 46
         }
-      ]
+      ],
+      "primary_cluster": "World affairs, geopolitics & sports",
+      "secondary_clusters": [],
+      "classification_basis": "title-keyword heuristic only",
+      "review_status": "not content-verified"
     },
     {
       "video_id": "JnOBhh_0WEw",
@@ -9790,7 +10743,11 @@
           "playlist_title": "Energy Wars & The Future of Energy",
           "position": 47
         }
-      ]
+      ],
+      "primary_cluster": "World affairs, geopolitics & sports",
+      "secondary_clusters": [],
+      "classification_basis": "title-keyword heuristic only",
+      "review_status": "not content-verified"
     },
     {
       "video_id": "fDVxpmdrGcc",
@@ -9801,7 +10758,11 @@
           "playlist_title": "Energy Wars & The Future of Energy",
           "position": 48
         }
-      ]
+      ],
+      "primary_cluster": "Unclassified / manual review",
+      "secondary_clusters": [],
+      "classification_basis": "title-keyword heuristic only",
+      "review_status": "not content-verified"
     },
     {
       "video_id": "axyra-rcepM",
@@ -9812,7 +10773,11 @@
           "playlist_title": "Energy Wars & The Future of Energy",
           "position": 49
         }
-      ]
+      ],
+      "primary_cluster": "Unclassified / manual review",
+      "secondary_clusters": [],
+      "classification_basis": "title-keyword heuristic only",
+      "review_status": "not content-verified"
     },
     {
       "video_id": "ruDRMUysGFA",
@@ -9823,7 +10788,11 @@
           "playlist_title": "Energy Wars & The Future of Energy",
           "position": 50
         }
-      ]
+      ],
+      "primary_cluster": "World affairs, geopolitics & sports",
+      "secondary_clusters": [],
+      "classification_basis": "title-keyword heuristic only",
+      "review_status": "not content-verified"
     },
     {
       "video_id": "VHhikIuuGKY",
@@ -9834,7 +10803,11 @@
           "playlist_title": "Energy Wars & The Future of Energy",
           "position": 51
         }
-      ]
+      ],
+      "primary_cluster": "World affairs, geopolitics & sports",
+      "secondary_clusters": [],
+      "classification_basis": "title-keyword heuristic only",
+      "review_status": "not content-verified"
     },
     {
       "video_id": "7dJBZzCnSJs",
@@ -9845,7 +10818,13 @@
           "playlist_title": "Energy Wars & The Future of Energy",
           "position": 52
         }
-      ]
+      ],
+      "primary_cluster": "Hydrogen & energy",
+      "secondary_clusters": [
+        "Culture, festivals & history"
+      ],
+      "classification_basis": "title-keyword heuristic only",
+      "review_status": "not content-verified"
     },
     {
       "video_id": "VbeZHjGZtmI",
@@ -9856,7 +10835,11 @@
           "playlist_title": "Energy Wars & The Future of Energy",
           "position": 53
         }
-      ]
+      ],
+      "primary_cluster": "Hydrogen & energy",
+      "secondary_clusters": [],
+      "classification_basis": "title-keyword heuristic only",
+      "review_status": "not content-verified"
     },
     {
       "video_id": "rJTIanDzSSc",
@@ -9867,7 +10850,13 @@
           "playlist_title": "Energy Wars & The Future of Energy",
           "position": 54
         }
-      ]
+      ],
+      "primary_cluster": "Hydrogen & energy",
+      "secondary_clusters": [
+        "Culture, festivals & history"
+      ],
+      "classification_basis": "title-keyword heuristic only",
+      "review_status": "not content-verified"
     },
     {
       "video_id": "Fnci8hKGYR4",
@@ -9878,7 +10867,14 @@
           "playlist_title": "Energy Wars & The Future of Energy",
           "position": 55
         }
-      ]
+      ],
+      "primary_cluster": "Hydrogen & energy",
+      "secondary_clusters": [
+        "Consciousness, mind & self-inquiry",
+        "World affairs, geopolitics & sports"
+      ],
+      "classification_basis": "title-keyword heuristic only",
+      "review_status": "not content-verified"
     },
     {
       "video_id": "JChJs5R4yOQ",
@@ -9889,7 +10885,11 @@
           "playlist_title": "Energy Wars & The Future of Energy",
           "position": 56
         }
-      ]
+      ],
+      "primary_cluster": "World affairs, geopolitics & sports",
+      "secondary_clusters": [],
+      "classification_basis": "title-keyword heuristic only",
+      "review_status": "not content-verified"
     },
     {
       "video_id": "NcPS5My3tDg",
@@ -9900,7 +10900,13 @@
           "playlist_title": "Energy Wars & The Future of Energy",
           "position": 57
         }
-      ]
+      ],
+      "primary_cluster": "Hydrogen & energy",
+      "secondary_clusters": [
+        "Consciousness, mind & self-inquiry"
+      ],
+      "classification_basis": "title-keyword heuristic only",
+      "review_status": "not content-verified"
     },
     {
       "video_id": "HeC15_o_Iuo",
@@ -9911,7 +10917,14 @@
           "playlist_title": "Energy Wars & The Future of Energy",
           "position": 58
         }
-      ]
+      ],
+      "primary_cluster": "Nature, cosmology & astronomy",
+      "secondary_clusters": [
+        "Culture, festivals & history",
+        "World affairs, geopolitics & sports"
+      ],
+      "classification_basis": "title-keyword heuristic only",
+      "review_status": "not content-verified"
     },
     {
       "video_id": "kU6uFRd0Y94",
@@ -9922,7 +10935,11 @@
           "playlist_title": "Veda in 60 Seconds: Atomic Wisdom for the Modern Mind ⚡📖",
           "position": 0
         }
-      ]
+      ],
+      "primary_cluster": "Vedic texts, philosophy & Indian knowledge",
+      "secondary_clusters": [],
+      "classification_basis": "title-keyword heuristic only",
+      "review_status": "not content-verified"
     },
     {
       "video_id": "dwvx_4LBA3A",
@@ -9933,7 +10950,14 @@
           "playlist_title": "Veda in 60 Seconds: Atomic Wisdom for the Modern Mind ⚡📖",
           "position": 1
         }
-      ]
+      ],
+      "primary_cluster": "Vedic texts, philosophy & Indian knowledge",
+      "secondary_clusters": [
+        "Nāda, music & sound",
+        "Nature, cosmology & astronomy"
+      ],
+      "classification_basis": "title-keyword heuristic only",
+      "review_status": "not content-verified"
     },
     {
       "video_id": "koo_o800fPY",
@@ -9944,7 +10968,11 @@
           "playlist_title": "Veda in 60 Seconds: Atomic Wisdom for the Modern Mind ⚡📖",
           "position": 2
         }
-      ]
+      ],
+      "primary_cluster": "Vedic texts, philosophy & Indian knowledge",
+      "secondary_clusters": [],
+      "classification_basis": "title-keyword heuristic only",
+      "review_status": "not content-verified"
     },
     {
       "video_id": "4K3UzXaidQM",
@@ -9960,7 +10988,15 @@
           "playlist_title": "Hydrogen Science, Health & Longevity | The Molecule of Life",
           "position": 50
         }
-      ]
+      ],
+      "primary_cluster": "Health, biology & longevity",
+      "secondary_clusters": [
+        "Vedic texts, philosophy & Indian knowledge",
+        "Consciousness, mind & self-inquiry",
+        "Culture, festivals & history"
+      ],
+      "classification_basis": "title-keyword heuristic only",
+      "review_status": "not content-verified"
     },
     {
       "video_id": "pYSpj6mgy-E",
@@ -9971,7 +11007,11 @@
           "playlist_title": "Veda in 60 Seconds: Atomic Wisdom for the Modern Mind ⚡📖",
           "position": 4
         }
-      ]
+      ],
+      "primary_cluster": "Vedic texts, philosophy & Indian knowledge",
+      "secondary_clusters": [],
+      "classification_basis": "title-keyword heuristic only",
+      "review_status": "not content-verified"
     },
     {
       "video_id": "HTXvVctx8hQ",
@@ -9982,7 +11022,13 @@
           "playlist_title": "Veda in 60 Seconds: Atomic Wisdom for the Modern Mind ⚡📖",
           "position": 5
         }
-      ]
+      ],
+      "primary_cluster": "Vedic texts, philosophy & Indian knowledge",
+      "secondary_clusters": [
+        "Nature, cosmology & astronomy"
+      ],
+      "classification_basis": "title-keyword heuristic only",
+      "review_status": "not content-verified"
     },
     {
       "video_id": "kwsPBfssdIw",
@@ -9993,7 +11039,13 @@
           "playlist_title": "Veda in 60 Seconds: Atomic Wisdom for the Modern Mind ⚡📖",
           "position": 6
         }
-      ]
+      ],
+      "primary_cluster": "Consciousness, mind & self-inquiry",
+      "secondary_clusters": [
+        "Nature, cosmology & astronomy"
+      ],
+      "classification_basis": "title-keyword heuristic only",
+      "review_status": "not content-verified"
     },
     {
       "video_id": "N7mZk1nZ1kY",
@@ -10004,7 +11056,14 @@
           "playlist_title": "Veda in 60 Seconds: Atomic Wisdom for the Modern Mind ⚡📖",
           "position": 7
         }
-      ]
+      ],
+      "primary_cluster": "Vedic texts, philosophy & Indian knowledge",
+      "secondary_clusters": [
+        "Nāda, music & sound",
+        "Consciousness, mind & self-inquiry"
+      ],
+      "classification_basis": "title-keyword heuristic only",
+      "review_status": "not content-verified"
     },
     {
       "video_id": "feVWjuRCsUA",
@@ -10015,7 +11074,14 @@
           "playlist_title": "Veda in 60 Seconds: Atomic Wisdom for the Modern Mind ⚡📖",
           "position": 8
         }
-      ]
+      ],
+      "primary_cluster": "Health, biology & longevity",
+      "secondary_clusters": [
+        "Vedic texts, philosophy & Indian knowledge",
+        "Relationships, emotion & life reflections"
+      ],
+      "classification_basis": "title-keyword heuristic only",
+      "review_status": "not content-verified"
     },
     {
       "video_id": "sF2YgQVmEFY",
@@ -10026,7 +11092,11 @@
           "playlist_title": "Veda in 60 Seconds: Atomic Wisdom for the Modern Mind ⚡📖",
           "position": 9
         }
-      ]
+      ],
+      "primary_cluster": "Vedic texts, philosophy & Indian knowledge",
+      "secondary_clusters": [],
+      "classification_basis": "title-keyword heuristic only",
+      "review_status": "not content-verified"
     },
     {
       "video_id": "t9fyi9q3MKs",
@@ -10042,7 +11112,11 @@
           "playlist_title": "Hydrogen Science, Health & Longevity | The Molecule of Life",
           "position": 47
         }
-      ]
+      ],
+      "primary_cluster": "Consciousness, mind & self-inquiry",
+      "secondary_clusters": [],
+      "classification_basis": "title-keyword heuristic only",
+      "review_status": "not content-verified"
     },
     {
       "video_id": "p_Bln7ssspk",
@@ -10053,7 +11127,13 @@
           "playlist_title": "Veda in 60 Seconds: Atomic Wisdom for the Modern Mind ⚡📖",
           "position": 11
         }
-      ]
+      ],
+      "primary_cluster": "Culture, festivals & history",
+      "secondary_clusters": [
+        "World affairs, geopolitics & sports"
+      ],
+      "classification_basis": "title-keyword heuristic only",
+      "review_status": "not content-verified"
     },
     {
       "video_id": "Y64C1ZPbIRM",
@@ -10064,7 +11144,13 @@
           "playlist_title": "Veda in 60 Seconds: Atomic Wisdom for the Modern Mind ⚡📖",
           "position": 12
         }
-      ]
+      ],
+      "primary_cluster": "Culture, festivals & history",
+      "secondary_clusters": [
+        "World affairs, geopolitics & sports"
+      ],
+      "classification_basis": "title-keyword heuristic only",
+      "review_status": "not content-verified"
     },
     {
       "video_id": "WfrLQg8zJJQ",
@@ -10075,7 +11161,13 @@
           "playlist_title": "Veda in 60 Seconds: Atomic Wisdom for the Modern Mind ⚡📖",
           "position": 13
         }
-      ]
+      ],
+      "primary_cluster": "Culture, festivals & history",
+      "secondary_clusters": [
+        "World affairs, geopolitics & sports"
+      ],
+      "classification_basis": "title-keyword heuristic only",
+      "review_status": "not content-verified"
     },
     {
       "video_id": "KsyMVm56kFk",
@@ -10086,7 +11178,13 @@
           "playlist_title": "Veda in 60 Seconds: Atomic Wisdom for the Modern Mind ⚡📖",
           "position": 14
         }
-      ]
+      ],
+      "primary_cluster": "Culture, festivals & history",
+      "secondary_clusters": [
+        "World affairs, geopolitics & sports"
+      ],
+      "classification_basis": "title-keyword heuristic only",
+      "review_status": "not content-verified"
     },
     {
       "video_id": "HpjPb6zYTXk",
@@ -10102,7 +11200,16 @@
           "playlist_title": "The Vital Force: Hydrogen Alchemy & The Secret of Longevity 🧬🔱",
           "position": 71
         }
-      ]
+      ],
+      "primary_cluster": "Health, biology & longevity",
+      "secondary_clusters": [
+        "Vedic texts, philosophy & Indian knowledge",
+        "Consciousness, mind & self-inquiry",
+        "Culture, festivals & history",
+        "Relationships, emotion & life reflections"
+      ],
+      "classification_basis": "title-keyword heuristic only",
+      "review_status": "not content-verified"
     },
     {
       "video_id": "aeehLWC8_zI",
@@ -10113,7 +11220,16 @@
           "playlist_title": "Veda in 60 Seconds: Atomic Wisdom for the Modern Mind ⚡📖",
           "position": 16
         }
-      ]
+      ],
+      "primary_cluster": "Health, biology & longevity",
+      "secondary_clusters": [
+        "Vedic texts, philosophy & Indian knowledge",
+        "Consciousness, mind & self-inquiry",
+        "Culture, festivals & history",
+        "Relationships, emotion & life reflections"
+      ],
+      "classification_basis": "title-keyword heuristic only",
+      "review_status": "not content-verified"
     },
     {
       "video_id": "PLwHnonMi8Q",
@@ -10139,7 +11255,11 @@
           "playlist_title": "Hydrogen Science, Health & Longevity | The Molecule of Life",
           "position": 185
         }
-      ]
+      ],
+      "primary_cluster": "Hydrogen & energy",
+      "secondary_clusters": [],
+      "classification_basis": "title-keyword heuristic only",
+      "review_status": "not content-verified"
     },
     {
       "video_id": "Xafkf1nRhqA",
@@ -10165,7 +11285,13 @@
           "playlist_title": "Hydrogen Science, Health & Longevity | The Molecule of Life",
           "position": 182
         }
-      ]
+      ],
+      "primary_cluster": "Hydrogen & energy",
+      "secondary_clusters": [
+        "Culture, festivals & history"
+      ],
+      "classification_basis": "title-keyword heuristic only",
+      "review_status": "not content-verified"
     },
     {
       "video_id": "ydJjtFegyAE",
@@ -10191,7 +11317,13 @@
           "playlist_title": "Hydrogen Science, Health & Longevity | The Molecule of Life",
           "position": 179
         }
-      ]
+      ],
+      "primary_cluster": "Hydrogen & energy",
+      "secondary_clusters": [
+        "Health, biology & longevity"
+      ],
+      "classification_basis": "title-keyword heuristic only",
+      "review_status": "not content-verified"
     },
     {
       "video_id": "fJCvNGANIlw",
@@ -10217,7 +11349,13 @@
           "playlist_title": "Hydrogen Science, Health & Longevity | The Molecule of Life",
           "position": 176
         }
-      ]
+      ],
+      "primary_cluster": "Hydrogen & energy",
+      "secondary_clusters": [
+        "Health, biology & longevity"
+      ],
+      "classification_basis": "title-keyword heuristic only",
+      "review_status": "not content-verified"
     },
     {
       "video_id": "g-RH7ryF-vE",
@@ -10238,7 +11376,13 @@
           "playlist_title": "Hydrogen Science, Health & Longevity | The Molecule of Life",
           "position": 173
         }
-      ]
+      ],
+      "primary_cluster": "Vedic texts, philosophy & Indian knowledge",
+      "secondary_clusters": [
+        "Nāda, music & sound"
+      ],
+      "classification_basis": "title-keyword heuristic only",
+      "review_status": "not content-verified"
     },
     {
       "video_id": "V0gngmyhs10",
@@ -10259,7 +11403,11 @@
           "playlist_title": "Hydrogen Science, Health & Longevity | The Molecule of Life",
           "position": 171
         }
-      ]
+      ],
+      "primary_cluster": "Culture, festivals & history",
+      "secondary_clusters": [],
+      "classification_basis": "title-keyword heuristic only",
+      "review_status": "not content-verified"
     },
     {
       "video_id": "KSXiC-GDQSQ",
@@ -10280,7 +11428,11 @@
           "playlist_title": "Hydrogen Science, Health & Longevity | The Molecule of Life",
           "position": 169
         }
-      ]
+      ],
+      "primary_cluster": "Culture, festivals & history",
+      "secondary_clusters": [],
+      "classification_basis": "title-keyword heuristic only",
+      "review_status": "not content-verified"
     },
     {
       "video_id": "i0azcTqqDhA",
@@ -10306,7 +11458,13 @@
           "playlist_title": "Hydrogen Science, Health & Longevity | The Molecule of Life",
           "position": 165
         }
-      ]
+      ],
+      "primary_cluster": "Hydrogen & energy",
+      "secondary_clusters": [
+        "Consciousness, mind & self-inquiry"
+      ],
+      "classification_basis": "title-keyword heuristic only",
+      "review_status": "not content-verified"
     },
     {
       "video_id": "4uKB9NAVHDo",
@@ -10332,7 +11490,14 @@
           "playlist_title": "Hydrogen Science, Health & Longevity | The Molecule of Life",
           "position": 162
         }
-      ]
+      ],
+      "primary_cluster": "Hydrogen & energy",
+      "secondary_clusters": [
+        "Vedic texts, philosophy & Indian knowledge",
+        "Nature, cosmology & astronomy"
+      ],
+      "classification_basis": "title-keyword heuristic only",
+      "review_status": "not content-verified"
     },
     {
       "video_id": "oGLOAac4sY8",
@@ -10353,7 +11518,13 @@
           "playlist_title": "Hydrogen Science, Health & Longevity | The Molecule of Life",
           "position": 159
         }
-      ]
+      ],
+      "primary_cluster": "Vedic texts, philosophy & Indian knowledge",
+      "secondary_clusters": [
+        "Nāda, music & sound"
+      ],
+      "classification_basis": "title-keyword heuristic only",
+      "review_status": "not content-verified"
     },
     {
       "video_id": "SEkDMFgaEJc",
@@ -10379,7 +11550,13 @@
           "playlist_title": "Hydrogen Science, Health & Longevity | The Molecule of Life",
           "position": 157
         }
-      ]
+      ],
+      "primary_cluster": "Health, biology & longevity",
+      "secondary_clusters": [
+        "Consciousness, mind & self-inquiry"
+      ],
+      "classification_basis": "title-keyword heuristic only",
+      "review_status": "not content-verified"
     },
     {
       "video_id": "HnSHx5KPunA",
@@ -10400,7 +11577,13 @@
           "playlist_title": "Hydrogen Science, Health & Longevity | The Molecule of Life",
           "position": 154
         }
-      ]
+      ],
+      "primary_cluster": "Vedic texts, philosophy & Indian knowledge",
+      "secondary_clusters": [
+        "Nature, cosmology & astronomy"
+      ],
+      "classification_basis": "title-keyword heuristic only",
+      "review_status": "not content-verified"
     },
     {
       "video_id": "_kFDAEgF9M8",
@@ -10421,7 +11604,14 @@
           "playlist_title": "Hydrogen Science, Health & Longevity | The Molecule of Life",
           "position": 152
         }
-      ]
+      ],
+      "primary_cluster": "Vedic texts, philosophy & Indian knowledge",
+      "secondary_clusters": [
+        "Consciousness, mind & self-inquiry",
+        "Nature, cosmology & astronomy"
+      ],
+      "classification_basis": "title-keyword heuristic only",
+      "review_status": "not content-verified"
     },
     {
       "video_id": "cgh8cuwEkQw",
@@ -10442,7 +11632,14 @@
           "playlist_title": "Hydrogen Science, Health & Longevity | The Molecule of Life",
           "position": 150
         }
-      ]
+      ],
+      "primary_cluster": "Vedic texts, philosophy & Indian knowledge",
+      "secondary_clusters": [
+        "Culture, festivals & history",
+        "World affairs, geopolitics & sports"
+      ],
+      "classification_basis": "title-keyword heuristic only",
+      "review_status": "not content-verified"
     },
     {
       "video_id": "oDO2PsIPDDQ",
@@ -10468,7 +11665,15 @@
           "playlist_title": "Hydrogen Science, Health & Longevity | The Molecule of Life",
           "position": 148
         }
-      ]
+      ],
+      "primary_cluster": "Hydrogen & energy",
+      "secondary_clusters": [
+        "Vedic texts, philosophy & Indian knowledge",
+        "Nature, cosmology & astronomy",
+        "Culture, festivals & history"
+      ],
+      "classification_basis": "title-keyword heuristic only",
+      "review_status": "not content-verified"
     },
     {
       "video_id": "gmj7qTzB9yM",
@@ -10489,7 +11694,13 @@
           "playlist_title": "Hydrogen Science, Health & Longevity | The Molecule of Life",
           "position": 145
         }
-      ]
+      ],
+      "primary_cluster": "Vedic texts, philosophy & Indian knowledge",
+      "secondary_clusters": [
+        "Nature, cosmology & astronomy"
+      ],
+      "classification_basis": "title-keyword heuristic only",
+      "review_status": "not content-verified"
     },
     {
       "video_id": "sZ2KSZVHsTo",
@@ -10510,7 +11721,13 @@
           "playlist_title": "Hydrogen Science, Health & Longevity | The Molecule of Life",
           "position": 139
         }
-      ]
+      ],
+      "primary_cluster": "Vedic texts, philosophy & Indian knowledge",
+      "secondary_clusters": [
+        "Consciousness, mind & self-inquiry"
+      ],
+      "classification_basis": "title-keyword heuristic only",
+      "review_status": "not content-verified"
     },
     {
       "video_id": "Q3R0FIqgvoo",
@@ -10536,7 +11753,14 @@
           "playlist_title": "Hydrogen Science, Health & Longevity | The Molecule of Life",
           "position": 137
         }
-      ]
+      ],
+      "primary_cluster": "Health, biology & longevity",
+      "secondary_clusters": [
+        "Vedic texts, philosophy & Indian knowledge",
+        "Culture, festivals & history"
+      ],
+      "classification_basis": "title-keyword heuristic only",
+      "review_status": "not content-verified"
     },
     {
       "video_id": "BzSWEUGmQnE",
@@ -10562,7 +11786,11 @@
           "playlist_title": "Hydrogen Science, Health & Longevity | The Molecule of Life",
           "position": 134
         }
-      ]
+      ],
+      "primary_cluster": "Health, biology & longevity",
+      "secondary_clusters": [],
+      "classification_basis": "title-keyword heuristic only",
+      "review_status": "not content-verified"
     },
     {
       "video_id": "8w4WPgrYR-s",
@@ -10583,7 +11811,13 @@
           "playlist_title": "Hydrogen Science, Health & Longevity | The Molecule of Life",
           "position": 131
         }
-      ]
+      ],
+      "primary_cluster": "Vedic texts, philosophy & Indian knowledge",
+      "secondary_clusters": [
+        "Nature, cosmology & astronomy"
+      ],
+      "classification_basis": "title-keyword heuristic only",
+      "review_status": "not content-verified"
     },
     {
       "video_id": "XJxD3D9mWcA",
@@ -10604,7 +11838,11 @@
           "playlist_title": "Hydrogen Science, Health & Longevity | The Molecule of Life",
           "position": 115
         }
-      ]
+      ],
+      "primary_cluster": "Consciousness, mind & self-inquiry",
+      "secondary_clusters": [],
+      "classification_basis": "title-keyword heuristic only",
+      "review_status": "not content-verified"
     },
     {
       "video_id": "SjuKnqPrIZg",
@@ -10625,7 +11863,11 @@
           "playlist_title": "Hydrogen Science, Health & Longevity | The Molecule of Life",
           "position": 113
         }
-      ]
+      ],
+      "primary_cluster": "Nature, cosmology & astronomy",
+      "secondary_clusters": [],
+      "classification_basis": "title-keyword heuristic only",
+      "review_status": "not content-verified"
     },
     {
       "video_id": "2W_95sF0agU",
@@ -10651,7 +11893,15 @@
           "playlist_title": "Hydrogen Science, Health & Longevity | The Molecule of Life",
           "position": 107
         }
-      ]
+      ],
+      "primary_cluster": "Health, biology & longevity",
+      "secondary_clusters": [
+        "Vedic texts, philosophy & Indian knowledge",
+        "Consciousness, mind & self-inquiry",
+        "Culture, festivals & history"
+      ],
+      "classification_basis": "title-keyword heuristic only",
+      "review_status": "not content-verified"
     },
     {
       "video_id": "vKtkvP2FnZU",
@@ -10672,7 +11922,11 @@
           "playlist_title": "Hydrogen Science, Health & Longevity | The Molecule of Life",
           "position": 104
         }
-      ]
+      ],
+      "primary_cluster": "Vedic texts, philosophy & Indian knowledge",
+      "secondary_clusters": [],
+      "classification_basis": "title-keyword heuristic only",
+      "review_status": "not content-verified"
     },
     {
       "video_id": "eTYrddHwaNM",
@@ -10693,7 +11947,11 @@
           "playlist_title": "Hydrogen Science, Health & Longevity | The Molecule of Life",
           "position": 223
         }
-      ]
+      ],
+      "primary_cluster": "Unclassified / manual review",
+      "secondary_clusters": [],
+      "classification_basis": "title-keyword heuristic only",
+      "review_status": "not content-verified"
     },
     {
       "video_id": "V0yeMAcJV3w",
@@ -10714,7 +11972,11 @@
           "playlist_title": "Hydrogen Science, Health & Longevity | The Molecule of Life",
           "position": 221
         }
-      ]
+      ],
+      "primary_cluster": "Unclassified / manual review",
+      "secondary_clusters": [],
+      "classification_basis": "title-keyword heuristic only",
+      "review_status": "not content-verified"
     },
     {
       "video_id": "3Fj6PgacnPY",
@@ -10735,7 +11997,14 @@
           "playlist_title": "Hydrogen Science, Health & Longevity | The Molecule of Life",
           "position": 219
         }
-      ]
+      ],
+      "primary_cluster": "Nāda, music & sound",
+      "secondary_clusters": [
+        "Nature, cosmology & astronomy",
+        "Culture, festivals & history"
+      ],
+      "classification_basis": "title-keyword heuristic only",
+      "review_status": "not content-verified"
     },
     {
       "video_id": "EgFeBT5KDPQ",
@@ -10756,7 +12025,11 @@
           "playlist_title": "Hydrogen Science, Health & Longevity | The Molecule of Life",
           "position": 217
         }
-      ]
+      ],
+      "primary_cluster": "Unclassified / manual review",
+      "secondary_clusters": [],
+      "classification_basis": "title-keyword heuristic only",
+      "review_status": "not content-verified"
     },
     {
       "video_id": "PWxx89iMgow",
@@ -10777,7 +12050,11 @@
           "playlist_title": "Hydrogen Science, Health & Longevity | The Molecule of Life",
           "position": 215
         }
-      ]
+      ],
+      "primary_cluster": "Vedic texts, philosophy & Indian knowledge",
+      "secondary_clusters": [],
+      "classification_basis": "title-keyword heuristic only",
+      "review_status": "not content-verified"
     },
     {
       "video_id": "PHD--Qq6T1A",
@@ -10803,7 +12080,13 @@
           "playlist_title": "Hydrogen Science, Health & Longevity | The Molecule of Life",
           "position": 213
         }
-      ]
+      ],
+      "primary_cluster": "Hydrogen & energy",
+      "secondary_clusters": [
+        "Culture, festivals & history"
+      ],
+      "classification_basis": "title-keyword heuristic only",
+      "review_status": "not content-verified"
     },
     {
       "video_id": "qeXKCLYBxh4",
@@ -10829,7 +12112,15 @@
           "playlist_title": "Hydrogen Science, Health & Longevity | The Molecule of Life",
           "position": 208
         }
-      ]
+      ],
+      "primary_cluster": "Health, biology & longevity",
+      "secondary_clusters": [
+        "Vedic texts, philosophy & Indian knowledge",
+        "Consciousness, mind & self-inquiry",
+        "Nature, cosmology & astronomy"
+      ],
+      "classification_basis": "title-keyword heuristic only",
+      "review_status": "not content-verified"
     },
     {
       "video_id": "9nWRW8O2zrw",
@@ -10855,7 +12146,13 @@
           "playlist_title": "Hydrogen Science, Health & Longevity | The Molecule of Life",
           "position": 205
         }
-      ]
+      ],
+      "primary_cluster": "Consciousness, mind & self-inquiry",
+      "secondary_clusters": [
+        "Nature, cosmology & astronomy"
+      ],
+      "classification_basis": "title-keyword heuristic only",
+      "review_status": "not content-verified"
     },
     {
       "video_id": "ks_kxKwXWiA",
@@ -10876,7 +12173,13 @@
           "playlist_title": "Hydrogen Science, Health & Longevity | The Molecule of Life",
           "position": 202
         }
-      ]
+      ],
+      "primary_cluster": "Health, biology & longevity",
+      "secondary_clusters": [
+        "Consciousness, mind & self-inquiry"
+      ],
+      "classification_basis": "title-keyword heuristic only",
+      "review_status": "not content-verified"
     },
     {
       "video_id": "FU8QSsywQDU",
@@ -10902,7 +12205,13 @@
           "playlist_title": "Hydrogen Science, Health & Longevity | The Molecule of Life",
           "position": 200
         }
-      ]
+      ],
+      "primary_cluster": "Health, biology & longevity",
+      "secondary_clusters": [
+        "Consciousness, mind & self-inquiry"
+      ],
+      "classification_basis": "title-keyword heuristic only",
+      "review_status": "not content-verified"
     },
     {
       "video_id": "Q5_9tvJFpFA",
@@ -10928,7 +12237,13 @@
           "playlist_title": "Hydrogen Science, Health & Longevity | The Molecule of Life",
           "position": 197
         }
-      ]
+      ],
+      "primary_cluster": "Hydrogen & energy",
+      "secondary_clusters": [
+        "Nature, cosmology & astronomy"
+      ],
+      "classification_basis": "title-keyword heuristic only",
+      "review_status": "not content-verified"
     },
     {
       "video_id": "6-LfFpMY2gM",
@@ -10954,7 +12269,11 @@
           "playlist_title": "Hydrogen Science, Health & Longevity | The Molecule of Life",
           "position": 194
         }
-      ]
+      ],
+      "primary_cluster": "Hydrogen & energy",
+      "secondary_clusters": [],
+      "classification_basis": "title-keyword heuristic only",
+      "review_status": "not content-verified"
     },
     {
       "video_id": "aFx3OJgpaKs",
@@ -10980,7 +12299,13 @@
           "playlist_title": "Hydrogen Science, Health & Longevity | The Molecule of Life",
           "position": 191
         }
-      ]
+      ],
+      "primary_cluster": "Hydrogen & energy",
+      "secondary_clusters": [
+        "Nature, cosmology & astronomy"
+      ],
+      "classification_basis": "title-keyword heuristic only",
+      "review_status": "not content-verified"
     },
     {
       "video_id": "ESq4deTRVx8",
@@ -11006,7 +12331,13 @@
           "playlist_title": "Hydrogen Science, Health & Longevity | The Molecule of Life",
           "position": 188
         }
-      ]
+      ],
+      "primary_cluster": "Hydrogen & energy",
+      "secondary_clusters": [
+        "Consciousness, mind & self-inquiry"
+      ],
+      "classification_basis": "title-keyword heuristic only",
+      "review_status": "not content-verified"
     },
     {
       "video_id": "xjhhgKMbQJE",
@@ -11027,7 +12358,11 @@
           "playlist_title": "Hydrogen Science, Health & Longevity | The Molecule of Life",
           "position": 167
         }
-      ]
+      ],
+      "primary_cluster": "Culture, festivals & history",
+      "secondary_clusters": [],
+      "classification_basis": "title-keyword heuristic only",
+      "review_status": "not content-verified"
     },
     {
       "video_id": "PB4GrLGovto",
@@ -11048,7 +12383,11 @@
           "playlist_title": "Hydrogen Science, Health & Longevity | The Molecule of Life",
           "position": 143
         }
-      ]
+      ],
+      "primary_cluster": "Culture, festivals & history",
+      "secondary_clusters": [],
+      "classification_basis": "title-keyword heuristic only",
+      "review_status": "not content-verified"
     },
     {
       "video_id": "wU73_Wq5WNw",
@@ -11069,7 +12408,14 @@
           "playlist_title": "Hydrogen Science, Health & Longevity | The Molecule of Life",
           "position": 141
         }
-      ]
+      ],
+      "primary_cluster": "Vedic texts, philosophy & Indian knowledge",
+      "secondary_clusters": [
+        "Consciousness, mind & self-inquiry",
+        "Culture, festivals & history"
+      ],
+      "classification_basis": "title-keyword heuristic only",
+      "review_status": "not content-verified"
     },
     {
       "video_id": "dQ5MVrxsovk",
@@ -11095,7 +12441,13 @@
           "playlist_title": "Hydrogen Science, Health & Longevity | The Molecule of Life",
           "position": 129
         }
-      ]
+      ],
+      "primary_cluster": "Health, biology & longevity",
+      "secondary_clusters": [
+        "Consciousness, mind & self-inquiry"
+      ],
+      "classification_basis": "title-keyword heuristic only",
+      "review_status": "not content-verified"
     },
     {
       "video_id": "omMjoWBwf5Q",
@@ -11116,7 +12468,11 @@
           "playlist_title": "Hydrogen Science, Health & Longevity | The Molecule of Life",
           "position": 126
         }
-      ]
+      ],
+      "primary_cluster": "Nature, cosmology & astronomy",
+      "secondary_clusters": [],
+      "classification_basis": "title-keyword heuristic only",
+      "review_status": "not content-verified"
     },
     {
       "video_id": "I9p7X_T1OJA",
@@ -11137,7 +12493,11 @@
           "playlist_title": "Hydrogen Science, Health & Longevity | The Molecule of Life",
           "position": 124
         }
-      ]
+      ],
+      "primary_cluster": "Nature, cosmology & astronomy",
+      "secondary_clusters": [],
+      "classification_basis": "title-keyword heuristic only",
+      "review_status": "not content-verified"
     },
     {
       "video_id": "-OTAZwqJA0Y",
@@ -11163,7 +12523,15 @@
           "playlist_title": "Hydrogen Science, Health & Longevity | The Molecule of Life",
           "position": 122
         }
-      ]
+      ],
+      "primary_cluster": "Vedic texts, philosophy & Indian knowledge",
+      "secondary_clusters": [
+        "Nāda, music & sound",
+        "Nature, cosmology & astronomy",
+        "Culture, festivals & history"
+      ],
+      "classification_basis": "title-keyword heuristic only",
+      "review_status": "not content-verified"
     },
     {
       "video_id": "S9s0lPyCtzU",
@@ -11194,7 +12562,16 @@
           "playlist_title": "Hydrogen Science, Health & Longevity | The Molecule of Life",
           "position": 119
         }
-      ]
+      ],
+      "primary_cluster": "Vedic texts, philosophy & Indian knowledge",
+      "secondary_clusters": [
+        "Nāda, music & sound",
+        "Consciousness, mind & self-inquiry",
+        "Nature, cosmology & astronomy",
+        "Culture, festivals & history"
+      ],
+      "classification_basis": "title-keyword heuristic only",
+      "review_status": "not content-verified"
     },
     {
       "video_id": "fOlODUjk8TM",
@@ -11215,7 +12592,11 @@
           "playlist_title": "Hydrogen Science, Health & Longevity | The Molecule of Life",
           "position": 111
         }
-      ]
+      ],
+      "primary_cluster": "Health, biology & longevity",
+      "secondary_clusters": [],
+      "classification_basis": "title-keyword heuristic only",
+      "review_status": "not content-verified"
     },
     {
       "video_id": "zVY-EY7ioto",
@@ -11236,7 +12617,11 @@
           "playlist_title": "Hydrogen Science, Health & Longevity | The Molecule of Life",
           "position": 109
         }
-      ]
+      ],
+      "primary_cluster": "Culture, festivals & history",
+      "secondary_clusters": [],
+      "classification_basis": "title-keyword heuristic only",
+      "review_status": "not content-verified"
     },
     {
       "video_id": "5w_Y3g4a5a4",
@@ -11257,7 +12642,15 @@
           "playlist_title": "Hydrogen Science, Health & Longevity | The Molecule of Life",
           "position": 270
         }
-      ]
+      ],
+      "primary_cluster": "Vedic texts, philosophy & Indian knowledge",
+      "secondary_clusters": [
+        "Nāda, music & sound",
+        "Consciousness, mind & self-inquiry",
+        "Relationships, emotion & life reflections"
+      ],
+      "classification_basis": "title-keyword heuristic only",
+      "review_status": "not content-verified"
     },
     {
       "video_id": "2lxLqygwU9Y",
@@ -11278,7 +12671,11 @@
           "playlist_title": "Hydrogen Science, Health & Longevity | The Molecule of Life",
           "position": 268
         }
-      ]
+      ],
+      "primary_cluster": "Unclassified / manual review",
+      "secondary_clusters": [],
+      "classification_basis": "title-keyword heuristic only",
+      "review_status": "not content-verified"
     },
     {
       "video_id": "10U2tbPKz5A",
@@ -11299,7 +12696,11 @@
           "playlist_title": "Hydrogen Science, Health & Longevity | The Molecule of Life",
           "position": 266
         }
-      ]
+      ],
+      "primary_cluster": "Nature, cosmology & astronomy",
+      "secondary_clusters": [],
+      "classification_basis": "title-keyword heuristic only",
+      "review_status": "not content-verified"
     },
     {
       "video_id": "fsd3EkVICRE",
@@ -11320,7 +12721,11 @@
           "playlist_title": "Hydrogen Science, Health & Longevity | The Molecule of Life",
           "position": 264
         }
-      ]
+      ],
+      "primary_cluster": "Nature, cosmology & astronomy",
+      "secondary_clusters": [],
+      "classification_basis": "title-keyword heuristic only",
+      "review_status": "not content-verified"
     },
     {
       "video_id": "f2_R1MNRgTI",
@@ -11346,7 +12751,13 @@
           "playlist_title": "Hydrogen Science, Health & Longevity | The Molecule of Life",
           "position": 262
         }
-      ]
+      ],
+      "primary_cluster": "Hydrogen & energy",
+      "secondary_clusters": [
+        "Culture, festivals & history"
+      ],
+      "classification_basis": "title-keyword heuristic only",
+      "review_status": "not content-verified"
     },
     {
       "video_id": "o3AvnMjc_Vg",
@@ -11372,7 +12783,13 @@
           "playlist_title": "Hydrogen Science, Health & Longevity | The Molecule of Life",
           "position": 259
         }
-      ]
+      ],
+      "primary_cluster": "Hydrogen & energy",
+      "secondary_clusters": [
+        "Culture, festivals & history"
+      ],
+      "classification_basis": "title-keyword heuristic only",
+      "review_status": "not content-verified"
     },
     {
       "video_id": "yrfck9Ocp-Y",
@@ -11393,7 +12810,11 @@
           "playlist_title": "Hydrogen Science, Health & Longevity | The Molecule of Life",
           "position": 256
         }
-      ]
+      ],
+      "primary_cluster": "Relationships, emotion & life reflections",
+      "secondary_clusters": [],
+      "classification_basis": "title-keyword heuristic only",
+      "review_status": "not content-verified"
     },
     {
       "video_id": "j4FO2EjhKVc",
@@ -11414,7 +12835,13 @@
           "playlist_title": "Hydrogen Science, Health & Longevity | The Molecule of Life",
           "position": 254
         }
-      ]
+      ],
+      "primary_cluster": "Health, biology & longevity",
+      "secondary_clusters": [
+        "Relationships, emotion & life reflections"
+      ],
+      "classification_basis": "title-keyword heuristic only",
+      "review_status": "not content-verified"
     },
     {
       "video_id": "0-ByVnGoaJ4",
@@ -11435,7 +12862,11 @@
           "playlist_title": "Hydrogen Science, Health & Longevity | The Molecule of Life",
           "position": 252
         }
-      ]
+      ],
+      "primary_cluster": "Health, biology & longevity",
+      "secondary_clusters": [],
+      "classification_basis": "title-keyword heuristic only",
+      "review_status": "not content-verified"
     },
     {
       "video_id": "pxcnQGUc_bk",
@@ -11461,7 +12892,14 @@
           "playlist_title": "Hydrogen Science, Health & Longevity | The Molecule of Life",
           "position": 250
         }
-      ]
+      ],
+      "primary_cluster": "Health, biology & longevity",
+      "secondary_clusters": [
+        "Vedic texts, philosophy & Indian knowledge",
+        "Culture, festivals & history"
+      ],
+      "classification_basis": "title-keyword heuristic only",
+      "review_status": "not content-verified"
     },
     {
       "video_id": "1LiEgpPEyNo",
@@ -11482,7 +12920,13 @@
           "playlist_title": "Hydrogen Science, Health & Longevity | The Molecule of Life",
           "position": 247
         }
-      ]
+      ],
+      "primary_cluster": "Vedic texts, philosophy & Indian knowledge",
+      "secondary_clusters": [
+        "Consciousness, mind & self-inquiry"
+      ],
+      "classification_basis": "title-keyword heuristic only",
+      "review_status": "not content-verified"
     },
     {
       "video_id": "myWg7kprlCI",
@@ -11503,7 +12947,11 @@
           "playlist_title": "Hydrogen Science, Health & Longevity | The Molecule of Life",
           "position": 245
         }
-      ]
+      ],
+      "primary_cluster": "Unclassified / manual review",
+      "secondary_clusters": [],
+      "classification_basis": "title-keyword heuristic only",
+      "review_status": "not content-verified"
     },
     {
       "video_id": "ZCcgLE2uelU",
@@ -11524,7 +12972,11 @@
           "playlist_title": "Hydrogen Science, Health & Longevity | The Molecule of Life",
           "position": 243
         }
-      ]
+      ],
+      "primary_cluster": "Relationships, emotion & life reflections",
+      "secondary_clusters": [],
+      "classification_basis": "title-keyword heuristic only",
+      "review_status": "not content-verified"
     },
     {
       "video_id": "WxgEmqh0tbU",
@@ -11545,7 +12997,11 @@
           "playlist_title": "Hydrogen Science, Health & Longevity | The Molecule of Life",
           "position": 241
         }
-      ]
+      ],
+      "primary_cluster": "Unclassified / manual review",
+      "secondary_clusters": [],
+      "classification_basis": "title-keyword heuristic only",
+      "review_status": "not content-verified"
     },
     {
       "video_id": "K-0HiKOcPnc",
@@ -11566,7 +13022,11 @@
           "playlist_title": "Hydrogen Science, Health & Longevity | The Molecule of Life",
           "position": 239
         }
-      ]
+      ],
+      "primary_cluster": "Unclassified / manual review",
+      "secondary_clusters": [],
+      "classification_basis": "title-keyword heuristic only",
+      "review_status": "not content-verified"
     },
     {
       "video_id": "dCgNDA3kv20",
@@ -11587,7 +13047,11 @@
           "playlist_title": "Hydrogen Science, Health & Longevity | The Molecule of Life",
           "position": 237
         }
-      ]
+      ],
+      "primary_cluster": "Vedic texts, philosophy & Indian knowledge",
+      "secondary_clusters": [],
+      "classification_basis": "title-keyword heuristic only",
+      "review_status": "not content-verified"
     },
     {
       "video_id": "sQ4V7U3O8Kw",
@@ -11608,7 +13072,11 @@
           "playlist_title": "Hydrogen Science, Health & Longevity | The Molecule of Life",
           "position": 235
         }
-      ]
+      ],
+      "primary_cluster": "Nature, cosmology & astronomy",
+      "secondary_clusters": [],
+      "classification_basis": "title-keyword heuristic only",
+      "review_status": "not content-verified"
     },
     {
       "video_id": "1_vVNZEbJEI",
@@ -11629,7 +13097,14 @@
           "playlist_title": "Hydrogen Science, Health & Longevity | The Molecule of Life",
           "position": 233
         }
-      ]
+      ],
+      "primary_cluster": "Vedic texts, philosophy & Indian knowledge",
+      "secondary_clusters": [
+        "Consciousness, mind & self-inquiry",
+        "Nature, cosmology & astronomy"
+      ],
+      "classification_basis": "title-keyword heuristic only",
+      "review_status": "not content-verified"
     },
     {
       "video_id": "FN7n1MgAVKQ",
@@ -11655,7 +13130,11 @@
           "playlist_title": "Hydrogen Science, Health & Longevity | The Molecule of Life",
           "position": 231
         }
-      ]
+      ],
+      "primary_cluster": "Health, biology & longevity",
+      "secondary_clusters": [],
+      "classification_basis": "title-keyword heuristic only",
+      "review_status": "not content-verified"
     },
     {
       "video_id": "azqCxWKwjBo",
@@ -11676,7 +13155,13 @@
           "playlist_title": "Hydrogen Science, Health & Longevity | The Molecule of Life",
           "position": 228
         }
-      ]
+      ],
+      "primary_cluster": "Consciousness, mind & self-inquiry",
+      "secondary_clusters": [
+        "Nature, cosmology & astronomy"
+      ],
+      "classification_basis": "title-keyword heuristic only",
+      "review_status": "not content-verified"
     },
     {
       "video_id": "Iw_hqOE62pg",
@@ -11702,7 +13187,13 @@
           "playlist_title": "Hydrogen Science, Health & Longevity | The Molecule of Life",
           "position": 226
         }
-      ]
+      ],
+      "primary_cluster": "Health, biology & longevity",
+      "secondary_clusters": [
+        "Nature, cosmology & astronomy"
+      ],
+      "classification_basis": "title-keyword heuristic only",
+      "review_status": "not content-verified"
     },
     {
       "video_id": "CqLEtcA7W20",
@@ -11713,7 +13204,14 @@
           "playlist_title": "The Vital Force: Hydrogen Alchemy & The Secret of Longevity 🧬🔱",
           "position": 72
         }
-      ]
+      ],
+      "primary_cluster": "Hydrogen & energy",
+      "secondary_clusters": [
+        "Health, biology & longevity",
+        "Consciousness, mind & self-inquiry"
+      ],
+      "classification_basis": "title-keyword heuristic only",
+      "review_status": "not content-verified"
     },
     {
       "video_id": "GMzFUg_x-9E",
@@ -11724,7 +13222,11 @@
           "playlist_title": "The Vital Force: Hydrogen Alchemy & The Secret of Longevity 🧬🔱",
           "position": 73
         }
-      ]
+      ],
+      "primary_cluster": "Health, biology & longevity",
+      "secondary_clusters": [],
+      "classification_basis": "title-keyword heuristic only",
+      "review_status": "not content-verified"
     },
     {
       "video_id": "ZmD9srWhzNc",
@@ -11735,7 +13237,11 @@
           "playlist_title": "Mount Kailash, Meru & Cosmic Geography: The Earth's Energy Axis 🏔️🌌",
           "position": 0
         }
-      ]
+      ],
+      "primary_cluster": "Unclassified / manual review",
+      "secondary_clusters": [],
+      "classification_basis": "title-keyword heuristic only",
+      "review_status": "not content-verified"
     },
     {
       "video_id": "kl1duZfnmY0",
@@ -11746,7 +13252,11 @@
           "playlist_title": "Mount Kailash, Meru & Cosmic Geography: The Earth's Energy Axis 🏔️🌌",
           "position": 1
         }
-      ]
+      ],
+      "primary_cluster": "Unclassified / manual review",
+      "secondary_clusters": [],
+      "classification_basis": "title-keyword heuristic only",
+      "review_status": "not content-verified"
     },
     {
       "video_id": "QnS85_JEEBA",
@@ -11757,7 +13267,14 @@
           "playlist_title": "Mount Kailash, Meru & Cosmic Geography: The Earth's Energy Axis 🏔️🌌",
           "position": 2
         }
-      ]
+      ],
+      "primary_cluster": "Health, biology & longevity",
+      "secondary_clusters": [
+        "Consciousness, mind & self-inquiry",
+        "Nature, cosmology & astronomy"
+      ],
+      "classification_basis": "title-keyword heuristic only",
+      "review_status": "not content-verified"
     },
     {
       "video_id": "1dXzV0KtaXM",
@@ -11768,7 +13285,11 @@
           "playlist_title": "Mount Kailash, Meru & Cosmic Geography: The Earth's Energy Axis 🏔️🌌",
           "position": 3
         }
-      ]
+      ],
+      "primary_cluster": "Unclassified / manual review",
+      "secondary_clusters": [],
+      "classification_basis": "title-keyword heuristic only",
+      "review_status": "not content-verified"
     },
     {
       "video_id": "HQOPdwITuUg",
@@ -11779,7 +13300,13 @@
           "playlist_title": "Mount Kailash, Meru & Cosmic Geography: The Earth's Energy Axis 🏔️🌌",
           "position": 4
         }
-      ]
+      ],
+      "primary_cluster": "Vedic texts, philosophy & Indian knowledge",
+      "secondary_clusters": [
+        "Nature, cosmology & astronomy"
+      ],
+      "classification_basis": "title-keyword heuristic only",
+      "review_status": "not content-verified"
     },
     {
       "video_id": "fU3eOM0mrrw",
@@ -11790,7 +13317,11 @@
           "playlist_title": "Mount Kailash, Meru & Cosmic Geography: The Earth's Energy Axis 🏔️🌌",
           "position": 5
         }
-      ]
+      ],
+      "primary_cluster": "Unclassified / manual review",
+      "secondary_clusters": [],
+      "classification_basis": "title-keyword heuristic only",
+      "review_status": "not content-verified"
     },
     {
       "video_id": "lHWtAGKGfAA",
@@ -11806,7 +13337,13 @@
           "playlist_title": "Hydrogen Science, Health & Longevity | The Molecule of Life",
           "position": 20
         }
-      ]
+      ],
+      "primary_cluster": "Vedic texts, philosophy & Indian knowledge",
+      "secondary_clusters": [
+        "Culture, festivals & history"
+      ],
+      "classification_basis": "title-keyword heuristic only",
+      "review_status": "not content-verified"
     },
     {
       "video_id": "69wjDmnyiZ4",
@@ -11822,7 +13359,13 @@
           "playlist_title": "Hydrogen Science, Health & Longevity | The Molecule of Life",
           "position": 19
         }
-      ]
+      ],
+      "primary_cluster": "Vedic texts, philosophy & Indian knowledge",
+      "secondary_clusters": [
+        "Culture, festivals & history"
+      ],
+      "classification_basis": "title-keyword heuristic only",
+      "review_status": "not content-verified"
     },
     {
       "video_id": "zMIFXzK19GY",
@@ -11833,7 +13376,11 @@
           "playlist_title": "Mount Kailash, Meru & Cosmic Geography: The Earth's Energy Axis 🏔️🌌",
           "position": 8
         }
-      ]
+      ],
+      "primary_cluster": "Unclassified / manual review",
+      "secondary_clusters": [],
+      "classification_basis": "title-keyword heuristic only",
+      "review_status": "not content-verified"
     },
     {
       "video_id": "ttQpBmEOm3I",
@@ -11844,7 +13391,11 @@
           "playlist_title": "Mount Kailash, Meru & Cosmic Geography: The Earth's Energy Axis 🏔️🌌",
           "position": 9
         }
-      ]
+      ],
+      "primary_cluster": "Unclassified / manual review",
+      "secondary_clusters": [],
+      "classification_basis": "title-keyword heuristic only",
+      "review_status": "not content-verified"
     },
     {
       "video_id": "RoYuHKwM98A",
@@ -11870,7 +13421,15 @@
           "playlist_title": "Hydrogen Science, Health & Longevity | The Molecule of Life",
           "position": 294
         }
-      ]
+      ],
+      "primary_cluster": "Hydrogen & energy",
+      "secondary_clusters": [
+        "Health, biology & longevity",
+        "Consciousness, mind & self-inquiry",
+        "Relationships, emotion & life reflections"
+      ],
+      "classification_basis": "title-keyword heuristic only",
+      "review_status": "not content-verified"
     },
     {
       "video_id": "pd-kkqg1lpk",
@@ -11881,7 +13440,13 @@
           "playlist_title": "Hydrogen Science, Health & Longevity | The Molecule of Life",
           "position": 0
         }
-      ]
+      ],
+      "primary_cluster": "Hydrogen & energy",
+      "secondary_clusters": [
+        "Culture, festivals & history"
+      ],
+      "classification_basis": "title-keyword heuristic only",
+      "review_status": "not content-verified"
     },
     {
       "video_id": "-o3S7_k_xaI",
@@ -11892,7 +13457,13 @@
           "playlist_title": "Hydrogen Science, Health & Longevity | The Molecule of Life",
           "position": 1
         }
-      ]
+      ],
+      "primary_cluster": "Vedic texts, philosophy & Indian knowledge",
+      "secondary_clusters": [
+        "Nāda, music & sound"
+      ],
+      "classification_basis": "title-keyword heuristic only",
+      "review_status": "not content-verified"
     },
     {
       "video_id": "l5b98-HUECA",
@@ -11903,7 +13474,15 @@
           "playlist_title": "Hydrogen Science, Health & Longevity | The Molecule of Life",
           "position": 2
         }
-      ]
+      ],
+      "primary_cluster": "Hydrogen & energy",
+      "secondary_clusters": [
+        "Vedic texts, philosophy & Indian knowledge",
+        "Consciousness, mind & self-inquiry",
+        "Culture, festivals & history"
+      ],
+      "classification_basis": "title-keyword heuristic only",
+      "review_status": "not content-verified"
     },
     {
       "video_id": "VI7rtujCd2Q",
@@ -11914,7 +13493,13 @@
           "playlist_title": "Hydrogen Science, Health & Longevity | The Molecule of Life",
           "position": 3
         }
-      ]
+      ],
+      "primary_cluster": "Hydrogen & energy",
+      "secondary_clusters": [
+        "Consciousness, mind & self-inquiry"
+      ],
+      "classification_basis": "title-keyword heuristic only",
+      "review_status": "not content-verified"
     },
     {
       "video_id": "axxc6ABJMSw",
@@ -11925,7 +13510,13 @@
           "playlist_title": "Hydrogen Science, Health & Longevity | The Molecule of Life",
           "position": 4
         }
-      ]
+      ],
+      "primary_cluster": "Consciousness, mind & self-inquiry",
+      "secondary_clusters": [
+        "Culture, festivals & history"
+      ],
+      "classification_basis": "title-keyword heuristic only",
+      "review_status": "not content-verified"
     },
     {
       "video_id": "aO3fqUYdt2k",
@@ -11936,7 +13527,11 @@
           "playlist_title": "Hydrogen Science, Health & Longevity | The Molecule of Life",
           "position": 5
         }
-      ]
+      ],
+      "primary_cluster": "Vedic texts, philosophy & Indian knowledge",
+      "secondary_clusters": [],
+      "classification_basis": "title-keyword heuristic only",
+      "review_status": "not content-verified"
     },
     {
       "video_id": "5-0zCur1Zsw",
@@ -11947,7 +13542,13 @@
           "playlist_title": "Hydrogen Science, Health & Longevity | The Molecule of Life",
           "position": 6
         }
-      ]
+      ],
+      "primary_cluster": "Vedic texts, philosophy & Indian knowledge",
+      "secondary_clusters": [
+        "Consciousness, mind & self-inquiry"
+      ],
+      "classification_basis": "title-keyword heuristic only",
+      "review_status": "not content-verified"
     },
     {
       "video_id": "_o6YDf3SDPM",
@@ -11958,7 +13559,13 @@
           "playlist_title": "Hydrogen Science, Health & Longevity | The Molecule of Life",
           "position": 7
         }
-      ]
+      ],
+      "primary_cluster": "Vedic texts, philosophy & Indian knowledge",
+      "secondary_clusters": [
+        "Consciousness, mind & self-inquiry"
+      ],
+      "classification_basis": "title-keyword heuristic only",
+      "review_status": "not content-verified"
     },
     {
       "video_id": "KSG83ApYe8c",
@@ -11969,7 +13576,13 @@
           "playlist_title": "Hydrogen Science, Health & Longevity | The Molecule of Life",
           "position": 8
         }
-      ]
+      ],
+      "primary_cluster": "Vedic texts, philosophy & Indian knowledge",
+      "secondary_clusters": [
+        "Culture, festivals & history"
+      ],
+      "classification_basis": "title-keyword heuristic only",
+      "review_status": "not content-verified"
     },
     {
       "video_id": "re01wxCl848",
@@ -11980,7 +13593,13 @@
           "playlist_title": "Hydrogen Science, Health & Longevity | The Molecule of Life",
           "position": 9
         }
-      ]
+      ],
+      "primary_cluster": "Vedic texts, philosophy & Indian knowledge",
+      "secondary_clusters": [
+        "Culture, festivals & history"
+      ],
+      "classification_basis": "title-keyword heuristic only",
+      "review_status": "not content-verified"
     },
     {
       "video_id": "y9_UGOVgwv4",
@@ -11991,7 +13610,13 @@
           "playlist_title": "Hydrogen Science, Health & Longevity | The Molecule of Life",
           "position": 10
         }
-      ]
+      ],
+      "primary_cluster": "Vedic texts, philosophy & Indian knowledge",
+      "secondary_clusters": [
+        "Culture, festivals & history"
+      ],
+      "classification_basis": "title-keyword heuristic only",
+      "review_status": "not content-verified"
     },
     {
       "video_id": "Ez1AUte1ffI",
@@ -12002,7 +13627,11 @@
           "playlist_title": "Hydrogen Science, Health & Longevity | The Molecule of Life",
           "position": 11
         }
-      ]
+      ],
+      "primary_cluster": "Vedic texts, philosophy & Indian knowledge",
+      "secondary_clusters": [],
+      "classification_basis": "title-keyword heuristic only",
+      "review_status": "not content-verified"
     },
     {
       "video_id": "aL-HJ9N5I7E",
@@ -12013,7 +13642,11 @@
           "playlist_title": "Hydrogen Science, Health & Longevity | The Molecule of Life",
           "position": 12
         }
-      ]
+      ],
+      "primary_cluster": "Vedic texts, philosophy & Indian knowledge",
+      "secondary_clusters": [],
+      "classification_basis": "title-keyword heuristic only",
+      "review_status": "not content-verified"
     },
     {
       "video_id": "K53SpPx41mg",
@@ -12024,7 +13657,13 @@
           "playlist_title": "Hydrogen Science, Health & Longevity | The Molecule of Life",
           "position": 13
         }
-      ]
+      ],
+      "primary_cluster": "Vedic texts, philosophy & Indian knowledge",
+      "secondary_clusters": [
+        "Culture, festivals & history"
+      ],
+      "classification_basis": "title-keyword heuristic only",
+      "review_status": "not content-verified"
     },
     {
       "video_id": "fkA5f60hG6Q",
@@ -12035,7 +13674,13 @@
           "playlist_title": "Hydrogen Science, Health & Longevity | The Molecule of Life",
           "position": 14
         }
-      ]
+      ],
+      "primary_cluster": "Vedic texts, philosophy & Indian knowledge",
+      "secondary_clusters": [
+        "Culture, festivals & history"
+      ],
+      "classification_basis": "title-keyword heuristic only",
+      "review_status": "not content-verified"
     },
     {
       "video_id": "RpJJOu0dUds",
@@ -12046,7 +13691,13 @@
           "playlist_title": "Hydrogen Science, Health & Longevity | The Molecule of Life",
           "position": 15
         }
-      ]
+      ],
+      "primary_cluster": "Vedic texts, philosophy & Indian knowledge",
+      "secondary_clusters": [
+        "Nature, cosmology & astronomy"
+      ],
+      "classification_basis": "title-keyword heuristic only",
+      "review_status": "not content-verified"
     },
     {
       "video_id": "SEqRMvPPDps",
@@ -12057,7 +13708,13 @@
           "playlist_title": "Hydrogen Science, Health & Longevity | The Molecule of Life",
           "position": 16
         }
-      ]
+      ],
+      "primary_cluster": "Vedic texts, philosophy & Indian knowledge",
+      "secondary_clusters": [
+        "Nature, cosmology & astronomy"
+      ],
+      "classification_basis": "title-keyword heuristic only",
+      "review_status": "not content-verified"
     },
     {
       "video_id": "UPYqmM1fIog",
@@ -12068,7 +13725,13 @@
           "playlist_title": "Hydrogen Science, Health & Longevity | The Molecule of Life",
           "position": 17
         }
-      ]
+      ],
+      "primary_cluster": "Vedic texts, philosophy & Indian knowledge",
+      "secondary_clusters": [
+        "Nature, cosmology & astronomy"
+      ],
+      "classification_basis": "title-keyword heuristic only",
+      "review_status": "not content-verified"
     },
     {
       "video_id": "2k2j2BivShc",
@@ -12079,7 +13742,11 @@
           "playlist_title": "Hydrogen Science, Health & Longevity | The Molecule of Life",
           "position": 18
         }
-      ]
+      ],
+      "primary_cluster": "Culture, festivals & history",
+      "secondary_clusters": [],
+      "classification_basis": "title-keyword heuristic only",
+      "review_status": "not content-verified"
     },
     {
       "video_id": "mmb0kPaavEI",
@@ -12090,7 +13757,13 @@
           "playlist_title": "Hydrogen Science, Health & Longevity | The Molecule of Life",
           "position": 21
         }
-      ]
+      ],
+      "primary_cluster": "Consciousness, mind & self-inquiry",
+      "secondary_clusters": [
+        "Culture, festivals & history"
+      ],
+      "classification_basis": "title-keyword heuristic only",
+      "review_status": "not content-verified"
     },
     {
       "video_id": "BT9Fh3x11k4",
@@ -12101,7 +13774,14 @@
           "playlist_title": "Hydrogen Science, Health & Longevity | The Molecule of Life",
           "position": 22
         }
-      ]
+      ],
+      "primary_cluster": "Consciousness, mind & self-inquiry",
+      "secondary_clusters": [
+        "Nature, cosmology & astronomy",
+        "Culture, festivals & history"
+      ],
+      "classification_basis": "title-keyword heuristic only",
+      "review_status": "not content-verified"
     },
     {
       "video_id": "V2bcAxxLFYk",
@@ -12112,7 +13792,13 @@
           "playlist_title": "Hydrogen Science, Health & Longevity | The Molecule of Life",
           "position": 23
         }
-      ]
+      ],
+      "primary_cluster": "Consciousness, mind & self-inquiry",
+      "secondary_clusters": [
+        "Culture, festivals & history"
+      ],
+      "classification_basis": "title-keyword heuristic only",
+      "review_status": "not content-verified"
     },
     {
       "video_id": "uy8joC9BG9g",
@@ -12123,7 +13809,11 @@
           "playlist_title": "Hydrogen Science, Health & Longevity | The Molecule of Life",
           "position": 24
         }
-      ]
+      ],
+      "primary_cluster": "Consciousness, mind & self-inquiry",
+      "secondary_clusters": [],
+      "classification_basis": "title-keyword heuristic only",
+      "review_status": "not content-verified"
     },
     {
       "video_id": "bKPSmXZdXt8",
@@ -12134,7 +13824,14 @@
           "playlist_title": "Hydrogen Science, Health & Longevity | The Molecule of Life",
           "position": 25
         }
-      ]
+      ],
+      "primary_cluster": "Nāda, music & sound",
+      "secondary_clusters": [
+        "Culture, festivals & history",
+        "World affairs, geopolitics & sports"
+      ],
+      "classification_basis": "title-keyword heuristic only",
+      "review_status": "not content-verified"
     },
     {
       "video_id": "iOqSPUqCSFg",
@@ -12145,7 +13842,13 @@
           "playlist_title": "Hydrogen Science, Health & Longevity | The Molecule of Life",
           "position": 26
         }
-      ]
+      ],
+      "primary_cluster": "Health, biology & longevity",
+      "secondary_clusters": [
+        "Vedic texts, philosophy & Indian knowledge"
+      ],
+      "classification_basis": "title-keyword heuristic only",
+      "review_status": "not content-verified"
     },
     {
       "video_id": "m6Wzp42nJWc",
@@ -12156,7 +13859,14 @@
           "playlist_title": "Hydrogen Science, Health & Longevity | The Molecule of Life",
           "position": 27
         }
-      ]
+      ],
+      "primary_cluster": "Vedic texts, philosophy & Indian knowledge",
+      "secondary_clusters": [
+        "Nature, cosmology & astronomy",
+        "Culture, festivals & history"
+      ],
+      "classification_basis": "title-keyword heuristic only",
+      "review_status": "not content-verified"
     },
     {
       "video_id": "1KjpXHdjgrA",
@@ -12167,7 +13877,13 @@
           "playlist_title": "Hydrogen Science, Health & Longevity | The Molecule of Life",
           "position": 28
         }
-      ]
+      ],
+      "primary_cluster": "Consciousness, mind & self-inquiry",
+      "secondary_clusters": [
+        "Culture, festivals & history"
+      ],
+      "classification_basis": "title-keyword heuristic only",
+      "review_status": "not content-verified"
     },
     {
       "video_id": "bRxeo0huzVw",
@@ -12178,7 +13894,11 @@
           "playlist_title": "Hydrogen Science, Health & Longevity | The Molecule of Life",
           "position": 29
         }
-      ]
+      ],
+      "primary_cluster": "Consciousness, mind & self-inquiry",
+      "secondary_clusters": [],
+      "classification_basis": "title-keyword heuristic only",
+      "review_status": "not content-verified"
     },
     {
       "video_id": "nXtvj7O29xg",
@@ -12189,7 +13909,15 @@
           "playlist_title": "Hydrogen Science, Health & Longevity | The Molecule of Life",
           "position": 30
         }
-      ]
+      ],
+      "primary_cluster": "Health, biology & longevity",
+      "secondary_clusters": [
+        "Vedic texts, philosophy & Indian knowledge",
+        "Nāda, music & sound",
+        "Culture, festivals & history"
+      ],
+      "classification_basis": "title-keyword heuristic only",
+      "review_status": "not content-verified"
     },
     {
       "video_id": "OZo4HjEkWh8",
@@ -12200,7 +13928,13 @@
           "playlist_title": "Hydrogen Science, Health & Longevity | The Molecule of Life",
           "position": 31
         }
-      ]
+      ],
+      "primary_cluster": "Vedic texts, philosophy & Indian knowledge",
+      "secondary_clusters": [
+        "Culture, festivals & history"
+      ],
+      "classification_basis": "title-keyword heuristic only",
+      "review_status": "not content-verified"
     },
     {
       "video_id": "YWfaD3TAkWE",
@@ -12211,7 +13945,14 @@
           "playlist_title": "Hydrogen Science, Health & Longevity | The Molecule of Life",
           "position": 32
         }
-      ]
+      ],
+      "primary_cluster": "Vedic texts, philosophy & Indian knowledge",
+      "secondary_clusters": [
+        "Consciousness, mind & self-inquiry",
+        "Culture, festivals & history"
+      ],
+      "classification_basis": "title-keyword heuristic only",
+      "review_status": "not content-verified"
     },
     {
       "video_id": "hkh4e8npVhg",
@@ -12222,7 +13963,13 @@
           "playlist_title": "Hydrogen Science, Health & Longevity | The Molecule of Life",
           "position": 33
         }
-      ]
+      ],
+      "primary_cluster": "Vedic texts, philosophy & Indian knowledge",
+      "secondary_clusters": [
+        "Culture, festivals & history"
+      ],
+      "classification_basis": "title-keyword heuristic only",
+      "review_status": "not content-verified"
     },
     {
       "video_id": "Jh4OLnaVKzU",
@@ -12233,7 +13980,13 @@
           "playlist_title": "Hydrogen Science, Health & Longevity | The Molecule of Life",
           "position": 34
         }
-      ]
+      ],
+      "primary_cluster": "Vedic texts, philosophy & Indian knowledge",
+      "secondary_clusters": [
+        "Culture, festivals & history"
+      ],
+      "classification_basis": "title-keyword heuristic only",
+      "review_status": "not content-verified"
     },
     {
       "video_id": "XWIJ13FgId0",
@@ -12244,7 +13997,13 @@
           "playlist_title": "Hydrogen Science, Health & Longevity | The Molecule of Life",
           "position": 35
         }
-      ]
+      ],
+      "primary_cluster": "Vedic texts, philosophy & Indian knowledge",
+      "secondary_clusters": [
+        "Culture, festivals & history"
+      ],
+      "classification_basis": "title-keyword heuristic only",
+      "review_status": "not content-verified"
     },
     {
       "video_id": "UOVvk9q4u6k",
@@ -12255,7 +14014,15 @@
           "playlist_title": "Hydrogen Science, Health & Longevity | The Molecule of Life",
           "position": 36
         }
-      ]
+      ],
+      "primary_cluster": "Health, biology & longevity",
+      "secondary_clusters": [
+        "Vedic texts, philosophy & Indian knowledge",
+        "Nāda, music & sound",
+        "Culture, festivals & history"
+      ],
+      "classification_basis": "title-keyword heuristic only",
+      "review_status": "not content-verified"
     },
     {
       "video_id": "hP8fzicNHlw",
@@ -12266,7 +14033,13 @@
           "playlist_title": "Hydrogen Science, Health & Longevity | The Molecule of Life",
           "position": 37
         }
-      ]
+      ],
+      "primary_cluster": "Vedic texts, philosophy & Indian knowledge",
+      "secondary_clusters": [
+        "Culture, festivals & history"
+      ],
+      "classification_basis": "title-keyword heuristic only",
+      "review_status": "not content-verified"
     },
     {
       "video_id": "ja8597xoimk",
@@ -12277,7 +14050,14 @@
           "playlist_title": "Hydrogen Science, Health & Longevity | The Molecule of Life",
           "position": 38
         }
-      ]
+      ],
+      "primary_cluster": "Vedic texts, philosophy & Indian knowledge",
+      "secondary_clusters": [
+        "Nature, cosmology & astronomy",
+        "Culture, festivals & history"
+      ],
+      "classification_basis": "title-keyword heuristic only",
+      "review_status": "not content-verified"
     },
     {
       "video_id": "CdeZXU8wCYQ",
@@ -12288,7 +14068,13 @@
           "playlist_title": "Hydrogen Science, Health & Longevity | The Molecule of Life",
           "position": 39
         }
-      ]
+      ],
+      "primary_cluster": "Vedic texts, philosophy & Indian knowledge",
+      "secondary_clusters": [
+        "Culture, festivals & history"
+      ],
+      "classification_basis": "title-keyword heuristic only",
+      "review_status": "not content-verified"
     },
     {
       "video_id": "I4rdW1En2Ww",
@@ -12299,7 +14085,13 @@
           "playlist_title": "Hydrogen Science, Health & Longevity | The Molecule of Life",
           "position": 40
         }
-      ]
+      ],
+      "primary_cluster": "Vedic texts, philosophy & Indian knowledge",
+      "secondary_clusters": [
+        "Culture, festivals & history"
+      ],
+      "classification_basis": "title-keyword heuristic only",
+      "review_status": "not content-verified"
     },
     {
       "video_id": "WJjKVMk9l2A",
@@ -12310,7 +14102,13 @@
           "playlist_title": "Hydrogen Science, Health & Longevity | The Molecule of Life",
           "position": 41
         }
-      ]
+      ],
+      "primary_cluster": "Vedic texts, philosophy & Indian knowledge",
+      "secondary_clusters": [
+        "Consciousness, mind & self-inquiry"
+      ],
+      "classification_basis": "title-keyword heuristic only",
+      "review_status": "not content-verified"
     },
     {
       "video_id": "JGIcVT3scyU",
@@ -12321,7 +14119,13 @@
           "playlist_title": "Hydrogen Science, Health & Longevity | The Molecule of Life",
           "position": 42
         }
-      ]
+      ],
+      "primary_cluster": "Health, biology & longevity",
+      "secondary_clusters": [
+        "Vedic texts, philosophy & Indian knowledge"
+      ],
+      "classification_basis": "title-keyword heuristic only",
+      "review_status": "not content-verified"
     },
     {
       "video_id": "tvDDzl9vTHk",
@@ -12332,7 +14136,13 @@
           "playlist_title": "Hydrogen Science, Health & Longevity | The Molecule of Life",
           "position": 43
         }
-      ]
+      ],
+      "primary_cluster": "Health, biology & longevity",
+      "secondary_clusters": [
+        "Vedic texts, philosophy & Indian knowledge"
+      ],
+      "classification_basis": "title-keyword heuristic only",
+      "review_status": "not content-verified"
     },
     {
       "video_id": "asorWIWfioo",
@@ -12343,7 +14153,13 @@
           "playlist_title": "Hydrogen Science, Health & Longevity | The Molecule of Life",
           "position": 44
         }
-      ]
+      ],
+      "primary_cluster": "Hydrogen & energy",
+      "secondary_clusters": [
+        "Consciousness, mind & self-inquiry"
+      ],
+      "classification_basis": "title-keyword heuristic only",
+      "review_status": "not content-verified"
     },
     {
       "video_id": "PSrHHD-1ajY",
@@ -12354,7 +14170,13 @@
           "playlist_title": "Hydrogen Science, Health & Longevity | The Molecule of Life",
           "position": 45
         }
-      ]
+      ],
+      "primary_cluster": "Health, biology & longevity",
+      "secondary_clusters": [
+        "Consciousness, mind & self-inquiry"
+      ],
+      "classification_basis": "title-keyword heuristic only",
+      "review_status": "not content-verified"
     },
     {
       "video_id": "ho99fONgtpY",
@@ -12365,7 +14187,14 @@
           "playlist_title": "Hydrogen Science, Health & Longevity | The Molecule of Life",
           "position": 46
         }
-      ]
+      ],
+      "primary_cluster": "Health, biology & longevity",
+      "secondary_clusters": [
+        "Consciousness, mind & self-inquiry",
+        "World affairs, geopolitics & sports"
+      ],
+      "classification_basis": "title-keyword heuristic only",
+      "review_status": "not content-verified"
     },
     {
       "video_id": "ctg5_6jBoeI",
@@ -12376,7 +14205,11 @@
           "playlist_title": "Hydrogen Science, Health & Longevity | The Molecule of Life",
           "position": 48
         }
-      ]
+      ],
+      "primary_cluster": "Consciousness, mind & self-inquiry",
+      "secondary_clusters": [],
+      "classification_basis": "title-keyword heuristic only",
+      "review_status": "not content-verified"
     },
     {
       "video_id": "USpe7q0eZ9c",
@@ -12387,7 +14220,15 @@
           "playlist_title": "Hydrogen Science, Health & Longevity | The Molecule of Life",
           "position": 49
         }
-      ]
+      ],
+      "primary_cluster": "Health, biology & longevity",
+      "secondary_clusters": [
+        "Vedic texts, philosophy & Indian knowledge",
+        "Consciousness, mind & self-inquiry",
+        "Relationships, emotion & life reflections"
+      ],
+      "classification_basis": "title-keyword heuristic only",
+      "review_status": "not content-verified"
     },
     {
       "video_id": "r5Mqwr2KqCk",
@@ -12398,7 +14239,13 @@
           "playlist_title": "Hydrogen Science, Health & Longevity | The Molecule of Life",
           "position": 51
         }
-      ]
+      ],
+      "primary_cluster": "Vedic texts, philosophy & Indian knowledge",
+      "secondary_clusters": [
+        "Consciousness, mind & self-inquiry"
+      ],
+      "classification_basis": "title-keyword heuristic only",
+      "review_status": "not content-verified"
     },
     {
       "video_id": "mrfox1MhE_E",
@@ -12409,7 +14256,13 @@
           "playlist_title": "Hydrogen Science, Health & Longevity | The Molecule of Life",
           "position": 52
         }
-      ]
+      ],
+      "primary_cluster": "Vedic texts, philosophy & Indian knowledge",
+      "secondary_clusters": [
+        "Consciousness, mind & self-inquiry"
+      ],
+      "classification_basis": "title-keyword heuristic only",
+      "review_status": "not content-verified"
     },
     {
       "video_id": "doDkdoOCmNI",
@@ -12420,7 +14273,14 @@
           "playlist_title": "Hydrogen Science, Health & Longevity | The Molecule of Life",
           "position": 53
         }
-      ]
+      ],
+      "primary_cluster": "Health, biology & longevity",
+      "secondary_clusters": [
+        "Vedic texts, philosophy & Indian knowledge",
+        "Consciousness, mind & self-inquiry"
+      ],
+      "classification_basis": "title-keyword heuristic only",
+      "review_status": "not content-verified"
     },
     {
       "video_id": "Q3YN1eRjrgI",
@@ -12431,7 +14291,15 @@
           "playlist_title": "Hydrogen Science, Health & Longevity | The Molecule of Life",
           "position": 54
         }
-      ]
+      ],
+      "primary_cluster": "Health, biology & longevity",
+      "secondary_clusters": [
+        "Vedic texts, philosophy & Indian knowledge",
+        "Nāda, music & sound",
+        "Consciousness, mind & self-inquiry"
+      ],
+      "classification_basis": "title-keyword heuristic only",
+      "review_status": "not content-verified"
     },
     {
       "video_id": "TT7C1mUAgOQ",
@@ -12442,7 +14310,15 @@
           "playlist_title": "Hydrogen Science, Health & Longevity | The Molecule of Life",
           "position": 55
         }
-      ]
+      ],
+      "primary_cluster": "Health, biology & longevity",
+      "secondary_clusters": [
+        "Vedic texts, philosophy & Indian knowledge",
+        "Nāda, music & sound",
+        "Consciousness, mind & self-inquiry"
+      ],
+      "classification_basis": "title-keyword heuristic only",
+      "review_status": "not content-verified"
     },
     {
       "video_id": "nCRXo7jl1FY",
@@ -12453,7 +14329,13 @@
           "playlist_title": "Hydrogen Science, Health & Longevity | The Molecule of Life",
           "position": 56
         }
-      ]
+      ],
+      "primary_cluster": "Health, biology & longevity",
+      "secondary_clusters": [
+        "Consciousness, mind & self-inquiry"
+      ],
+      "classification_basis": "title-keyword heuristic only",
+      "review_status": "not content-verified"
     },
     {
       "video_id": "k4xGx9vRRnk",
@@ -12464,7 +14346,13 @@
           "playlist_title": "Hydrogen Science, Health & Longevity | The Molecule of Life",
           "position": 57
         }
-      ]
+      ],
+      "primary_cluster": "Health, biology & longevity",
+      "secondary_clusters": [
+        "Consciousness, mind & self-inquiry"
+      ],
+      "classification_basis": "title-keyword heuristic only",
+      "review_status": "not content-verified"
     },
     {
       "video_id": "WaK7UH-huVI",
@@ -12475,7 +14363,13 @@
           "playlist_title": "Hydrogen Science, Health & Longevity | The Molecule of Life",
           "position": 58
         }
-      ]
+      ],
+      "primary_cluster": "Health, biology & longevity",
+      "secondary_clusters": [
+        "Consciousness, mind & self-inquiry"
+      ],
+      "classification_basis": "title-keyword heuristic only",
+      "review_status": "not content-verified"
     },
     {
       "video_id": "3lTUhh2czq8",
@@ -12486,7 +14380,14 @@
           "playlist_title": "Hydrogen Science, Health & Longevity | The Molecule of Life",
           "position": 59
         }
-      ]
+      ],
+      "primary_cluster": "Health, biology & longevity",
+      "secondary_clusters": [
+        "Consciousness, mind & self-inquiry",
+        "Nature, cosmology & astronomy"
+      ],
+      "classification_basis": "title-keyword heuristic only",
+      "review_status": "not content-verified"
     },
     {
       "video_id": "FTjk3vpQDho",
@@ -12497,7 +14398,14 @@
           "playlist_title": "Hydrogen Science, Health & Longevity | The Molecule of Life",
           "position": 60
         }
-      ]
+      ],
+      "primary_cluster": "Health, biology & longevity",
+      "secondary_clusters": [
+        "Consciousness, mind & self-inquiry",
+        "Nature, cosmology & astronomy"
+      ],
+      "classification_basis": "title-keyword heuristic only",
+      "review_status": "not content-verified"
     },
     {
       "video_id": "Oj669NwlHEk",
@@ -12508,7 +14416,14 @@
           "playlist_title": "Hydrogen Science, Health & Longevity | The Molecule of Life",
           "position": 61
         }
-      ]
+      ],
+      "primary_cluster": "Health, biology & longevity",
+      "secondary_clusters": [
+        "Consciousness, mind & self-inquiry",
+        "Nature, cosmology & astronomy"
+      ],
+      "classification_basis": "title-keyword heuristic only",
+      "review_status": "not content-verified"
     },
     {
       "video_id": "m0KCT_PAkss",
@@ -12519,7 +14434,13 @@
           "playlist_title": "Hydrogen Science, Health & Longevity | The Molecule of Life",
           "position": 62
         }
-      ]
+      ],
+      "primary_cluster": "Health, biology & longevity",
+      "secondary_clusters": [
+        "Nāda, music & sound"
+      ],
+      "classification_basis": "title-keyword heuristic only",
+      "review_status": "not content-verified"
     },
     {
       "video_id": "Tg4XenFnlzo",
@@ -12530,7 +14451,13 @@
           "playlist_title": "Hydrogen Science, Health & Longevity | The Molecule of Life",
           "position": 63
         }
-      ]
+      ],
+      "primary_cluster": "Health, biology & longevity",
+      "secondary_clusters": [
+        "Nāda, music & sound"
+      ],
+      "classification_basis": "title-keyword heuristic only",
+      "review_status": "not content-verified"
     },
     {
       "video_id": "KpzYIi_gniE",
@@ -12541,7 +14468,11 @@
           "playlist_title": "Hydrogen Science, Health & Longevity | The Molecule of Life",
           "position": 64
         }
-      ]
+      ],
+      "primary_cluster": "Consciousness, mind & self-inquiry",
+      "secondary_clusters": [],
+      "classification_basis": "title-keyword heuristic only",
+      "review_status": "not content-verified"
     },
     {
       "video_id": "w5pA_ZVfqR4",
@@ -12552,7 +14483,13 @@
           "playlist_title": "Hydrogen Science, Health & Longevity | The Molecule of Life",
           "position": 65
         }
-      ]
+      ],
+      "primary_cluster": "Health, biology & longevity",
+      "secondary_clusters": [
+        "Consciousness, mind & self-inquiry"
+      ],
+      "classification_basis": "title-keyword heuristic only",
+      "review_status": "not content-verified"
     },
     {
       "video_id": "mCm9PQJly5k",
@@ -12563,7 +14500,13 @@
           "playlist_title": "Hydrogen Science, Health & Longevity | The Molecule of Life",
           "position": 66
         }
-      ]
+      ],
+      "primary_cluster": "Consciousness, mind & self-inquiry",
+      "secondary_clusters": [
+        "Nature, cosmology & astronomy"
+      ],
+      "classification_basis": "title-keyword heuristic only",
+      "review_status": "not content-verified"
     },
     {
       "video_id": "gLNf26hRka0",
@@ -12574,7 +14517,11 @@
           "playlist_title": "Hydrogen Science, Health & Longevity | The Molecule of Life",
           "position": 67
         }
-      ]
+      ],
+      "primary_cluster": "Consciousness, mind & self-inquiry",
+      "secondary_clusters": [],
+      "classification_basis": "title-keyword heuristic only",
+      "review_status": "not content-verified"
     },
     {
       "video_id": "u6vnPqq6LaM",
@@ -12585,7 +14532,13 @@
           "playlist_title": "Hydrogen Science, Health & Longevity | The Molecule of Life",
           "position": 68
         }
-      ]
+      ],
+      "primary_cluster": "Health, biology & longevity",
+      "secondary_clusters": [
+        "Consciousness, mind & self-inquiry"
+      ],
+      "classification_basis": "title-keyword heuristic only",
+      "review_status": "not content-verified"
     },
     {
       "video_id": "UFNQRCvvt6M",
@@ -12601,7 +14554,11 @@
           "playlist_title": "Hydrogen Science, Health & Longevity | The Molecule of Life",
           "position": 70
         }
-      ]
+      ],
+      "primary_cluster": "Consciousness, mind & self-inquiry",
+      "secondary_clusters": [],
+      "classification_basis": "title-keyword heuristic only",
+      "review_status": "not content-verified"
     },
     {
       "video_id": "1NvG1b7Jlck",
@@ -12617,7 +14574,11 @@
           "playlist_title": "Hydrogen Science, Health & Longevity | The Molecule of Life",
           "position": 72
         }
-      ]
+      ],
+      "primary_cluster": "Consciousness, mind & self-inquiry",
+      "secondary_clusters": [],
+      "classification_basis": "title-keyword heuristic only",
+      "review_status": "not content-verified"
     },
     {
       "video_id": "0YM783tLCyY",
@@ -12633,7 +14594,13 @@
           "playlist_title": "Hydrogen Science, Health & Longevity | The Molecule of Life",
           "position": 74
         }
-      ]
+      ],
+      "primary_cluster": "Vedic texts, philosophy & Indian knowledge",
+      "secondary_clusters": [
+        "World affairs, geopolitics & sports"
+      ],
+      "classification_basis": "title-keyword heuristic only",
+      "review_status": "not content-verified"
     },
     {
       "video_id": "O_9mcQq9asU",
@@ -12649,7 +14616,11 @@
           "playlist_title": "Hydrogen Science, Health & Longevity | The Molecule of Life",
           "position": 76
         }
-      ]
+      ],
+      "primary_cluster": "World affairs, geopolitics & sports",
+      "secondary_clusters": [],
+      "classification_basis": "title-keyword heuristic only",
+      "review_status": "not content-verified"
     },
     {
       "video_id": "ay1VBv9XNDo",
@@ -12665,7 +14636,11 @@
           "playlist_title": "Hydrogen Science, Health & Longevity | The Molecule of Life",
           "position": 78
         }
-      ]
+      ],
+      "primary_cluster": "Vedic texts, philosophy & Indian knowledge",
+      "secondary_clusters": [],
+      "classification_basis": "title-keyword heuristic only",
+      "review_status": "not content-verified"
     },
     {
       "video_id": "fR3IgdPi0C4",
@@ -12676,7 +14651,11 @@
           "playlist_title": "Hydrogen Science, Health & Longevity | The Molecule of Life",
           "position": 79
         }
-      ]
+      ],
+      "primary_cluster": "Consciousness, mind & self-inquiry",
+      "secondary_clusters": [],
+      "classification_basis": "title-keyword heuristic only",
+      "review_status": "not content-verified"
     },
     {
       "video_id": "2NYZg1qLWD4",
@@ -12687,7 +14666,14 @@
           "playlist_title": "Hydrogen Science, Health & Longevity | The Molecule of Life",
           "position": 80
         }
-      ]
+      ],
+      "primary_cluster": "Consciousness, mind & self-inquiry",
+      "secondary_clusters": [
+        "World affairs, geopolitics & sports",
+        "Cinema, dialogue & poetry"
+      ],
+      "classification_basis": "title-keyword heuristic only",
+      "review_status": "not content-verified"
     },
     {
       "video_id": "DCuIaFcHN8M",
@@ -12698,7 +14684,13 @@
           "playlist_title": "Hydrogen Science, Health & Longevity | The Molecule of Life",
           "position": 81
         }
-      ]
+      ],
+      "primary_cluster": "Vedic texts, philosophy & Indian knowledge",
+      "secondary_clusters": [
+        "Nāda, music & sound"
+      ],
+      "classification_basis": "title-keyword heuristic only",
+      "review_status": "not content-verified"
     },
     {
       "video_id": "ZvK6jmEDris",
@@ -12709,7 +14701,13 @@
           "playlist_title": "Hydrogen Science, Health & Longevity | The Molecule of Life",
           "position": 82
         }
-      ]
+      ],
+      "primary_cluster": "Vedic texts, philosophy & Indian knowledge",
+      "secondary_clusters": [
+        "Nāda, music & sound"
+      ],
+      "classification_basis": "title-keyword heuristic only",
+      "review_status": "not content-verified"
     },
     {
       "video_id": "CIQaEcpYevc",
@@ -12720,7 +14718,14 @@
           "playlist_title": "Hydrogen Science, Health & Longevity | The Molecule of Life",
           "position": 83
         }
-      ]
+      ],
+      "primary_cluster": "Vedic texts, philosophy & Indian knowledge",
+      "secondary_clusters": [
+        "Consciousness, mind & self-inquiry",
+        "Relationships, emotion & life reflections"
+      ],
+      "classification_basis": "title-keyword heuristic only",
+      "review_status": "not content-verified"
     },
     {
       "video_id": "Y2k-dQvYU9I",
@@ -12731,7 +14736,11 @@
           "playlist_title": "Hydrogen Science, Health & Longevity | The Molecule of Life",
           "position": 84
         }
-      ]
+      ],
+      "primary_cluster": "Vedic texts, philosophy & Indian knowledge",
+      "secondary_clusters": [],
+      "classification_basis": "title-keyword heuristic only",
+      "review_status": "not content-verified"
     },
     {
       "video_id": "gylGoLMRSfA",
@@ -12742,7 +14751,11 @@
           "playlist_title": "Hydrogen Science, Health & Longevity | The Molecule of Life",
           "position": 85
         }
-      ]
+      ],
+      "primary_cluster": "Nature, cosmology & astronomy",
+      "secondary_clusters": [],
+      "classification_basis": "title-keyword heuristic only",
+      "review_status": "not content-verified"
     },
     {
       "video_id": "Q1ruIKuC7AE",
@@ -12753,7 +14766,13 @@
           "playlist_title": "Hydrogen Science, Health & Longevity | The Molecule of Life",
           "position": 86
         }
-      ]
+      ],
+      "primary_cluster": "Nāda, music & sound",
+      "secondary_clusters": [
+        "Consciousness, mind & self-inquiry"
+      ],
+      "classification_basis": "title-keyword heuristic only",
+      "review_status": "not content-verified"
     },
     {
       "video_id": "lkw6HXYOtas",
@@ -12764,7 +14783,14 @@
           "playlist_title": "Hydrogen Science, Health & Longevity | The Molecule of Life",
           "position": 87
         }
-      ]
+      ],
+      "primary_cluster": "Nāda, music & sound",
+      "secondary_clusters": [
+        "Consciousness, mind & self-inquiry",
+        "Nature, cosmology & astronomy"
+      ],
+      "classification_basis": "title-keyword heuristic only",
+      "review_status": "not content-verified"
     },
     {
       "video_id": "sk7Uw5DjM3c",
@@ -12775,7 +14801,11 @@
           "playlist_title": "Hydrogen Science, Health & Longevity | The Molecule of Life",
           "position": 88
         }
-      ]
+      ],
+      "primary_cluster": "Consciousness, mind & self-inquiry",
+      "secondary_clusters": [],
+      "classification_basis": "title-keyword heuristic only",
+      "review_status": "not content-verified"
     },
     {
       "video_id": "is66T-vkGSU",
@@ -12786,7 +14816,14 @@
           "playlist_title": "Hydrogen Science, Health & Longevity | The Molecule of Life",
           "position": 89
         }
-      ]
+      ],
+      "primary_cluster": "Nāda, music & sound",
+      "secondary_clusters": [
+        "Consciousness, mind & self-inquiry",
+        "Nature, cosmology & astronomy"
+      ],
+      "classification_basis": "title-keyword heuristic only",
+      "review_status": "not content-verified"
     },
     {
       "video_id": "w3PHNfhuDCE",
@@ -12797,7 +14834,11 @@
           "playlist_title": "Hydrogen Science, Health & Longevity | The Molecule of Life",
           "position": 90
         }
-      ]
+      ],
+      "primary_cluster": "Relationships, emotion & life reflections",
+      "secondary_clusters": [],
+      "classification_basis": "title-keyword heuristic only",
+      "review_status": "not content-verified"
     },
     {
       "video_id": "tDdtyt-AvG4",
@@ -12808,7 +14849,13 @@
           "playlist_title": "Hydrogen Science, Health & Longevity | The Molecule of Life",
           "position": 91
         }
-      ]
+      ],
+      "primary_cluster": "Consciousness, mind & self-inquiry",
+      "secondary_clusters": [
+        "Culture, festivals & history"
+      ],
+      "classification_basis": "title-keyword heuristic only",
+      "review_status": "not content-verified"
     },
     {
       "video_id": "ReMT-2QP0CY",
@@ -12819,7 +14866,13 @@
           "playlist_title": "Hydrogen Science, Health & Longevity | The Molecule of Life",
           "position": 92
         }
-      ]
+      ],
+      "primary_cluster": "Vedic texts, philosophy & Indian knowledge",
+      "secondary_clusters": [
+        "Consciousness, mind & self-inquiry"
+      ],
+      "classification_basis": "title-keyword heuristic only",
+      "review_status": "not content-verified"
     },
     {
       "video_id": "ERVznOWSg10",
@@ -12830,7 +14883,13 @@
           "playlist_title": "Hydrogen Science, Health & Longevity | The Molecule of Life",
           "position": 93
         }
-      ]
+      ],
+      "primary_cluster": "Vedic texts, philosophy & Indian knowledge",
+      "secondary_clusters": [
+        "Consciousness, mind & self-inquiry"
+      ],
+      "classification_basis": "title-keyword heuristic only",
+      "review_status": "not content-verified"
     },
     {
       "video_id": "IjKdVYjL0cg",
@@ -12841,7 +14900,13 @@
           "playlist_title": "Hydrogen Science, Health & Longevity | The Molecule of Life",
           "position": 97
         }
-      ]
+      ],
+      "primary_cluster": "Consciousness, mind & self-inquiry",
+      "secondary_clusters": [
+        "Culture, festivals & history"
+      ],
+      "classification_basis": "title-keyword heuristic only",
+      "review_status": "not content-verified"
     },
     {
       "video_id": "TSW53QLaGGQ",
@@ -12852,7 +14917,11 @@
           "playlist_title": "Hydrogen Science, Health & Longevity | The Molecule of Life",
           "position": 98
         }
-      ]
+      ],
+      "primary_cluster": "Consciousness, mind & self-inquiry",
+      "secondary_clusters": [],
+      "classification_basis": "title-keyword heuristic only",
+      "review_status": "not content-verified"
     },
     {
       "video_id": "pciMobU_qO4",
@@ -12863,7 +14932,11 @@
           "playlist_title": "Hydrogen Science, Health & Longevity | The Molecule of Life",
           "position": 99
         }
-      ]
+      ],
+      "primary_cluster": "Consciousness, mind & self-inquiry",
+      "secondary_clusters": [],
+      "classification_basis": "title-keyword heuristic only",
+      "review_status": "not content-verified"
     },
     {
       "video_id": "Mu8p9Japyi0",
@@ -12874,7 +14947,11 @@
           "playlist_title": "Hydrogen Science, Health & Longevity | The Molecule of Life",
           "position": 100
         }
-      ]
+      ],
+      "primary_cluster": "Consciousness, mind & self-inquiry",
+      "secondary_clusters": [],
+      "classification_basis": "title-keyword heuristic only",
+      "review_status": "not content-verified"
     },
     {
       "video_id": "xi-XdjyMUCk",
@@ -12885,7 +14962,13 @@
           "playlist_title": "Hydrogen Science, Health & Longevity | The Molecule of Life",
           "position": 209
         }
-      ]
+      ],
+      "primary_cluster": "Health, biology & longevity",
+      "secondary_clusters": [
+        "Consciousness, mind & self-inquiry"
+      ],
+      "classification_basis": "title-keyword heuristic only",
+      "review_status": "not content-verified"
     },
     {
       "video_id": "o5OmQLL2z7s",
@@ -12896,7 +14979,13 @@
           "playlist_title": "Hydrogen Science, Health & Longevity | The Molecule of Life",
           "position": 210
         }
-      ]
+      ],
+      "primary_cluster": "Hydrogen & energy",
+      "secondary_clusters": [
+        "Culture, festivals & history"
+      ],
+      "classification_basis": "title-keyword heuristic only",
+      "review_status": "not content-verified"
     },
     {
       "video_id": "QrGxn6ypiys",
@@ -12912,7 +15001,13 @@
           "playlist_title": "Hydrogen Science, Health & Longevity | The Molecule of Life",
           "position": 276
         }
-      ]
+      ],
+      "primary_cluster": "Hydrogen & energy",
+      "secondary_clusters": [
+        "Culture, festivals & history"
+      ],
+      "classification_basis": "title-keyword heuristic only",
+      "review_status": "not content-verified"
     },
     {
       "video_id": "Tm7h_QSluF8",
@@ -12928,7 +15023,14 @@
           "playlist_title": "Hydrogen Science, Health & Longevity | The Molecule of Life",
           "position": 278
         }
-      ]
+      ],
+      "primary_cluster": "Hydrogen & energy",
+      "secondary_clusters": [
+        "Vedic texts, philosophy & Indian knowledge",
+        "Nature, cosmology & astronomy"
+      ],
+      "classification_basis": "title-keyword heuristic only",
+      "review_status": "not content-verified"
     },
     {
       "video_id": "jlIyDM35Zkc",
@@ -12939,7 +15041,11 @@
           "playlist_title": "Hydrogen Science, Health & Longevity | The Molecule of Life",
           "position": 279
         }
-      ]
+      ],
+      "primary_cluster": "Health, biology & longevity",
+      "secondary_clusters": [],
+      "classification_basis": "title-keyword heuristic only",
+      "review_status": "not content-verified"
     },
     {
       "video_id": "dYjFFxP37EQ",
@@ -12950,7 +15056,13 @@
           "playlist_title": "Hydrogen Science, Health & Longevity | The Molecule of Life",
           "position": 280
         }
-      ]
+      ],
+      "primary_cluster": "Hydrogen & energy",
+      "secondary_clusters": [
+        "Consciousness, mind & self-inquiry"
+      ],
+      "classification_basis": "title-keyword heuristic only",
+      "review_status": "not content-verified"
     },
     {
       "video_id": "_cznns7vygI",
@@ -12961,7 +15073,11 @@
           "playlist_title": "Hydrogen Science, Health & Longevity | The Molecule of Life",
           "position": 281
         }
-      ]
+      ],
+      "primary_cluster": "Hydrogen & energy",
+      "secondary_clusters": [],
+      "classification_basis": "title-keyword heuristic only",
+      "review_status": "not content-verified"
     },
     {
       "video_id": "fKj5ZoS1VlY",
@@ -12972,7 +15088,14 @@
           "playlist_title": "Hydrogen Science, Health & Longevity | The Molecule of Life",
           "position": 282
         }
-      ]
+      ],
+      "primary_cluster": "Hydrogen & energy",
+      "secondary_clusters": [
+        "Vedic texts, philosophy & Indian knowledge",
+        "Culture, festivals & history"
+      ],
+      "classification_basis": "title-keyword heuristic only",
+      "review_status": "not content-verified"
     },
     {
       "video_id": "PMEnO54HQ8o",
@@ -12983,7 +15106,13 @@
           "playlist_title": "Hydrogen Science, Health & Longevity | The Molecule of Life",
           "position": 283
         }
-      ]
+      ],
+      "primary_cluster": "Hydrogen & energy",
+      "secondary_clusters": [
+        "Culture, festivals & history"
+      ],
+      "classification_basis": "title-keyword heuristic only",
+      "review_status": "not content-verified"
     },
     {
       "video_id": "54GB7xiscrk",
@@ -12994,7 +15123,13 @@
           "playlist_title": "Hydrogen Science, Health & Longevity | The Molecule of Life",
           "position": 284
         }
-      ]
+      ],
+      "primary_cluster": "Hydrogen & energy",
+      "secondary_clusters": [
+        "Consciousness, mind & self-inquiry"
+      ],
+      "classification_basis": "title-keyword heuristic only",
+      "review_status": "not content-verified"
     },
     {
       "video_id": "ehcS55ocbPE",
@@ -13005,7 +15140,14 @@
           "playlist_title": "Hydrogen Science, Health & Longevity | The Molecule of Life",
           "position": 285
         }
-      ]
+      ],
+      "primary_cluster": "Hydrogen & energy",
+      "secondary_clusters": [
+        "Nature, cosmology & astronomy",
+        "Culture, festivals & history"
+      ],
+      "classification_basis": "title-keyword heuristic only",
+      "review_status": "not content-verified"
     },
     {
       "video_id": "vRDyzeXGgyw",
@@ -13016,7 +15158,13 @@
           "playlist_title": "Hydrogen Science, Health & Longevity | The Molecule of Life",
           "position": 286
         }
-      ]
+      ],
+      "primary_cluster": "Hydrogen & energy",
+      "secondary_clusters": [
+        "Consciousness, mind & self-inquiry"
+      ],
+      "classification_basis": "title-keyword heuristic only",
+      "review_status": "not content-verified"
     },
     {
       "video_id": "Po_bId988BU",
@@ -13027,7 +15175,14 @@
           "playlist_title": "Hydrogen Science, Health & Longevity | The Molecule of Life",
           "position": 287
         }
-      ]
+      ],
+      "primary_cluster": "Hydrogen & energy",
+      "secondary_clusters": [
+        "Health, biology & longevity",
+        "Nature, cosmology & astronomy"
+      ],
+      "classification_basis": "title-keyword heuristic only",
+      "review_status": "not content-verified"
     },
     {
       "video_id": "geaqnK4TYPU",
@@ -13038,7 +15193,13 @@
           "playlist_title": "Hydrogen Science, Health & Longevity | The Molecule of Life",
           "position": 288
         }
-      ]
+      ],
+      "primary_cluster": "Hydrogen & energy",
+      "secondary_clusters": [
+        "Consciousness, mind & self-inquiry"
+      ],
+      "classification_basis": "title-keyword heuristic only",
+      "review_status": "not content-verified"
     },
     {
       "video_id": "BP6Tg5Qj26s",
@@ -13049,7 +15210,11 @@
           "playlist_title": "Hydrogen Science, Health & Longevity | The Molecule of Life",
           "position": 289
         }
-      ]
+      ],
+      "primary_cluster": "Hydrogen & energy",
+      "secondary_clusters": [],
+      "classification_basis": "title-keyword heuristic only",
+      "review_status": "not content-verified"
     },
     {
       "video_id": "Zio2RhY2VEU",
@@ -13060,7 +15225,13 @@
           "playlist_title": "Hydrogen Science, Health & Longevity | The Molecule of Life",
           "position": 290
         }
-      ]
+      ],
+      "primary_cluster": "Hydrogen & energy",
+      "secondary_clusters": [
+        "Culture, festivals & history"
+      ],
+      "classification_basis": "title-keyword heuristic only",
+      "review_status": "not content-verified"
     },
     {
       "video_id": "rFOQfOAJRgI",
@@ -13071,7 +15242,13 @@
           "playlist_title": "Hydrogen Science, Health & Longevity | The Molecule of Life",
           "position": 291
         }
-      ]
+      ],
+      "primary_cluster": "Hydrogen & energy",
+      "secondary_clusters": [
+        "Health, biology & longevity"
+      ],
+      "classification_basis": "title-keyword heuristic only",
+      "review_status": "not content-verified"
     },
     {
       "video_id": "TxU0g_TCoCQ",
@@ -13082,7 +15259,14 @@
           "playlist_title": "Hydrogen Science, Health & Longevity | The Molecule of Life",
           "position": 295
         }
-      ]
+      ],
+      "primary_cluster": "Hydrogen & energy",
+      "secondary_clusters": [
+        "Health, biology & longevity",
+        "Relationships, emotion & life reflections"
+      ],
+      "classification_basis": "title-keyword heuristic only",
+      "review_status": "not content-verified"
     },
     {
       "video_id": "FKlA3OZg5TE",
@@ -13093,7 +15277,11 @@
           "playlist_title": "Hydrogen Science, Health & Longevity | The Molecule of Life",
           "position": 296
         }
-      ]
+      ],
+      "primary_cluster": "Unclassified / manual review",
+      "secondary_clusters": [],
+      "classification_basis": "title-keyword heuristic only",
+      "review_status": "not content-verified"
     },
     {
       "video_id": "RlZLf-PT3VY",
@@ -13104,7 +15292,11 @@
           "playlist_title": "Hydrogen Science, Health & Longevity | The Molecule of Life",
           "position": 297
         }
-      ]
+      ],
+      "primary_cluster": "Hydrogen & energy",
+      "secondary_clusters": [],
+      "classification_basis": "title-keyword heuristic only",
+      "review_status": "not content-verified"
     },
     {
       "video_id": "jyNP4DgPitE",
@@ -13115,7 +15307,11 @@
           "playlist_title": "Hydrogen Science, Health & Longevity | The Molecule of Life",
           "position": 298
         }
-      ]
+      ],
+      "primary_cluster": "Health, biology & longevity",
+      "secondary_clusters": [],
+      "classification_basis": "title-keyword heuristic only",
+      "review_status": "not content-verified"
     },
     {
       "video_id": "rN0uOsZV20k",
@@ -13126,7 +15322,13 @@
           "playlist_title": "Hydrogen Science, Health & Longevity | The Molecule of Life",
           "position": 299
         }
-      ]
+      ],
+      "primary_cluster": "Hydrogen & energy",
+      "secondary_clusters": [
+        "Nature, cosmology & astronomy"
+      ],
+      "classification_basis": "title-keyword heuristic only",
+      "review_status": "not content-verified"
     },
     {
       "video_id": "ujywFA6IHcQ",
@@ -13137,7 +15339,14 @@
           "playlist_title": "Hydrogen Science, Health & Longevity | The Molecule of Life",
           "position": 300
         }
-      ]
+      ],
+      "primary_cluster": "Hydrogen & energy",
+      "secondary_clusters": [
+        "Health, biology & longevity",
+        "Consciousness, mind & self-inquiry"
+      ],
+      "classification_basis": "title-keyword heuristic only",
+      "review_status": "not content-verified"
     },
     {
       "video_id": "vYEOsVqZmtw",
@@ -13148,7 +15357,13 @@
           "playlist_title": "Hydrogen Science, Health & Longevity | The Molecule of Life",
           "position": 301
         }
-      ]
+      ],
+      "primary_cluster": "Hydrogen & energy",
+      "secondary_clusters": [
+        "Health, biology & longevity"
+      ],
+      "classification_basis": "title-keyword heuristic only",
+      "review_status": "not content-verified"
     },
     {
       "video_id": "7huXSFtmRt4",
@@ -13159,7 +15374,11 @@
           "playlist_title": "Hydrogen Science, Health & Longevity | The Molecule of Life",
           "position": 302
         }
-      ]
+      ],
+      "primary_cluster": "Hydrogen & energy",
+      "secondary_clusters": [],
+      "classification_basis": "title-keyword heuristic only",
+      "review_status": "not content-verified"
     },
     {
       "video_id": "X1sakA0PS_Y",
@@ -13170,7 +15389,13 @@
           "playlist_title": "Hydrogen Science, Health & Longevity | The Molecule of Life",
           "position": 303
         }
-      ]
+      ],
+      "primary_cluster": "Hydrogen & energy",
+      "secondary_clusters": [
+        "Consciousness, mind & self-inquiry"
+      ],
+      "classification_basis": "title-keyword heuristic only",
+      "review_status": "not content-verified"
     },
     {
       "video_id": "WZGenZVDds0",
@@ -13186,7 +15411,15 @@
           "playlist_title": "Hydrogen Science, Health & Longevity | The Molecule of Life",
           "position": 305
         }
-      ]
+      ],
+      "primary_cluster": "Hydrogen & energy",
+      "secondary_clusters": [
+        "Vedic texts, philosophy & Indian knowledge",
+        "Consciousness, mind & self-inquiry",
+        "Culture, festivals & history"
+      ],
+      "classification_basis": "title-keyword heuristic only",
+      "review_status": "not content-verified"
     },
     {
       "video_id": "GkjmYozhx5I",
@@ -13202,7 +15435,13 @@
           "playlist_title": "Hydrogen Science, Health & Longevity | The Molecule of Life",
           "position": 307
         }
-      ]
+      ],
+      "primary_cluster": "Hydrogen & energy",
+      "secondary_clusters": [
+        "Health, biology & longevity"
+      ],
+      "classification_basis": "title-keyword heuristic only",
+      "review_status": "not content-verified"
     },
     {
       "video_id": "l8navDJ8gJY",
@@ -13213,7 +15452,14 @@
           "playlist_title": "Hydrogen Science, Health & Longevity | The Molecule of Life",
           "position": 308
         }
-      ]
+      ],
+      "primary_cluster": "Hydrogen & energy",
+      "secondary_clusters": [
+        "Nature, cosmology & astronomy",
+        "Relationships, emotion & life reflections"
+      ],
+      "classification_basis": "title-keyword heuristic only",
+      "review_status": "not content-verified"
     },
     {
       "video_id": "LXtUWCBWcf0",
@@ -13229,7 +15475,13 @@
           "playlist_title": "Hydrogen Science, Health & Longevity | The Molecule of Life",
           "position": 310
         }
-      ]
+      ],
+      "primary_cluster": "Hydrogen & energy",
+      "secondary_clusters": [
+        "Consciousness, mind & self-inquiry"
+      ],
+      "classification_basis": "title-keyword heuristic only",
+      "review_status": "not content-verified"
     },
     {
       "video_id": "rjTkL5afabY",
@@ -13240,7 +15492,14 @@
           "playlist_title": "Hydrogen Science, Health & Longevity | The Molecule of Life",
           "position": 311
         }
-      ]
+      ],
+      "primary_cluster": "Hydrogen & energy",
+      "secondary_clusters": [
+        "Consciousness, mind & self-inquiry",
+        "Nature, cosmology & astronomy"
+      ],
+      "classification_basis": "title-keyword heuristic only",
+      "review_status": "not content-verified"
     }
   ]
 }
