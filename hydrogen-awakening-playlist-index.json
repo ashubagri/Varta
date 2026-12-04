@@ -8,28 +8,30 @@
     "unique_video_ids": 397,
     "playlists_with_item_data": 13,
     "title_based_primary_clusters": {
-      "Unclassified / manual review": 46,
-      "Hydrogen & energy": 78,
-      "Nāda, music & sound": 45,
-      "Consciousness, mind & self-inquiry": 37,
-      "Vedic texts, philosophy & Indian knowledge": 101,
-      "Health, biology & longevity": 47,
-      "Nature, cosmology & astronomy": 11,
-      "Culture, festivals & history": 14,
-      "World affairs, geopolitics & sports": 15,
-      "Relationships, emotion & life reflections": 3
+      "Hydrogen & energy": 81,
+      "Nāda, music & sound": 50,
+      "Consciousness, mind & self-inquiry": 39,
+      "Vedic texts, philosophy & Indian knowledge": 107,
+      "Health, biology & longevity": 48,
+      "Relationships, emotion & life reflections": 7,
+      "Unclassified / manual review": 2,
+      "Nature, cosmology & astronomy": 13,
+      "World affairs, geopolitics & sports": 31,
+      "Culture, festivals & history": 19
     },
-    "classification_note": "Provisional title-keyword routing only; not a review of video content, transcripts, scientific claims, or rights.",
+    "classification_note": "Provisional bilingual title-keyword routing only. Confidence indicates title clarity, not factual accuracy; no review of video content, transcripts, scientific claims, or rights.",
     "exact_duplicate_title_groups": 40,
     "videos_with_multiple_playlist_memberships": 165,
     "videos_in_more_than_one_playlist_or_position": 165,
-    "unclassified_title_count": 46
+    "unclassified_title_count": 2,
+    "classification_version": "2.0-bilingual-title-rules"
   },
   "notes": [
     "Playlist memberships retain source playlist and original item position.",
     "Canonical video records are keyed by exact YouTube video ID.",
     "The 312-item playlist's three page windows overlap; positions were deduplicated.",
-    "Playlist extraction does not imply transcript review, rights clearance, or factual verification."
+    "Playlist extraction does not imply transcript review, rights clearance, or factual verification.",
+    "Classification update 2.0: obvious Hindi/English title subjects assigned provisionally with confidence labels. Ambiguous or overly broad titles remain unclassified; no video content/transcript review is implied."
   ],
   "playlist_status": [
     {
@@ -7077,10 +7079,13 @@
           "position": 272
         }
       ],
-      "primary_cluster": "Unclassified / manual review",
-      "secondary_clusters": [],
-      "classification_basis": "title-keyword heuristic only",
-      "review_status": "not content-verified"
+      "primary_cluster": "Hydrogen & energy",
+      "secondary_clusters": [
+        "Vedic texts, philosophy & Indian knowledge"
+      ],
+      "classification_basis": "bilingual title-keyword heuristic; provisional",
+      "review_status": "title-classified; not content-verified",
+      "classification_confidence": "high"
     },
     {
       "video_id": "mbb9W5UXZH4",
@@ -8156,10 +8161,13 @@
           "position": 43
         }
       ],
-      "primary_cluster": "Unclassified / manual review",
-      "secondary_clusters": [],
-      "classification_basis": "title-keyword heuristic only",
-      "review_status": "not content-verified"
+      "primary_cluster": "Consciousness, mind & self-inquiry",
+      "secondary_clusters": [
+        "Nāda, music & sound"
+      ],
+      "classification_basis": "bilingual title-keyword heuristic; provisional",
+      "review_status": "title-classified; not content-verified",
+      "classification_confidence": "medium"
     },
     {
       "video_id": "GVhlXBJQ86s",
@@ -8319,10 +8327,13 @@
           "position": 42
         }
       ],
-      "primary_cluster": "Unclassified / manual review",
-      "secondary_clusters": [],
-      "classification_basis": "title-keyword heuristic only",
-      "review_status": "not content-verified"
+      "primary_cluster": "Relationships, emotion & life reflections",
+      "secondary_clusters": [
+        "Nāda, music & sound"
+      ],
+      "classification_basis": "bilingual title-keyword heuristic; provisional",
+      "review_status": "title-classified; not content-verified",
+      "classification_confidence": "high"
     },
     {
       "video_id": "w-pFGc0bMkc",
@@ -8902,10 +8913,13 @@
           "position": 62
         }
       ],
-      "primary_cluster": "Unclassified / manual review",
-      "secondary_clusters": [],
-      "classification_basis": "title-keyword heuristic only",
-      "review_status": "not content-verified"
+      "primary_cluster": "Consciousness, mind & self-inquiry",
+      "secondary_clusters": [
+        "Nāda, music & sound"
+      ],
+      "classification_basis": "bilingual title-keyword heuristic; provisional",
+      "review_status": "title-classified; not content-verified",
+      "classification_confidence": "high"
     },
     {
       "video_id": "QANCbEgT-gw",
@@ -9005,10 +9019,13 @@
           "position": 66
         }
       ],
-      "primary_cluster": "Unclassified / manual review",
-      "secondary_clusters": [],
-      "classification_basis": "title-keyword heuristic only",
-      "review_status": "not content-verified"
+      "primary_cluster": "Nāda, music & sound",
+      "secondary_clusters": [
+        "Vedic texts, philosophy & Indian knowledge"
+      ],
+      "classification_basis": "bilingual title-keyword heuristic; provisional",
+      "review_status": "title-classified; not content-verified",
+      "classification_confidence": "high"
     },
     {
       "video_id": "TtPVCfYKHA4",
@@ -9053,10 +9070,13 @@
           "position": 62
         }
       ],
-      "primary_cluster": "Unclassified / manual review",
-      "secondary_clusters": [],
-      "classification_basis": "title-keyword heuristic only",
-      "review_status": "not content-verified"
+      "primary_cluster": "Nāda, music & sound",
+      "secondary_clusters": [
+        "Consciousness, mind & self-inquiry"
+      ],
+      "classification_basis": "bilingual title-keyword heuristic; provisional",
+      "review_status": "title-classified; not content-verified",
+      "classification_confidence": "high"
     },
     {
       "video_id": "Rrrbym9WgW8",
@@ -9068,10 +9088,13 @@
           "position": 63
         }
       ],
-      "primary_cluster": "Unclassified / manual review",
-      "secondary_clusters": [],
-      "classification_basis": "title-keyword heuristic only",
-      "review_status": "not content-verified"
+      "primary_cluster": "Nāda, music & sound",
+      "secondary_clusters": [
+        "Vedic texts, philosophy & Indian knowledge"
+      ],
+      "classification_basis": "bilingual title-keyword heuristic; provisional",
+      "review_status": "title-classified; not content-verified",
+      "classification_confidence": "high"
     },
     {
       "video_id": "hDCh56TRrO8",
@@ -9083,10 +9106,11 @@
           "position": 64
         }
       ],
-      "primary_cluster": "Unclassified / manual review",
+      "primary_cluster": "Nāda, music & sound",
       "secondary_clusters": [],
-      "classification_basis": "title-keyword heuristic only",
-      "review_status": "not content-verified"
+      "classification_basis": "bilingual title-keyword heuristic; provisional",
+      "review_status": "title-classified; not content-verified",
+      "classification_confidence": "medium"
     },
     {
       "video_id": "RFpPg-E50RI",
@@ -9135,10 +9159,13 @@
           "position": 69
         }
       ],
-      "primary_cluster": "Unclassified / manual review",
-      "secondary_clusters": [],
-      "classification_basis": "title-keyword heuristic only",
-      "review_status": "not content-verified"
+      "primary_cluster": "Relationships, emotion & life reflections",
+      "secondary_clusters": [
+        "Consciousness, mind & self-inquiry"
+      ],
+      "classification_basis": "bilingual title-keyword heuristic; provisional",
+      "review_status": "title-classified; not content-verified",
+      "classification_confidence": "high"
     },
     {
       "video_id": "8rpd3U-a1KM",
@@ -9187,10 +9214,13 @@
           "position": 71
         }
       ],
-      "primary_cluster": "Unclassified / manual review",
-      "secondary_clusters": [],
-      "classification_basis": "title-keyword heuristic only",
-      "review_status": "not content-verified"
+      "primary_cluster": "Relationships, emotion & life reflections",
+      "secondary_clusters": [
+        "Nature, cosmology & astronomy"
+      ],
+      "classification_basis": "bilingual title-keyword heuristic; provisional",
+      "review_status": "title-classified; not content-verified",
+      "classification_confidence": "high"
     },
     {
       "video_id": "zsfgsztl3s0",
@@ -9426,10 +9456,13 @@
           "position": 31
         }
       ],
-      "primary_cluster": "Unclassified / manual review",
-      "secondary_clusters": [],
-      "classification_basis": "title-keyword heuristic only",
-      "review_status": "not content-verified"
+      "primary_cluster": "Nāda, music & sound",
+      "secondary_clusters": [
+        "Vedic texts, philosophy & Indian knowledge"
+      ],
+      "classification_basis": "bilingual title-keyword heuristic; provisional",
+      "review_status": "title-classified; not content-verified",
+      "classification_confidence": "high"
     },
     {
       "video_id": "zdqUWeJeEVo",
@@ -9880,10 +9913,11 @@
           "position": 40
         }
       ],
-      "primary_cluster": "Unclassified / manual review",
+      "primary_cluster": "Relationships, emotion & life reflections",
       "secondary_clusters": [],
-      "classification_basis": "title-keyword heuristic only",
-      "review_status": "not content-verified"
+      "classification_basis": "bilingual title-keyword heuristic; provisional",
+      "review_status": "title-classified; not content-verified",
+      "classification_confidence": "medium"
     },
     {
       "video_id": "Hgmajz8ONh4",
@@ -9913,10 +9947,13 @@
           "position": 42
         }
       ],
-      "primary_cluster": "Unclassified / manual review",
-      "secondary_clusters": [],
-      "classification_basis": "title-keyword heuristic only",
-      "review_status": "not content-verified"
+      "primary_cluster": "Nature, cosmology & astronomy",
+      "secondary_clusters": [
+        "Consciousness, mind & self-inquiry"
+      ],
+      "classification_basis": "bilingual title-keyword heuristic; provisional",
+      "review_status": "title-classified; not content-verified",
+      "classification_confidence": "high"
     },
     {
       "video_id": "4XnQCVVeSLI",
@@ -9996,10 +10033,11 @@
           "position": 56
         }
       ],
-      "primary_cluster": "Unclassified / manual review",
+      "primary_cluster": "Nature, cosmology & astronomy",
       "secondary_clusters": [],
-      "classification_basis": "title-keyword heuristic only",
-      "review_status": "not content-verified"
+      "classification_basis": "bilingual title-keyword heuristic; provisional",
+      "review_status": "title-classified; not content-verified",
+      "classification_confidence": "medium"
     },
     {
       "video_id": "GqBIep7jIn0",
@@ -10232,10 +10270,13 @@
           "position": 13
         }
       ],
-      "primary_cluster": "Unclassified / manual review",
-      "secondary_clusters": [],
-      "classification_basis": "title-keyword heuristic only",
-      "review_status": "not content-verified"
+      "primary_cluster": "World affairs, geopolitics & sports",
+      "secondary_clusters": [
+        "Hydrogen & energy"
+      ],
+      "classification_basis": "bilingual title-keyword heuristic; provisional",
+      "review_status": "title-classified; not content-verified",
+      "classification_confidence": "high"
     },
     {
       "video_id": "ZhuPYzW2qus",
@@ -10247,10 +10288,13 @@
           "position": 14
         }
       ],
-      "primary_cluster": "Unclassified / manual review",
-      "secondary_clusters": [],
-      "classification_basis": "title-keyword heuristic only",
-      "review_status": "not content-verified"
+      "primary_cluster": "World affairs, geopolitics & sports",
+      "secondary_clusters": [
+        "Hydrogen & energy"
+      ],
+      "classification_basis": "bilingual title-keyword heuristic; provisional",
+      "review_status": "title-classified; not content-verified",
+      "classification_confidence": "high"
     },
     {
       "video_id": "ZKVUH2jALU4",
@@ -10262,10 +10306,13 @@
           "position": 15
         }
       ],
-      "primary_cluster": "Unclassified / manual review",
-      "secondary_clusters": [],
-      "classification_basis": "title-keyword heuristic only",
-      "review_status": "not content-verified"
+      "primary_cluster": "World affairs, geopolitics & sports",
+      "secondary_clusters": [
+        "Hydrogen & energy"
+      ],
+      "classification_basis": "bilingual title-keyword heuristic; provisional",
+      "review_status": "title-classified; not content-verified",
+      "classification_confidence": "high"
     },
     {
       "video_id": "YYh_RltUC_w",
@@ -10292,10 +10339,11 @@
           "position": 17
         }
       ],
-      "primary_cluster": "Unclassified / manual review",
+      "primary_cluster": "World affairs, geopolitics & sports",
       "secondary_clusters": [],
-      "classification_basis": "title-keyword heuristic only",
-      "review_status": "not content-verified"
+      "classification_basis": "bilingual title-keyword heuristic; provisional",
+      "review_status": "title-classified; not content-verified",
+      "classification_confidence": "low"
     },
     {
       "video_id": "Kx3m2A4QcHo",
@@ -10307,10 +10355,11 @@
           "position": 18
         }
       ],
-      "primary_cluster": "Unclassified / manual review",
+      "primary_cluster": "World affairs, geopolitics & sports",
       "secondary_clusters": [],
-      "classification_basis": "title-keyword heuristic only",
-      "review_status": "not content-verified"
+      "classification_basis": "bilingual title-keyword heuristic; provisional",
+      "review_status": "title-classified; not content-verified",
+      "classification_confidence": "low"
     },
     {
       "video_id": "ogt-S_eSP_E",
@@ -10354,10 +10403,13 @@
           "position": 21
         }
       ],
-      "primary_cluster": "Unclassified / manual review",
-      "secondary_clusters": [],
-      "classification_basis": "title-keyword heuristic only",
-      "review_status": "not content-verified"
+      "primary_cluster": "Hydrogen & energy",
+      "secondary_clusters": [
+        "World affairs, geopolitics & sports"
+      ],
+      "classification_basis": "bilingual title-keyword heuristic; provisional",
+      "review_status": "title-classified; not content-verified",
+      "classification_confidence": "high"
     },
     {
       "video_id": "ZZSmHJfhcdI",
@@ -10401,10 +10453,13 @@
           "position": 24
         }
       ],
-      "primary_cluster": "Unclassified / manual review",
-      "secondary_clusters": [],
-      "classification_basis": "title-keyword heuristic only",
-      "review_status": "not content-verified"
+      "primary_cluster": "World affairs, geopolitics & sports",
+      "secondary_clusters": [
+        "Hydrogen & energy"
+      ],
+      "classification_basis": "bilingual title-keyword heuristic; provisional",
+      "review_status": "title-classified; not content-verified",
+      "classification_confidence": "high"
     },
     {
       "video_id": "SabvZ0dSXJA",
@@ -10416,10 +10471,13 @@
           "position": 25
         }
       ],
-      "primary_cluster": "Unclassified / manual review",
-      "secondary_clusters": [],
-      "classification_basis": "title-keyword heuristic only",
-      "review_status": "not content-verified"
+      "primary_cluster": "World affairs, geopolitics & sports",
+      "secondary_clusters": [
+        "Hydrogen & energy"
+      ],
+      "classification_basis": "bilingual title-keyword heuristic; provisional",
+      "review_status": "title-classified; not content-verified",
+      "classification_confidence": "high"
     },
     {
       "video_id": "pPA9OyFgqV8",
@@ -10568,10 +10626,13 @@
           "position": 35
         }
       ],
-      "primary_cluster": "Unclassified / manual review",
-      "secondary_clusters": [],
-      "classification_basis": "title-keyword heuristic only",
-      "review_status": "not content-verified"
+      "primary_cluster": "World affairs, geopolitics & sports",
+      "secondary_clusters": [
+        "Hydrogen & energy"
+      ],
+      "classification_basis": "bilingual title-keyword heuristic; provisional",
+      "review_status": "title-classified; not content-verified",
+      "classification_confidence": "high"
     },
     {
       "video_id": "EMCFmhCLB_A",
@@ -10583,10 +10644,13 @@
           "position": 36
         }
       ],
-      "primary_cluster": "Unclassified / manual review",
-      "secondary_clusters": [],
-      "classification_basis": "title-keyword heuristic only",
-      "review_status": "not content-verified"
+      "primary_cluster": "World affairs, geopolitics & sports",
+      "secondary_clusters": [
+        "Hydrogen & energy"
+      ],
+      "classification_basis": "bilingual title-keyword heuristic; provisional",
+      "review_status": "title-classified; not content-verified",
+      "classification_confidence": "high"
     },
     {
       "video_id": "aUT8xmPucCs",
@@ -10613,10 +10677,11 @@
           "position": 38
         }
       ],
-      "primary_cluster": "Unclassified / manual review",
+      "primary_cluster": "World affairs, geopolitics & sports",
       "secondary_clusters": [],
-      "classification_basis": "title-keyword heuristic only",
-      "review_status": "not content-verified"
+      "classification_basis": "bilingual title-keyword heuristic; provisional",
+      "review_status": "title-classified; not content-verified",
+      "classification_confidence": "high"
     },
     {
       "video_id": "bWLzdOnBqeg",
@@ -10628,10 +10693,13 @@
           "position": 39
         }
       ],
-      "primary_cluster": "Unclassified / manual review",
-      "secondary_clusters": [],
-      "classification_basis": "title-keyword heuristic only",
-      "review_status": "not content-verified"
+      "primary_cluster": "World affairs, geopolitics & sports",
+      "secondary_clusters": [
+        "Hydrogen & energy"
+      ],
+      "classification_basis": "bilingual title-keyword heuristic; provisional",
+      "review_status": "title-classified; not content-verified",
+      "classification_confidence": "medium"
     },
     {
       "video_id": "Rj2tJKa2z7I",
@@ -10643,10 +10711,13 @@
           "position": 40
         }
       ],
-      "primary_cluster": "Unclassified / manual review",
-      "secondary_clusters": [],
-      "classification_basis": "title-keyword heuristic only",
-      "review_status": "not content-verified"
+      "primary_cluster": "World affairs, geopolitics & sports",
+      "secondary_clusters": [
+        "Hydrogen & energy"
+      ],
+      "classification_basis": "bilingual title-keyword heuristic; provisional",
+      "review_status": "title-classified; not content-verified",
+      "classification_confidence": "high"
     },
     {
       "video_id": "K5tuSJeI5OA",
@@ -10703,10 +10774,11 @@
           "position": 44
         }
       ],
-      "primary_cluster": "Unclassified / manual review",
+      "primary_cluster": "World affairs, geopolitics & sports",
       "secondary_clusters": [],
-      "classification_basis": "title-keyword heuristic only",
-      "review_status": "not content-verified"
+      "classification_basis": "bilingual title-keyword heuristic; provisional",
+      "review_status": "title-classified; not content-verified",
+      "classification_confidence": "high"
     },
     {
       "video_id": "qlN1qE4kdx4",
@@ -10718,10 +10790,11 @@
           "position": 45
         }
       ],
-      "primary_cluster": "Unclassified / manual review",
+      "primary_cluster": "World affairs, geopolitics & sports",
       "secondary_clusters": [],
-      "classification_basis": "title-keyword heuristic only",
-      "review_status": "not content-verified"
+      "classification_basis": "bilingual title-keyword heuristic; provisional",
+      "review_status": "title-classified; not content-verified",
+      "classification_confidence": "high"
     },
     {
       "video_id": "0hSS02kvVak",
@@ -10763,10 +10836,13 @@
           "position": 48
         }
       ],
-      "primary_cluster": "Unclassified / manual review",
-      "secondary_clusters": [],
-      "classification_basis": "title-keyword heuristic only",
-      "review_status": "not content-verified"
+      "primary_cluster": "World affairs, geopolitics & sports",
+      "secondary_clusters": [
+        "Hydrogen & energy"
+      ],
+      "classification_basis": "bilingual title-keyword heuristic; provisional",
+      "review_status": "title-classified; not content-verified",
+      "classification_confidence": "high"
     },
     {
       "video_id": "axyra-rcepM",
@@ -10778,10 +10854,11 @@
           "position": 49
         }
       ],
-      "primary_cluster": "Unclassified / manual review",
+      "primary_cluster": "World affairs, geopolitics & sports",
       "secondary_clusters": [],
-      "classification_basis": "title-keyword heuristic only",
-      "review_status": "not content-verified"
+      "classification_basis": "bilingual title-keyword heuristic; provisional",
+      "review_status": "title-classified; not content-verified",
+      "classification_confidence": "medium"
     },
     {
       "video_id": "ruDRMUysGFA",
@@ -11952,10 +12029,13 @@
           "position": 223
         }
       ],
-      "primary_cluster": "Unclassified / manual review",
-      "secondary_clusters": [],
-      "classification_basis": "title-keyword heuristic only",
-      "review_status": "not content-verified"
+      "primary_cluster": "Vedic texts, philosophy & Indian knowledge",
+      "secondary_clusters": [
+        "Health, biology & longevity"
+      ],
+      "classification_basis": "bilingual title-keyword heuristic; provisional",
+      "review_status": "title-classified; not content-verified",
+      "classification_confidence": "high"
     },
     {
       "video_id": "V0yeMAcJV3w",
@@ -11977,10 +12057,13 @@
           "position": 221
         }
       ],
-      "primary_cluster": "Unclassified / manual review",
-      "secondary_clusters": [],
-      "classification_basis": "title-keyword heuristic only",
-      "review_status": "not content-verified"
+      "primary_cluster": "Culture, festivals & history",
+      "secondary_clusters": [
+        "Vedic texts, philosophy & Indian knowledge"
+      ],
+      "classification_basis": "bilingual title-keyword heuristic; provisional",
+      "review_status": "title-classified; not content-verified",
+      "classification_confidence": "medium"
     },
     {
       "video_id": "3Fj6PgacnPY",
@@ -12676,10 +12759,13 @@
           "position": 268
         }
       ],
-      "primary_cluster": "Unclassified / manual review",
-      "secondary_clusters": [],
-      "classification_basis": "title-keyword heuristic only",
-      "review_status": "not content-verified"
+      "primary_cluster": "Health, biology & longevity",
+      "secondary_clusters": [
+        "Consciousness, mind & self-inquiry"
+      ],
+      "classification_basis": "bilingual title-keyword heuristic; provisional",
+      "review_status": "title-classified; not content-verified",
+      "classification_confidence": "medium"
     },
     {
       "video_id": "10U2tbPKz5A",
@@ -12952,10 +13038,13 @@
           "position": 245
         }
       ],
-      "primary_cluster": "Unclassified / manual review",
-      "secondary_clusters": [],
-      "classification_basis": "title-keyword heuristic only",
-      "review_status": "not content-verified"
+      "primary_cluster": "Vedic texts, philosophy & Indian knowledge",
+      "secondary_clusters": [
+        "Health, biology & longevity"
+      ],
+      "classification_basis": "bilingual title-keyword heuristic; provisional",
+      "review_status": "title-classified; not content-verified",
+      "classification_confidence": "high"
     },
     {
       "video_id": "ZCcgLE2uelU",
@@ -13002,10 +13091,13 @@
           "position": 241
         }
       ],
-      "primary_cluster": "Unclassified / manual review",
-      "secondary_clusters": [],
-      "classification_basis": "title-keyword heuristic only",
-      "review_status": "not content-verified"
+      "primary_cluster": "Vedic texts, philosophy & Indian knowledge",
+      "secondary_clusters": [
+        "Health, biology & longevity"
+      ],
+      "classification_basis": "bilingual title-keyword heuristic; provisional",
+      "review_status": "title-classified; not content-verified",
+      "classification_confidence": "high"
     },
     {
       "video_id": "K-0HiKOcPnc",
@@ -13027,10 +13119,13 @@
           "position": 239
         }
       ],
-      "primary_cluster": "Unclassified / manual review",
-      "secondary_clusters": [],
-      "classification_basis": "title-keyword heuristic only",
-      "review_status": "not content-verified"
+      "primary_cluster": "Vedic texts, philosophy & Indian knowledge",
+      "secondary_clusters": [
+        "Health, biology & longevity"
+      ],
+      "classification_basis": "bilingual title-keyword heuristic; provisional",
+      "review_status": "title-classified; not content-verified",
+      "classification_confidence": "high"
     },
     {
       "video_id": "dCgNDA3kv20",
@@ -13242,10 +13337,13 @@
           "position": 0
         }
       ],
-      "primary_cluster": "Unclassified / manual review",
-      "secondary_clusters": [],
-      "classification_basis": "title-keyword heuristic only",
-      "review_status": "not content-verified"
+      "primary_cluster": "Culture, festivals & history",
+      "secondary_clusters": [
+        "Vedic texts, philosophy & Indian knowledge"
+      ],
+      "classification_basis": "bilingual title-keyword heuristic; provisional",
+      "review_status": "title-classified; not content-verified",
+      "classification_confidence": "high"
     },
     {
       "video_id": "kl1duZfnmY0",
@@ -13257,10 +13355,13 @@
           "position": 1
         }
       ],
-      "primary_cluster": "Unclassified / manual review",
-      "secondary_clusters": [],
-      "classification_basis": "title-keyword heuristic only",
-      "review_status": "not content-verified"
+      "primary_cluster": "Culture, festivals & history",
+      "secondary_clusters": [
+        "Vedic texts, philosophy & Indian knowledge"
+      ],
+      "classification_basis": "bilingual title-keyword heuristic; provisional",
+      "review_status": "title-classified; not content-verified",
+      "classification_confidence": "high"
     },
     {
       "video_id": "QnS85_JEEBA",
@@ -13290,10 +13391,13 @@
           "position": 3
         }
       ],
-      "primary_cluster": "Unclassified / manual review",
-      "secondary_clusters": [],
-      "classification_basis": "title-keyword heuristic only",
-      "review_status": "not content-verified"
+      "primary_cluster": "Culture, festivals & history",
+      "secondary_clusters": [
+        "Vedic texts, philosophy & Indian knowledge"
+      ],
+      "classification_basis": "bilingual title-keyword heuristic; provisional",
+      "review_status": "title-classified; not content-verified",
+      "classification_confidence": "high"
     },
     {
       "video_id": "HQOPdwITuUg",
@@ -13322,10 +13426,13 @@
           "position": 5
         }
       ],
-      "primary_cluster": "Unclassified / manual review",
-      "secondary_clusters": [],
-      "classification_basis": "title-keyword heuristic only",
-      "review_status": "not content-verified"
+      "primary_cluster": "Culture, festivals & history",
+      "secondary_clusters": [
+        "Vedic texts, philosophy & Indian knowledge"
+      ],
+      "classification_basis": "bilingual title-keyword heuristic; provisional",
+      "review_status": "title-classified; not content-verified",
+      "classification_confidence": "medium"
     },
     {
       "video_id": "lHWtAGKGfAA",
@@ -13381,10 +13488,11 @@
           "position": 8
         }
       ],
-      "primary_cluster": "Unclassified / manual review",
+      "primary_cluster": "Vedic texts, philosophy & Indian knowledge",
       "secondary_clusters": [],
-      "classification_basis": "title-keyword heuristic only",
-      "review_status": "not content-verified"
+      "classification_basis": "bilingual title-keyword heuristic; provisional",
+      "review_status": "title-classified; not content-verified",
+      "classification_confidence": "low"
     },
     {
       "video_id": "ttQpBmEOm3I",
@@ -13396,10 +13504,11 @@
           "position": 9
         }
       ],
-      "primary_cluster": "Unclassified / manual review",
+      "primary_cluster": "Vedic texts, philosophy & Indian knowledge",
       "secondary_clusters": [],
-      "classification_basis": "title-keyword heuristic only",
-      "review_status": "not content-verified"
+      "classification_basis": "bilingual title-keyword heuristic; provisional",
+      "review_status": "title-classified; not content-verified",
+      "classification_confidence": "low"
     },
     {
       "video_id": "RoYuHKwM98A",
@@ -15282,10 +15391,11 @@
           "position": 296
         }
       ],
-      "primary_cluster": "Unclassified / manual review",
+      "primary_cluster": "Hydrogen & energy",
       "secondary_clusters": [],
-      "classification_basis": "title-keyword heuristic only",
-      "review_status": "not content-verified"
+      "classification_basis": "bilingual title-keyword heuristic; provisional",
+      "review_status": "title-classified; not content-verified",
+      "classification_confidence": "high"
     },
     {
       "video_id": "RlZLf-PT3VY",
