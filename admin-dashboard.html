@@ -33,6 +33,19 @@
 table{width:100%;border-collapse:collapse;min-width:540px}th,td{text-align:left;padding:12px 10px;border-bottom:1px solid #edf1f5;font-size:.91rem}th{color:#64748b;font-weight:700;font-size:.82rem}
 .member-name{font-weight:750;color:#172033}.muted{color:#64748b}
 .status-pill{display:inline-block;padding:4px 8px;border-radius:99px;background:#ecfdf5;color:#047857;font-size:.75rem;font-weight:750}
+.traffic-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:18px 0}
+.activity-list{display:grid;gap:0}
+.activity-item{display:grid;grid-template-columns:110px 1fr;gap:12px;padding:13px 0;border-bottom:1px solid #edf1f5}
+.activity-item:last-child{border-bottom:0}
+.activity-time{font-size:.8rem;color:#64748b}
+.activity-main{min-width:0;overflow-wrap:anywhere}
+.activity-main strong{color:#172033}
+.activity-detail{color:#64748b;font-size:.9rem;margin-top:4px;line-height:1.45}
+.small-table td,.small-table th{padding:10px 8px}
+.pill-count{display:inline-block;background:#eef2ff;color:#3730a3;border-radius:99px;padding:3px 8px;font-size:.78rem;font-weight:800}
+@media(max-width:800px){.traffic-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){.traffic-grid{gap:9px}.activity-item{grid-template-columns:1fr;gap:3px}}
+
 #dashboard-content[hidden],#access-message[hidden]{display:none}
 footer{color:#64748b;font-size:.85rem;padding:10px 0}
 @media(max-width:800px){.admin-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
@@ -55,6 +68,47 @@ footer{color:#64748b;font-size:.85rem;padding:10px 0}
 </div>
 <section class="panel"><h2>Daily account activity · last 30 days</h2><p class="panel-note">Blue = new registrations. Teal = members whose most recent sign-in was on that date. This is not a count of every login event.</p><div id="chart" class="chart" aria-label="Daily registrations and last sign-ins chart"></div><div class="chart-legend"><span><i class="legend-dot"></i>New registrations</span><span><i class="legend-dot signin"></i>Latest sign-ins</span></div></section>
 <section class="panel"><h2>Recent member registrations</h2><p class="panel-note">Only display names and account activity are shown; email addresses are not displayed here.</p><div class="table-wrap"><table><thead><tr><th>Member</th><th>Joined</th><th>Last sign-in</th><th>Email / phone</th></tr></thead><tbody id="members"></tbody></table></div></section>
+
+<section class="panel">
+ <h2>Website visits</h2>
+ <p class="panel-note">First-party page views collected from the day this tracking update goes live. These are page views, not unique people.</p>
+ <div class="traffic-grid">
+  <article class="metric"><div class="metric-label">All-time page views</div><div class="metric-value" id="views-all">—</div></article>
+  <article class="metric"><div class="metric-label">Page views · last 30 days</div><div class="metric-value" id="views-30">—</div></article>
+  <article class="metric"><div class="metric-label">Page views today</div><div class="metric-value" id="views-today">—</div></article>
+ </div>
+ <h3>Daily website visits · last 30 days</h3>
+ <div id="traffic-chart" class="chart" aria-label="Daily website page views"></div>
+</section>
+<section class="panel">
+ <h2>Most visited VARTA pages</h2>
+ <p class="panel-note">Ranked by recorded page views since tracking started.</p>
+ <div class="table-wrap"><table class="small-table"><thead><tr><th>Page</th><th>Views</th></tr></thead><tbody id="top-pages"></tbody></table></div>
+</section>
+<section class="panel">
+ <h2>Where visitors came from</h2>
+ <p class="panel-note">Referring website domains, when the browser supplies a referrer.</p>
+ <div class="table-wrap"><table class="small-table"><thead><tr><th>Referrer</th><th>Views</th></tr></thead><tbody id="top-referrers"></tbody></table></div>
+ <h3>Device types</h3><div id="devices" class="chart-legend"></div>
+</section>
+<section class="panel">
+ <h2>Recent website page views</h2>
+ <p class="panel-note">No IP addresses or personal visitor identities are collected by this counter.</p>
+ <div class="table-wrap"><table class="small-table"><thead><tr><th>Page</th><th>Device</th><th>Time</th></tr></thead><tbody id="recent-views"></tbody></table></div>
+</section>
+<section class="panel">
+ <h2>Community activity</h2>
+ <p class="panel-note">Published community interactions recorded in VARTA's member system.</p>
+ <div class="traffic-grid">
+  <article class="metric"><div class="metric-label">Posts</div><div class="metric-value" id="community-posts">—</div></article>
+  <article class="metric"><div class="metric-label">Replies</div><div class="metric-value" id="community-replies">—</div></article>
+  <article class="metric"><div class="metric-label">Follows</div><div class="metric-value" id="community-follows">—</div></article>
+  <article class="metric"><div class="metric-label">Reposts</div><div class="metric-value" id="community-reposts">—</div></article>
+  <article class="metric"><div class="metric-label">Likes</div><div class="metric-value" id="community-likes">—</div></article>
+ </div>
+ <h3>Recent member updates</h3>
+ <div id="recent-activity" class="activity-list"></div>
+</section>
 <footer id="updated">Data not yet loaded.</footer>
 </div>
 </main>
@@ -87,6 +141,32 @@ function renderMembers(members){
    row.append(nameCell,joined,last,confirmed);body.append(row);
  }
 }
+
+function renderSimpleRows(id,items,firstKey,firstLabel){
+ const body=$(id);body.replaceChildren();
+ if(!items||!items.length){const tr=el('tr');const td=el('td','muted','No recorded data yet.');td.colSpan=2;tr.append(td);body.append(tr);return;}
+ for(const item of items){const tr=el('tr');const name=el('td','',item[firstKey]);const count=el('td');count.append(el('span','pill-count',Number(item.views||0).toLocaleString('en-IN')));tr.append(name,count);body.append(tr);}
+}
+function renderTraffic(t){
+ t=t||{};$('views-all').textContent=Number(t.allTimePageViews||0).toLocaleString('en-IN');
+ $('views-30').textContent=Number(t.pageViewsLast30Days||0).toLocaleString('en-IN');
+ $('views-today').textContent=Number(t.pageViewsToday||0).toLocaleString('en-IN');
+ const root=$('traffic-chart');root.replaceChildren();const rows=t.pageViewsByDay||[];const max=Math.max(1,...rows.map(x=>x.count));
+ rows.forEach((item,i)=>{if(i%2!==0&&i!==rows.length-1)return;const col=el('div','bar-col');const bar=el('div','bar');bar.style.height=Math.max(2,item.count/max*110)+'px';bar.title='Page views: '+item.count;col.append(bar,el('div','bar-date',new Date(item.date+'T00:00:00Z').toLocaleDateString('en-IN',{day:'numeric',month:'short',timeZone:'UTC'})));root.append(col);});
+ renderSimpleRows('top-pages',t.topPages||[],'pagePath');
+ renderSimpleRows('top-referrers',t.topReferrers||[],'host');
+ const devices=$('devices');devices.replaceChildren();if(!(t.devices||[]).length)devices.textContent='No device data yet.';
+ (t.devices||[]).forEach(d=>devices.append(el('span','',d.device+': '+Number(d.views).toLocaleString('en-IN'))));
+ const recent=$('recent-views');recent.replaceChildren();
+ if(!(t.recentViews||[]).length){const tr=el('tr');const td=el('td','muted','No page views recorded yet. New visits will appear after the updated site is published.');td.colSpan=3;tr.append(td);recent.append(tr);}
+ (t.recentViews||[]).forEach(v=>{const tr=el('tr');tr.append(el('td','',v.pagePath),el('td','',v.device||'unknown'),el('td','',fmt(v.createdAt,true)));recent.append(tr);});
+}
+function renderCommunity(c){
+ c=c||{};[['community-posts','posts'],['community-replies','replies'],['community-follows','follows'],['community-reposts','reposts'],['community-likes','likes']].forEach(([id,key])=>$(id).textContent=Number(c[key]||0).toLocaleString('en-IN'));
+ const root=$('recent-activity');root.replaceChildren();
+ if(!(c.recentActivity||[]).length){root.append(el('p','muted','No community activity recorded yet. New posts, replies, likes, follows and reposts will appear here.'));return;}
+ (c.recentActivity||[]).forEach(item=>{const row=el('div','activity-item');row.append(el('div','activity-time',fmt(item.createdAt,true)));const main=el('div','activity-main');main.append(el('strong','',item.member+' · '+item.type));main.append(el('div','activity-detail',item.detail||''));row.append(main);root.append(row);});
+}
 async function load(){
  $('status').textContent='Loading secure membership data…';$('refresh').disabled=true;
  const {data:sessionData,error:sessionError}=await supabase.auth.getSession();
@@ -105,7 +185,7 @@ async function load(){
  $('ever-signed-in').textContent=data.summary.membersEverSignedIn.toLocaleString('en-IN');
  $('active-30').textContent=data.summary.membersSignedInLast30Days.toLocaleString('en-IN');
  $('new-30').textContent=data.summary.newMembersLast30Days.toLocaleString('en-IN');
- renderChart(data.signupsByDay||[],data.lastSignInsByDay||[]);renderMembers(data.recentMembers||[]);
+ renderChart(data.signupsByDay||[],data.lastSignInsByDay||[]);renderMembers(data.recentMembers||[]);renderTraffic(data.siteTraffic||{});renderCommunity(data.community||{});
  $('updated').textContent='Last refreshed: '+fmt(data.generatedAt,true)+' · Times shown in your browser’s local time.';
 }
 $('refresh').addEventListener('click',load);
