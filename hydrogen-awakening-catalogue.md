@@ -1772,3 +1772,24 @@ A public Invidious-compatible API caption route was identified from the Invidiou
 **Next free-method options:** retry through an accessible public Invidious instance if one becomes reachable; use YouTube's own transcript interface where available; or use creator-side YouTube Studio captions. The earlier local yt-dlp attempt was rate-limited (HTTP 429), so do not repeatedly retry it or mislabel request failures as missing captions.
 
 **Current editorial status:** Playlist membership and provisional title-based clusters are now machine-readable. Actual transcript-based claim review remains outstanding.
+
+## Bilingual title classification update — 4 December 2026
+
+The machine-readable index now uses a second, bilingual title-keyword pass. Of 46 previously unclassified titles, 44 received provisional subject routing and 2 remain in manual review. This is title-level classification only; it does not verify video content, transcripts, scientific claims, historical claims, health claims, or copyright status. Confidence labels describe clarity of the title-to-subject match, not truth or quality.
+
+Updated primary-cluster counts across 397 unique video IDs:
+
+| Primary subject cluster | Videos |
+|---|---:|
+| Vedic texts, philosophy & Indian knowledge | 107 |
+| Hydrogen & energy | 81 |
+| Nāda, music & sound | 50 |
+| Health, biology & longevity | 48 |
+| World affairs, geopolitics & sports | 31 |
+| Culture, festivals & history | 19 |
+| Nature, cosmology & astronomy | 13 |
+| Relationships, emotion & life reflections | 7 |
+| Consciousness, mind & self-inquiry | 39 |
+| Unclassified / manual review | 2 |
+
+The index records the classification version, confidence, and provisional review status on each video record. Playlist memberships and distinct YouTube video IDs remain unchanged. See [hydrogen-awakening-playlist-index.json](hydrogen-awakening-playlist-index.json).
