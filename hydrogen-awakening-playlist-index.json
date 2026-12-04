@@ -5,7 +5,8 @@
     "playlist_ids_in_catalogue": 18,
     "api_responses": 20,
     "membership_records": 765,
-    "unique_video_ids": 397
+    "unique_video_ids": 397,
+    "playlists_with_item_data": 13
   },
   "notes": [
     "Playlist memberships retain source playlist and original item position.",
