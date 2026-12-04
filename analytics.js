@@ -17,13 +17,6 @@
   // No IP address, email, name or persistent visitor identifier is collected.
   var pagePath = window.location.pathname;
   if (!pagePath.startsWith('/Varta/')) return;
-  var sessionKey = 'varta_page_viewed:' + pagePath;
-  try {
-    if (window.sessionStorage.getItem(sessionKey)) return;
-    window.sessionStorage.setItem(sessionKey, '1');
-  } catch (_) {
-    // Continue without browser storage; a view may be counted on each page load.
-  }
 
   var endpoint = 'https://vwjugxvxlgatskmijkgq.supabase.co/functions/v1/varta-track-visit';
   var payload = JSON.stringify({
