@@ -1691,3 +1691,25 @@ Eighteen distinct playlist IDs were found in the register. This pass queried the
 5. Only then map relevant videos into VARTA subject clusters and begin transcript-based source review.
 
 **Current progress:** This is the first successful structured extraction of multiple full playlist lists through a free public endpoint. It is not yet the complete playlist catalogue or a complete channel-wide video inventory.
+
+
+## Playlist pagination breakthrough — 2026-12-04
+
+**Result:** The 312-entry **Hydrogen Science, Health & Longevity** playlist is now recoverable through the same public Invidious-compatible API using its documented `page` query parameter. The earlier 200-item response was page 1, not the full playlist.
+
+| API request | Items returned | First item index | Last item index |
+|---|---:|---:|---:|
+| `?page=1` (default) | 200 | 0 | 199 |
+| `?page=2` | 200 | 50 | 249 |
+| `?page=3` | 162 | 150 | 311 |
+
+**Reconciliation:** The page windows overlap. Combining the three responses by the API's original `index` field yields continuous positions 0–311: all **312 positions** are exposed. Do not concatenate the raw arrays because that would duplicate the overlapping ranges. Preserve each position and deduplicate only repeated retrieval of the same position/video ID.
+
+**Pagination evidence:** Invidious upstream issue [#5816](https://github.com/iv-org/invidious/issues/5816) documents the page-parameter overlap behaviour for this endpoint. The page=2 and page=3 results were directly fetched from `inv.nadeko.net` on 2026-12-04; page=3 ended at index 311. This is a successful recovery of the playlist's item-position coverage, but a durable master index still needs to be generated and checked against the other playlists.
+
+### Remaining retry status
+- `PLDpGZxutQ1u4` (Ganesha; metadata count 3) still returns an empty item array on the primary instance. Two alternate public instances could not be reached by the extraction service; no item list is claimed.
+- `PLbkEtoPVjuV9BDnfT69ZgfPJUa-_VIkSe` (Hydrogen in the Body; metadata count 116) still returns an empty item array on the primary instance. Alternate instances could not be reached.
+- `PLGyXUyQlah6A`, `PLbkEtoPVjuV-Y6k1cwz5BPepDn09XyCA2`, and `PLbkEtoPVjuV_6IV_3iFJsdPOVzFCeGZQv` remain unresolved on the primary instance; alternate instance checks were blocked/unreachable, not evidence that the playlists do not exist.
+
+**Next step:** Export the now-recoverable 312 playlist positions into the machine-readable master membership index, then reconcile exact video IDs across all successfully extracted playlists. Transcript review remains a separate, later step.
