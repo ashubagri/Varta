@@ -57,6 +57,13 @@ async function init(){
  user=data.session?.user||null;
  $('signout').hidden=!user;
  if(!user){$('authstatus').textContent='Please sign in to edit your profile.';const a=document.createElement('a');a.href='login.html';a.textContent='Open VARTA Login';$('authstatus').append(' ',a);return;}
+ const {data:adminRole}=await supabase.from('moderators').select('user_id').eq('user_id',user.id).maybeSingle();
+ if(adminRole){
+  const nav=document.querySelector('.main-nav');
+  if(nav&&!document.getElementById('admin-dashboard-link')){
+   const link=document.createElement('a');link.id='admin-dashboard-link';link.href='admin-dashboard.html';link.textContent='Admin Dashboard';nav.append(link);
+  }
+ }
  $('authstatus').textContent='Signed in. Changes apply to your member profile.';
  const {data:p,error:e}=await supabase.from('profiles').select('username,display_name,bio,preferred_language').eq('id',user.id).maybeSingle();
  if(e){$('message').textContent='Could not load profile: '+e.message;return;}
