@@ -1643,3 +1643,51 @@ This RSS snapshot is a 15-entry recent-upload window, not a complete channel inv
 **Deduplication note:** The feed extraction also returned the eight 1–2 December music-tribute uploads already recorded in the music archive batch and the prior RSS snapshot. They are not duplicated here. The apparent repeated `38Wmw8R7dVY` line above is intentionally not a second video; this table's canonical inventory contains six distinct cinema/dialogue IDs plus the Hanuman upload (seven unique IDs total). The feed parser's flattened output did not preserve all XML boundaries cleanly, so re-check the original feed before treating this snapshot as exhaustive.
 
 **Scope warning:** The latest channel feed contains substantial cinema/dialogue content alongside Indian-knowledge and music material. Channel-wide archive planning must therefore classify by actual subject and not assume every new upload belongs in the Hydrogen science archive. The playlist-first requirement remains open: full playlist item lists and global cross-playlist deduplication have not yet been completed.
+
+
+## Playlist reconciliation — public API extraction pass (2026-12-04)
+
+**Breakthrough in access:** A public Invidious-compatible playlist endpoint at `https://inv.nadeko.net/api/v1/playlists/{PLAYLIST_ID}` returned structured playlist metadata and ordered video IDs without a YouTube login or paid browser automation. This is an alternative public-source extraction route. The data below is a snapshot and should be checked against YouTube because third-party instances can be stale, incomplete or unavailable.
+
+### Playlist IDs recovered from this catalogue
+Eighteen distinct playlist IDs were found in the register. This pass queried the public endpoint for the IDs below; results are not all complete.
+
+| Playlist ID | Returned playlist title | API videoCount | Items returned / status |
+|---|---|---:|---|
+| `PLbkEtoPVjuV97cojxhOQ8hIvoHasxhsb1` | A Holistic Mindset: The Hydrogen Flow of Life | 4 | 4 items; ordered list returned |
+| `PLKB1lqfBl-Ok` | ONE HEART, ONE GAME | Global Football Anthem 2026 | 7 | 7 items; ordered list returned |
+| `PLDpGZxutQ1u4` | Ganesha | 3 | 0 items returned despite count 3; unresolved |
+| `PLbkEtoPVjuV9uxaYG_J6OLjwU2nJIlWt8` | prem ka anant geet | 5 | 5 items; ordered list returned |
+| `PLbkEtoPVjuV_f9Rq7Y4siqsXTTfR78Fmq` | Music of Asia | 74 | 74 items; ordered list returned |
+| `PLKzyKFQuCixI` | Music of Asia | 68 | 68 items; ordered list returned |
+| `PLbkEtoPVjuV_vqhqyTXRYVgqf9-t_fcJU` | Music of India | 77 | 77 items; ordered list returned |
+| `PLbkEtoPVjuV8DEqEHFQ_fbnzo5uUmaq27` | Sound Chant – The Sacred Science of Vibration | 57 | 57 items; ordered list returned |
+| `PLbkEtoPVjuV-4uQshkcHX8qpKugy00Ma_` | Energy Wars & The Future of Energy | 59 | 59 items; ordered list returned |
+| `PLbkEtoPVjuV_COCQqs5w6_9NzmVsrKZKo` | Veda in 60 Seconds: Atomic Wisdom for the Modern Mind | 17 | 17 items; ordered list returned |
+| `PLbkEtoPVjuV_6cN4pa-g-6Wun1sQyZ1bl` | The Vital Force: Hydrogen Alchemy & The Secret of Longevity | 74 | 74 items; ordered list returned |
+| `PLbkEtoPVjuV-Np2vZW2NARmgBmA3MT0yn` | Hydrogen Science, Health & Longevity | 312 | 200 items returned in the response; 112 not exposed in this response; pagination/retrieval unresolved |
+| `PLbkEtoPVjuV9BDnfT69ZgfPJUa-_VIkSe` | Hydrogen in the Body: The Bio-Spiritual Science | 116 | 0 items returned despite count 116; unresolved |
+| `PLbkEtoPVjuV8Q7EluJ_SM-K54Eag_7n1i` | Mount Kailash, Meru & Cosmic Geography | 10 | 10 items; ordered list returned |
+| `PLbkEtoPVjuV9qJnTa67Eon8UxvSmMSRt5` | Hydrogen in Daily Life: The Practical Awakening | 1 | 1 item; ordered list returned |
+| `PLGyXUyQlah6A` | Not resolved | — | Endpoint returned 404 |
+| `PLbkEtoPVjuV-Y6k1cwz5BPepDn09XyCA2` | Not resolved | — | Endpoint returned 404 |
+| `PLbkEtoPVjuV_6IV_3iFJsdPOVzFCeGZQv` | Not resolved | — | Endpoint unavailable / no usable response in this pass |
+
+### Immediate deduplication findings
+
+- The two playlists titled **Music of Asia** have 68 and 74 entries respectively. Their returned ordered lists overlap extensively and are not separate sets of unique videos. Keep both playlist memberships, but each video must have one canonical master record keyed by YouTube video ID.
+- **Music of India** (77 entries) substantially overlaps the Music of Asia playlists and other sound/music playlists. Playlist membership is many-to-many; do not count playlist placements as separate videos or original compositions.
+- **Sound Chant** (57), **Energy Wars** (59), **Vital Force** (74), and **Hydrogen Science, Health & Longevity** (312) are mixed-topic collections. Titles alone do not prove transcript content or scientific accuracy. They need subject tagging and claim review.
+- The 312-entry playlist response exposed only 200 video objects even though its metadata reports 312. The 112 unseen entries must not be inferred or treated as reviewed.
+- The Ganesha and Hydrogen-in-the-Body playlists reported nonzero counts but returned empty item arrays. They remain unresolved, not empty playlists.
+- Several playlists contain alternate titles and repeated video IDs. Deduplication must use exact video ID, while preserving every playlist ID and original position as membership metadata.
+- This pass did not inspect video transcripts or verify the scientific claims in descriptions. Playlist extraction is not transcript review.
+
+### Next archive operations
+1. Resolve the 312-item playlist pagination and the two nonzero-count/empty-list responses.
+2. Recover the remaining unresolved playlist IDs, including those not successfully queried in this pass.
+3. Persist every playlist membership (playlist ID, playlist title, item position, video ID, title) into a machine-readable master index.
+4. Deduplicate the union by exact video ID and retain alternate titles/versions as separate video records unless audio/content comparison proves a duplicate.
+5. Only then map relevant videos into VARTA subject clusters and begin transcript-based source review.
+
+**Current progress:** This is the first successful structured extraction of multiple full playlist lists through a free public endpoint. It is not yet the complete playlist catalogue or a complete channel-wide video inventory.
