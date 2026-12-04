@@ -1719,7 +1719,7 @@ Eighteen distinct playlist IDs were found in the register. This pass queried the
 
 [Open the Hydrogen Awakening playlist membership index (JSON)](https://github.com/ashubagri/Varta/blob/main/hydrogen-awakening-playlist-index.json)
 
-The first structured index now contains **765 deduplicated playlist-position memberships across 14 playlists with returned item data**, representing **397 unique YouTube video IDs**. The three page responses for the 312-entry Hydrogen Science, Health & Longevity playlist were reconciled by original item position; overlapping page windows were not double-counted.
+The first structured index now contains **765 deduplicated playlist-position memberships across 13 playlists with returned item data**, representing **397 unique YouTube video IDs**. The three page responses for the 312-entry Hydrogen Science, Health & Longevity playlist were reconciled by original item position; overlapping page windows were not double-counted.
 
 The JSON retains each membership's playlist ID, playlist title, original position, video ID, video title, source and retrieval date. It also records playlist-level API counts and unresolved responses. The 18 IDs in the working catalogue are represented in the status register; three IDs returned 404, and two playlists with nonzero metadata counts still returned no item objects. The API status table records three page requests for the 312-entry playlist, while the membership list contains only its 312 unique positions.
 
