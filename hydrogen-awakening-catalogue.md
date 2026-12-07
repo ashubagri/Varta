@@ -1805,3 +1805,39 @@ The evidence log now also includes a limited public-page review of “नाद 
 ### Specific Rigveda citation audit — 4 December 2026
 
 The evidence log now checks the exact citation Rigveda 1.2.7 used in a modern secondary claim equating Mitra/Agni with oxygen and Soma/Varuna with hydrogen. The cited mantra invokes Mitra and Varuna and speaks of lucid understanding; the inspected Sanskrit and interlinear translation do not mention water, hydrogen, oxygen, or chemical composition. The modern equation is therefore not supported as a literal translation of Rigveda 1.2.7. This conclusion applies to that citation only, not to all Vedic literature. See the detailed Sanskrit and source comparison in the [Evidence Review Log](hydrogen-awakening-evidence-review.md).
+
+## Public RSS checkpoint — 2026-12-07
+
+**Source:** [Official public YouTube channel RSS feed](https://www.youtube.com/feeds/videos.xml?channel_id=UCP04RXz7t6dRm6u48g-vedA) for channel ID `UCP04RXz7t6dRm6u48g-vedA`, checked 7 December 2026. The feed exposes a rolling recent-upload window, not the full channel history. It confirms that the same channel is now presented as **Varta Awakening**; the channel description identifies the earlier names Hydrogen Awakening and Nada Awakening. This checkpoint records 15 feed entries, not 15 newly reviewed Hydrogen videos.
+
+### Newly observed source entries
+
+| Video | Feed publication date (UTC) | Topic / editorial handling |
+|---|---:|---|
+| [Your Parents Are Your Richest Wealth — Value Them While They Are Alive](https://www.youtube.com/watch?v=RquJYW_IQ6I) | 2026-12-06 | Family bonds, gratitude and ageing; description unavailable in feed snapshot, so title-only lead |
+| [Ego: The Silent Killer of Relationships](https://www.youtube.com/watch?v=rgCHH7YnU08) | 2026-12-06 | Ego, conflict and relationships; title-only lead |
+| [Change Your Words, Change Your Life](https://www.youtube.com/watch?v=-va6-nQFnq8) | 2026-12-06 | Communication and behaviour; title-only lead |
+| [Stop Arguing With Everyone. Choose Peace](https://www.youtube.com/watch?v=N6q0QLYiez0) | 2026-12-06 | Description reviewed: selective disengagement, gossip, self-respect and peace |
+| [Silence Is the Best Answer — Forgiveness Is Freedom](https://www.youtube.com/watch?v=0g4JBXf65hY) | 2026-12-06 | Description reviewed: forgiveness, anger and emotional boundaries |
+| [Stop Expecting Everyone to Have the Same Heart as You](https://www.youtube.com/watch?v=2PVyTUEyqCQ) | 2026-12-06 | Description reviewed: reciprocity, expectations and kindness |
+| [The Power of Silence — No Argument, No Revenge, Just Peace](https://www.youtube.com/watch?v=s1O-WgFAyCs) | 2026-12-06 | Description reviewed: silence as a boundary and restraint from escalation |
+| [Surround Yourself With People Who Lift You Up](https://www.youtube.com/watch?v=K2d-DA5Ie2Y) | 2026-12-06 | Description reviewed: social environment, encouragement and personal growth |
+| [The Most Dangerous Anger Comes From a Good Heart](https://www.youtube.com/watch?v=rQTmVu4OONw) | 2026-12-06 | Description reviewed: patience, anger, forgiveness and limits |
+| [Stop Chasing People. Let Them Show You Who They Are](https://www.youtube.com/watch?v=4HUK6r9ZIJc) | 2026-12-06 | Description reviewed: reciprocity, consistency and self-respect |
+| [5 Signs Someone Isn't Really Interested in You](https://www.youtube.com/watch?v=rPg-WJCVaKg) | 2026-12-06 | Description reviewed: mixed signals and relationship expectations |
+| [A Mother's Love for Her Son](https://www.youtube.com/watch?v=KWb5wUEac14) | 2026-12-06 | Description reviewed: motherhood and family attachment |
+| [The Saddest Reality of Life: Money, Love & Freedom](https://www.youtube.com/watch?v=7mLhJzIFha8) | 2026-12-05 | Description reviewed: values, autonomy and life priorities |
+| [Stop Chasing Someone Who Doesn't Match Your Effort](https://www.youtube.com/watch?v=lFsV7L4SwXs) | 2026-12-05 | Description reviewed: effort, reciprocity and self-respect |
+| [The Biggest Difference Between Men & Women? Love, Patience & Expectations](https://www.youtube.com/watch?v=_dY1VNPYIqE) | 2026-12-05 | Description reviewed: relationship expectations; broad gender framing requires evidence before any generalisation |
+
+### Grouping, overlap and review decisions
+
+- **Conflict, silence and forgiveness:** `N6q0QLYiez0`, `0g4JBXf65hY`, `s1O-WgFAyCs`, `rgCHH7YnU08`. The two silence uploads overlap strongly in message, but have distinct video IDs and titles; they are retained as separate uploads pending audio/transcript comparison, not declared exact duplicates.
+- **Reciprocity and boundaries:** `2PVyTUEyqCQ`, `4HUK6r9ZIJc`, `rPg-WJCVaKg`, `lFsV7L4SwXs`. The two “stop chasing” uploads are closely related in theme and wording. Keep both IDs in the source register; do not count them as independent evidence for a psychological claim.
+- **Family attachment and gratitude:** `RquJYW_IQ6I`, `KWb5wUEac14`.
+- **Personal growth and social environment:** `K2d-DA5Ie2Y`, `7mLhJzIFha8`, `-va6-nQFnq8`, `_dY1VNPYIqE`.
+
+**Transcript status:** No transcript text was obtained or reviewed in this RSS checkpoint. Descriptions are creator-supplied summaries, not transcripts and not independent evidence. No new article is attributed to these videos in this batch. A future article may consolidate the conflict/boundaries cluster, but should first compare the actual video content and then fact-check claims against relationship-science and emotion-regulation research.
+
+**Coverage limitation:** RSS is a rolling recent-upload feed. It does not establish complete channel coverage, total upload count, or the absence of older Hydrogen Awakening videos. Existing older discovery batches remain working leads with their earlier review labels; this checkpoint does not silently upgrade their transcript status.
+
