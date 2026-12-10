@@ -105,6 +105,11 @@ def main():
             assert page.locator("#events tr").count() == 1
             page.locator("#eventDate").fill("2020-02-01")
             page.locator("#addEvent").click()
+            assert "page/clause note" in page.locator("#calcNote").inner_text()
+            assert page.locator("#events tr").count() == 1
+            page.locator("#eventNote").fill("Primary issuer notice, page 1; split ratio 2:1")
+            page.locator("#addEvent").click()
+            assert page.locator("#events tr").count() == 1
             page.locator("#calculate").click()
             assert "200" in page.locator("#calcResult").inner_text()
 
