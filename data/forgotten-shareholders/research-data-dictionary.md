@@ -34,3 +34,10 @@ MCA Company Master Data can help identify legal entities, CIN, status and regist
 
 ## Update process
 Every imported record must include source URL, source date, retrieval/check date, evidence class and reviewer note. Recheck RTA contacts and claim instructions before a user acts. Do not describe the database as comprehensive until issuer universe, event coverage and source completeness are measured.
+## Current source-backed coverage added in this research pass
+- Dividend disclosures: ACC, Birla Corporation and Infosys added alongside prior issuer records.
+- IEPF evidence: ACC annual-report due-date schedule; Birla Corporation and Infosys issuer-level transfer evidence; NSE compulsory-delisting notice index and delisting workbook index.
+- Corporate actions: Vesuvius India 1:10 split and BSE Limited 2:1 bonus issue entered as completed events; India Glycols 1:2 split retained as proposal only and excluded from calculations.
+- Successor/ISIN evidence: SEBI directory cross-reference for IB Infotech Enterprises / Indian Beverages; existing Hi-Tech Winding / Gujarat Winding link retained.
+- RTA: Vesuvius, Infosys and BSE issuer contacts added. Vesuvius registrar transition is explicitly flagged because its FY2025 annual report and current issuer page name different RTAs.
+- Quantity reconstruction: examples for 100 Vesuvius pre-split shares -> 1,000 and 100 eligible BSE bonus shares -> 300. These are arithmetic examples only, not investor entitlement determinations.
