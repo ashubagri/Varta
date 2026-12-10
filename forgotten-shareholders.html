@@ -51,7 +51,8 @@
 <p><strong>Our promise:</strong> explain the process, show the evidence and link to official authorities. We do not take custody of certificates, file claims for a fee or promise that shares can be recovered.</p>
 </div></section>
 <section class="section"><div class="container fs-wrap">
-<div class="fs-card"><h3>Where the platform is heading</h3><p>VARTA is building a wider research system for public issuer disclosures, IEPF filings, unclaimed suspense notices, corporate actions and recovery routes—with strict privacy boundaries.</p><a href="forgotten-shareholders-platform.html">Explore the platform roadmap and what is live vs planned →</a></div>\n<div class="fs-note"><strong>Important scope note:</strong> The first research cohort contains 70 company names published in SEBI's public notice dated 14 September 1999. The notice is a historical regulatory lead concerning listing-agreement compliance and company traceability. Inclusion does not itself prove fraud, confirm a BSE listing, establish present legal status or show that any shareholder is entitled to recovery. Each point must be verified separately.</div>
+<div class="fs-card"><h3>Where the platform is heading</h3><p>VARTA is building a wider research system for public issuer disclosures, IEPF filings, unclaimed suspense notices, corporate actions and recovery routes—with strict privacy boundaries.</p><a href="forgotten-shareholders-platform.html">Explore the platform roadmap and what is live vs planned →</a></div>
+<div class="fs-note"><strong>Important scope note:</strong> The first research cohort contains 70 company names published in SEBI's public notice dated 14 September 1999. The notice is a historical regulatory lead concerning listing-agreement compliance and company traceability. Inclusion does not itself prove fraud, confirm a BSE listing, establish present legal status or show that any shareholder is entitled to recovery. Each point must be verified separately.</div>
 <div class="fs-grid">
 <article class="fs-card"><h3>1. Search the historic company list</h3><p>Search the 70 names exactly as published in the 1999 SEBI notice. Names may contain abbreviations or old spellings. A similar name is not enough to identify the same legal entity.</p><a href="#company-search">Search the starter cohort ↓</a></article>
 <article class="fs-card"><h3>2. Understand what happened</h3><p>Company identity, CIN, name changes, exchange listing, suspension, delisting, liquidation and IEPF transfer are separate questions. We label each according to its evidence.</p><a href="#status-check">Read the verification checklist ↓</a></article>
@@ -120,7 +121,8 @@ function parseCSV(text){
  const rows=[];let row=[],field='',quoted=false;
  for(let i=0;i<text.length;i++){const c=text[i],n=text[i+1];
   if(quoted){if(c==='"'&&n==='"'){field+='"';i++;}else if(c==='"'){quoted=false;}else{field+=c;}}
-  else if(c==='"'){quoted=true;}else if(c===','){row.push(field);field='';}else if(c==='\n'){row.push(field);rows.push(row);row=[];field='';}else if(c!=='\r'){field+=c;}
+  else if(c==='"'){quoted=true;}else if(c===','){row.push(field);field='';}else if(c==='
+'){row.push(field);rows.push(row);row=[];field='';}else if(c!=='\r'){field+=c;}
  }
  if(field.length||row.length){row.push(field);rows.push(row);}
  return rows;
