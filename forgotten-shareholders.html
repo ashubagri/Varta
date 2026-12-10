@@ -62,7 +62,8 @@
 </div></section>
 <section class="fs-section" id="company-search"><div class="container fs-wrap">
 <h2>Search the 1999 SEBI starter cohort</h2>
-<p>Type part of a company name or its VARTA research ID. The names below are transcribed from the public notice and are not a verified list of BSE-listed issuers.</p>
+<p>Type a company name, VARTA research ID or a slightly misspelled name. Fuzzy matching ranks possible spellings in this 70-name historical cohort only; it does not search every Indian issuer or any private shareholder record.</p>
+<div class="fs-note"><strong>Looking for your own IEPF entry?</strong> Use the official <a href="https://www.mca.gov.in/content/mca/global/en/mca/iepf-related-services.html" target="_blank" rel="noopener noreferrer">MCA IEPF search</a>. MCA provides personal search combinations such as investor name, father/husband name and folio. Enter those details only on MCA—not on VARTA. VARTA does not collect or store them.</div>
 <div class="fs-search"><input id="companyQuery" type="search" placeholder="Search company name or VFS ID" aria-label="Search company names"><button id="clearSearch" type="button">Clear</button></div>
 <p id="resultCount" class="fs-small" aria-live="polite">Loading company list…</p>
 <div class="fs-table-wrap"><table class="fs-table"><thead><tr><th>Research ID</th><th>Company name as published</th><th>Record status</th></tr></thead><tbody id="companyRows"><tr><td colspan="3">Loading the public CSV…</td></tr></tbody></table></div>
@@ -98,7 +99,7 @@
 <li><a href="https://www.sebi.gov.in/sebi_data/attachdocs/jan-2026/1769772850270.pdf" target="_blank" rel="noopener noreferrer">SEBI: 30 January 2026 special transfer/demat window circular</a> — eligibility, exclusions and procedure.</li>
 <li><a href="https://www.sebi.gov.in/sebi_data/faqfiles/jan-2026/1767611333081.pdf" target="_blank" rel="noopener noreferrer">SEBI: Investor FAQ (January 2026)</a> — investor service and physical securities guidance.</li>
 <li><a href="https://www.sebi.gov.in/sebi_data/attachdocs/jan-2026/1769773760624.pdf" target="_blank" rel="noopener noreferrer">SEBI: 30 January 2026 direct-credit framework</a> — specified investor-service requests and process.</li>
-<li><a href="https://www.mca.gov.in/content/mca/global/en/mca/iepf-related-services.html" target="_blank" rel="noopener noreferrer">MCA: IEPF related services</a> — official claim and investor services.</li>
+<li><a href="https://www.mca.gov.in/content/mca/global/en/mca/iepf-related-services.html" target="_blank" rel="noopener noreferrer">MCA: IEPF related services</a> — official claim and investor services, including the personal unclaimed/unpaid search. Enter personal name, father/husband name and folio details only on the official MCA service.</li>
 <li><a href="https://www.mca.gov.in/content/dam/mca-aem-forms/instructionkits/Instruction_Kit_Form_No_IEPF_5.pdf" target="_blank" rel="noopener noreferrer">MCA: IEPF-5 instruction kit</a> — form guidance.</li>
 <li><a href="https://www.nsdl.co.in/" target="_blank" rel="noopener noreferrer">NSDL</a> and <a href="https://www.cdslindia.com/" target="_blank" rel="noopener noreferrer">CDSL</a> — depository information and investor services.</li>
 <li><a href="https://www.bseindia.com/" target="_blank" rel="noopener noreferrer">BSE</a> and <a href="https://www.nseindia.com/" target="_blank" rel="noopener noreferrer">NSE</a> — exchange notices and issuer/security information.</li>
@@ -128,13 +129,16 @@ function parseCSV(text){
  if(field.length||row.length){row.push(field);rows.push(row);}
  return rows;
 }
+function normalize(s){return String(s||'').normalize('NFKD').replace(/[\\u0300-\\u036f]/g,'').toLowerCase().replace(/&/g,' and ').replace(/[^a-z0-9]+/g,' ').trim().replace(/\\s+/g,' ');}
+function editDistance(a,b){const prev=Array.from({length:b.length+1},(_,i)=>i);for(let i=1;i<=a.length;i++){let diag=prev[0];prev[0]=i;for(let j=1;j<=b.length;j++){const up=prev[j];prev[j]=Math.min(prev[j]+1,prev[j-1]+1,diag+(a[i-1]===b[j-1]?0:1));diag=up;}}return prev[b.length];}
+function score(q,name){const a=normalize(q),b=normalize(name);if(!a)return 100;if(a===b)return 100;if(b.includes(a)||a.includes(b))return 96;const qt=a.split(' '),bt=b.split(' ');let hits=0;for(const t of qt){if(bt.some(w=>w===t||(t.length>2&&editDistance(t,w)<=1)))hits++;}const token=100*hits/Math.max(1,qt.length);const edit=100*(1-editDistance(a,b)/Math.max(a.length,b.length,1));return Math.round(Math.max(token*.72+edit*.28,edit*.84));}
 function render(){
- const q=input.value.trim().toLowerCase();
- const matches=companies.filter(x=>x.id.toLowerCase().includes(q)||x.name.toLowerCase().includes(q));
+ const q=input.value.trim();
+ const matches=companies.map(x=>({...x,score:score(q,x.name)})).filter(x=>!q||x.id.toLowerCase().includes(q.toLowerCase())||x.score>=42).sort((a,b)=>b.score-a.score||a.name.localeCompare(b.name)).slice(0,20);
  body.replaceChildren();
- if(!matches.length){const tr=document.createElement('tr'),td=document.createElement('td');td.colSpan=3;td.textContent='No matching company in this starter cohort.';tr.append(td);body.append(tr);}
- else matches.forEach(x=>{const tr=document.createElement('tr');[x.id,x.name,'SEBI 1999 notice lead — identity/listing checks pending'].forEach(v=>{const td=document.createElement('td');td.textContent=v;tr.append(td);});body.append(tr);});
- count.textContent=matches.length+' of '+companies.length+' company names shown.';
+ if(!matches.length){const tr=document.createElement('tr'),td=document.createElement('td');td.colSpan=3;td.textContent='No close match in this 70-company starter cohort. This is not a national IEPF search.';tr.append(td);body.append(tr);}
+ else matches.forEach(x=>{const tr=document.createElement('tr');[x.id,x.name,(q?x.score+'% spelling similarity — verify legal identity':'SEBI 1999 notice lead — identity/listing checks pending')].forEach(v=>{const td=document.createElement('td');td.textContent=v;tr.append(td);});body.append(tr);});
+ count.textContent=matches.length+' possible matches of '+companies.length+' cohort companies. Similarity is not identity verification.';
 }
 fetch('data/forgotten-shareholders/sebi-vanishing-notice-1999.csv').then(r=>{if(!r.ok)throw new Error('CSV unavailable');return r.text();}).then(t=>{
  const rows=parseCSV(t);const header=rows.shift();const id=header.indexOf('varta_id'),name=header.indexOf('company_name_as_published');
