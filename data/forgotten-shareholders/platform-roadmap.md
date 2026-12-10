@@ -18,7 +18,7 @@ Development priority is restricted to the following features. Do not start unrel
 |---|---|---|
 | Searchable IEPF Database | Searchable 70-issuer / 140-form workqueue | Verify and ingest issuer-level public filings and annual-report aggregate disclosures; national expansion |
 | Company History Tracker | Searchable 70-company cohort, alias file and 9 dated events (4 verified, 5 provisional) | Expand authoritative CIN/ISIN/name-history coverage and resolve conflicts |
-| Corporate Action Calculator | Manual source-gated calculation worksheet and CSV ledger | Automated verified action ingestion, multi-successor and fractional treatment, QA |
+| Corporate Action Calculator | Manual source-gated calculation worksheet and CSV ledger; reviewer attestation is explicit, and verified events require a source URL plus page/clause note | Automated verified action ingestion, multi-successor and fractional treatment, QA |
 | AI Share Certificate Scanner | Browser-local OCR and candidate issuer-name search | better rule-based field coverage, explicit confidence/review cues and safer guided redaction; optional local AI only if a free model can run without sending certificate data to a server |
 | Personalized Claim Roadmap | Browser-local personalized checklist | Better route rules and dated issuer/RTA/IEPF guidance |
 
