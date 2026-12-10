@@ -106,7 +106,7 @@ def main():
             assert "200" in page.locator("#calcResult").inner_text()
 
             page.goto(f"{base}/certificate-decoder.html", wait_until="domcontentloaded")
-            page.locator("#ocrText").fill("ACME INDUSTRIES LIMITED\\nNumber of shares: 100\\nFace value Rs. 10")
+            page.locator("#ocrText").fill("ACME INDUSTRIES LIMITED\nNumber of shares: 100\nFace value Rs. 10")
             hints = page.locator("#fieldHints").inner_text()
             assert "100" in hints and "10" in hints and "ACME INDUSTRIES LIMITED" in hints
 
