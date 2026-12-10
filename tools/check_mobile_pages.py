@@ -116,6 +116,7 @@ def main():
             page.locator("#build").click()
             roadmap = page.locator("#steps").inner_text()
             assert "IEPF-5" in roadmap and "duplicate-certificate" in roadmap
+            checks += 5
             page.close()
             browser.close()
     finally:
