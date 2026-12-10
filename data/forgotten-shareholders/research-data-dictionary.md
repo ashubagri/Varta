@@ -1,0 +1,36 @@
+# VARTA Indian Unclaimed Share & Dividend Research Database
+
+## Purpose
+A public, source-linked research database for issuer-level unpaid dividend disclosures, IEPF evidence, listing/delisting history, legal-entity identity, corporate actions, share-quantity reconstruction and official claim contacts.
+
+## Evidence rules
+- **Primary**: issuer filing, exchange notice, MCA/IEPFA/SEBI record, depository or official RTA page.
+- **Secondary lead**: commercial directory, news or third-party index; never promoted to verified without primary corroboration.
+- **Provisional**: identity/date/status conflict or incomplete primary evidence.
+- **Verified**: reviewer has checked the primary source and recorded the relevant page/clause and date.
+- A source link is not itself proof of a holder's entitlement.
+- Suspension, trading halt, compulsory delisting, voluntary delisting, liquidation and strike-off are separate event types.
+- Preserve original issuer name; normalize names only in a separate alias field.
+- CIN, exchange code, ISIN and RTA are distinct identifiers with effective dates.
+- Never publish PAN, Aadhaar, folio, DP/client ID, bank details, signatures, addresses or shareholder-level datasets.
+
+## Dataset catalogue
+| File | Grain | Required evidence |
+|---|---|---|
+| issuer-dividend-disclosures.csv | One issuer disclosure / dividend period | Source, period, amount/unit, due or transfer date, evidence status |
+| issuer-iepfevidence-register.csv | One public issuer-level IEPF evidence item | Form/evidence type, date, source, public-data boundary |
+| delisting-evidence-register.csv | One listing/suspension/delisting event | Exchange, event type, effective date, primary order or explicit provisional status |
+| issuer-identity-evidence.csv | One notice-name to legal-entity candidate | CIN/name evidence and explicit match assessment |
+| company-name-successor-events.csv | One rename, merger or successor event | Old/new name, CIN/ISIN, effective date, primary filing |
+| corporate-action-history.csv | One corporate action per security/event | Action type, ratio, record/ex-date/effective date, source |
+| quantity-reconstruction-rules.csv | One calculation rule / linked event chain | Original holding date/quantity, verified events only, rounding rule |
+| issuer-rta-contacts.csv | One issuer/RTA contact snapshot | Official source URL, role, contact, last checked date |
+
+## Quantity reconstruction
+A reconstructed quantity is an estimate of arithmetic continuity, not proof of ownership. Begin with the certificate/demat quantity and acquisition/holding date. Apply only verified bonus, split, consolidation and successor-share ratios effective after that date. Treat rights issues, cash entitlements, fractional cash-outs, buybacks, mergers with multiple consideration legs and missing certificates separately. Preserve every event in the audit trail and show excluded/conflicting events.
+
+## MCA and IEPF data boundary
+MCA Company Master Data can help identify legal entities, CIN, status and registration attributes. It does not establish beneficial ownership, individual unpaid dividend, IEPF-2/IEPF-4 contents or entitlement. Restricted datasets and personal identifiers are not scraped or republished.
+
+## Update process
+Every imported record must include source URL, source date, retrieval/check date, evidence class and reviewer note. Recheck RTA contacts and claim instructions before a user acts. Do not describe the database as comprehensive until issuer universe, event coverage and source completeness are measured.
