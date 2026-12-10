@@ -1,7 +1,6 @@
 # India's Forgotten Shareholders — research data
 
-## Dataset: SEBI public notice on vanishing companies (14 September 1999)
-
+## Current public dataset
 File: `sebi-vanishing-notice-1999.csv`
 
 This file records the 70 company names enumerated in SEBI's public notice dated 14 September 1999.
@@ -9,25 +8,42 @@ This file records the 70 company names enumerated in SEBI's public notice dated 
 Primary source:
 - https://www.sebi.gov.in/media/public-notices/sep-1999/vanishing-companies-public-notice_18732.html
 
-## Important interpretation limits
+## Platform roadmap
+See:
+- Public roadmap: https://ashubagri.github.io/Varta/forgotten-shareholders-platform.html
+- Detailed implementation plan: `platform-roadmap.md`
 
-- Inclusion means the company was named in this historical SEBI public notice concerning alleged listing-agreement non-compliance and non-traceability.
+The wider platform is being built in stages. The public website currently provides the 70-company starter cohort, source-led research and recovery guidance. It does not yet provide full-market issuer disclosure coverage, private holder search, live corporate-action valuation, alerts or confidential uploads.
+
+## Important interpretation limits
+- Inclusion means the company was named in this historical SEBI public notice concerning listing-agreement non-compliance and non-traceability.
 - Inclusion is **not** a final finding of fraud.
-- The notice refers to the concerned stock exchanges; it does **not** by itself establish that each named company was listed on BSE.
-- CIN, historical BSE scrip code, present MCA status, delisting status, IEPF linkage and later regulatory/court outcomes must be independently verified before publication as facts.
-- Names are preserved as published in the notice, including apparent abbreviations or spelling variants. Do not silently normalize them; store normalized aliases separately after authoritative identity matching.
-- Personal addresses and director contact details appearing in the historical notice are intentionally excluded from this public dataset.
+- The notice refers to concerned stock exchanges; it does **not** by itself establish that each named company was listed on BSE.
+- CIN, historical exchange admission, present MCA status, delisting status, IEPF linkage and later regulatory/court outcomes must be independently verified.
+- Names are preserved as published in the notice. Normalised aliases must be stored separately after authoritative identity matching.
+- Personal addresses and director contact details from historical notices are intentionally excluded.
+
+## Data coverage and source quality
+- Track coverage by issuer × financial year × form/document type.
+- Record source URL, title, source date, retrieval date, page/row, evidence class, parser/reviewer status and any conflict.
+- Prefer primary official records: MCA/IEPF, SEBI, BSE, NSE, NSDL, CDSL, issuer/RTA, courts, NCLT and IBBI.
+- Label secondary reproductions as secondary; do not promote them to primary evidence.
+- Respect source terms, rate limits and access controls. Do not bypass CAPTCHAs or scrape private RTA databases.
+
+## Privacy boundary
+The public repository is for corporate and issuer-level research. Never commit shareholder names, joint-holder names, father/spouse names, family relationships, exact addresses, PIN-linked identities, PAN, Aadhaar, folio numbers, demat identifiers, bank details, signatures, OTPs, logins or certificate images.
+
+Any future holder-level matching must be isolated in a separate private workspace, with a documented lawful basis and purpose, data minimisation, access control, security, retention/deletion and legal review. Public surname-plus-PIN search and public genealogy matching are excluded.
 
 ## Status vocabulary
-
-All verification fields are initially marked "No". Change them only when a primary source is captured and logged. Use "Unknown" where evidence is not found; do not infer status from the company's absence from a current trading list.
+Use `Verified`, `Secondary lead`, `Pending`, `Conflicting`, `Not found` or `Not applicable`. Unknown is not the same as no. Never infer recovery entitlement from an active ISIN, historic listing, delisting, IEPF national total or company name similarity.
 
 ## Project objectives
-
-1. Build a traceable archive of historical Indian listed companies and their securities.
-2. Help investors and legal heirs understand official routes for checking and claiming shares/dividends.
-3. Document regulatory and court findings accurately, distinguishing allegations, interim directions and final findings.
+1. Build a traceable archive of historical Indian issuers and securities.
+2. Index public pre-IEPF disclosures and IEPF records by issuer and financial year.
+3. Connect corporate actions and successor securities with a sourced audit trail.
+4. Help investors and legal heirs understand official routes without promising recovery.
+5. Keep private shareholder data out of the public archive.
 
 ## Maintainer note
-
-This is a research and public-awareness dataset, not a shareholder register, investment recommendation, legal opinion or claim-filing service. Never submit PAN, Aadhaar, bank details, folio-level personal data or identity documents to this public repository.
+This is a public-interest research and investor-awareness project, not a shareholder register, government portal, investment recommendation, legal opinion or claim-filing service.
