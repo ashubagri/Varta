@@ -47,3 +47,26 @@ Use `Verified`, `Secondary lead`, `Pending`, `Conflicting`, `Not found` or `Not 
 
 ## Maintainer note
 This is a public-interest research and investor-awareness project, not a shareholder register, government portal, investment recommendation, legal opinion or claim-filing service.
+
+
+## Public research workqueues (starter release)
+
+These files are structured research queues, not a completed national dataset:
+
+- `issuer-year-coverage.csv`: 70 SEBI 1999 notice names × five financial years (FY2021-22 to FY2025-26). Every row is initially **Not yet checked**; no missing document is inferred to mean no filing.
+- `iepf-filing-index-template.csv`: blank index for evidence-backed IEPF-2 / IEPF-4 records. Record official source URLs and filing metadata; do not add holder-level personal data.
+- `rta-directory.csv`: provider-level starting points only. No provider is assigned to an issuer without dated issuer-specific evidence.
+- `company-identity-aliases.csv`: exact notice-name leads awaiting CIN, former-name, registered-office, security and exchange corroboration. No automatic entity merges.
+- `corporate-action-calculator-template.csv`: event-input template. Use only official action ratios, record/effective dates, successor security identifiers and fractional-entitlement rules.
+- `fuzzy-company-search.js`: browser-side fuzzy search over the 70 public company names only. Scores are discovery hints, not identity verification.
+
+## Official filing references
+
+- MCA IEPF related services (IEPF-2, IEPF-4, IEPF-5 and public search): https://www.mca.gov.in/content/mca/global/en/mca/iepf-related-services.html
+- MCA V3 IEPF forms FAQ: https://www.mca.gov.in/Ministry/pdf/V3-IEPF-Forms-FAQs.pdf
+- IEPF-4 instruction kit: https://www.iepf.gov.in/content/dam/iepf/pdf/iepf-forms/Instruction-Kit-Form-No-IEPF-4-20240718.pdf
+- IEPF-2 instruction kit: https://www.iepf.gov.in/content/dam/iepf/pdf/iepf-forms/Instruction-Kit-Form-No-IEPF-2-20240718.pdf
+
+## Evidence and privacy rules
+
+Keep company legal identity, exchange listing, security/ISIN, RTA appointment, IEPF filing, regulatory proceedings and insolvency status as separate facts. Preserve source date, effective date and source page. A SEBI public-notice lead is not a finding of fraud and does not independently establish exchange listing. Delisting alone does not cancel ownership. Do not publish folio numbers, PAN/Aadhaar, addresses of investors, demat identifiers, bank details, signatures, OTPs or credentials. Private-holder workflows require a separate secure backend and legal/security review.
