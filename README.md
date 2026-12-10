@@ -16,6 +16,8 @@
 
 ## Public knowledge library
 
+- [India's Forgotten Shareholders](https://ashubagri.github.io/Varta/forgotten-shareholders.html) — free public-interest research and guidance on historic company shares, unclaimed dividends, IEPF and official investor-help routes.
+
 These are important public editorial pages for readers and search engines. The canonical sitemap is available at [sitemap.xml](https://ashubagri.github.io/Varta/sitemap.xml).
 
 - [Science & Technology](https://ashubagri.github.io/Varta/science.html)
