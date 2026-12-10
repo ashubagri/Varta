@@ -89,6 +89,29 @@
 </ol>
 <div class="fp-cta"><h2>Explore the live public archive</h2><p>Start with the existing 70-company historical research cohort and official recovery guide.</p><a href="forgotten-shareholders.html">Open India's Forgotten Shareholders →</a> · <a href="data/forgotten-shareholders/README.md">Read the data and source policy →</a></div>
 </div></section>
+
+<section class="fp-section" id="live-tools"><div class="container fp-wrap">
+<h2>Public research tools — first working release</h2>
+<div class="fp-card">
+<h3>Typo-tolerant company-name search</h3>
+<p>Search the 70-company SEBI 1999 starter cohort. The matching score is only a discovery aid; verify the legal entity using CIN, former names, ISIN and official records.</p>
+<label for="fsFuzzyQuery">Company name or partial spelling</label>
+<input id="fsFuzzyQuery" type="search" placeholder="Try a company name or a misspelling" style="display:block;width:100%;padding:12px;border:1px solid #94a3b8;border-radius:9px;margin:10px 0;font:inherit">
+<p id="fsFuzzyStatus" aria-live="polite">Loading company names…</p><ol id="fsFuzzyResults"></ol>
+<p><a href="data/forgotten-shareholders/sebi-vanishing-notice-1999.csv">Original cohort CSV</a> · <a href="data/forgotten-shareholders/fuzzy-company-search.js">Search algorithm source</a></p>
+</div>
+<h2>Downloadable data workqueues</h2>
+<ul>
+<li><a href="data/forgotten-shareholders/issuer-year-coverage.csv">Issuer × financial-year disclosure tracker (350 rows)</a> — 70 historic cohort names × five financial years, all explicitly marked not yet checked.</li>
+<li><a href="data/forgotten-shareholders/iepf-filing-index-template.csv">IEPF-2 / IEPF-4 filing index template</a> — blank fields until actual official filing evidence is captured.</li>
+<li><a href="data/forgotten-shareholders/rta-directory.csv">RTA provider directory seeds</a> — KFin, MUFG Intime, Bigshare and Purva; not an issuer mandate list.</li>
+<li><a href="data/forgotten-shareholders/company-identity-aliases.csv">Company identity and alias workqueue</a> — exact notice names, pending identity corroboration.</li>
+<li><a href="data/forgotten-shareholders/corporate-action-calculator-template.csv">Corporate-action calculator input template</a> — only source-verified ratios and successor securities may be used.</li>
+</ul>
+<div class="fp-note"><strong>Coverage honesty:</strong> these are starter workqueues, not 5,000-company coverage. No company-specific IEPF filing is marked found unless the original official filing is captured. The RTA provider list does not prove which RTA served a particular issuer.</div>
+</div></section>
+<script src="data/forgotten-shareholders/fuzzy-company-search.js" defer></script>
+
 </main>
 <footer class="site-footer"><div class="container"><p>© 2026 VARTA Awakening — India's Knowledge &amp; Conversation Network</p><p><a href="forgotten-shareholders.html">Forgotten Shareholders</a> · <a href="privacy.html">Privacy</a> · <a href="community-guidelines.html">Community Guidelines</a></p></div></footer>
 </body></html>
