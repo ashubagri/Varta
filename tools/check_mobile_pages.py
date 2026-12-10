@@ -75,6 +75,48 @@ def main():
                     if metrics["document"] > metrics["viewport"] + 2 or metrics["body"] > metrics["viewport"] + 2:
                         failures.append(f"{width}px {relative}: horizontal page overflow {metrics}")
                 page.close()
+            # Functional smoke tests for the five priority shareholder features.
+            page = browser.new_page(viewport={"width": 1280, "height": 900})
+            page.goto(f"{base}/iepf-filing-index.html", wait_until="domcontentloaded")
+            page.locator("#q").fill("VFS-0032")
+            page.wait_for_function("document.querySelectorAll('#rows tr').length === 2")
+            assert "INTERACTIVE FINANCIAL SERVICES" in page.locator("#rows").inner_text()
+            assert page.locator("#rows a").count() >= 2
+
+            page.goto(f"{base}/company-history-tracker.html", wait_until="domcontentloaded")
+            page.wait_for_function("document.querySelector('#count').textContent.includes('total cohort 70')")
+            page.locator("#eventStatus").select_option("verified")
+            page.wait_for_timeout(100)
+            verified_cells = page.locator("#eventRows tr td:last-child").all_inner_texts()
+            assert all("Verified" in value and "Provisional" not in value for value in verified_cells)
+
+            page.goto(f"{base}/corporate-action-calculator.html", wait_until="domcontentloaded")
+            page.locator("#startQty").fill("100")
+            page.locator("#startDate").fill("2020-01-01")
+            page.locator("#eventDate").fill("2019-12-31")
+            page.locator("#eventSource").fill("https://example.com/primary-source")
+            page.locator("#eventStatus").select_option("verified")
+            page.locator("#addEvent").click()
+            assert "on or after the original holding date" in page.locator("#calcNote").inner_text()
+            assert page.locator("#events tr").count() == 1
+            page.locator("#eventDate").fill("2020-02-01")
+            page.locator("#addEvent").click()
+            page.locator("#calculate").click()
+            assert "200" in page.locator("#calcResult").inner_text()
+
+            page.goto(f"{base}/certificate-decoder.html", wait_until="domcontentloaded")
+            page.locator("#ocrText").fill("ACME INDUSTRIES LIMITED\\nNumber of shares: 100\\nFace value Rs. 10")
+            hints = page.locator("#fieldHints").inner_text()
+            assert "100" in hints and "10" in hints and "ACME INDUSTRIES LIMITED" in hints
+
+            page.goto(f"{base}/recovery-pathway.html", wait_until="domcontentloaded")
+            page.locator("#holding").select_option("iepf")
+            page.locator("#person").select_option("nowill")
+            page.locator("#issue").select_option("lost")
+            page.locator("#build").click()
+            roadmap = page.locator("#steps").inner_text()
+            assert "IEPF-5" in roadmap and "duplicate-certificate" in roadmap
+            page.close()
             browser.close()
     finally:
         server.shutdown()
