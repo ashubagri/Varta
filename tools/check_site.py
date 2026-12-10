@@ -4,6 +4,7 @@ from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import unquote, urlsplit
 import re
+import csv
 import sys
 import xml.etree.ElementTree as ET
 
@@ -145,6 +146,72 @@ def main():
             errors.append(f"sitemap.xml: could not parse sitemap: {exc}")
     else:
         errors.append("sitemap.xml: file is missing.")
+
+    # Validate the public forgotten-shareholder research datasets.
+    data_dir = ROOT / "data" / "forgotten-shareholders"
+    iepf_path = data_dir / "iepf-issuer-filing-index.csv"
+    disclosure_path = data_dir / "iepf-public-disclosures.csv"
+    alias_path = data_dir / "company-identity-aliases.csv"
+    event_path = data_dir / "company-history-events.csv"
+
+    try:
+        with iepf_path.open(encoding="utf-8-sig", newline="") as handle:
+            iepf_reader = csv.DictReader(handle)
+            iepf_rows = list(iepf_reader)
+            iepf_headers = iepf_reader.fieldnames or []
+        if len(iepf_rows) != 140:
+            errors.append(f"{iepf_path.relative_to(ROOT)}: expected 140 issuer/form workqueue rows, found {len(iepf_rows)}.")
+        if len(iepf_headers) != 16:
+            errors.append(f"{iepf_path.relative_to(ROOT)}: expected 16 columns, found {len(iepf_headers)}.")
+        issuer_ids = {row.get("varta_id", "") for row in iepf_rows}
+        if len(issuer_ids) != 70:
+            errors.append(f"{iepf_path.relative_to(ROOT)}: expected 70 unique issuer IDs, found {len(issuer_ids)}.")
+        for issuer_id in issuer_ids:
+            forms = {row.get("form_type") for row in iepf_rows if row.get("varta_id") == issuer_id}
+            if forms != {"IEPF-2", "IEPF-4"}:
+                errors.append(f"{iepf_path.relative_to(ROOT)}: {issuer_id} does not have exactly one IEPF-2 and one IEPF-4 row.")
+                break
+    except Exception as exc:
+        errors.append(f"{iepf_path.relative_to(ROOT)}: CSV validation failed: {exc}")
+
+    try:
+        with disclosure_path.open(encoding="utf-8-sig", newline="") as handle:
+            disclosures = list(csv.DictReader(handle))
+        if not disclosures:
+            errors.append(f"{disclosure_path.relative_to(ROOT)}: no dated public disclosure rows found.")
+        for row in disclosures:
+            if not all(row.get(key, "").strip() for key in ("varta_id", "financial_year", "publication_date", "source_title", "source_url", "evidence_class")):
+                errors.append(f"{disclosure_path.relative_to(ROOT)}: a disclosure row is missing required evidence metadata.")
+                break
+            if urlsplit(row["source_url"]).scheme not in ("http", "https"):
+                errors.append(f"{disclosure_path.relative_to(ROOT)}: a disclosure source is not an absolute HTTP(S) URL.")
+                break
+    except Exception as exc:
+        errors.append(f"{disclosure_path.relative_to(ROOT)}: CSV validation failed: {exc}")
+
+    try:
+        with alias_path.open(encoding="utf-8-sig", newline="") as handle:
+            aliases = list(csv.DictReader(handle))
+        alias_issuers = {row.get("varta_id", "") for row in aliases if row.get("varta_id")}
+        if len(alias_issuers) != 70:
+            errors.append(f"{alias_path.relative_to(ROOT)}: expected alias coverage for 70 cohort IDs, found {len(alias_issuers)}.")
+    except Exception as exc:
+        errors.append(f"{alias_path.relative_to(ROOT)}: CSV validation failed: {exc}")
+
+    try:
+        with event_path.open(encoding="utf-8-sig", newline="") as handle:
+            events = list(csv.DictReader(handle))
+        for row in events:
+            if row.get("verification_status") == "Verified":
+                required = ("effective_date", "source_authority", "source_title", "source_url", "evidence_class")
+                if not all(row.get(key, "").strip() for key in required):
+                    errors.append(f"{event_path.relative_to(ROOT)}: verified event {row.get('event_id', '(unknown)')} lacks date or source metadata.")
+                    break
+                if urlsplit(row["source_url"]).scheme not in ("http", "https"):
+                    errors.append(f"{event_path.relative_to(ROOT)}: verified event {row.get('event_id', '(unknown)')} has an invalid source URL.")
+                    break
+    except Exception as exc:
+        errors.append(f"{event_path.relative_to(ROOT)}: CSV validation failed: {exc}")
 
     # Report likely orphaned indexable content; utility/noindex pages are excluded.
     for source, parser in parsed.items():
