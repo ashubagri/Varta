@@ -25,6 +25,7 @@ A public, source-linked research database for issuer-level unpaid dividend discl
 | corporate-action-history.csv | One corporate action per security/event | Action type, ratio, record/ex-date/effective date, source |
 | quantity-reconstruction-rules.csv | One calculation rule / linked event chain | Original holding date/quantity, verified events only, rounding rule |
 | issuer-rta-contacts.csv | One issuer/RTA contact snapshot | Official source URL, role, contact, last checked date |
+| issuer-security-history.csv | One issuer/security identifier evidence item | Exact issuer name, CIN/ISIN/scrip, authority, status, source, limits and next check |
 
 ## Quantity reconstruction
 A reconstructed quantity is an estimate of arithmetic continuity, not proof of ownership. Begin with the certificate/demat quantity and acquisition/holding date. Apply only verified bonus, split, consolidation and successor-share ratios effective after that date. Treat rights issues, cash entitlements, fractional cash-outs, buybacks, mergers with multiple consideration legs and missing certificates separately. Preserve every event in the audit trail and show excluded/conflicting events.
@@ -60,3 +61,9 @@ Every imported record must include source URL, source date, retrieval/check date
 - NSE scheme document feed (`https://www.nseindia.in/companies-listing/corporate-filings-scheme-document`) is the primary starting point for scheme documents, observation letters and complaint reports. Every scheme requires an NCLT order/effective-date check and depository/issuer ISIN confirmation before recording a completed successor chain.
 - RTA coverage remains issuer-by-issuer. The official NSE corporate filings directory and issuer shareholder-service pages are the source discovery points; current RTA identity must be confirmed against the issuer's latest investor page/annual report. Do not treat a generic exchange directory or old annual report as current contact proof.
 - National completion requires an explicit universe denominator (all currently listed and historical delisted issuers across BSE/NSE, including SME/old exchanges where in scope), event coverage, PDF/workbook extraction, deduplication, legal entity/ISIN reconciliation and freshness checks. Until those are measured, the database is a research system with partial coverage.
+
+## Security-history and RTA evidence update (10-Dec-2026)
+- `issuer-security-history.csv` adds primary-source identifier records for Ankush Finstock, Global Blooms (India), Ichalkaranji Soya, Interactive Financial Services, Maa Leafin & Capital and Frontline Financial Services. ISIN ACTIVE is a regulator-directory status, not proof of current exchange trading or beneficial ownership. A CSE delisted-list inclusion is not a substitute for the operative delisting order/date.
+- Frontline Financial Services' issuer website publishes CIN, BSE scrip and ISIN. Its issuer-published 2018 contact sheet names Link Intime as RTA; this is a historical contact snapshot only and must be reconfirmed before any claim.
+- No new IEPF transfer assertion has been made for these six issuers in this pass because an issuer-specific IEPF-4 filing or completed transfer record was not located. Absence from this register is not evidence that no transfer occurred.
+- The new evidence remains corporate/issuer-level. It does not identify a shareholder, prove folio ownership, or establish claim entitlement.
