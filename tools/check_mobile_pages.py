@@ -16,6 +16,8 @@ PAGES = [
     "forgotten-shareholders.html",
     "forgotten-shareholders-platform.html",
     "certificate-decoder.html",
+    "corporate-action-calculator.html",
+    "recovery-pathway.html",
     "company-history-tracker.html",
     "iepf-filing-index.html",
     "unclaimed-assets.html",
