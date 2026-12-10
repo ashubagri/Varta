@@ -28,6 +28,13 @@ PAGES = [
     "forgotten-shareholders/maa-leafin-capital.html",
     "forgotten-shareholders/moon-holdings-big-star-films.html",
     "forgotten-shareholders/naisargik-agritech-india.html",
+    "forgotten-shareholders/naturo-pest.html",
+    "forgotten-shareholders/navakkarai-spinners.html",
+    "forgotten-shareholders/pappilon-exports.html",
+    "forgotten-shareholders/pashupati-cables.html",
+    "forgotten-shareholders/patliputra-credit-securities.html",
+    "forgotten-shareholders/premier-aqua-farms.html",
+    "forgotten-shareholders/rajgarh-investments.html",
 ]
 VIEWPORTS = [(360, 800), (390, 844), (768, 1024)]
 
