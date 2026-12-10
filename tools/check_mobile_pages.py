@@ -78,6 +78,7 @@ def main():
             # Functional smoke tests for the five priority shareholder features.
             page = browser.new_page(viewport={"width": 1280, "height": 900})
             page.goto(f"{base}/iepf-filing-index.html", wait_until="domcontentloaded")
+            page.wait_for_function("document.querySelector('#count').textContent.includes('140 issuer/form rows')")
             page.locator("#q").fill("VFS-0032")
             page.wait_for_function("document.querySelectorAll('#rows tr').length === 2")
             assert "INTERACTIVE FINANCIAL SERVICES" in page.locator("#rows").inner_text()
