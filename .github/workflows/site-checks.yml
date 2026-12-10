@@ -28,3 +28,5 @@ jobs:
           python-version: "3.12"
       - name: Check HTML files and local links
         run: python tools/check_site.py
+      - name: Check mobile structural readiness of shareholder pages
+        run: python tools/check_mobile_pages.py
