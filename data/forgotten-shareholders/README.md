@@ -49,6 +49,10 @@ Use `Verified`, `Secondary lead`, `Pending`, `Conflicting`, `Not found` or `Not 
 This is a public-interest research and investor-awareness project, not a shareholder register, government portal, investment recommendation, legal opinion or claim-filing service.
 
 
+## Public company data import
+
+The `company-data-import.html` page provides a browser-local CSV preparation workflow for official MCA/OGD company master exports and sourced company-history event records. It maps source columns, validates required fields, removes duplicate CIN rows in a master import, retains source/retrieval metadata and downloads a review CSV. It does not upload files, update GitHub automatically, or mark records as legally verified. Official OGD catalogue: https://data.gov.in/catalog/company-master-data.
+
 ## Public research workqueues (starter release)
 
 These files are structured research queues, not a completed national dataset:
