@@ -28,16 +28,37 @@ jobs:
         run: |
           python -m py_compile tools/import_ogd_company_master.py
           python tools/import_ogd_company_master.py --help
+          powershell -NoProfile -Command "$null = Get-Content tools/run_ogd_company_master_windows.ps1"
 
-      - name: Query official OGD company master data
+      - name: Test OGD connectivity from GitHub runner
         env:
           DATA_GOV_IN_API_KEY: ${{ secrets.DATA_GOV_IN_API_KEY }}
         run: |
           if [ -z "$DATA_GOV_IN_API_KEY" ]; then
-            echo "::error::Missing DATA_GOV_IN_API_KEY repository secret. Add it in GitHub Settings > Secrets and variables > Actions."
+            echo "::error::Missing DATA_GOV_IN_API_KEY repository secret."
             exit 1
           fi
-          python tools/import_ogd_company_master.py
+          python - <<'PY'
+          import json, os, socket
+          from urllib.parse import urlencode
+          from urllib.request import Request, urlopen
+          endpoint = "https://api.data.gov.in/resource/4dbe5667-7b6b-41d7-82af-211562424d9a"
+          params = {"api-key": os.environ["DATA_GOV_IN_API_KEY"], "format": "json", "limit": "1", "filters[CIN]": "L17110MH1973PLC019786"}
+          request = Request(endpoint + "?" + urlencode(params), headers={"Accept": "application/json"})
+          try:
+              with urlopen(request, timeout=12) as response:
+                  body = json.loads(response.read().decode("utf-8"))
+              if body.get("status") != "ok":
+                  raise SystemExit("OGD responded but did not return status=ok. Check API key/account.")
+              print("OGD connectivity and API-key preflight succeeded.")
+          except (TimeoutError, socket.timeout, OSError) as exc:
+              raise SystemExit("GitHub-hosted runner cannot reach api.data.gov.in. This is a network restriction, not an API-key failure. Run tools/run_ogd_company_master_windows.ps1 from the local VARTA repository checkout on your Windows PC.") from exc
+          PY
+
+      - name: Query official OGD company master data
+        env:
+          DATA_GOV_IN_API_KEY: ${{ secrets.DATA_GOV_IN_API_KEY }}
+        run: python tools/import_ogd_company_master.py
 
       - name: Commit refreshed issuer-level candidates
         run: |
