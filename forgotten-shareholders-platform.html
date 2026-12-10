@@ -113,6 +113,32 @@
 </div></section>
 <script src="data/forgotten-shareholders/fuzzy-company-search.js" defer></script>
 
+<section class="fp-section" id="product-priorities"><div class="container fp-wrap">
+<h2>Next product priorities — public launch specification</h2>
+<div class="fp-grid">
+<article class="fp-card"><h3>1. Unified IEPF public-record index</h3>
+<p>Build an issuer-level searchable index of IEPF-2 and IEPF-4 filings, source links, financial years, filing dates, aggregate unpaid amounts and shares transferred. Every entry must retain CIN, filing/source reference and verification status.</p>
+<p><strong>Personal-data boundary:</strong> VARTA will not mirror or expose investor names, father/husband names, addresses, folios, DP IDs or account numbers in a public database. MCA already offers investor-wise search combinations on its official portal. Users will be directed there for personal lookups.</p>
+<p><a href="https://www.mca.gov.in/content/mca/global/en/mca/iepf-related-services.html" target="_blank" rel="noopener noreferrer">Open official MCA IEPF search and services</a></p></article>
+<article class="fp-card"><h3>2. Company history and successor tracker</h3>
+<p>Track legal name changes, CIN continuity, mergers, amalgamations, demergers, delistings, ISIN changes, exchange codes and successor entities as dated events. Every edge needs a primary source and effective date; similar names alone never create a successor link.</p>
+<p><a href="data/forgotten-shareholders/company-history-events.csv">Download company-history event schema</a></p></article>
+<article class="fp-card"><h3>3. Old certificate identification</h3>
+<p>A first privacy-first prototype previews a selected image locally and lets a user enter non-sensitive printed company details for a limited cohort-name check. It does not upload the image, perform OCR, establish entitlement, identify successor securities or calculate value. Those capabilities need verified event data and a secure technical design.</p>
+<p><a href="certificate-decoder.html">Open certificate identification prototype</a></p></article>
+<article class="fp-card"><h3>4. Free claim guides in Indian languages</h3>
+<p>Publish clear, dated guides for IEPF-5, legal heirs, transmission and dematerialisation. Each guide links the current official form and checklist. Translation must preserve legal distinctions and be reviewed before publication.</p>
+<p><a href="iepf-5-guide-hindi.html">Read the Hindi IEPF-5 self-claim guide</a></p></article>
+<article class="fp-card"><h3>5. Trust and privacy</h3>
+<ul><li>Every record links to an official source and shows evidence status.</li><li>Claimants can follow the official process themselves; VARTA is not a paid claim agent.</li><li>VARTA never asks for OTPs, credentials or original certificates.</li><li>Some official IEPF procedures may require original physical certificates to be sent to the company/RTA. Follow only the current written official instructions—never send originals to VARTA.</li><li>Personal data is not published or used for public fuzzy matching. Private workflows remain disabled pending legal/security review.</li></ul>
+<p><a href="https://www.iepf.gov.in/IEPF/pdf/FAQsIEPF5.pdf" target="_blank" rel="noopener noreferrer">IEPFA official IEPF-5 FAQs</a> · <a href="https://egazette.gov.in/WriteReadData/2025/267650.pdf" target="_blank" rel="noopener noreferrer">DPDP Rules, 2025 Gazette</a></p></article>
+<article class="fp-card"><h3>6. Search visibility and mobile quality</h3>
+<p>Publish a dedicated company page only after there is meaningful, source-backed company-specific information: legal identity, history events, filing coverage, RTA evidence and recovery links. Avoid thin duplicate pages. Use canonical URLs, structured data, accessible mobile layouts, compressed images and updated sitemap entries.</p></article>
+<article class="fp-card"><h3>7. Later: opt-in alerts and other unclaimed assets</h3>
+<p>After the securities database is accurate and a secure backend has passed review, consider user-controlled alerts. Bank deposits, mutual funds, insurance and PF should be separate modules with their own official sources and claim pathways—not mixed into the IEPF dataset.</p></article>
+</div>
+<div class="fp-note"><strong>Current stage:</strong> the new pages and data schema are published in GitHub. The national IEPF index, company event histories, OCR, live value calculation, language coverage beyond the first Hindi guide, automated alerts and other-asset modules are not yet complete. No personal-holder database is being built.</div>
+</div></section>
 </main>
 <footer class="site-footer"><div class="container"><p>© 2026 VARTA Awakening — India's Knowledge &amp; Conversation Network</p><p><a href="forgotten-shareholders.html">Forgotten Shareholders</a> · <a href="privacy.html">Privacy</a> · <a href="community-guidelines.html">Community Guidelines</a></p></div></footer>
 </body></html>
