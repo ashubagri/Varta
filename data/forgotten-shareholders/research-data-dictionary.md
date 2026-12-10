@@ -67,3 +67,8 @@ Every imported record must include source URL, source date, retrieval/check date
 - Frontline Financial Services' issuer website publishes CIN, BSE scrip and ISIN. Its issuer-published 2018 contact sheet names Link Intime as RTA; this is a historical contact snapshot only and must be reconfirmed before any claim.
 - No new IEPF transfer assertion has been made for these six issuers in this pass because an issuer-specific IEPF-4 filing or completed transfer record was not located. Absence from this register is not evidence that no transfer occurred.
 - The new evidence remains corporate/issuer-level. It does not identify a shareholder, prove folio ownership, or establish claim entitlement.
+
+## SEBI PR 291/99 capital-market debarment cross-reference (10-Dec-2026)
+- `sebi-pr291-1999-annexure-b-cross-reference.md` records the 49 issuer names in SEBI Press Release PR 291/99 dated 17-Dec-1999. SEBI stated that these 49 companies were debarred from the capital market for five years after failing to respond to the 20-Sep-1999 show-cause notice.
+- Cross-reference to the 70-company starter cohort: 44 exact normalized name matches, four spelling/spacing variants held for manual review, and one Annexure B issuer (Caldyn Aircon Ltd.) not safely mapped to the cohort's Caldyn A Ltd. Do not auto-merge variants.
+- The order is historical. This record does not imply a current restriction, delisting, liquidation, CIN, ISIN, ownership or IEPF entitlement.
