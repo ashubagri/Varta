@@ -67,7 +67,7 @@
 <div class="fs-note"><strong>Looking for your own IEPF entry?</strong> Use the official <a href="https://www.mca.gov.in/content/mca/global/en/mca/iepf-related-services.html" target="_blank" rel="noopener noreferrer">MCA IEPF search</a>. MCA provides personal search combinations such as investor name, father/husband name and folio. Enter those details only on MCA—not on VARTA. VARTA does not collect or store them.</div>
 <div class="fs-search"><input id="companyQuery" type="search" placeholder="Search company name or VFS ID" aria-label="Search company names"><button id="clearSearch" type="button">Clear</button></div>
 <p id="resultCount" class="fs-small" aria-live="polite">Loading company list…</p>
-<div class="fs-table-wrap"><table class="fs-table"><thead><tr><th>Research ID</th><th>Company name as published</th><th>Record status</th></tr></thead><tbody id="companyRows"><tr><td colspan="3">Loading the public CSV…</td></tr></tbody></table></div>
+<div class="fs-table-wrap"><table class="fs-table"><thead><tr><th>Research ID</th><th>Company name as published</th><th>Evidence status and source links</th><th>Research tools</th></tr></thead><tbody id="companyRows"><tr><td colspan="3">Loading the public CSV…</td></tr></tbody></table></div>
 <p class="fs-small">Dataset source: <a href="data/forgotten-shareholders/sebi-vanishing-notice-1999.csv">Download/view the 1999 notice CSV</a> · <a href="https://www.sebi.gov.in/media/public-notices/sep-1999/vanishing-companies-public-notice_18732.html" target="_blank" rel="noopener noreferrer">Original SEBI public notice</a>.</p>
 </div></section>
 <section class="fs-section" id="status-check"><div class="container fs-wrap">
@@ -147,16 +147,53 @@
 <footer class="site-footer"><div class="container"><p>© 2026 VARTA Awakening — India's Knowledge &amp; Conversation Network</p><p><a href="about.html">About</a> · <a href="privacy.html">Privacy</a> · <a href="community-guidelines.html">Community Guidelines</a></p></div></footer>
 <script>
 (function(){
+"use strict";
 const input=document.getElementById('companyQuery'),body=document.getElementById('companyRows'),count=document.getElementById('resultCount'),clear=document.getElementById('clearSearch');
 let companies=[];
-function parseCSV(text){const rows=[];let row=[],field='',quoted=false;for(let i=0;i<text.length;i++){const ch=text[i],next=text[i+1];if(quoted){if(ch==='"'&&next==='"'){field+='"';i++;}else if(ch==='"')quoted=false;else field+=ch;}else if(ch==='"')quoted=true;else if(ch===','){row.push(field);field='';}else if(ch==='\n'){row.push(field);rows.push(row);row=[];field='';}else if(ch!=='\r')field+=ch;}if(field.length||row.length){row.push(field);rows.push(row);}return rows;}
+function parseCSV(text){const rows=[];let row=[],field='',quoted=false;for(let i=0;i<text.length;i++){const ch=text[i],next=text[i+1];if(quoted){if(ch==='"'&&next==='"'){field+='"';i++;}else if(ch==='"')quoted=false;else field+=ch;}else if(ch==='"')quoted=true;else if(ch===','){row.push(field);field='';}else if(ch==='\\n'){row.push(field);rows.push(row);row=[];field='';}else if(ch!=='\\r')field+=ch;}if(field.length||row.length){row.push(field);rows.push(row);}return rows;}
 function objects(text){const rows=parseCSV(text),head=rows.shift()||[];return rows.filter(r=>r.some(Boolean)).map(r=>Object.fromEntries(head.map((h,i)=>[h,r[i]||''])));}
-function norm(s){return String(s||'').normalize('NFKD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/&/g,' and ').replace(/[^a-z0-9]+/g,' ').trim().replace(/\s+/g,' ');}
+function norm(s){return String(s||'').normalize('NFKD').replace(/[\\u0300-\\u036f]/g,'').toLowerCase().replace(/&/g,' and ').replace(/[^a-z0-9]+/g,' ').trim().replace(/\\s+/g,' ');}
 function soundex(s){const v=norm(s).replace(/ /g,'');if(!v)return '';const map={b:1,f:1,p:1,v:1,c:2,g:2,j:2,k:2,q:2,s:2,x:2,z:2,d:3,t:3,l:4,m:5,n:5,r:6};let out=v[0].toUpperCase(),last=map[v[0]]||0;for(let i=1;i<v.length&&out.length<4;i++){const n=map[v[i]]||0;if(n&&n!==last)out+=n;last=n;}return (out+'000').slice(0,4);}
 function distance(a,b){const prev=Array.from({length:b.length+1},(_,i)=>i);for(let i=1;i<=a.length;i++){let d=prev[0];prev[0]=i;for(let j=1;j<=b.length;j++){const u=prev[j];prev[j]=Math.min(prev[j]+1,prev[j-1]+1,d+(a[i-1]===b[j-1]?0:1));d=u;}}return prev[b.length];}
-function score(q,candidate){const a=norm(q),b=norm(candidate);if(!a||!b)return 0;if(a===b)return 100;if(b.includes(a)||a.includes(b))return 96;const at=a.split(' '),bt=b.split(' ');let hit=0;for(const t of at){if(bt.some(w=>w===t||(t.length>2&&(w.startsWith(t)||distance(t,w)<=1))))hit++;}const token=100*hit/Math.max(1,at.length),edit=100*(1-distance(a,b)/Math.max(a.length,b.length,1));const phonetic=soundex(a)===soundex(b)?72:0;const acronym=bt.map(x=>x[0]).join('')===a.replace(/ /g,'')?88:0;return Math.round(Math.max(token*.68+edit*.22,edit*.82,phonetic,acronym));}
-function render(){const q=input.value.trim();const matches=companies.map(x=>{const candidates=[x.name,...x.aliases,...x.ids];let best={score:0,matched:''};for(const candidate of candidates){const n=score(q,candidate);if(n>best.score)best={score:n,matched:candidate};}return {...x,...best};}).filter(x=>!q||norm(x.id)===norm(q)||x.score>=42).sort((a,b)=>b.score-a.score||a.name.localeCompare(b.name)).slice(0,20);body.replaceChildren();if(!matches.length){const tr=document.createElement('tr'),td=document.createElement('td');td.colSpan=3;td.textContent='No close match in the currently loaded public company cohort. This is not a national issuer or shareholder search.';tr.append(td);body.append(tr);}else matches.forEach(x=>{const tr=document.createElement('tr');[x.id,x.name,q?(x.score+'% text/phonetic match · '+(x.matched||'name')):'Historical SEBI notice lead — legal identity and security checks remain separate'].forEach(v=>{const td=document.createElement('td');td.textContent=v;tr.append(td);});body.append(tr);});count.textContent=matches.length+' possible matches from '+companies.length+' historical cohort issuers. Aliases and phonetic similarity are discovery aids, not proof of legal identity or share ownership.';}
-Promise.all([fetch('data/forgotten-shareholders/sebi-vanishing-notice-1999.csv').then(r=>{if(!r.ok)throw Error('cohort');return r.text();}),fetch('data/forgotten-shareholders/company-identity-aliases.csv').then(r=>{if(!r.ok)throw Error('aliases');return r.text();}),fetch('data/forgotten-shareholders/company-history-events.csv').then(r=>{if(!r.ok)throw Error('events');return r.text();})]).then(([cohortText,aliasText,eventText])=>{const base=objects(cohortText),aliases=objects(aliasText),events=objects(eventText);companies=base.map(row=>{const id=row.varta_id;const aa=aliases.filter(a=>a.varta_id===id);const ee=events.filter(e=>e.varta_id===id);return{id,name:row.company_name_as_published,aliases:[...aa.flatMap(a=>[a.alias_or_variant,a.canonical_issuer_label]),...ee.flatMap(e=>[e.old_legal_name,e.new_legal_name])].filter(Boolean),ids:[...aa.map(a=>a.cin),...ee.flatMap(e=>[e.cin_before,e.cin_after,e.isin_before,e.isin_after])].filter(Boolean)};});render();}).catch(()=>{count.textContent='One or more company research files could not load. Use the linked CSV files to inspect the public starter data.';body.innerHTML='<tr><td colspan="3">Research data unavailable in this browser session.</td></tr>';});
+function score(q,candidate){const a=norm(q),b=norm(candidate);if(!a||!b)return 0;if(a===b)return 100;if(b.includes(a)||a.includes(b))return 96;const at=a.split(' '),bt=b.split(' ');let hit=0;for(const t of at){if(bt.some(w=>w===t||(t.length>2&&(w.startsWith(t)||distance(t,w)<=1))))hit++;}const token=100*hit/Math.max(1,at.length),edit=100*(1-distance(a,b)/Math.max(a.length,b.length,1));const phonetic=soundex(a)===soundex(b)?72:0,acronym=bt.map(x=>x[0]).join('')===a.replace(/ /g,'')?88:0;return Math.round(Math.max(token*.68+edit*.22,edit*.82,phonetic,acronym));}
+function statusFor(evidence,aliases){
+ const a=aliases.map(x=>x.identity_status||'').join(' ').toLowerCase();
+ const text=evidence.map(x=>(x.identity_assessment||'')+' '+(x.source_class||'')).join(' ').toLowerCase();
+ if(/do not merge|potential false match|conflict|not verified|unverified/.test(text))return 'Manual review / unresolved';
+ if(/verified|confirmed/.test(a)||/confirmed exact|strong exact-name issuer match|confirms exact legal name|confirms exact legal entity|mca historical list confirms|mca.*confirms/.test(text))return 'Identity evidence supported — verify security and claim separately';
+ if(evidence.length&&evidence.some(x=>x.source_url))return 'Public-source lead — identity not fully verified';
+ return 'SEBI notice lead only — identity not verified';
+}
+function addLink(parent,url,label){try{const u=new URL(url,location.href);if(!/^https?:$/.test(u.protocol))return;const a=document.createElement('a');a.href=u.href;a.target='_blank';a.rel='noopener noreferrer';a.textContent=label;parent.append(a);}catch(e){}}
+function render(){const raw=input.value.trim(),term=norm(raw);const matches=companies.map(c=>{const candidates=[c.name,...c.aliases.map(a=>a.alias_or_variant),...c.aliases.map(a=>a.canonical_issuer_label),...c.evidence.map(e=>e.candidate_entity_name),...c.evidence.map(e=>e.candidate_CIN),...c.evidence.map(e=>e.candidate_exchange_code),c.id].filter(Boolean);let best=0;for(const v of candidates)best=Math.max(best,score(raw,v));return {...c,score:best};}).filter(c=>!term||norm(c.id)===term||c.score>=42).sort((a,b)=>b.score-a.score||a.name.localeCompare(b.name)).slice(0,20);
+body.replaceChildren();
+if(!matches.length){const tr=document.createElement('tr'),td=document.createElement('td');td.colSpan=4;td.textContent='No close match in the 70-company SEBI 1999 starter cohort. This is not a national issuer or shareholder search.';tr.append(td);body.append(tr);}
+for(const c of matches){
+ const tr=document.createElement('tr');
+ const id=document.createElement('td');id.textContent=c.id;
+ const name=document.createElement('td');name.textContent=c.name;
+ const ev=document.createElement('td');
+ const status=document.createElement('strong');status.textContent=statusFor(c.evidence,c.aliases);ev.append(status);
+ const cin=c.evidence.map(x=>x.candidate_CIN).find(Boolean);if(cin){const p=document.createElement('p');p.textContent='Candidate / recorded CIN: '+cin;ev.append(p);}
+ const summary=c.evidence.map(x=>x.identity_assessment).find(Boolean);if(summary){const p=document.createElement('p');p.textContent=summary;ev.append(p);}
+ const sourceList=document.createElement('p');sourceList.append(document.createTextNode('Evidence: '));
+ let n=0;c.evidence.forEach((x,i)=>{const urls=(x.source_url||'').split(/\\s*;\\s*/).filter(Boolean);urls.forEach(url=>{if(n>0)sourceList.append(document.createTextNode(' · '));addLink(sourceList,url,(x.source_class||'Source')+(urls.length>1?' '+(i+1):''));n++;});});
+ if(n===0)addLink(sourceList,'https://www.sebi.gov.in/media/public-notices/sep-1999/vanishing-companies-public-notice_18732.html','Original SEBI notice');
+ ev.append(sourceList);
+ const tools=document.createElement('td');const claim=document.createElement('a');claim.href='recovery-pathway.html?issuer='+encodeURIComponent(c.id);claim.textContent='Open claim roadmap';tools.append(claim);tools.append(document.createTextNode(' · '));const history=document.createElement('a');history.href='company-history-tracker.html?issuer='+encodeURIComponent(c.id);history.textContent='Company history';tools.append(history);
+ tr.append(id,name,ev,tools);body.append(tr);
+}
+count.textContent=matches.length+' possible matches shown from '+companies.length+' historical cohort issuers. Status describes public identity evidence only—not share ownership, IEPF transfer or recovery entitlement.';
+}
+Promise.all([
+ fetch('data/forgotten-shareholders/sebi-vanishing-notice-1999.csv').then(r=>{if(!r.ok)throw Error('cohort');return r.text();}),
+ fetch('data/forgotten-shareholders/company-identity-aliases.csv').then(r=>{if(!r.ok)throw Error('aliases');return r.text();}),
+ fetch('data/forgotten-shareholders/issuer-identity-evidence.csv').then(r=>{if(!r.ok)throw Error('evidence');return r.text();})
+]).then(([cohortText,aliasText,evidenceText])=>{
+ const base=objects(cohortText),aliases=objects(aliasText),evidence=objects(evidenceText);
+ companies=base.map(row=>({id:row.varta_id,name:row.company_name_as_published,aliases:aliases.filter(a=>a.varta_id===row.varta_id),evidence:evidence.filter(e=>e.varta_id===row.varta_id)}));
+ render();
+}).catch(()=>{count.textContent='Could not load all public issuer research files. Please use the linked CSV datasets.';body.innerHTML='<tr><td colspan="4">Research data unavailable in this browser session.</td></tr>';});
 input.addEventListener('input',render);clear.addEventListener('click',()=>{input.value='';render();input.focus();});
 })();
 </script>
