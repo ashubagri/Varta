@@ -173,7 +173,11 @@ for(const c of matches){
  const id=document.createElement('td');id.textContent=c.id;
  const name=document.createElement('td');name.textContent=c.name;
  const ev=document.createElement('td');
- const status=document.createElement('strong');status.textContent=statusFor(c.evidence,c.aliases);ev.append(status);
+ const status=document.createElement('strong');status.textContent=c.verification.identity_evidence_status||statusFor(c.evidence,c.aliases);ev.append(status);
+ if(c.verification.candidate_entity_name){const p=document.createElement('p');p.textContent='Candidate legal entity: '+c.verification.candidate_entity_name;ev.append(p);}
+ if(c.verification.candidate_CIN){const p=document.createElement('p');p.textContent='Candidate CIN: '+c.verification.candidate_CIN;ev.append(p);}
+ if(c.verification.identifier_or_status_conflict){const p=document.createElement('p');p.textContent='Open issue: '+c.verification.identifier_or_status_conflict;ev.append(p);}
+ if(c.verification.primary_source_urls){const p=document.createElement('p');p.append(document.createTextNode('Verification register sources: '));c.verification.primary_source_urls.split(/\\s*;\\s*/).filter(Boolean).forEach((u,i)=>{if(i)p.append(document.createTextNode(' · '));addLink(p,u,'Primary source '+(i+1));});ev.append(p);}
  const cin=c.evidence.map(x=>x.candidate_CIN).find(Boolean);if(cin){const p=document.createElement('p');p.textContent='Candidate / recorded CIN: '+cin;ev.append(p);}
  const summary=c.evidence.map(x=>x.identity_assessment).find(Boolean);if(summary){const p=document.createElement('p');p.textContent=summary;ev.append(p);}
  const sourceList=document.createElement('p');sourceList.append(document.createTextNode('Evidence: '));
@@ -192,15 +196,16 @@ Promise.all([
  fetch('data/forgotten-shareholders/issuer-identity-evidence.csv').then(r=>{if(!r.ok)throw Error('evidence');return r.text();}),
  fetch('data/forgotten-shareholders/issuer-rta-contacts.csv').then(r=>r.ok?r.text():''),
  fetch('data/forgotten-shareholders/issuer-dividend-disclosures.csv').then(r=>r.ok?r.text():''),
- fetch('data/forgotten-shareholders/issuer-iepfevidence-register.csv').then(r=>r.ok?r.text():'')
-]).then(([cohortText,aliasText,evidenceText,rtaText,dividendText,iepfText])=>{
- const base=objects(cohortText),aliases=objects(aliasText),evidence=objects(evidenceText),rtas=rtaText?objects(rtaText):[],dividends=dividendText?objects(dividendText):[],iepfs=iepfText?objects(iepfText):[];
+ fetch('data/forgotten-shareholders/issuer-iepfevidence-register.csv').then(r=>r.ok?r.text():''),
+ fetch('data/forgotten-shareholders/issuer-verification-register.csv').then(r=>{if(!r.ok)throw Error('verification');return r.text();})
+]).then(([cohortText,aliasText,evidenceText,rtaText,dividendText,iepfText,verificationText])=>{
+ const base=objects(cohortText),aliases=objects(aliasText),evidence=objects(evidenceText),rtas=rtaText?objects(rtaText):[],dividends=dividendText?objects(dividendText):[],iepfs=iepfText?objects(iepfText):[],verification=objects(verificationText);
  companies=base.map(row=>{
   const ev=evidence.filter(e=>e.varta_id===row.varta_id);
   const cin=ev.map(e=>e.candidate_CIN).find(Boolean)||'';
   const exactName=norm(row.company_name_as_published);
   const sameIssuer=x=>norm(x.issuer_name)===exactName||(!!cin&&!!x.CIN&&x.CIN===cin);
-  return {id:row.varta_id,name:row.company_name_as_published,aliases:aliases.filter(a=>a.varta_id===row.varta_id),evidence:ev,rta:rtas.filter(sameIssuer),dividends:dividends.filter(sameIssuer),iepf:iepfs.filter(x=>norm(x.issuer_name)===exactName)};
+  return {id:row.varta_id,name:row.company_name_as_published,aliases:aliases.filter(a=>a.varta_id===row.varta_id),evidence:ev,verification:verification.find(v=>v.varta_id===row.varta_id)||{},rta:rtas.filter(sameIssuer),dividends:dividends.filter(sameIssuer),iepf:iepfs.filter(x=>norm(x.issuer_name)===exactName)};
  });
  render();
 }).catch(()=>{count.textContent='Could not load all public issuer research files. Please use the linked CSV datasets.';body.innerHTML='<tr><td colspan="4">Research data unavailable in this browser session.</td></tr>';});
