@@ -13,7 +13,7 @@ See:
 - Public roadmap: https://ashubagri.github.io/Varta/forgotten-shareholders-platform.html
 - Detailed implementation plan: `platform-roadmap.md`
 
-The wider platform is being built in stages. The public website currently provides the 70-company starter cohort, source-led research and recovery guidance. It does not yet provide full-market issuer disclosure coverage, private holder search, live corporate-action valuation, alerts or confidential uploads.
+The wider platform is being built in stages. The public website currently provides the 70-company starter cohort, source-led research and recovery guidance. Identity research is now documented through VFS-0041; some records remain candidates or unresolved and are not holder-level matches. It does not yet provide full-market issuer disclosure coverage, private holder search, live corporate-action valuation, alerts or confidential uploads.
 
 ## Important interpretation limits
 - Inclusion means the company was named in this historical SEBI public notice concerning listing-agreement non-compliance and non-traceability.
