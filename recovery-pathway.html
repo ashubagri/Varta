@@ -25,17 +25,25 @@ Promise.all([
  fetch('data/forgotten-shareholders/company-history-events.csv').then(r=>{if(!r.ok)throw Error();return r.text();}),
  fetch('data/forgotten-shareholders/issuer-rta-contacts.csv').then(r=>r.ok?r.text():''),
  fetch('data/forgotten-shareholders/issuer-dividend-disclosures.csv').then(r=>r.ok?r.text():''),
- fetch('data/forgotten-shareholders/issuer-iepfevidence-register.csv').then(r=>r.ok?r.text():'')
-]).then(([ct,et,ht,rt,dt,it])=>{
+ fetch('data/forgotten-shareholders/issuer-iepfevidence-register.csv').then(r=>r.ok?r.text():''),
+ fetch('data/forgotten-shareholders/issuer-verification-register.csv').then(r=>{if(!r.ok)throw Error();return r.text();})
+]).then(([ct,et,ht,rt,dt,it,vt])=>{
  const base=csv(ct).find(x=>x.varta_id===issuer),ev=csv(et).filter(x=>x.varta_id===issuer),events=csv(ht).filter(x=>x.varta_id===issuer);
- const rtas=rt?csv(rt):[],dividends=dt?csv(dt):[],iepfs=it?csv(it):[];
+ const rtas=rt?csv(rt):[],dividends=dt?csv(dt):[],iepfs=it?csv(it):[],verification=csv(vt).find(x=>x.varta_id===issuer)||{};
  const cin=ev.map(x=>x.candidate_CIN).find(Boolean)||'',issuerName=base?base.company_name_as_published:'';
  const sameIssuer=x=>issuerName&&((String(x.issuer_name||'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim()===issuerName.toLowerCase().replace(/[^a-z0-9]+/g,' ').trim())||(!!cin&&!!x.CIN&&x.CIN===cin));
  const issuerRtas=rtas.filter(sameIssuer),issuerDividends=dividends.filter(sameIssuer),issuerIepfs=iepfs.filter(x=>String(x.issuer_name||'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim()===issuerName.toLowerCase().replace(/[^a-z0-9]+/g,' ').trim());
  target.replaceChildren();
  if(!base){target.append(node('p','Issuer ID not found in the public 70-company starter cohort.'));return;}
- target.append(node('p',classify(ev)));
+ target.append(node('p',verification.identity_evidence_status||classify(ev)));
  target.append(node('p','VARTA ID: '+base.varta_id+' · SEBI notice name: '+base.company_name_as_published));
+ if(verification.candidate_entity_name)target.append(node('p','Candidate legal entity: '+verification.candidate_entity_name));
+ if(verification.candidate_CIN)target.append(node('p','Candidate CIN: '+verification.candidate_CIN));
+ if(verification.candidate_exchange_code)target.append(node('p','Historical exchange code lead: '+verification.candidate_exchange_code));
+ if(verification.legal_identity_assessment)target.append(node('p',verification.legal_identity_assessment));
+ if(verification.identifier_or_status_conflict)target.append(node('p','Open identity/security issue: '+verification.identifier_or_status_conflict));
+ if(verification.primary_source_urls){const p=node('p','Verification register primary sources: ');verification.primary_source_urls.split(/\\s*;\\s*/).filter(Boolean).forEach((u,i)=>{if(i)p.append(document.createTextNode(' · '));link(p,u,'Primary source '+(i+1));});target.append(p);}
+ if(verification.other_source_urls){const p=node('p','Other research leads: ');verification.other_source_urls.split(/\\s*;\\s*/).filter(Boolean).forEach((u,i)=>{if(i)p.append(document.createTextNode(' · '));link(p,u,'Secondary lead '+(i+1));});target.append(p);}
  ev.forEach(x=>{
   if(x.candidate_entity_name)target.append(node('p','Candidate entity: '+x.candidate_entity_name));
   if(x.candidate_CIN)target.append(node('p','Candidate / recorded CIN: '+x.candidate_CIN));
