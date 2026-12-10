@@ -109,3 +109,11 @@ Keep company legal identity, exchange listing, security/ISIN, RTA appointment, I
 - Official unclaimed-asset portal guide: https://ashubagri.github.io/Varta/unclaimed-assets.html
 
 - Official dataset access and privacy matrix: `official-data-access-register.csv`.
+
+
+## National issuer data and privacy controls
+- Official OGD/MCA company master resource ID: `4dbe5667-7b6b-41d7-82af-211562424d9a`; use `company-data-import.html` for bounded batch downloads (maximum 5,000 per batch) or official CSV/ZIP imports.
+- Runbook: `national-issuer-import-runbook.md`. National master import is **not complete** until all batches are imported, deduplicated and reconciled.
+- Public aggregate disclosure template: `public-disclosure-evidence-template.csv`; process: `public-disclosure-research-protocol.md`.
+- Private family research: `private-research-security-blueprint.md` — design-only, not activated on the public website.
+- Market valuation: `market-data-integration-contract.md` — blocked until authorised data access and display rights exist.
