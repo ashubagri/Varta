@@ -52,6 +52,12 @@ This roadmap turns the platform vision into staged work. It does **not** imply t
 - Before holder-level data processing: legal review of lawful basis, purpose, notice, minimisation, security, retention, deletion, grievance and processor arrangements.
 - Static GitHub Pages is suitable for public corporate research, not confidential holder records, OTP/KYC, private uploads or family-tree matching.
 
+## Implemented local ingestion workflow (10-Dec-2026)
+- Browser-only CSV import for OGD/MCA company master snapshots and issuer corporate-event data.
+- Column mapping, required-field checks, duplicate CIN suppression, source metadata and downloadable review CSV.
+- Import files remain on the user's device; no personal shareholder data is supported.
+- This prepares review-ready data but does not replace official event research or automatically publish to GitHub.
+
 ## First implementation milestones
 1. Source coverage tracker by issuer/year/form.
 2. Public IEPF-2/IEPF-4 filing index with aggregate-only extraction.
