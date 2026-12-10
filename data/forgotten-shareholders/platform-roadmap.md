@@ -111,3 +111,8 @@ A private `varta_research` schema has been created in the existing VARTA Supabas
 - MCA Corporate Data Management company master page: https://www.mcacdm.nic.in/company-master-details.php
 - SEBI LODR Regulation 39(4), Schedule VI suspense-account disclosures: https://www.sebi.gov.in/sebi_data/attachdocs/sep-2023/1695374243341.pdf
 - DPDP Rules and commencement are staggered; track the Gazette timeline rather than claiming every provision commenced on notification day: https://www.meity.gov.in/documents/act-and-policies/digital-personal-data-protection-rules-2025-gDOxUjMtQWa
+
+
+### Additional implementation update — issuer watchlist
+- `pre-iepf-watchlist.html`: local browser watchlist for public issuer-published transfer/review dates, with CSV export and optional notifications while the page is open. It stores only public issuer-level metadata in browser local storage. It is not a background monitor, not a shareholder folio tracker and does not calculate legal transfer dates from incomplete data.
+- Legal basis displayed in the tool: Companies Act 2013 section 124 distinguishes seven years from transfer to the Unpaid Dividend Account for unpaid dividend amounts from the seven-consecutive-year test for shares. The statutory explanation says a dividend paid or claimed during the period interrupts the share-transfer condition. See India Code: https://www.indiacode.nic.in/bitstream/123456789/2114/5/A2013-18.pdf
