@@ -48,7 +48,7 @@ def main():
             for width, height in VIEWPORTS:
                 page = browser.new_page(viewport={"width": width, "height": height}, device_scale_factor=1)
                 for relative in PAGES:
-                    response = page.goto(f"{base}/{relative}", wait_until="networkidle", timeout=20000)
+                    response = page.goto(f"{base}/{relative}", wait_until="domcontentloaded", timeout=20000)
                     checks += 1
                     if not response or response.status != 200:
                         failures.append(f"{width}px {relative}: HTTP {response.status if response else 'no response'}")
