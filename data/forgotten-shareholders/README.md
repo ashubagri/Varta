@@ -73,7 +73,7 @@ Keep company legal identity, exchange listing, security/ISIN, RTA appointment, I
 
 - `issuer-identity-evidence.csv`: first three issuer-name leads reviewed. Candidate CINs/codes from non-primary sources are explicitly labelled and not treated as confirmed identity. The similarly named Adithya Alkaloids private company is not merged with the Aditya Alkaloids notice lead.
 
-- The issuer identity evidence log now covers VFS-0001 to VFS-0017. VFS-0011, VFS-0012, VFS-0014 and VFS-0016 have official MCA name/CIN evidence; VFS-0012 also has a BSE-hosted issuer filing, and VFS-0014 has a SEBI ISIN-directory lead. VFS-0013, VFS-0015 and VFS-0017 remain unresolved. These are legal-identity leads, not proof of current listing, IEPF holdings, successor status or claim entitlement.
+- The issuer identity evidence log now covers VFS-0001 to VFS-0024. VFS-0011, VFS-0012, VFS-0014, VFS-0016 and VFS-0023 have official MCA name/CIN evidence; VFS-0012 also has a BSE-hosted issuer filing. VFS-0014 and VFS-0024 have SEBI ISIN-directory leads. VFS-0018 to VFS-0021 and VFS-0024 have separate official SEBI/exchange evidence, while VFS-0013, VFS-0015, VFS-0017 and VFS-0022 remain unresolved. Some exchange/status details remain secondary leads. None of these entries proves an IEPF holding, successor status or individual claim entitlement.
 
 ## Product priority implementation notes
 
