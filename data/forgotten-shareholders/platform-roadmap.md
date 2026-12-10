@@ -116,3 +116,19 @@ A private `varta_research` schema has been created in the existing VARTA Supabas
 ### Additional implementation update — issuer watchlist
 - `pre-iepf-watchlist.html`: local browser watchlist for public issuer-published transfer/review dates, with CSV export and optional notifications while the page is open. It stores only public issuer-level metadata in browser local storage. It is not a background monitor, not a shareholder folio tracker and does not calculate legal transfer dates from incomplete data.
 - Legal basis displayed in the tool: Companies Act 2013 section 124 distinguishes seven years from transfer to the Unpaid Dividend Account for unpaid dividend amounts from the seven-consecutive-year test for shares. The statutory explanation says a dividend paid or claimed during the period interrupts the share-transfer condition. See India Code: https://www.indiacode.nic.in/bitstream/123456789/2114/5/A2013-18.pdf
+
+
+## National issuer import workflow (10-Dec-2026)
+- Added bounded browser-side API batch import for the official OGD/MCA company-master resource `4dbe5667-7b6b-41d7-82af-211562424d9a` (up to 5,000 records per batch). A free OGD API key is supplied by the maintainer at runtime and is not saved or committed. If browser CORS blocks the call, use the official OGD catalogue CSV/ZIP download.
+- Added import runbook: `national-issuer-import-runbook.md`.
+- **Not yet complete:** the full multi-million-row national dataset has not been imported, deduplicated, reconciled or QA'd. No national coverage claim is made.
+
+## Public disclosure collection controls (10-Dec-2026)
+- Added aggregate-only disclosure evidence template: `public-disclosure-evidence-template.csv`.
+- Added source and extraction protocol: `public-disclosure-research-protocol.md`.
+- Nationwide issuer/year/document collection remains in progress. The 70-company × five-year queue is a research workqueue, not verified coverage.
+
+## Privacy and valuation gates (10-Dec-2026)
+- Added `private-research-security-blueprint.md`. Family/shareholder personal-data research remains design-only and must run, if approved, in a separate private application. It is intentionally not activated on public GitHub Pages.
+- Added `market-data-integration-contract.md`. Live quotes/valuation remain blocked until an authorised provider agreement, credentials and public display rights are obtained. No live feed is connected.
+- Platform roadmap now links to these specifications and the public OGD importer.
