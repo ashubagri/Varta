@@ -99,3 +99,5 @@ Keep company legal identity, exchange listing, security/ISIN, RTA appointment, I
 - Company history tracker: https://ashubagri.github.io/Varta/company-history-tracker.html
 - Certificate OCR and indicative value worksheet: https://ashubagri.github.io/Varta/certificate-decoder.html. OCR runs in the browser; the price is manually entered, not live.
 - Official unclaimed-asset portal guide: https://ashubagri.github.io/Varta/unclaimed-assets.html
+
+- Official dataset access and privacy matrix: `official-data-access-register.csv`.
