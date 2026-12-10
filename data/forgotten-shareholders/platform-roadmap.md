@@ -89,3 +89,25 @@ A private `varta_research` schema has been created in the existing VARTA Supabas
 - Certificate worksheet: browser-side English OCR using Tesseract.js and an indicative value calculation using a user-entered market price and verified current share quantity. No live market quote, automated corporate-action engine or proof of ownership is provided.
 - Unclaimed-assets navigator: official entry links for the Government Common Landing Portal, RBI UDGAM, IRDAI Bima Bharosa, SEBI/MF Central MITRA, IEPFA/MCA and EPFO member/passbook services. No private account credentials are collected.
 - New public URLs: `company-history-tracker.html`, `iepf-filing-index.html`, `unclaimed-assets.html`.
+
+
+## Implementation update — 10 December 2026
+
+### Newly published interactive tools
+- `corporate-action-calculator.html`: source-URL-gated chronological share-quantity worksheet. Supports split/subdivision, bonus, consolidation, merger/scheme ratio and demerger entitlement as manually entered events. Only events manually marked verified are applied; pending/conflicting events are excluded; rights issues are not counted as free shares. Exports the event ledger as CSV. This is a worksheet, not a sourced national action database or legal entitlement determination.
+- `recovery-pathway.html`: browser-local checklist builder for unknown, active RTA, suspense, IEPF and successor/delisted situations; alive, deceased with/without Will and NRI cases; physical/demat holdings; and common mismatch issues. It does not collect personal identifiers or generate/submit legal forms.
+- `issuer-document-coverage-template.csv`: issuer × financial year × document type coverage schema.
+- `corporate-actions-template.csv`: evidence schema for corporate action chains and security continuity.
+
+### Still not complete
+- National issuer identity data has not yet been populated from the full OGD/MCA company master; OGD catalog lists an open Company Master Data resource and API, while the MCA Corporate Data Management export interface currently presents a CAPTCHA. API credentials and a verified bulk export are not present in this repository.
+- Public pre-IEPF annual-report/suspense-account disclosures have not been ingested at national scale. The SEBI LODR annual-report disclosure requirement is an appropriate issuer-level source for aggregate suspense-account balances; holder identities are not required for this public index.
+- No automated corporate-action source ingestion, live quote service, historic dividend accrual engine, private family workspace, alerts or production API integrations are live.
+- The public research scope excludes personal shareholder names, joint-holder/family relationships, PAN, exact addresses and folio/demat identifiers. Private family matching remains blocked pending separate lawful-basis, privacy, security and retention design.
+- The calculator and checklist pages have been published, but browser/CI validation must still complete before they can be called fully QA-passed.
+
+### Official source notes
+- OGD Company Master Data catalogue: https://data.gov.in/catalog/company-master-data
+- MCA Corporate Data Management company master page: https://www.mcacdm.nic.in/company-master-details.php
+- SEBI LODR Regulation 39(4), Schedule VI suspense-account disclosures: https://www.sebi.gov.in/sebi_data/attachdocs/sep-2023/1695374243341.pdf
+- DPDP Rules and commencement are staggered; track the Gazette timeline rather than claiming every provision commenced on notification day: https://www.meity.gov.in/documents/act-and-policies/digital-personal-data-protection-rules-2025-gDOxUjMtQWa
