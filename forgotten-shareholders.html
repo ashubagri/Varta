@@ -177,7 +177,7 @@ for(const c of matches){
  if(c.verification.candidate_entity_name){const p=document.createElement('p');p.textContent='Candidate legal entity: '+c.verification.candidate_entity_name;ev.append(p);}
  if(c.verification.candidate_CIN){const p=document.createElement('p');p.textContent='Candidate CIN: '+c.verification.candidate_CIN;ev.append(p);}
  if(c.verification.identifier_or_status_conflict){const p=document.createElement('p');p.textContent='Open issue: '+c.verification.identifier_or_status_conflict;ev.append(p);}
- if(c.verification.primary_source_urls){const p=document.createElement('p');p.append(document.createTextNode('Verification register sources: '));c.verification.primary_source_urls.split(/\\s*;\\s*/).filter(Boolean).forEach((u,i)=>{if(i)p.append(document.createTextNode(' · '));addLink(p,u,'Primary source '+(i+1));});ev.append(p);}
+ if(c.verification.primary_source_urls){const p=document.createElement('p');p.append(document.createTextNode('Verification register sources: '));c.verification.primary_source_urls.split(/\s*;\s*/).filter(Boolean).forEach((u,i)=>{if(i)p.append(document.createTextNode(' · '));addLink(p,u,'Primary source '+(i+1));});ev.append(p);}
  const cin=c.evidence.map(x=>x.candidate_CIN).find(Boolean);if(cin){const p=document.createElement('p');p.textContent='Candidate / recorded CIN: '+cin;ev.append(p);}
  const summary=c.evidence.map(x=>x.identity_assessment).find(Boolean);if(summary){const p=document.createElement('p');p.textContent=summary;ev.append(p);}
  const sourceList=document.createElement('p');sourceList.append(document.createTextNode('Evidence: '));
