@@ -1,0 +1,70 @@
+"""Offline tests for the OGD company-master resolver; no network or API key needed."""
+import json
+import unittest
+from unittest.mock import patch
+from urllib.parse import urlparse, parse_qs
+
+from import_ogd_company_master import fetch_exact_name, map_record
+
+
+class FakeResponse:
+    def __init__(self, payload):
+        self.payload = json.dumps(payload).encode("utf-8")
+
+    def __enter__(self):
+        return self
+
+    def __exit__(self, *_args):
+        return False
+
+    def read(self):
+        return self.payload
+
+
+class OGDResolverTests(unittest.TestCase):
+    def test_map_record_keeps_company_identity_fields_and_not_personal_data(self):
+        issuer = {"varta_id": "VFS-0001", "company_name_as_published": "EXAMPLE LTD."}
+        record = {
+            "CIN": "L12345RJ2000PLC012345",
+            "CompanyName": "EXAMPLE LIMITED",
+            "CompanyStatus": "Active",
+            "Listingstatus": "Listed",
+            "CompanyClass": "Public",
+            "CompanyCategory": "Company limited by Shares",
+            "CompanySubCategory": "Non-govt company",
+            "AuthorizedCapital": "1000000",
+            "PaidupCapital": "500000",
+            "CompanyRegistrationdate_date": "2000-01-01",
+            "CompanyROCcode": "RoC-Jaipur",
+            "CompanyStateCode": "Rajasthan",
+            "nic_code": "12345",
+            "CompanyIndustrialClassification": "Example",
+            "Registered_Office_Address": "must not be exported",
+            "DirectorName": "must not be exported",
+        }
+        result = map_record(issuer, record, "candidate")
+        self.assertEqual(result["cin"], "L12345RJ2000PLC012345")
+        self.assertEqual(result["matched_company_name"], "EXAMPLE LIMITED")
+        self.assertNotIn("Registered_Office_Address", result)
+        self.assertNotIn("DirectorName", result)
+        self.assertEqual(result["match_status"], "candidate")
+
+    @patch("import_ogd_company_master.urlopen")
+    def test_fetch_uses_exact_company_name_filter(self, mocked_urlopen):
+        mocked_urlopen.return_value = FakeResponse({"status": "ok", "records": [{"CIN": "L12345RJ2000PLC012345"}]})
+        records = fetch_exact_name("EXAMPLE LTD.", "test-key", timeout=5, retries=0)
+        self.assertEqual(len(records), 1)
+        request = mocked_urlopen.call_args.args[0]
+        query = parse_qs(urlparse(request.full_url).query)
+        self.assertEqual(query["filters[CompanyName]"], ["EXAMPLE LTD."])
+        self.assertEqual(query["api-key"], ["test-key"])
+        self.assertEqual(query["format"], ["json"])
+
+    @patch("import_ogd_company_master.urlopen")
+    def test_empty_result_is_returned_as_empty_list(self, mocked_urlopen):
+        mocked_urlopen.return_value = FakeResponse({"status": "ok", "records": []})
+        self.assertEqual(fetch_exact_name("NOT FOUND LTD.", "test-key", timeout=5, retries=0), [])
+
+
+if __name__ == "__main__":
+    unittest.main()
