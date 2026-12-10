@@ -70,3 +70,5 @@ These files are structured research queues, not a completed national dataset:
 ## Evidence and privacy rules
 
 Keep company legal identity, exchange listing, security/ISIN, RTA appointment, IEPF filing, regulatory proceedings and insolvency status as separate facts. Preserve source date, effective date and source page. A SEBI public-notice lead is not a finding of fraud and does not independently establish exchange listing. Delisting alone does not cancel ownership. Do not publish folio numbers, PAN/Aadhaar, addresses of investors, demat identifiers, bank details, signatures, OTPs or credentials. Private-holder workflows require a separate secure backend and legal/security review.
+
+- `issuer-identity-evidence.csv`: first three issuer-name leads reviewed. Candidate CINs/codes from non-primary sources are explicitly labelled and not treated as confirmed identity. The similarly named Adithya Alkaloids private company is not merged with the Aditya Alkaloids notice lead.
