@@ -52,6 +52,9 @@ This roadmap turns the platform vision into staged work. It does **not** imply t
 - Before holder-level data processing: legal review of lawful basis, purpose, notice, minimisation, security, retention, deletion, grievance and processor arrangements.
 - Static GitHub Pages is suitable for public corporate research, not confidential holder records, OTP/KYC, private uploads or family-tree matching.
 
+## Private backend foundation (10-Dec-2026)
+A private `varta_research` schema has been created in the existing VARTA Supabase project with four RLS-enabled tables: `issuer_master`, `company_history_events`, `market_quotes` and `integration_registry`. Direct `anon` and `authenticated` table access is revoked; service-role access is reserved for future server-side connectors. The integration registry records OGD/MCA, NSE, BSE, IEPF, RBI AA, UDGAM, IRDAI, SEBI MITRA and EPFO access states. The tables currently contain no research rows; no external API credentials, agreements or regulator approvals were supplied or configured. No holder-level personal data is stored.
+
 ## Implemented local ingestion workflow (10-Dec-2026)
 - Browser-only CSV import for OGD/MCA company master snapshots and issuer corporate-event data.
 - Column mapping, required-field checks, duplicate CIN suppression, source metadata and downloadable review CSV.
