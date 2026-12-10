@@ -180,6 +180,7 @@ for(const c of matches){
  let n=0;c.evidence.forEach((x,i)=>{const urls=(x.source_url||'').split(/\s*;\s*/).filter(Boolean);urls.forEach(url=>{if(n>0)sourceList.append(document.createTextNode(' · '));addLink(sourceList,url,(x.source_class||'Source')+(urls.length>1?' '+(i+1):''));n++;});});
  if(n===0)addLink(sourceList,'https://www.sebi.gov.in/media/public-notices/sep-1999/vanishing-companies-public-notice_18732.html','Original SEBI notice');
  ev.append(sourceList);
+ const linked=document.createElement('p');linked.textContent='Linked issuer records (exact name/CIN only): '+c.rta.length+' RTA contact(s), '+c.dividends.length+' dividend disclosure(s), '+c.iepf.length+' IEPF evidence record(s). No match means not yet present in the current limited registers.';ev.append(linked);
  const tools=document.createElement('td');const claim=document.createElement('a');claim.href='recovery-pathway.html?issuer='+encodeURIComponent(c.id);claim.textContent='Open claim roadmap';tools.append(claim);tools.append(document.createTextNode(' · '));const history=document.createElement('a');history.href='company-history-tracker.html?issuer='+encodeURIComponent(c.id);history.textContent='Company history';tools.append(history);
  tr.append(id,name,ev,tools);body.append(tr);
 }
@@ -188,10 +189,19 @@ count.textContent=matches.length+' possible matches shown from '+companies.lengt
 Promise.all([
  fetch('data/forgotten-shareholders/sebi-vanishing-notice-1999.csv').then(r=>{if(!r.ok)throw Error('cohort');return r.text();}),
  fetch('data/forgotten-shareholders/company-identity-aliases.csv').then(r=>{if(!r.ok)throw Error('aliases');return r.text();}),
- fetch('data/forgotten-shareholders/issuer-identity-evidence.csv').then(r=>{if(!r.ok)throw Error('evidence');return r.text();})
-]).then(([cohortText,aliasText,evidenceText])=>{
- const base=objects(cohortText),aliases=objects(aliasText),evidence=objects(evidenceText);
- companies=base.map(row=>({id:row.varta_id,name:row.company_name_as_published,aliases:aliases.filter(a=>a.varta_id===row.varta_id),evidence:evidence.filter(e=>e.varta_id===row.varta_id)}));
+ fetch('data/forgotten-shareholders/issuer-identity-evidence.csv').then(r=>{if(!r.ok)throw Error('evidence');return r.text();}),
+ fetch('data/forgotten-shareholders/issuer-rta-contacts.csv').then(r=>r.ok?r.text():''),
+ fetch('data/forgotten-shareholders/issuer-dividend-disclosures.csv').then(r=>r.ok?r.text():''),
+ fetch('data/forgotten-shareholders/issuer-iepfevidence-register.csv').then(r=>r.ok?r.text():'')
+]).then(([cohortText,aliasText,evidenceText,rtaText,dividendText,iepfText])=>{
+ const base=objects(cohortText),aliases=objects(aliasText),evidence=objects(evidenceText),rtas=rtaText?objects(rtaText):[],dividends=dividendText?objects(dividendText):[],iepfs=iepfText?objects(iepfText):[];
+ companies=base.map(row=>{
+  const ev=evidence.filter(e=>e.varta_id===row.varta_id);
+  const cin=ev.map(e=>e.candidate_CIN).find(Boolean)||'';
+  const exactName=norm(row.company_name_as_published);
+  const sameIssuer=x=>norm(x.issuer_name)===exactName||(!!cin&&!!x.CIN&&x.CIN===cin);
+  return {id:row.varta_id,name:row.company_name_as_published,aliases:aliases.filter(a=>a.varta_id===row.varta_id),evidence:ev,rta:rtas.filter(sameIssuer),dividends:dividends.filter(sameIssuer),iepf:iepfs.filter(x=>norm(x.issuer_name)===exactName)};
+ });
  render();
 }).catch(()=>{count.textContent='Could not load all public issuer research files. Please use the linked CSV datasets.';body.innerHTML='<tr><td colspan="4">Research data unavailable in this browser session.</td></tr>';});
 input.addEventListener('input',render);clear.addEventListener('click',()=>{input.value='';render();input.focus();});
