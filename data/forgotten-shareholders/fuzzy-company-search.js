@@ -1,0 +1,11 @@
+(function(){
+const input=document.getElementById('fsFuzzyQuery'), list=document.getElementById('fsFuzzyResults'), status=document.getElementById('fsFuzzyStatus');
+if(!input||!list||!status)return;
+let rows=[];
+function norm(s){return (s||'').normalize('NFKD').replace(/[\\u0300-\\u036f]/g,'').toLowerCase().replace(/&/g,' and ').replace(/[^a-z0-9]+/g,' ').trim().replace(/\\s+/g,' ');}
+function lev(a,b){const dp=Array.from({length:a.length+1},(_,i)=>[i]);for(let j=1;j<=b.length;j++)dp[0][j]=j;for(let i=1;i<=a.length;i++){for(let j=1;j<=b.length;j++)dp[i][j]=Math.min(dp[i-1][j]+1,dp[i][j-1]+1,dp[i-1][j-1]+(a[i-1]===b[j-1]?0:1));}}return dp[a.length][b.length];}
+function score(q,n){if(!q)return 1;if(n===q)return 100;if(n.includes(q))return 90;const qt=q.split(' '),nt=n.split(' ');let hit=0;for(const t of qt){if(nt.some(w=>w.startsWith(t)||lev(t,w)<=Math.max(1,Math.floor(t.length*.25))))hit++;}const word=100*hit/Math.max(1,qt.length);const dist=lev(q,n);const edit=100*(1-dist/Math.max(q.length,n.length,1));return Math.max(word,edit*0.82);}
+function render(){const q=norm(input.value);const hits=rows.map(x=>({...x,score:score(q,norm(x.name))})).filter(x=>!q||x.score>=42).sort((a,b)=>b.score-a.score).slice(0,20);list.replaceChildren();for(const x of hits){const li=document.createElement('li');const strong=document.createElement('strong');strong.textContent=x.name;const small=document.createElement('small');small.textContent=' '+x.id+' · candidate match only';li.append(strong,small);list.append(li);}status.textContent=hits.length+' candidate company names. Fuzzy score is a search aid, not legal identity verification.';}
+fetch('data/forgotten-shareholders/sebi-vanishing-notice-1999.csv').then(r=>{if(!r.ok)throw Error();return r.text();}).then(t=>{const lines=t.trim().split(/\\r?\\n/);const head=lines.shift().split(',');const id=head.indexOf('varta_id'),name=head.indexOf('company_name_as_published');rows=lines.map(line=>{const m=line.match(/^([^,]+),"?(.*?)"?,/);return m?{id:m[1],name:m[2].replace(/""/g,'"')}:null;}).filter(x=>x&&x.id&&x.name);render();}).catch(()=>{status.textContent='Company dataset unavailable; use the source CSV link.';});
+input.addEventListener('input',render);
+})();
