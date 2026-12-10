@@ -88,6 +88,7 @@ def main():
 
             page.goto(f"{base}/company-history-tracker.html", wait_until="domcontentloaded")
             page.wait_for_function("document.querySelector('#count').textContent.includes('total cohort 70')")
+            assert "Rights issue allotment" in page.locator("#eventRows").inner_text()
             page.locator("#eventStatus").select_option("verified")
             page.wait_for_timeout(100)
             verified_cells = page.locator("#eventRows tr td:last-child").all_inner_texts()
