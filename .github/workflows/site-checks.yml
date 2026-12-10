@@ -26,6 +26,10 @@ jobs:
         uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+      - name: Compile Python maintenance tools
+        run: |
+          python -m py_compile tools/check_site.py tools/check_mobile_pages.py tools/import_ogd_company_master.py
+          python tools/import_ogd_company_master.py --help
       - name: Check HTML files and local links
         run: python tools/check_site.py
       - name: Install real-browser test dependencies
