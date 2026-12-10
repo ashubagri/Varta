@@ -52,7 +52,7 @@ for relative in PAGES:
                       or re.search(r"overflow-x\s*:\s*auto", text, re.I))
     if not responsive:
         errors.append(f"{relative}: no responsive width/media/overflow rule found")
-    if re.search(r"width\s*:\s*\d{3,}px", text, re.I):
+    if re.search(r"(?<![-\w])width\s*:\s*\d{3,}px", text, re.I):
         errors.append(f"{relative}: fixed wide pixel width may overflow on mobile")
 if errors:
     print("\n".join(errors))
