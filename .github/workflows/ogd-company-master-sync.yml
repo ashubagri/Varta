@@ -1,0 +1,52 @@
+name: VARTA Government Company Data Sync
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: varta-ogd-company-master-sync
+  cancel-in-progress: false
+
+jobs:
+  resolve-issuer-cohort:
+    name: Resolve 70-issuer cohort against MCA OGD master data
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Check out VARTA
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Validate importer
+        run: |
+          python -m py_compile tools/import_ogd_company_master.py
+          python tools/import_ogd_company_master.py --help
+
+      - name: Query official OGD company master data
+        env:
+          DATA_GOV_IN_API_KEY: ${{ secrets.DATA_GOV_IN_API_KEY }}
+        run: |
+          if [ -z "$DATA_GOV_IN_API_KEY" ]; then
+            echo "::error::Missing DATA_GOV_IN_API_KEY repository secret. Add it in GitHub Settings > Secrets and variables > Actions."
+            exit 1
+          fi
+          python tools/import_ogd_company_master.py
+
+      - name: Commit refreshed issuer-level candidates
+        run: |
+          if git diff --quiet -- data/forgotten-shareholders/ogd-company-master-candidates.csv; then
+            echo "No changes in OGD company master candidates."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/forgotten-shareholders/ogd-company-master-candidates.csv
+          git commit -m "Refresh MCA OGD company master candidates"
+          git push
