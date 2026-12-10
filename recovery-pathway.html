@@ -42,8 +42,8 @@ Promise.all([
  if(verification.candidate_exchange_code)target.append(node('p','Historical exchange code lead: '+verification.candidate_exchange_code));
  if(verification.legal_identity_assessment)target.append(node('p',verification.legal_identity_assessment));
  if(verification.identifier_or_status_conflict)target.append(node('p','Open identity/security issue: '+verification.identifier_or_status_conflict));
- if(verification.primary_source_urls){const p=node('p','Verification register primary sources: ');verification.primary_source_urls.split(/\\s*;\\s*/).filter(Boolean).forEach((u,i)=>{if(i)p.append(document.createTextNode(' · '));link(p,u,'Primary source '+(i+1));});target.append(p);}
- if(verification.other_source_urls){const p=node('p','Other research leads: ');verification.other_source_urls.split(/\\s*;\\s*/).filter(Boolean).forEach((u,i)=>{if(i)p.append(document.createTextNode(' · '));link(p,u,'Secondary lead '+(i+1));});target.append(p);}
+ if(verification.primary_source_urls){const p=node('p','Verification register primary sources: ');verification.primary_source_urls.split(/\s*;\s*/).filter(Boolean).forEach((u,i)=>{if(i)p.append(document.createTextNode(' · '));link(p,u,'Primary source '+(i+1));});target.append(p);}
+ if(verification.other_source_urls){const p=node('p','Other research leads: ');verification.other_source_urls.split(/\s*;\s*/).filter(Boolean).forEach((u,i)=>{if(i)p.append(document.createTextNode(' · '));link(p,u,'Secondary lead '+(i+1));});target.append(p);}
  ev.forEach(x=>{
   if(x.candidate_entity_name)target.append(node('p','Candidate entity: '+x.candidate_entity_name));
   if(x.candidate_CIN)target.append(node('p','Candidate / recorded CIN: '+x.candidate_CIN));
