@@ -79,6 +79,8 @@ def main():
             page = browser.new_page(viewport={"width": 1280, "height": 900})
             page.goto(f"{base}/iepf-filing-index.html", wait_until="domcontentloaded")
             page.wait_for_function("document.querySelector('#count').textContent.includes('140 issuer/form rows')")
+            page.wait_for_function("document.querySelector('#disclosureRows').querySelectorAll('tr').length === 2")
+            assert "2024-25" in page.locator("#disclosureRows").inner_text()
             page.locator("#q").fill("VFS-0032")
             page.wait_for_function("document.querySelectorAll('#rows tr').length === 2")
             assert "INTERACTIVE FINANCIAL SERVICES" in page.locator("#rows").inner_text()
