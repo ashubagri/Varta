@@ -18,6 +18,7 @@ PAGES = [
     "certificate-decoder.html",
     "corporate-action-calculator.html",
     "recovery-pathway.html",
+    "pre-iepf-watchlist.html",
     "company-history-tracker.html",
     "iepf-filing-index.html",
     "unclaimed-assets.html",
