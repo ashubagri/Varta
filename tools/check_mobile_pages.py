@@ -1,9 +1,15 @@
 #!/usr/bin/env python3
-"""Structural mobile-readiness checks for key VARTA Forgotten Shareholders pages."""
+"""Real browser viewport checks for VARTA's public shareholder research pages.
+
+Run: python tools/check_mobile_pages.py
+Requires: pip install playwright && playwright install chromium
+"""
+from http.server import ThreadingHTTPServer, SimpleHTTPRequestHandler
 from pathlib import Path
-from html.parser import HTMLParser
-import re
+from threading import Thread
+from functools import partial
 import sys
+from playwright.sync_api import sync_playwright
 
 ROOT = Path(__file__).resolve().parents[1]
 PAGES = [
@@ -23,38 +29,51 @@ PAGES = [
     "forgotten-shareholders/moon-holdings-big-star-films.html",
     "forgotten-shareholders/naisargik-agritech-india.html",
 ]
+VIEWPORTS = [(360, 800), (390, 844), (768, 1024)]
 
-class ViewportParser(HTMLParser):
-    def __init__(self):
-        super().__init__()
-        self.viewport = False
-    def handle_starttag(self, tag, attrs):
-        if tag.lower() == "meta":
-            a = dict(attrs)
-            if (a.get("name", "").lower() == "viewport"
-                and "width=device-width" in a.get("content", "").lower()):
-                self.viewport = True
+class QuietHandler(SimpleHTTPRequestHandler):
+    def log_message(self, *_args):
+        pass
 
-errors = []
-for relative in PAGES:
-    path = ROOT / relative
-    if not path.exists():
-        errors.append(f"{relative}: missing page")
-        continue
-    text = path.read_text(encoding="utf-8")
-    parser = ViewportParser()
-    parser.feed(text)
-    if not parser.viewport:
-        errors.append(f"{relative}: missing responsive viewport meta")
-    # Structural check: responsive layout should constrain content or provide
-    # a narrow-screen rule/scroll container for wide tables.
-    responsive = bool(re.search(r"max-width\s*:\s*[^;]+|@media\s*\(", text, re.I)
-                      or re.search(r"overflow-x\s*:\s*auto", text, re.I))
-    if not responsive:
-        errors.append(f"{relative}: no responsive width/media/overflow rule found")
-    if re.search(r"(?<![-\w])width\s*:\s*\d{3,}px", text, re.I):
-        errors.append(f"{relative}: fixed wide pixel width may overflow on mobile")
-if errors:
-    print("\n".join(errors))
-    sys.exit(1)
-print(f"Mobile structural checks passed for {len(PAGES)} VARTA pages.")
+def main():
+    handler = partial(QuietHandler, directory=str(ROOT))
+    server = ThreadingHTTPServer(("127.0.0.1", 0), handler)
+    Thread(target=server.serve_forever, daemon=True).start()
+    base = f"http://127.0.0.1:{server.server_port}"
+    failures = []
+    checks = 0
+    try:
+        with sync_playwright() as p:
+            browser = p.chromium.launch()
+            for width, height in VIEWPORTS:
+                page = browser.new_page(viewport={"width": width, "height": height}, device_scale_factor=1)
+                for relative in PAGES:
+                    response = page.goto(f"{base}/{relative}", wait_until="networkidle", timeout=20000)
+                    checks += 1
+                    if not response or response.status != 200:
+                        failures.append(f"{width}px {relative}: HTTP {response.status if response else 'no response'}")
+                        continue
+                    page.wait_for_timeout(250)
+                    metrics = page.evaluate("""() => ({
+                      viewport: document.documentElement.clientWidth,
+                      document: document.documentElement.scrollWidth,
+                      body: document.body.scrollWidth,
+                      viewportMeta: !!document.querySelector('meta[name="viewport"][content*="width=device-width"]')
+                    })""")
+                    if not metrics["viewportMeta"]:
+                        failures.append(f"{width}px {relative}: missing responsive viewport meta")
+                    if metrics["document"] > metrics["viewport"] + 2 or metrics["body"] > metrics["viewport"] + 2:
+                        failures.append(f"{width}px {relative}: horizontal page overflow {metrics}")
+                page.close()
+            browser.close()
+    finally:
+        server.shutdown()
+    if failures:
+        print("\n".join(failures))
+        print(f"FAILED: {len(failures)} issue(s) across {checks} page/viewport checks.")
+        return 1
+    print(f"Passed {checks} real Chromium page/viewport checks across {len(PAGES)} pages and {len(VIEWPORTS)} widths.")
+    return 0
+
+if __name__ == "__main__":
+    sys.exit(main())
