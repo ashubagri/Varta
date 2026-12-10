@@ -72,3 +72,11 @@ This roadmap turns the platform vision into staged work. It does **not** imply t
 - **In progress:** manual research or implementation underway.
 - **Planned:** not yet implemented.
 - **Blocked:** requires licensed data, private backend, legal/security review or other dependency.
+
+
+## Implemented tools (10 December 2026)
+- Searchable issuer-level IEPF workqueue: 140 rows (70 cohort issuers × IEPF-2 and IEPF-4); all remain unverified until an original public issuer filing or aggregate disclosure is captured. MCA's 20-Nov-2026 data framework classifies IEPF-2 and investor-wise IEPF-4 datasets as CAT-3 restricted access. VARTA will not bypass access controls or publish personal investor records.
+- Company history tracker: public search page backed by the 70-name cohort, alias CSV and event CSV. Verified and provisional events are distinguished.
+- Certificate worksheet: browser-side English OCR using Tesseract.js and an indicative value calculation using a user-entered market price and verified current share quantity. No live market quote, automated corporate-action engine or proof of ownership is provided.
+- Unclaimed-assets navigator: official entry links for the Government Common Landing Portal, RBI UDGAM, IRDAI Bima Bharosa, SEBI/MF Central MITRA, IEPFA/MCA and EPFO member/passbook services. No private account credentials are collected.
+- New public URLs: `company-history-tracker.html`, `iepf-filing-index.html`, `unclaimed-assets.html`.
