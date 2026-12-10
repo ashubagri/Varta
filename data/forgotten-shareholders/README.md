@@ -74,3 +74,12 @@ Keep company legal identity, exchange listing, security/ISIN, RTA appointment, I
 - `issuer-identity-evidence.csv`: first three issuer-name leads reviewed. Candidate CINs/codes from non-primary sources are explicitly labelled and not treated as confirmed identity. The similarly named Adithya Alkaloids private company is not merged with the Aditya Alkaloids notice lead.
 
 - The issuer identity evidence log now covers VFS-0001 to VFS-0010. Evidence levels vary: some names have official historical records, some only secondary leads, and some remain unresolved. Do not treat any current listing, legal status, IEPF balance or RTA appointment as verified unless the evidence row explicitly supports it.
+
+## Product priority implementation notes
+
+- Public IEPF index: aggregate issuer/form/FY filing data only. Do not copy investor names, father/husband names, home addresses, folios, DP IDs or account numbers into the public repository. MCA already offers official investor-wise unclaimed/unpaid search; direct users to MCA for personal lookups.
+- Company history: use `company-history-events.csv` for dated, sourced legal name changes, mergers, demergers, delistings, ISIN changes and successor links. Do not infer a successor from similar names.
+- Certificate identification: `certificate-decoder.html` is a limited local-preview prototype. It does not upload images, perform OCR, confirm ownership, identify successor securities or calculate live value.
+- Claim guides: `iepf-5-guide-hindi.html` is the first Hindi guide. It links to official IEPF-5 instructions and FAQs. VARTA never asks users to send original certificates; official processes may require originals to be sent to the issuer/RTA under written instructions.
+- Company SEO pages should be generated only when a company has meaningful, verified, unique evidence; avoid thin duplicate pages.
+- Alerts and bank/mutual-fund/insurance/PF modules remain future work and need their own official data sources and privacy/security review.
