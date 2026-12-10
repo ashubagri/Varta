@@ -13,7 +13,7 @@ See:
 - Public roadmap: https://ashubagri.github.io/Varta/forgotten-shareholders-platform.html
 - Detailed implementation plan: `platform-roadmap.md`
 
-The wider platform is being built in stages. The public website currently provides the 70-company starter cohort, source-led research and recovery guidance. Identity research is now documented through VFS-0041; some records remain candidates or unresolved and are not holder-level matches. It does not yet provide full-market issuer disclosure coverage, private holder search, live corporate-action valuation, alerts or confidential uploads.
+The wider platform is being built in stages. The public website currently provides the 70-company starter cohort, source-led research and recovery guidance. Identity research is now documented through VFS-0041; some records remain candidates or unresolved and are not holder-level matches. It does not yet provide full-market issuer disclosure coverage, private holder search, live market-price feeds, automatic corporate-action valuation, alerts or confidential uploads.
 
 ## Important interpretation limits
 - Inclusion means the company was named in this historical SEBI public notice concerning listing-agreement non-compliance and non-traceability.
@@ -86,3 +86,16 @@ Keep company legal identity, exchange listing, security/ISIN, RTA appointment, I
 
 - The identity evidence log now extends through VFS-0034. VFS-0027 has a verified exchange-notified rename to Gujarat Winding Systems Limited (effective 20-Feb-2025; CIN L22122GJ1988PLC010503; scrip 541627). VFS-0032 has a strong exact-name issuer match (CIN L65910GJ1994PLC023393; ISIN INE064T01018; BSE scrip 539692). Individual research pages exist for these two records. VFS-0033 has a Delhi Stock Exchange suspension-list lead; VFS-0028 has a secondary market-data code lead. Other names in VFS-0025–0034 remain unresolved until primary evidence is found.
 - The archive search now performs typo-tolerant fuzzy matching across the 70 public company names. This is not a national company search and does not search personal holder data. The archive links personal investor searches directly to MCA.
+
+
+## IEPF issuer filing workqueue
+- File: `iepf-issuer-filing-index.csv` — 140 rows covering 70 SEBI starter-cohort issuers × IEPF-2 and IEPF-4.
+- Every row is currently marked not verified; no IEPF filing has been claimed as ingested from this register.
+- MCA Corporate Data Management's 20-Nov-2026 dataset framework classifies IEPF-2 and investor-wise IEPF-4 as Restricted Access (CAT-3). Do not attempt to bypass access controls or copy personal holder records into VARTA.
+- Public aggregate figures may be indexed only when sourced from issuer annual reports, exchange filings or other lawful public disclosures.
+- Public index: https://ashubagri.github.io/Varta/iepf-filing-index.html
+
+## New public tools
+- Company history tracker: https://ashubagri.github.io/Varta/company-history-tracker.html
+- Certificate OCR and indicative value worksheet: https://ashubagri.github.io/Varta/certificate-decoder.html. OCR runs in the browser; the price is manually entered, not live.
+- Official unclaimed-asset portal guide: https://ashubagri.github.io/Varta/unclaimed-assets.html
