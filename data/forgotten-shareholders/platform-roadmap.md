@@ -1,0 +1,74 @@
+# VARTA Forgotten Shareholders — Platform Roadmap
+
+Last updated: 10 December 2026
+
+This roadmap turns the platform vision into staged work. It does **not** imply that planned integrations or private services are already live.
+
+## Current public product
+- A searchable starter cohort of 70 company names from SEBI's 14-Sep-1999 public notice.
+- Source-led company research, evidence-quality labels, regulatory-event chronology and recovery guidance.
+- A public-interest archive, not a claim agent, government portal, RTA, law firm or recovery guarantee.
+
+## Build principles
+1. **Evidence before assertion.** Every published fact must have a source, retrieval date, evidence class and review state.
+2. **Separate tracks.** Legal issuer identity, security/ISIN, exchange listing, RTA mandate, IEPF status, corporate actions and court proceedings must not be conflated.
+3. **Unknown is not no.** Missing or inaccessible data remains unknown.
+4. **Public corporate records only in the public index.** Do not publish holder names, joint holders, addresses, PIN-linked identities, family relationships, PAN/Aadhaar, folios, demat identifiers, bank data, signatures or certificate images.
+5. **No scraping around controls.** Use public/authorised records, respect terms, rate limits and access controls. No CAPTCHA bypass or private RTA database scraping.
+6. **No false precision.** Calculations stop when a corporate-action link, fractional treatment, price or dividend entitlement is unverified.
+
+## Capability roadmap
+### 1. Unified source aggregation
+- Issuer/year index of annual reports and investor disclosures.
+- MCA/IEPF Form IEPF-2: unclaimed/unpaid amounts and nodal-officer details.
+- MCA/IEPF Form IEPF-4: shares transferred and information about shares and unclaimed/unpaid dividends not transferred.
+- Public issuer/RTA unclaimed suspense account notices and claim contacts.
+- BSE/NSE/SEBI notices, regional exchange archives, depository issuer/ISIN records, court and insolvency records.
+- Coverage is measured issuer × financial year × document type. Do not claim 5,000+ issuer coverage until measured and independently QA'd.
+
+### 2. Search and identity resolution
+- Fuzzy/phonetic search for company names, former names, abbreviations, CINs, ISINs and exchange codes.
+- Show match reasons and candidate identity conflicts; never auto-merge on name similarity alone.
+- Holder-name, joint-holder, father/spouse, address/PIN and genealogy matching is **not** a public feature. Any future user-authorised matching must be isolated in a private workspace after legal, privacy and security review.
+
+### 3. Corporate-action time machine
+- Build a sourced chain of splits, bonus issues, rights, mergers, demergers, successor securities, name/ISIN changes, cash consideration and fractional treatment.
+- Store ratio, record date, ex-date, effective date, source, security identity and reviewer status.
+- Current valuation requires a timestamped official or licensed quote. Dividend estimates require verified declared rates, entitlement and payment/IEPF status.
+- No live quote, historic dividend or current value is invented. Unlisted/delisted cases can show “not currently priceable”.
+
+### 4. Recovery pathway engine
+- Route checklists for issuer/RTA, suspense account, IEPF, physical certificates, transmission, duplicate certificates, name/signature mismatch, merger/successor and liquidation.
+- Templates are drafts only; the user reviews and submits via the official issuer/RTA/MCA process.
+- Never collect OTPs, DSC private keys, bank passwords or claim-portal credentials.
+
+### 5. Research and B2B tools
+- Bulk scans and watchlists only in a private, access-controlled workspace.
+- Pre-IEPF alerts must use verified dividend dates and current rules; show assumptions and uncertainty.
+- No sale or advertising use of holder-level personal data.
+
+## Privacy and legal readiness
+- DPDP Act 2023 and DPDP Rules 2025 have staggered commencement dates. Track provisions and rules by effective date; do not claim full commencement on the notification date.
+- Before holder-level data processing: legal review of lawful basis, purpose, notice, minimisation, security, retention, deletion, grievance and processor arrangements.
+- Static GitHub Pages is suitable for public corporate research, not confidential holder records, OTP/KYC, private uploads or family-tree matching.
+
+## First implementation milestones
+1. Source coverage tracker by issuer/year/form.
+2. Public IEPF-2/IEPF-4 filing index with aggregate-only extraction.
+3. RTA and unclaimed suspense public notice directory.
+4. Company identity graph and company-name fuzzy search.
+5. Corporate-action event graph and test cases.
+6. Versioned recovery checklists and source review.
+7. Private workspace only after a separate security/privacy project.
+
+## Official starting sources
+- MCA IEPF services: https://www.mca.gov.in/content/mca/global/en/mca/iepf-related-services.html
+- IEPF-2 instructions: https://www.iepf.gov.in/content/dam/iepf/pdf/iepf-forms/Instruction-Kit-Form-No-IEPF-2-20240718.pdf
+- SEBI Investor FAQ (July 2025): https://www.sebi.gov.in/sebi_data/faqfiles/jul-2025/1752726453064.pdf
+- MeitY DPDP Rules Gazette: https://www.meity.gov.in/static/uploads/2025/11/53450e6e5dc0bfa85ebd78686cadad39.pdf
+
+## Status language
+- **Live:** visible on the public VARTA website now.
+- **In progress:** manual research or implementation underway.
+- **Planned:** not yet implemented.
+- **Blocked:** requires licensed data, private backend, legal/security review or other dependency.
