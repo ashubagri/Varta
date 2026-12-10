@@ -129,7 +129,7 @@ function parseCSV(text){
  if(field.length||row.length){row.push(field);rows.push(row);}
  return rows;
 }
-function normalize(s){return String(s||'').normalize('NFKD').replace(/[\\u0300-\\u036f]/g,'').toLowerCase().replace(/&/g,' and ').replace(/[^a-z0-9]+/g,' ').trim().replace(/\\s+/g,' ');}
+function normalize(s){return String(s||'').normalize('NFKD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/&/g,' and ').replace(/[^a-z0-9]+/g,' ').trim().replace(/\s+/g,' ');}
 function editDistance(a,b){const prev=Array.from({length:b.length+1},(_,i)=>i);for(let i=1;i<=a.length;i++){let diag=prev[0];prev[0]=i;for(let j=1;j<=b.length;j++){const up=prev[j];prev[j]=Math.min(prev[j]+1,prev[j-1]+1,diag+(a[i-1]===b[j-1]?0:1));diag=up;}}return prev[b.length];}
 function score(q,name){const a=normalize(q),b=normalize(name);if(!a)return 100;if(a===b)return 100;if(b.includes(a)||a.includes(b))return 96;const qt=a.split(' '),bt=b.split(' ');let hits=0;for(const t of qt){if(bt.some(w=>w===t||(t.length>2&&editDistance(t,w)<=1)))hits++;}const token=100*hits/Math.max(1,qt.length);const edit=100*(1-editDistance(a,b)/Math.max(a.length,b.length,1));return Math.round(Math.max(token*.72+edit*.28,edit*.84));}
 function render(){
