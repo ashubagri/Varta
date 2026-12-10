@@ -9,7 +9,7 @@ Development priority is restricted to the following features. Do not start unrel
 1. **Searchable IEPF Database** — searchable public issuer-disclosure evidence register related to IEPF-2 / IEPF-4; not a copy of restricted MCA filing datasets; includes public aggregate annual-report disclosures. Show issuer, CIN/ISIN where verified, form, FY, source, filing date, aggregate shares/amount where lawfully public and evidence status. The current 70-company cohort has 140 issuer/form workqueue rows and zero issuer-specific filing rows verified. Both MCA IEPF-2 and IEPF-4 datasets are CAT-3 restricted access; personal name/folio searches stay on official MCA services.
 2. **Company History Tracker** — source-backed legal name, CIN, ISIN, exchange, merger, demerger, delisting and successor history. Never merge entities on name similarity alone. Preserve conflicting and provisional evidence.
 3. **Corporate Action Calculator** — chronological split, bonus, consolidation, merger and demerger share-quantity chain. Only primary-source verified events are applied; pending/conflicting events are excluded. Fractional entitlements, multiple successor securities, eligibility and cash-in-lieu require explicit source terms.
-4. **AI Share Certificate Scanner** — build on local OCR, issuer-name matching and human review. The current release uses browser-side Tesseract OCR; an AI extraction model is not connected. Never infer ownership, legal entitlement or successor status from OCR alone. Do not upload/store certificate images or sensitive identifiers on the public site.
+4. **AI Share Certificate Scanner** — build on local OCR, issuer-name matching and human review. The current release uses browser-side Tesseract OCR, issuer-name matching and local rule-based hints for likely issuer/share count/face value; no AI extraction model is connected. Never infer ownership, legal entitlement or successor status from OCR alone. Do not upload/store certificate images or sensitive identifiers on the public site.
 5. **Personalized Claim Roadmap** — browser-local checklist based on holding location, holder situation, holding format and issue type. It provides general next steps only; current issuer/RTA/IEPF requirements must be confirmed from official instructions.
 
 ## Current feature status
@@ -19,7 +19,7 @@ Development priority is restricted to the following features. Do not start unrel
 | Searchable IEPF Database | Searchable 70-issuer / 140-form workqueue | Verify and ingest issuer-level public filings and annual-report aggregate disclosures; national expansion |
 | Company History Tracker | Searchable cohort, alias file and dated event ledger | Expand authoritative CIN/ISIN/name-history coverage and resolve conflicts |
 | Corporate Action Calculator | Manual source-gated calculation worksheet and CSV ledger | Automated verified action ingestion, multi-successor and fractional treatment, QA |
-| AI Share Certificate Scanner | Browser-local OCR and candidate issuer-name search | AI-assisted structured extraction, confidence review and safer guided redaction |
+| AI Share Certificate Scanner | Browser-local OCR and candidate issuer-name search | better rule-based field coverage, explicit confidence/review cues and safer guided redaction; optional local AI only if a free model can run without sending certificate data to a server |
 | Personalized Claim Roadmap | Browser-local personalized checklist | Better route rules and dated issuer/RTA/IEPF guidance |
 
 ## Evidence and privacy rules
