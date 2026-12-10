@@ -3,155 +3,27 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#0f172a">
-<title>VARTA Shareholder Research Platform | Data, Search & Recovery Roadmap</title>
-<meta name="description" content="How VARTA is building a source-led Indian forgotten-shareholder research platform: issuer disclosures, IEPF records, corporate actions, recovery guidance and privacy safeguards.">
+<title>VARTA Forgotten Shareholders | Top Five Features</title>
+<meta name="description" content="VARTA's five priority tools for researching IEPF records, company history, corporate actions, old share certificates and claim pathways.">
 <link rel="canonical" href="https://ashubagri.github.io/Varta/forgotten-shareholders-platform.html">
-<meta name="robots" content="index,follow">
-<meta property="og:type" content="article"><meta property="og:site_name" content="VARTA Awakening">
-<meta property="og:title" content="VARTA Shareholder Research Platform">
-<meta property="og:description" content="A transparent roadmap for unified public-company research and privacy-first recovery navigation.">
-<link rel="stylesheet" href="css/style.css">
+<meta name="robots" content="index,follow"><link rel="stylesheet" href="css/style.css">
 <style>
-.fp-hero{padding:52px 0 36px;background:linear-gradient(135deg,#fff8ed,#eef4fa)}
-.fp-wrap{max-width:1050px;margin:auto}.fp-hero p,.fp-card p,.fp-card li{line-height:1.7;color:#475569}
-.fp-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:20px 0}
-.fp-card{background:#fff;border:1px solid #dbe3ec;border-radius:15px;padding:20px}
-.fp-card h3{margin:0 0 8px;color:#172033}.fp-pill{display:inline-block;border-radius:99px;padding:4px 9px;background:#e2e8f0;color:#334155;font-size:.78rem;font-weight:700}
-.fp-note{padding:16px 18px;background:#fff7ed;border-left:4px solid #d97706;border-radius:8px;line-height:1.7}
-.fp-section{padding:28px 0}.fp-section li{margin:9px 0;line-height:1.65;color:#475569}
-.fp-table{width:100%;border-collapse:collapse;background:#fff}.fp-table th,.fp-table td{padding:12px;border-bottom:1px solid #e2e8f0;text-align:left;vertical-align:top;line-height:1.55}.fp-table th{background:#f1f5f9}
-.fp-cta{background:#0f172a;color:#fff;padding:24px;border-radius:16px}.fp-cta a{color:#fbbf24}
-@media(max-width:700px){.fp-grid{grid-template-columns:1fr}.fp-hero{padding:36px 0 24px}.fp-table{min-width:720px}.fp-table-wrap{overflow:auto}}
+.fp{max-width:1080px;margin:auto;padding:32px 18px}.fp p,.fp li{line-height:1.7;color:#475569}.fp .hero{padding:30px 0}.fp .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:22px 0}.fp .card{background:#fff;border:1px solid #dbe3ec;border-radius:14px;padding:20px}.fp .card h2{margin:0 0 8px;font-size:1.2rem}.fp .pill{display:inline-block;background:#e2e8f0;color:#334155;padding:4px 9px;border-radius:99px;font-size:.78rem;font-weight:700}.fp .note{padding:15px 18px;background:#fff7ed;border-left:4px solid #d97706;border-radius:8px;line-height:1.7}.fp .status{font-weight:700;color:#334155}.fp a{overflow-wrap:anywhere}@media(max-width:700px){.fp .grid{grid-template-columns:1fr}.fp{padding:22px 14px}}
 </style>
-<script type="application/ld+json">
-{"@context":"https://schema.org","@type":"WebPage","name":"VARTA Shareholder Research Platform","url":"https://ashubagri.github.io/Varta/forgotten-shareholders-platform.html","description":"Transparent roadmap for an independent Indian forgotten-shareholder research and recovery-navigation platform.","isPartOf":{"@type":"WebSite","name":"VARTA Awakening","url":"https://ashubagri.github.io/Varta/"},"inLanguage":"en-IN"}
-</script>
 </head>
 <body>
 <a class="skip-link" href="#main-content">Skip to main content</a>
-<header class="site-header"><div class="container header-wrap"><a href="index.html" class="brand" aria-label="VARTA home">VARTA</a><nav class="main-nav" aria-label="Main navigation">
-<a href="index.html">Home</a><a href="knowledge-hub.html">Knowledge Hub</a><a href="resources.html">Resources</a><a href="forgotten-shareholders.html">Forgotten Shareholders</a><a href="forgotten-shareholders-platform.html" aria-current="page">Platform Roadmap</a><a href="contribute.html">Contribute</a>
-</nav></div></header>
-<main id="main-content">
-<section class="fp-hero"><div class="container fp-wrap">
-<span class="eyebrow">VARTA · Product architecture · Public-interest research</span>
-<h1>Building India's Shareholder Research &amp; Recovery Platform</h1>
-<p>India's old share records are fragmented across company annual reports, MCA/IEPF filings, exchange notices, depositories, registrar and transfer agents (RTAs), court records and regional exchange archives. VARTA is building a source-led research layer that connects these records and guides people to the correct official process.</p>
-<p><strong>Current reality:</strong> VARTA has a searchable 70-company historical SEBI starter cohort, identity evidence through VFS-0048, including seven provisional leads and 16 source-led company profiles. The company-history tracker searches the 70-name starter cohort and candidate aliases, filters verified versus provisional events, and exports the current research view as CSV. A browser-local company-data importer now supports bounded batch downloads from the official OGD MCA Company Master resource using the user's own free OGD API key, plus official CSV/ZIP imports. It does not save the key, publish unreviewed data or claim the national master has already been imported. The Supabase backend now has four private, row-level-secured research tables for issuer master records, corporate events, licensed quotes and integration status; these tables are empty and service-role-only until approved data connectors are configured. The certificate page runs browser-side English OCR and a manual-price calculator. Live valuation is not enabled because production exchange quotes require authorised licensed market-data access; VARTA will not scrape exchange pages or expose broker tokens. The unclaimed-asset guide links directly to official bank, insurance, mutual-fund, shares/dividends and EPF portals; these are user-authenticated portals, not open APIs that VARTA can connect to anonymously. The mobile CI now uses real Chromium viewport checks at phone and tablet widths. National IEPF filing ingestion remains incomplete because MCA's CDM framework classifies IEPF-2 and investor-wise IEPF-4 datasets as Restricted Access (CAT-3); VARTA will use lawful public issuer disclosures and will not publish personal holder records. See the <a href='data/forgotten-shareholders/official-data-access-register.csv'>official data-access register</a> for the access classification and integration constraints.</p>
+<header class="site-header"><div class="container header-wrap"><a href="index.html" class="brand">VARTA</a><nav class="main-nav" aria-label="Main navigation"><a href="index.html">Home</a><a href="forgotten-shareholders.html">Forgotten Shareholders</a><a href="forgotten-shareholders-platform.html" aria-current="page">Top Five Features</a><a href="resources.html">Resources</a></nav></div></header>
+<main id="main-content" class="fp">
+<section class="hero"><span class="eyebrow">VARTA · Forgotten Shareholders</span><h1>Five Features. One Recovery Journey.</h1><p>Development is now focused only on these five core capabilities. We will improve their data quality, accuracy, usability and verification before starting unrelated modules.</p><div class="note"><strong>Privacy boundary:</strong> VARTA's public database contains corporate and issuer-level evidence only. It will never expose investor names, family details, PAN/Aadhaar, folio numbers, DP IDs, addresses, bank information, signatures or certificate images. Personal IEPF searches must remain on official MCA services.</div></section>
+<section><div class="grid">
+<article class="card"><span class="pill">Feature 1</span><h2>1. Searchable IEPF Database</h2><p>Search issuer-level IEPF-2 / IEPF-4 coverage and verified public annual-report disclosures. Results show the issuer, form, financial year, evidence status, source and aggregate data where lawfully disclosed.</p><p class="status">Current: searchable 70-issuer workqueue; 140 form rows; zero issuer filings verified in this queue.</p><a href="iepf-filing-index.html">Open searchable IEPF database →</a></article>
+<article class="card"><span class="pill">Feature 2</span><h2>2. Company History Tracker</h2><p>Trace legal name changes, CIN and ISIN leads, listing events, mergers, demergers, delistings and successor-security evidence. Every event must carry a source and verification status; similar names never prove continuity.</p><p class="status">Current: searchable 70-company cohort, aliases and sourced event ledger; national coverage remains incomplete.</p><a href="company-history-tracker.html">Open Company History Tracker →</a></article>
+<article class="card"><span class="pill">Feature 3</span><h2>3. Corporate Action Calculator</h2><p>Calculate a chronological share-quantity chain from verified splits, bonus issues, consolidation, merger and demerger ratios. Pending or conflicting events are excluded and the evidence ledger can be exported.</p><p class="status">Current: working manual, source-gated calculator; national event ingestion and multi-successor automation remain outstanding.</p><a href="corporate-action-calculator.html">Open Corporate Action Calculator →</a></article>
+<article class="card"><span class="pill">Feature 4</span><h2>4. AI Share Certificate Scanner</h2><p>Start with private, in-browser OCR to read old certificate text and identify possible company-name matches. The next layer is structured field extraction and AI-assisted review—never automatic ownership or entitlement decisions.</p><p class="status">Current: local OCR prototype and issuer-name matching. A connected AI extraction model is not yet enabled. Redact personal identifiers before use.</p><a href="certificate-decoder.html">Open Share Certificate Scanner →</a></article>
+<article class="card"><span class="pill">Feature 5</span><h2>5. Personalized Claim Roadmap</h2><p>Generate a practical next-step checklist based on where the shares are held, the holder's situation, physical or demat format and the problem encountered.</p><p class="status">Current: browser-local personalized checklist; official issuer/RTA requirements must be confirmed for each case.</p><a href="recovery-pathway.html">Build your Claim Roadmap →</a></article>
 </div></section>
-<section class="fp-section"><div class="container fp-wrap">
-<h2>Research workbench and technical controls</h2>
-<p>Use these tools and protocols to build the public issuer archive with traceable evidence. They do not accept private shareholder identifiers.</p>
-<div class="fp-grid">
-<article class="fp-card"><h3>National company master import</h3><p>Fetch the official OGD/MCA company master in bounded batches or import the official CSV/ZIP. Keep raw snapshots and validate before publication.</p><a href="company-data-import.html">Open company data importer →</a></article>
-<article class="fp-card"><h3>Public disclosure evidence protocol</h3><p>Record issuer annual reports and public filings with page-level sources and aggregate-only figures. Unknown, restricted and not located are separate states.</p><a href="data/forgotten-shareholders/public-disclosure-research-protocol.md">Read disclosure protocol →</a> · <a href="data/forgotten-shareholders/public-disclosure-evidence-template.csv">Evidence CSV template</a></article>
-<article class="fp-card"><h3>Private research security blueprint</h3><p>Private family research remains design-only until a separate secure service, legal review, consent, access controls, retention and independent security assessment are complete.</p><a href="data/forgotten-shareholders/private-research-security-blueprint.md">Read security blueprint →</a></article>
-<article class="fp-card"><h3>Authorised market-data contract</h3><p>Live valuation is blocked until a provider contract and display rights are approved. No scraping or broker-token exposure.</p><a href="data/forgotten-shareholders/market-data-integration-contract.md">Read integration contract →</a></article>
-</div>
-</div></section>
-<section class="fp-section"><div class="container fp-wrap">
-<div class="fp-note"><strong>Trust rule:</strong> VARTA will index public corporate records and aggregate issuer-level figures. It will not publish a searchable database of private shareholder names, joint holders, family relationships, exact addresses, PIN-linked identities, PAN/Aadhaar, folio numbers, signatures, bank details or certificate images.</div>
-<h2>Five connected capability areas</h2>
-<div class="fp-grid">
-<article class="fp-card"><span class="fp-pill">Phase 1 · Public data</span><h3>1. Unified source aggregation</h3><p>Build issuer-by-issuer and financial-year coverage across annual reports, IEPF-2, IEPF-4, issuer notices, unclaimed suspense-account disclosures, exchange filings and historical regulatory records. Every record will retain its original source, filing period, retrieval date and evidence quality.</p><ul><li>IEPF-2: unclaimed/unpaid amounts and nodal-officer details.</li><li>IEPF-4: shares transferred and related unclaimed/unpaid amounts.</li><li>Issuer/RTA notices: public claim routes and suspense-account information.</li></ul><p><a href="https://www.mca.gov.in/content/mca/global/en/mca/iepf-related-services.html" target="_blank" rel="noopener noreferrer">MCA IEPF services</a> · <a href="https://www.iepf.gov.in/content/dam/iepf/pdf/iepf-forms/Instruction-Kit-Form-No-IEPF-2-20240718.pdf" target="_blank" rel="noopener noreferrer">IEPF-2 instructions</a></p></article>
-<article class="fp-card"><span class="fp-pill">Phase 2 · Entity resolution</span><h3>2. Intelligent company search</h3><p>Typo-tolerant and phonetic search will help users find companies despite abbreviations, old spellings and name changes. Results will show why each candidate matched and compare CIN, ISIN, exchange and legal-name history before treating it as the same entity.</p><p>Public fuzzy search is for companies and securities—not private people. Surname-plus-PIN discovery and public family-tree matching are excluded. Any future family-record matching must occur only in a separately secured, purpose-limited user workspace after legal and security review.</p></article>
-<article class="fp-card"><span class="fp-pill">Phase 3 · Verified calculations</span><h3>3. Corporate-action time machine</h3><p>Reconstruct share-count changes through splits, bonus issues, mergers, demergers, name/ISIN changes and successor securities. Each ratio, effective date, cash consideration and fractional entitlement must be sourced. If a link is missing, the calculation stops and shows the gap.</p><p>Market value will be shown only when a current, timestamped exchange or licensed quote is available. Historical dividends will be estimated only from verified declarations and documented entitlement—not guessed as a guaranteed receivable.</p></article>
-<article class="fp-card"><span class="fp-pill">Phase 4 · Recovery navigation</span><h3>4. Status-based recovery pathways</h3><p>Guide users to the right issuer/RTA, unclaimed suspense account, IEPF, physical-certificate, transmission, duplicate-certificate, name/signature mismatch or insolvency route. Checklists will be dated and linked to current official instructions.</p><p>Forms and letters may be prepared as user-reviewed drafts. VARTA will not collect OTPs, DSC private keys or bank credentials, and will not claim that a draft has been filed.</p></article>
-<article class="fp-card"><span class="fp-pill">Phase 5 · Research tools</span><h3>5. Bulk scans, watchlists and alerts</h3><p>Future private workspaces may support user-controlled bulk issuer/family-record scans and opt-in reminders before a verified transfer window. Alerts must show their inputs, dates and uncertainty; no transfer date is guaranteed without issuer confirmation.</p><p>B2B research tools will require tenant separation, contracts, access logs, retention limits and privacy review before launch.</p></article>
-</div>
-</div></section>
-<section class="fp-section"><div class="container fp-wrap">
-<h2>What the public platform can safely search</h2>
-<div class="fp-table-wrap"><table class="fp-table"><thead><tr><th>Public search</th><th>Private or excluded</th><th>Why the distinction matters</th></tr></thead><tbody>
-<tr><td>Company legal names and former names; CIN; ISIN; exchange codes; listing/suspension/delisting events; corporate actions; aggregate unclaimed amounts; issuer/RTA public notices; official claim links.</td><td>Shareholder names; joint-holder names; father/spouse names; family relationships; exact addresses; surname plus PIN searches; PAN/Aadhaar; folio/demat identifiers; bank details; signatures and certificate images.</td><td>Corporate research can be public and source-linked. Personal identity and family-linkage data can expose people to fraud, impersonation and unwanted profiling. Public availability of a fragment is not permission to create a searchable personal dossier.</td></tr>
-</tbody></table></div>
-</div></section>
-<section class="fp-section"><div class="container fp-wrap">
-<h2>Data quality and calculation rules</h2>
-<ol>
-<li><strong>Source before claim:</strong> every factual field must cite a primary or clearly labelled secondary source.</li>
-<li><strong>Separate identities:</strong> legal entity, security/ISIN, exchange admission, RTA mandate, IEPF status and legal proceedings are separate tracks.</li>
-<li><strong>Date precision:</strong> distinguish order date, publication date, effective date, record date and payment date.</li>
-<li><strong>Unknown is not no:</strong> missing records remain unknown; they are never silently treated as zero or non-existent.</li>
-<li><strong>Calculation audit trail:</strong> each corporate-action leg stores ratio, effective date, source, rounding/fractional treatment and reviewer status.</li>
-<li><strong>No false precision:</strong> stale quotes, delisted securities, missing corporate actions and unverified dividends must be clearly marked unavailable or estimated.</li>
-</ol>
-</div></section>
-<section class="fp-section"><div class="container fp-wrap">
-<h2>Privacy and legal readiness</h2>
-<p>The Digital Personal Data Protection Act, 2023 and DPDP Rules, 2025 have staggered commencement dates. VARTA will track the applicable provisions and effective dates rather than claiming that every provision became operative on the Gazette notification date. A private holder-level service requires legal review, a documented purpose and lawful basis, data minimisation, security safeguards, retention/deletion controls and a grievance process before launch.</p>
-<p>SEBI's investor FAQ explains that undelivered securities can be moved to unclaimed suspense accounts, corporate benefits may accrue there, and investors should approach the issuer/RTA; the cited framework requires claims in demat mode. VARTA will point users to the issuer/RTA rather than pretend to hold or control those records.</p>
-<ul>
-<li><a href="https://www.meity.gov.in/static/uploads/2025/11/53450e6e5dc0bfa85ebd78686cadad39.pdf" target="_blank" rel="noopener noreferrer">MeitY Gazette: DPDP Rules 2025 and commencement provisions</a></li>
-<li><a href="https://www.sebi.gov.in/sebi_data/faqfiles/jul-2025/1752726453064.pdf" target="_blank" rel="noopener noreferrer">SEBI Investor FAQ: unclaimed suspense accounts</a></li>
-<li><a href="https://www.mca.gov.in/content/mca/global/en/mca/iepf-related-services.html" target="_blank" rel="noopener noreferrer">MCA IEPF forms and search services</a></li>
-</ul>
-<div class="fp-note"><strong>Technical limitation today:</strong> VARTA's GitHub Pages website is a static public site. It is appropriate for public research pages and source catalogues, but it is not a secure database for private shareholder records, OTP/KYC verification, family-tree matching, account watchlists or confidential uploads. Those functions need a separate secure backend and privacy/security review.</div>
-</div></section>
-<section class="fp-section"><div class="container fp-wrap">
-<h2>Build sequence</h2>
-<ol>
-<li><strong>Published — disclosure coverage workqueue:</strong> 350 issuer-year rows covering 70 historical notice names × five financial years. Each item remains “Not yet checked” until its official annual report, exchange disclosure or filing is captured.</li>
-<li><strong>Published — IEPF issuer index:</strong> searchable 140-row workqueue covering 70 issuers × IEPF-2/IEPF-4. It is a coverage register, not ingested filing data. The MCA CDM framework marks IEPF-2 and investor-wise IEPF-4 as Restricted Access (CAT-3); public issuer annual reports and notices remain the lawful aggregate-only evidence path. <a href="iepf-filing-index.html">Open index</a>.</li>
-<li><strong>Published — RTA and identity tools:</strong> provider directory seeds and a 70-name alias workqueue are live; evidence has been reviewed through VFS-0041, while some legal entities, ISINs and exchange histories remain unresolved. Fuzzy search ranks candidate spellings only.</li>
-<li><strong>Published — company history tracker:</strong> searchable 70-name cohort, alias workqueue and sourced event register. Verified, provisional and unresolved events are distinguished. <a href="company-history-tracker.html">Open tracker</a>.</li>
-<li><strong>Published — browser OCR and valuation worksheet:</strong> local image OCR and user-entered price calculator are available; live quotes and automatic successor/corporate-action mapping are not implemented.</li>
-<li><strong>Published — unclaimed asset navigator:</strong> official entry links for bank deposits, insurance, mutual funds, shares/dividends and EPF. <a href="unclaimed-assets.html">Open official portal guide</a>.</li>
-<li><strong>Published — corporate-action input engine:</strong> the workbook calculator supports staged event inputs; real calculations must wait for official event terms, successor-security confirmation and reviewer sign-off.</li>
-<li><strong>Next research phase:</strong> populate the workqueues with primary-source evidence, starting with company identity/CIN reconciliation, then annual reports, IEPF filings and dated RTA appointments. Private uploads, family matching, bulk scans and alerts remain blocked pending legal/security review.</li>
-</ol>
-<div class="fp-cta"><h2>Explore the live public archive</h2><p>Start with the existing 70-company historical research cohort and official recovery guide.</p><a href="forgotten-shareholders.html">Open India's Forgotten Shareholders →</a> · <a href="iepf-5-guide-hindi.html">IEPF-5 guide in Hindi →</a> · <a href="iepf-5-guide-marwari.html">IEPF-5 guide in Marwari →</a> · <a href="data/forgotten-shareholders/README.md">Read the data and source policy →</a></div>
-</div></section>
-
-<section class="fp-section" id="live-tools"><div class="container fp-wrap">
-<h2>Public research tools — first working release</h2>
-<div class="fp-card">
-<h3>Typo-tolerant company-name search</h3>
-<p>Search the 70-company SEBI 1999 starter cohort. The matching score is only a discovery aid; verify the legal entity using CIN, former names, ISIN and official records.</p>
-<label for="fsFuzzyQuery">Company name or partial spelling</label>
-<input id="fsFuzzyQuery" type="search" placeholder="Try a company name or a misspelling" style="display:block;width:100%;padding:12px;border:1px solid #94a3b8;border-radius:9px;margin:10px 0;font:inherit">
-<p id="fsFuzzyStatus" aria-live="polite">Loading company names…</p><ol id="fsFuzzyResults"></ol>
-<p><a href="data/forgotten-shareholders/sebi-vanishing-notice-1999.csv">Original cohort CSV</a> · <a href="data/forgotten-shareholders/fuzzy-company-search.js">Search algorithm source</a></p>
-</div>
-<h2>Downloadable data workqueues</h2>
-<ul>
-<li><a href="data/forgotten-shareholders/issuer-year-coverage.csv">Issuer × financial-year disclosure tracker (350 rows)</a> — 70 historic cohort names × five financial years, all explicitly marked not yet checked.</li>
-<li><a href="data/forgotten-shareholders/iepf-filing-index-template.csv">IEPF-2 / IEPF-4 filing index template</a> — blank fields until actual official filing evidence is captured.</li>
-<li><a href="data/forgotten-shareholders/rta-directory.csv">RTA provider directory seeds</a> — KFin, MUFG Intime, Bigshare and Purva; not an issuer mandate list.</li>
-<li><a href="data/forgotten-shareholders/issuer-identity-evidence.csv">Issuer identity evidence log (first 41 reviewed)</a> — candidate names/CINs, source classes and unresolved conflicts kept separate until primary-source reconciliation.</li>
-<li><a href="data/forgotten-shareholders/company-identity-aliases.csv">Company identity and alias workqueue</a> — exact notice names, pending identity corroboration.</li>
-<li><a href="data/forgotten-shareholders/corporate-action-calculator-template.csv">Corporate-action calculator input template</a> — only source-verified ratios and successor securities may be used.</li>
-</ul>
-<div class="fp-note"><strong>Coverage honesty:</strong> these are starter workqueues, not 5,000-company coverage. No company-specific IEPF filing is marked found unless the original official filing or issuer aggregate disclosure is captured. The 140-row IEPF workqueue is currently a “not verified” register, not evidence of no filings. The RTA provider list does not prove which RTA served a particular issuer.</div>
-</div></section>
-<script src="data/forgotten-shareholders/fuzzy-company-search.js" defer></script>
-
-<section class="fp-section" id="product-priorities"><div class="container fp-wrap">
-<h2>Next product priorities — public launch specification</h2>
-<div class="fp-grid">
-<article class="fp-card"><h3>1. Unified IEPF public-record index</h3>
-<p>Build an issuer-level searchable index of IEPF-2 and IEPF-4 filings, source links, financial years, filing dates, aggregate unpaid amounts and shares transferred. Every entry must retain CIN, filing/source reference and verification status.</p>
-<p><strong>Personal-data boundary:</strong> VARTA will not mirror or expose investor names, father/husband names, addresses, folios, DP IDs or account numbers in a public database. MCA already offers investor-wise search combinations on its official portal. Users will be directed there for personal lookups.</p>
-<p><a href="https://www.mca.gov.in/content/mca/global/en/mca/iepf-related-services.html" target="_blank" rel="noopener noreferrer">Open official MCA IEPF search and services</a></p></article>
-<article class="fp-card"><h3>2. Company history and successor tracker</h3>
-<p>Track legal name changes, CIN continuity, mergers, amalgamations, demergers, delistings, ISIN changes, exchange codes and successor entities as dated events. Every edge needs a primary source and effective date; similar names alone never create a successor link.</p>
-<p><a href="data/forgotten-shareholders/company-history-events.csv">Download company-history event schema</a></p></article>
-<article class="fp-card"><h3>3. Old certificate identification</h3>
-<p>A first privacy-first prototype previews a selected image locally and lets a user enter non-sensitive printed company details for a limited cohort-name check. It does not upload the image, perform OCR, establish entitlement, identify successor securities or calculate value. Those capabilities need verified event data and a secure technical design.</p>
-<p><a href="certificate-decoder.html">Open certificate identification prototype</a></p></article>
-<article class="fp-card"><h3>4. Free claim guides in Indian languages</h3>
-<p>Publish clear, dated guides for IEPF-5, legal heirs, transmission and dematerialisation. Each guide links the current official form and checklist. Translation must preserve legal distinctions and be reviewed before publication.</p>
-<p><a href="iepf-5-guide-hindi.html">Read the Hindi IEPF-5 self-claim guide</a></p></article>
-<article class="fp-card"><h3>5. Trust and privacy</h3>
-<ul><li>Every record links to an official source and shows evidence status.</li><li>Claimants can follow the official process themselves; VARTA is not a paid claim agent.</li><li>VARTA never asks for OTPs, credentials or original certificates.</li><li>Some official IEPF procedures may require original physical certificates to be sent to the company/RTA. Follow only the current written official instructions—never send originals to VARTA.</li><li>Personal data is not published or used for public fuzzy matching. Private workflows remain disabled pending legal/security review.</li></ul>
-<p><a href="https://www.iepf.gov.in/IEPF/pdf/FAQsIEPF5.pdf" target="_blank" rel="noopener noreferrer">IEPFA official IEPF-5 FAQs</a> · <a href="https://egazette.gov.in/WriteReadData/2025/267650.pdf" target="_blank" rel="noopener noreferrer">DPDP Rules, 2025 Gazette</a></p></article>
-<article class="fp-card"><h3>6. Search visibility and mobile quality</h3>
-<p>Publish a dedicated company page only after there is meaningful, source-backed company-specific information: legal identity, history events, filing coverage, RTA evidence and recovery links. Avoid thin duplicate pages. Use canonical URLs, structured data, accessible mobile layouts, compressed images and updated sitemap entries.</p></article>
-<article class="fp-card"><h3>7. Later: opt-in alerts and other unclaimed assets</h3>
-<p>After the securities database is accurate and a secure backend has passed review, consider user-controlled alerts. Bank deposits, mutual funds, insurance and PF should be separate modules with their own official sources and claim pathways—not mixed into the IEPF dataset.</p></article>
-</div>
-<div class="fp-note"><strong>Current stage:</strong> the new pages and data schema are published in GitHub. The national IEPF index, company event histories, OCR, live value calculation, language coverage beyond the first Hindi guide, automated alerts and other-asset modules are not yet complete. No personal-holder database is being built.</div>
-</div></section>
-<section class="fp-section"><div class="container fp-wrap"><h2>New interactive research tools</h2><div class="fp-grid"><article class="fp-card"><h3>Corporate Action Time Machine</h3><p>Source-gated calculator for chronological share entitlements from verified split, bonus, consolidation, merger and demerger events. It excludes pending events and rights issues from free-share calculations.</p><a href="corporate-action-calculator.html">Open the calculator →</a></article><article class="fp-card"><h3>Pre-IEPF Transfer Watchlist</h3><p>Device-local issuer deadline reminders using dates and source URLs published by companies. It does not monitor private folios or send background alerts.</p><a href="pre-iepf-watchlist.html">Open watchlist →</a></article><article class="fp-card"><h3>Recovery Pathway Builder</h3><p>Browser-local checklist generator based on holding location, holder status, physical/demat format and mismatch type.</p><a href="recovery-pathway.html">Open the recovery checklist →</a></article></div><p><a href="data/forgotten-shareholders/issuer-document-coverage-template.csv">Issuer/year/document coverage template</a> · <a href="data/forgotten-shareholders/corporate-actions-template.csv">Corporate-action evidence template</a></p></div></section></main>
-<footer class="site-footer"><div class="container"><p>© 2026 VARTA Awakening — India's Knowledge &amp; Conversation Network</p><p><a href="forgotten-shareholders.html">Forgotten Shareholders</a> · <a href="privacy.html">Privacy</a> · <a href="community-guidelines.html">Community Guidelines</a></p></div></footer>
+<section><h2>Development order</h2><ol><li>Improve the searchable IEPF issuer database and verified public aggregate disclosures.</li><li>Expand company identity and historical event evidence.</li><li>Connect verified history to corporate-action calculations.</li><li>Improve certificate OCR, structured extraction and review safeguards.</li><li>Connect the verified results to a clear, personalized claim roadmap.</li></ol><p class="note"><strong>Not in this development phase:</strong> unrelated watchlists, other unclaimed-asset categories, broad national AI features, paid integrations or public family/shareholder search. Private personal-data research remains disabled. Live market valuation is not part of these five priorities unless authorised quote access is later approved.</p></section>
+</main>
+<footer class="site-footer"><div class="container"><p>© 2026 VARTA Awakening — India's Knowledge &amp; Conversation Network</p><p><a href="forgotten-shareholders.html">Forgotten Shareholders</a> · <a href="privacy.html">Privacy</a></p></div></footer>
 </body></html>
