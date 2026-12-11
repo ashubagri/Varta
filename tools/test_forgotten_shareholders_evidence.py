@@ -67,6 +67,13 @@ class ForgottenShareholdersEvidenceTests(unittest.TestCase):
         headers = {normalized_header(k) for k in rows[0]}
         self.assertFalse(headers & FORBIDDEN_COLUMNS)
 
+    def test_calculator_requires_https_sources_for_add_and_apply(self):
+        page = (ROOT / "corporate-action-calculator.html").read_text(encoding="utf-8")
+        self.assertIn("u.protocol!=='https:'", page)
+        self.assertIn("sourceOK=u.protocol==='https:'", page)
+        self.assertIn("reviewer verified primary source", page.lower())
+        self.assertIn("pending or conflicting events are excluded", page.lower())
+
     def test_verified_event_rows_are_not_unlabelled_secondary_leads(self):
         rows = read_rows(DATA / "company-history-events.csv")
         for row in rows:
