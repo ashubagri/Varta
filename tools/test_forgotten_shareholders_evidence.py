@@ -83,7 +83,7 @@ class ForgottenShareholdersEvidenceTests(unittest.TestCase):
     def test_claim_roadmap_uses_official_iepF5_sequence_and_privacy_boundary(self):
         page = (ROOT / "recovery-pathway.html").read_text(encoding="utf-8")
         self.assertIn("IEPF-5 official claim sequence", page)
-        self.assertIn("dispatch proof", page.lower())
+        self.assertIn("proof of dispatch", page.lower())
         self.assertIn("Pending for E-Verification Report", page)
         self.assertIn("Never upload them to VARTA", page)
 
