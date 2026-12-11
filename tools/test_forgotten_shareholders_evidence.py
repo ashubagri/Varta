@@ -56,7 +56,7 @@ class ForgottenShareholdersEvidenceTests(unittest.TestCase):
         for row in rows:
             status = (row.get("verification_status") or "").strip().lower()
             if status == "verified":
-                self.assertRegex(row.get("effective_date", ""), r"^\\d{4}-\\d{2}-\\d{2}$", row)
+                self.assertRegex(row.get("effective_date", ""), r"^\d{4}-\d{2}-\d{2}$", row)
                 self.assertTrue((row.get("source_url") or "").startswith("https://"), row)
                 self.assertTrue((row.get("source_title") or "").strip(), row)
                 self.assertTrue((row.get("source_page_or_clause") or "").strip(), row)
