@@ -27,13 +27,28 @@ Additional returned fields: company limited by shares; non-government company; a
 
 **Assessment:** This is an exact-name legal-entity candidate supported by the MCA OGD Company Master response. It is not proof that the company is the same security referred to in the 1999 SEBI notice, nor proof of historical exchange admission, delisting, shareholding, IEPF transfer, or an individual investor's entitlement. The OGD field says “Unlisted”; this must not be rewritten as a historical exchange-status conclusion.
 
+## Additional identity research added after the OGD lookup
+
+The following leads are now recorded in `issuer-alias-evidence-register.csv` and `issuer-security-history.csv`:
+
+| VARTA ID | Issuer lead | Evidence captured | Treatment |
+|---|---|---|---|
+| VFS-0001 | ACME SPINNERS LTD. / ACME SPINNERS LIMITED | MCA-hosted company list records CIN L01711KA1992PLC013218; SEBI notice prints the abbreviated issuer name. | Supported name/CIN association; exchange admission and security continuity still unverified. |
+| VFS-0007 | ANKUSH FINSTOCK LIMITED | Issuer-originated 2017 BSE disclosure copy identifies CIN L65910GJ1993PLC019936 and scrip 531519. | Strong issuer/security lead; original BSE archive and current status still required. |
+| VFS-0027 | HI-TECH WINDING SYSTEMS LIMITED / GUJARAT WINDING SYSTEMS LIMITED | 2025 issuer letter to BSE identifies the former name, CIN and scrip 541627. | Provisional archival provenance; original BSE notice and MCA name-change filing still required. |
+| VFS-0032 | INTERACTIVE FINANCIAL SERVICES LIMITED | Issuer disclosure copy identifies BSE scrip 539692, ISIN INE064T01018 and CIN L65910GJ1994PLC023393. | Current issuer/security identity supported; continuity with the 1999 notice is a separate question. |
+| VFS-0040 | MOON HOLDINGS & CREDIT LTD. / BIG STAR FILMS LIMITED | Both names appear together in the official SEBI notice entry. | Provisional legal-name relationship pending MCA name-history and exchange records. |
+
+These records do not change the OGD exact-name result counts above. A name/CIN or issuer/security lead is not proof of historic listing, delisting, shareholder ownership, IEPF transfer or recovery entitlement. Mirror-hosted copies are explicitly identified and are not treated as original exchange-archive records.
+
 ## Research treatment
 
 1. Preserve the original 70-company cohort unchanged.
-2. Record VFS-0045 as an official MCA OGD exact-name candidate, pending historical security/notice continuity checks.
-3. Keep the other 69 issuers unresolved by this exact-name query; do not mark them non-existent or dissolved.
-4. Continue with alias/phonetic matching, MCA name-history evidence, CIN cross-checks, and exchange/ISIN records from primary sources.
-5. Do not infer shareholder ownership or recovery entitlement from company-master data.
+2. Keep VFS-0045 as an official MCA OGD exact-name candidate, pending historical security/notice continuity checks.
+3. Keep the other 69 issuers unresolved by the exact-name query; do not mark them non-existent or dissolved.
+4. Maintain the alias and security-history registers as separate evidence layers; do not overwrite the exact-name OGD result with an alias lead.
+5. Continue CIN and historical-name matching, then retrieve original exchange notices, historic security masters, ISIN evidence and issuer/RTA records.
+6. Do not infer shareholder ownership or recovery entitlement from company-master data.
 
 ## Attribution
 
