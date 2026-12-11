@@ -81,9 +81,8 @@ def request_records(params: dict[str, str], api_key: str, timeout: int,
             error = f"OGD network/timeout/response error: {getattr(exc, 'reason', str(exc))}"
             if attempt >= retries:
                 raise OGDRequestError(error) from exc
+            wait = min(2 ** attempt, 3)
         if attempt < retries:
-            if not (isinstance(locals().get("exc"), HTTPError) and exc.code == 429):
-                wait = min(2 ** attempt, 3)
             print(f"  bounded retry {attempt + 1}/{retries} in {wait}s: {error}", file=sys.stderr)
             time.sleep(wait)
     raise OGDRequestError("OGD request failed after bounded retries")
