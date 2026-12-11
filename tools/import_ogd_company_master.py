@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import argparse
 import csv
+from email.utils import parsedate_to_datetime
 import json
 import os
 import sys
@@ -65,13 +66,25 @@ def request_records(params: dict[str, str], api_key: str, timeout: int,
             error = f"OGD API HTTP {exc.code}"
             if not retryable or attempt >= retries:
                 raise OGDRequestError(error) from exc
+            if exc.code == 429:
+                retry_after = (exc.headers.get("Retry-After") or "").strip()
+                try:
+                    wait = max(1, min(int(retry_after), 90))
+                except ValueError:
+                    try:
+                        wait = max(1, min(int(parsedate_to_datetime(retry_after).timestamp() - time.time()), 90))
+                    except (TypeError, ValueError, OverflowError):
+                        wait = 60
+            else:
+                wait = min(2 ** attempt, 3)
         except (URLError, TimeoutError, OSError, json.JSONDecodeError) as exc:
             error = f"OGD network/timeout/response error: {getattr(exc, 'reason', str(exc))}"
             if attempt >= retries:
                 raise OGDRequestError(error) from exc
         if attempt < retries:
-            wait = min(2 ** attempt, 3)
-            print(f"  short retry {attempt + 1}/{retries} in {wait}s: {error}", file=sys.stderr)
+            if not (isinstance(locals().get("exc"), HTTPError) and exc.code == 429):
+                wait = min(2 ** attempt, 3)
+            print(f"  bounded retry {attempt + 1}/{retries} in {wait}s: {error}", file=sys.stderr)
             time.sleep(wait)
     raise OGDRequestError("OGD request failed after bounded retries")
 
@@ -123,7 +136,7 @@ def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--input", type=Path, default=DEFAULT_INPUT)
     parser.add_argument("--output", type=Path, default=DEFAULT_OUTPUT)
-    parser.add_argument("--delay", type=float, default=0.2)
+    parser.add_argument("--delay", type=float, default=8.0)
     parser.add_argument("--timeout", type=int, default=12)
     parser.add_argument("--retries", type=int, default=0)
     parser.add_argument("--max-consecutive-errors", type=int, default=3)
