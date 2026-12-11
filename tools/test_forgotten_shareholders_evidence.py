@@ -62,6 +62,23 @@ class ForgottenShareholdersEvidenceTests(unittest.TestCase):
                 self.assertTrue((row.get("source_page_or_clause") or "").strip(), row)
                 self.assertTrue((row.get("evidence_class") or "").strip(), row)
 
+    def test_alias_register_is_source_backed_and_cautious(self):
+        rows = read_rows(DATA / "issuer-alias-evidence-register.csv")
+        self.assertTrue(rows)
+        ids = [r.get("alias_id", "") for r in rows]
+        self.assertEqual(len(ids), len(set(ids)), "alias IDs must be unique")
+        for row in rows:
+            self.assertTrue(row.get("varta_id"), row)
+            self.assertTrue((row.get("source_url") or "").startswith("https://"), row)
+            self.assertTrue((row.get("what_this_supports") or "").strip(), row)
+            self.assertTrue((row.get("what_it_does_not_prove") or "").strip(), row)
+            self.assertTrue((row.get("next_check") or "").strip(), row)
+            self.assertIn(row.get("evidence_status"), {
+                "Supported — official MCA-hosted name/CIN record and official SEBI notice name",
+                "Provisional — issuer filing copy hosted by third-party mirror",
+                "Provisional — SEBI notice prints both names in one entry",
+            })
+
     def test_security_history_records_have_traceable_sources_and_limits(self):
         rows = read_rows(DATA / "issuer-security-history.csv")
         self.assertTrue(rows)
