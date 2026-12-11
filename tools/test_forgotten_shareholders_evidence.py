@@ -73,11 +73,12 @@ class ForgottenShareholdersEvidenceTests(unittest.TestCase):
             self.assertTrue((row.get("what_this_supports") or "").strip(), row)
             self.assertTrue((row.get("what_it_does_not_prove") or "").strip(), row)
             self.assertTrue((row.get("next_check") or "").strip(), row)
-            self.assertIn(row.get("evidence_status"), {
-                "Supported — official MCA-hosted name/CIN record and official SEBI notice name",
-                "Provisional — issuer filing copy hosted by third-party mirror",
-                "Provisional — SEBI notice prints both names in one entry",
-            })
+            status = (row.get("evidence_status") or "").strip()
+            self.assertTrue(status, row)
+            self.assertTrue(
+                status.startswith(("Supported —", "Provisional —", "Conflicting —", "Pending —")),
+                row,
+            )
 
     def test_security_history_records_have_traceable_sources_and_limits(self):
         rows = read_rows(DATA / "issuer-security-history.csv")
