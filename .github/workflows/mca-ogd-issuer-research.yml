@@ -19,7 +19,7 @@ concurrency:
 jobs:
   resolve-public-issuer-candidates:
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 15
     env:
       DATA_GOV_IN_API_KEY: ${{ secrets.DATA_GOV_IN_API_KEY }}
     steps:
@@ -34,13 +34,15 @@ jobs:
             exit 1
           fi
           echo "DATA_GOV_IN_API_KEY is present (value intentionally not displayed)."
-      - name: Query official MCA Company Master Data through data.gov.in
-        run: |
-          python tools/import_ogd_company_master.py --delay 0.75 --timeout 45 --retries 6
+      - name: Preflight official MCA OGD endpoint (one small request)
+        run: python tools/import_ogd_company_master.py --preflight-only --timeout 10 --retries 0
+      - name: Query official MCA Company Master Data (bounded requests and early stop)
+        run: python tools/import_ogd_company_master.py --delay 0.2 --timeout 12 --retries 0 --max-consecutive-errors 3
       - name: Upload issuer-level candidate research output
+        if: always() && hashFiles('data/forgotten-shareholders/ogd-company-master-candidates.csv') != ''
         uses: actions/upload-artifact@v4
         with:
           name: mca-ogd-company-master-candidates
           path: data/forgotten-shareholders/ogd-company-master-candidates.csv
-          if-no-files-found: error
+          if-no-files-found: warn
           retention-days: 30
