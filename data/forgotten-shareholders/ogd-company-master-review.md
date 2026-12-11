@@ -41,6 +41,16 @@ The following leads are now recorded in `issuer-alias-evidence-register.csv` and
 
 These records do not change the OGD exact-name result counts above. A name/CIN or issuer/security lead is not proof of historic listing, delisting, shareholder ownership, IEPF transfer or recovery entitlement. Mirror-hosted copies are explicitly identified and are not treated as original exchange-archive records.
 
+### Further alias and delisting leads added
+
+The evidence registers now also contain:
+
+- **ACME SPINNERS:** the historic MCA-hosted list records the L-prefix CIN, while the current MCA OGD exact-name candidate uses the corresponding U-prefix CIN. A secondary MCA-data aggregator also lists both CIN forms. This supports a legal-entity/CIN-history lead, not a verified exchange listing or delisting.
+- **INTERACTIVE FINANCIAL SERVICES:** a secondary market-data reference reports a subsequent name change to IDEAUM TECHNOLOGIES LIMITED on 14-Feb-2017 and associates the issuer with BSE scrip 539692 and ISIN INE064T01018. The MCA name-change filing and original BSE notice remain outstanding.
+- **ANKUSH FINSTOCK:** a secondary market announcement reports inclusion in a BSE batch of 37 companies delisted effective 13-Jul-2022, scrip 531519. This remains provisional until the original BSE circular and operative order are obtained.
+
+The 1999 SEBI notice is a public notice describing allegations and show-cause process; it is not itself a final finding of fraud or a substitute for issuer-specific exchange orders. <https://www.sebi.gov.in/media/public-notices/sep-1999/vanishing-companies-public-notice_18732.html>
+
 ## Research treatment
 
 1. Preserve the original 70-company cohort unchanged.
