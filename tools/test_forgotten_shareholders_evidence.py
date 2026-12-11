@@ -74,6 +74,26 @@ class ForgottenShareholdersEvidenceTests(unittest.TestCase):
         self.assertIn("reviewer verified primary source", page.lower())
         self.assertIn("pending or conflicting events are excluded", page.lower())
 
+    def test_scanner_requires_human_review_and_discloses_no_ai_model(self):
+        page = (ROOT / "certificate-decoder.html").read_text(encoding="utf-8")
+        self.assertIn('id="humanReview"', page)
+        self.assertIn("if(!document.getElementById('humanReview').checked)", page)
+        self.assertIn("No remote AI model is connected", page)
+
+    def test_claim_roadmap_uses_official_iepF5_sequence_and_privacy_boundary(self):
+        page = (ROOT / "recovery-pathway.html").read_text(encoding="utf-8")
+        self.assertIn("IEPF-5 official claim sequence", page)
+        self.assertIn("dispatch proof", page.lower())
+        self.assertIn("Pending for E-Verification Report", page)
+        self.assertIn("Never upload them to VARTA", page)
+
+    def test_mirrored_event_documents_are_not_marked_verified(self):
+        rows = read_rows(DATA / "company-history-events.csv")
+        for row in rows:
+            evidence = (row.get("evidence_class") or "").lower()
+            if "third-party mirror" in evidence or "hosted by a third-party mirror" in evidence:
+                self.assertNotEqual((row.get("verification_status") or "").lower(), "verified", row)
+
     def test_verified_event_rows_are_not_unlabelled_secondary_leads(self):
         rows = read_rows(DATA / "company-history-events.csv")
         for row in rows:
