@@ -1,0 +1,46 @@
+name: VARTA MCA OGD issuer identity research
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "tools/import_ogd_company_master.py"
+      - "data/forgotten-shareholders/sebi-vanishing-notice-1999.csv"
+      - ".github/workflows/mca-ogd-issuer-research.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: varta-mca-ogd-issuer-research
+  cancel-in-progress: false
+
+jobs:
+  resolve-public-issuer-candidates:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      DATA_GOV_IN_API_KEY: ${{ secrets.DATA_GOV_IN_API_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Validate API key is available without printing it
+        run: |
+          if [ -z "$DATA_GOV_IN_API_KEY" ]; then
+            echo "::error::DATA_GOV_IN_API_KEY is not available to this workflow. Check the Actions secret name and repository access."
+            exit 1
+          fi
+          echo "DATA_GOV_IN_API_KEY is present (value intentionally not displayed)."
+      - name: Query official MCA Company Master Data through data.gov.in
+        run: |
+          python tools/import_ogd_company_master.py --delay 0.75 --timeout 45 --retries 6
+      - name: Upload issuer-level candidate research output
+        uses: actions/upload-artifact@v4
+        with:
+          name: mca-ogd-company-master-candidates
+          path: data/forgotten-shareholders/ogd-company-master-candidates.csv
+          if-no-files-found: error
+          retention-days: 30
