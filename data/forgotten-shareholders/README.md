@@ -152,3 +152,10 @@ This checkpoint records the actual state of the issuer workqueues. It is not a d
 ### Evidence status vocabulary
 
 Use Verified, Secondary lead, Pending, Conflicting, Not found after documented search, Not accessible or Not applicable. Keep the source URL and retrieval date for every completed check. Never replace an unreviewed row with Not found merely to close the queue.
+
+
+## NSE delisting-index cohort cross-check — 11 December 2026
+
+A reproducible exact-name cross-check is now stored at `nse-70-cohort-index-crosscheck-2026-12-11.csv`. It compares all 70 names in the 14-Sep-1999 SEBI cohort against the 30 issuer rows currently ingested from the NSE official Delisting Committee order index. The check found **zero exact-name matches**. This is a scoped negative result only: it does not prove that any issuer was never listed on NSE or has no NSE order, because former names, spelling variants, alias chains and the individual order attachments have not all been resolved. The source index itself lists issuer/order dates but individual orders are required to establish operative directions, effective dates and appeal/stay status.
+
+The GitHub Actions checks for commit `0fb8c5ac5b044c615f3cfb7d72cfc1b8be1734c7` subsequently completed successfully: site validation, Pages build/deployment and GitLab mirror. These are deployment checks, not research-completion evidence.
