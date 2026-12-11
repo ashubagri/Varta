@@ -1,0 +1,80 @@
+"""Privacy and evidence-gate tests for VARTA Forgotten Shareholders public registers.
+
+These tests validate public issuer-level datasets only. They never inspect or
+ingest investor-level filings, certificate images, or personal claim documents.
+"""
+import csv
+import re
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+DATA = ROOT / "data" / "forgotten-shareholders"
+
+FORBIDDEN_COLUMNS = {
+    "investor_name", "shareholder_name", "family_name", "pan", "aadhaar",
+    "passport", "folio", "folio_number", "dp_id", "client_id", "address",
+    "bank_account", "ifsc", "signature", "otp", "certificate_image",
+    "mobile_number", "email_id",
+}
+
+
+def read_rows(path):
+    with path.open(encoding="utf-8-sig", newline="") as handle:
+        return list(csv.DictReader(handle))
+
+
+def normalized_header(value):
+    return re.sub(r"[^a-z0-9]+", "_", (value or "").strip().lower()).strip("_")
+
+
+class ForgottenShareholdersEvidenceTests(unittest.TestCase):
+    def test_iepf_register_is_issuer_level_and_excludes_personal_columns(self):
+        path = DATA / "iepf-issuer-filing-index.csv"
+        rows = read_rows(path)
+        self.assertTrue(rows, "IEPF issuer workqueue must not be empty")
+        headers = {normalized_header(k) for k in rows[0]}
+        self.assertFalse(headers & FORBIDDEN_COLUMNS)
+        self.assertTrue({"varta_id", "notice_company_name", "form_type",
+                         "issuer_filing_status"} <= headers)
+        self.assertTrue(all(r.get("form_type") in {"IEPF-2", "IEPF-4"} for r in rows))
+        self.assertTrue(all(r.get("varta_id") and r.get("notice_company_name") for r in rows))
+
+    def test_iepf_rows_do_not_claim_verification_without_source_evidence(self):
+        rows = read_rows(DATA / "iepf-issuer-filing-index.csv")
+        for row in rows:
+            status = (row.get("issuer_filing_status") or "").lower()
+            if "verified" in status and "not verified" not in status:
+                source = (row.get("filing_source_url") or row.get("source_url") or "").strip()
+                note = (row.get("filing_source_note") or row.get("source_note") or "").strip()
+                self.assertTrue(source.startswith("https://"), row)
+                self.assertTrue(note, row)
+
+    def test_history_event_verification_has_date_source_and_clause(self):
+        rows = read_rows(DATA / "company-history-events.csv")
+        self.assertTrue(rows)
+        for row in rows:
+            status = (row.get("verification_status") or "").strip().lower()
+            if status == "verified":
+                self.assertRegex(row.get("effective_date", ""), r"^\\d{4}-\\d{2}-\\d{2}$", row)
+                self.assertTrue((row.get("source_url") or "").startswith("https://"), row)
+                self.assertTrue((row.get("source_title") or "").strip(), row)
+                self.assertTrue((row.get("source_page_or_clause") or "").strip(), row)
+                self.assertTrue((row.get("evidence_class") or "").strip(), row)
+
+    def test_history_register_has_no_personal_data_columns(self):
+        rows = read_rows(DATA / "company-history-events.csv")
+        headers = {normalized_header(k) for k in rows[0]}
+        self.assertFalse(headers & FORBIDDEN_COLUMNS)
+
+    def test_verified_event_rows_are_not_unlabelled_secondary_leads(self):
+        rows = read_rows(DATA / "company-history-events.csv")
+        for row in rows:
+            if (row.get("verification_status") or "").strip().lower() == "verified":
+                evidence = (row.get("evidence_class") or "").lower()
+                self.assertNotIn("secondary source", evidence, row)
+                self.assertNotIn("provisional", evidence, row)
+
+
+if __name__ == "__main__":
+    unittest.main()
