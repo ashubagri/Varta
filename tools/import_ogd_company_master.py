@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
-"""Resolve VARTA's 70-company starter cohort against MCA OGD Company Master Data.
+"""Resolve VARTA's starter cohort against MCA OGD Company Master Data.
 
-Reads DATA_GOV_IN_API_KEY from the environment only. Exact-name matching is a
-candidate generator, not proof of legal continuity, listing, ownership or entitlement.
-Progress is checkpointed after every issuer so transient outages do not erase work.
+Exact-name results are candidates only, never proof of security continuity or
+shareholder entitlement. API credentials are read from the environment only.
+A short preflight runs before the cohort; transient outages fail fast and each
+issuer result is checkpointed so completed work is not lost.
 """
-
 from __future__ import annotations
 
 import argparse
@@ -35,17 +35,16 @@ OUTPUT_FIELDS = (
 )
 
 
-def fetch_exact_name(name: str, api_key: str, timeout: int, retries: int) -> list[dict]:
-    params = {
-        "api-key": api_key, "format": "json", "limit": "100",
-        "filters[CompanyName]": name,
-    }
-    url = ENDPOINT + "?" + urlencode(params)
-    request = Request(url, headers={
-        "Accept": "application/json",
-        "User-Agent": "VARTA-OpenData-Resolver/1.1",
+class OGDRequestError(RuntimeError):
+    """A bounded API request failed."""
+
+
+def request_records(params: dict[str, str], api_key: str, timeout: int,
+                    retries: int) -> list[dict]:
+    query = {"api-key": api_key, "format": "json", **params}
+    request = Request(ENDPOINT + "?" + urlencode(query), headers={
+        "Accept": "application/json", "User-Agent": "VARTA-OpenData-Resolver/1.2",
     })
-    last_error = "unknown API error"
     for attempt in range(retries + 1):
         try:
             with urlopen(request, timeout=timeout) as response:
@@ -53,27 +52,39 @@ def fetch_exact_name(name: str, api_key: str, timeout: int, retries: int) -> lis
             if payload.get("status") not in (None, "ok"):
                 message = str(payload.get("message") or payload.get("error") or payload.get("status"))
                 if "key" in message.lower():
-                    raise RuntimeError("OGD rejected the API key; verify the saved GitHub secret or local key.")
-                raise RuntimeError(f"OGD API returned status: {message}")
+                    raise OGDRequestError("OGD rejected the API key; check the saved GitHub secret.")
+                raise OGDRequestError(f"OGD API returned status: {message}")
             records = payload.get("records", [])
             if not isinstance(records, list):
-                raise RuntimeError("OGD response did not contain a records array.")
+                raise OGDRequestError("OGD response did not contain a records array.")
             return records
         except HTTPError as exc:
             if exc.code in (401, 403):
-                raise RuntimeError("OGD rejected the API key (HTTP 401/403).") from exc
-            last_error = f"OGD API HTTP {exc.code}"
-            if exc.code not in (408, 425, 429, 500, 502, 503, 504) or attempt >= retries:
-                raise RuntimeError(last_error) from exc
-        except (URLError, TimeoutError, OSError) as exc:
-            last_error = f"OGD network/timeout error: {getattr(exc, 'reason', str(exc))}"
+                raise OGDRequestError(f"OGD rejected the API key (HTTP {exc.code}).") from exc
+            retryable = exc.code in (408, 425, 429, 500, 502, 503, 504)
+            error = f"OGD API HTTP {exc.code}"
+            if not retryable or attempt >= retries:
+                raise OGDRequestError(error) from exc
+        except (URLError, TimeoutError, OSError, json.JSONDecodeError) as exc:
+            error = f"OGD network/timeout/response error: {getattr(exc, 'reason', str(exc))}"
             if attempt >= retries:
-                raise RuntimeError(last_error) from exc
+                raise OGDRequestError(error) from exc
         if attempt < retries:
-            wait = min(2 ** attempt, 30)
-            print(f"  retry {attempt + 1}/{retries} after {last_error}; waiting {wait}s", file=sys.stderr)
+            wait = min(2 ** attempt, 3)
+            print(f"  short retry {attempt + 1}/{retries} in {wait}s: {error}", file=sys.stderr)
             time.sleep(wait)
-    raise RuntimeError(last_error)
+    raise OGDRequestError("OGD request failed after bounded retries")
+
+
+def preflight(api_key: str, timeout: int, retries: int) -> None:
+    # Tiny request against the exact resource and same API key; no cohort loop.
+    request_records({"limit": "1"}, api_key, timeout, retries)
+    print("OGD preflight passed: resource returned a valid records response.")
+
+
+def fetch_exact_name(name: str, api_key: str, timeout: int, retries: int) -> list[dict]:
+    return request_records({"limit": "100", "filters[CompanyName]": name},
+                           api_key, timeout, retries)
 
 
 def map_record(issuer: dict, record: dict, status: str) -> dict:
@@ -112,52 +123,67 @@ def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--input", type=Path, default=DEFAULT_INPUT)
     parser.add_argument("--output", type=Path, default=DEFAULT_OUTPUT)
-    parser.add_argument("--delay", type=float, default=0.75)
-    parser.add_argument("--timeout", type=int, default=45)
-    parser.add_argument("--retries", type=int, default=6)
+    parser.add_argument("--delay", type=float, default=0.2)
+    parser.add_argument("--timeout", type=int, default=12)
+    parser.add_argument("--retries", type=int, default=0)
+    parser.add_argument("--max-consecutive-errors", type=int, default=3)
+    parser.add_argument("--preflight-only", action="store_true")
     args = parser.parse_args()
 
     api_key = os.environ.get("DATA_GOV_IN_API_KEY", "").strip()
     if not api_key:
-        print("Missing DATA_GOV_IN_API_KEY. Set it locally or as a private GitHub Actions secret.", file=sys.stderr)
+        print("Missing DATA_GOV_IN_API_KEY; secret value is never printed.", file=sys.stderr)
         return 2
+    try:
+        preflight(api_key, min(args.timeout, 12), min(args.retries, 1))
+    except OGDRequestError as exc:
+        print(f"OGD preflight failed; cohort was not started: {exc}", file=sys.stderr)
+        return 3
+    if args.preflight_only:
+        return 0
+
     if not args.input.is_file():
         print(f"Input CSV not found: {args.input}", file=sys.stderr)
         return 2
-
     with args.input.open(encoding="utf-8-sig", newline="") as handle:
-        issuers = list(csv.DictReader(handle))
-    issuers = [row for row in issuers if row.get("varta_id") and row.get("company_name_as_published")]
+        issuers = [r for r in csv.DictReader(handle)
+                   if r.get("varta_id") and r.get("company_name_as_published")]
     if not issuers:
-        print("No VARTA issuer rows found in the input CSV.", file=sys.stderr)
+        print("No VARTA issuer rows found.", file=sys.stderr)
         return 2
 
     output: list[dict] = []
     errors = 0
+    consecutive_errors = 0
     for index, issuer in enumerate(issuers, start=1):
         name = issuer["company_name_as_published"].strip()
         try:
             records = fetch_exact_name(name, api_key, args.timeout, args.retries)
+            consecutive_errors = 0
             if not records:
                 output.append(map_record(issuer, {}, "No exact match — manual review required"))
             else:
-                status = ("Multiple exact-name records — manual CIN review"
-                          if len(records) > 1 else
-                          "Exact-name candidate — verify CIN and issuer identity")
-                output.extend(map_record(issuer, record, status) for record in records)
+                status = ("Multiple exact-name records — manual CIN review" if len(records) > 1
+                          else "Exact-name candidate — verify CIN and issuer identity")
+                output.extend(map_record(issuer, rec, status) for rec in records)
             print(f"[{index}/{len(issuers)}] {issuer['varta_id']}: {len(records)} exact-name candidate(s)")
-        except Exception as exc:
+        except OGDRequestError as exc:
             errors += 1
-            output.append(map_record(issuer, {}, f"API unavailable — retry/manual review: {exc}"))
+            consecutive_errors += 1
+            output.append(map_record(issuer, {}, f"API unavailable — manual review: {exc}"))
             print(f"[{index}/{len(issuers)}] {issuer['varta_id']}: {exc}", file=sys.stderr)
         save_checkpoint(args.output, output)
+        if consecutive_errors >= args.max_consecutive_errors:
+            print(f"Stopping early after {consecutive_errors} consecutive API failures; checkpoint preserved.",
+                  file=sys.stderr)
+            break
         if index < len(issuers) and args.delay > 0:
             time.sleep(args.delay)
 
     print(f"Checkpoint saved: {args.output} ({len(output)} rows; {errors} API failures)")
-    print("Attribution: Contains Ministry of Corporate Affairs Company Master Data, published on the Open Government Data Platform India under the Government Open Data License – India. MCA and OGD do not endorse VARTA.")
-    print("No investor/shareholder data is requested. Candidate matches require independent CIN and historical-security review.")
-    return 1 if errors == len(issuers) else 0
+    print("Attribution: Contains Ministry of Corporate Affairs Company Master Data, published on OGD India under the Government Open Data License – India. MCA and OGD do not endorse VARTA.")
+    print("No shareholder personal data is requested. Candidate matches require independent CIN and historical-security review.")
+    return 1 if errors else 0
 
 
 if __name__ == "__main__":
