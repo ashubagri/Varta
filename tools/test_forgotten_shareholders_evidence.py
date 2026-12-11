@@ -62,6 +62,23 @@ class ForgottenShareholdersEvidenceTests(unittest.TestCase):
                 self.assertTrue((row.get("source_page_or_clause") or "").strip(), row)
                 self.assertTrue((row.get("evidence_class") or "").strip(), row)
 
+    def test_security_history_records_have_traceable_sources_and_limits(self):
+        rows = read_rows(DATA / "issuer-security-history.csv")
+        self.assertTrue(rows)
+        ids = [r.get("record_id", "") for r in rows]
+        self.assertEqual(len(ids), len(set(ids)), "security-history record IDs must be unique")
+        for row in rows:
+            self.assertTrue(row.get("varta_id"), row)
+            self.assertTrue((row.get("source_url") or "").startswith("https://"), row)
+            self.assertTrue((row.get("what_this_supports") or "").strip(), row)
+            self.assertTrue((row.get("what_it_does_not_prove") or "").strip(), row)
+            self.assertTrue((row.get("next_check") or "").strip(), row)
+
+    def test_security_history_register_excludes_personal_data_columns(self):
+        rows = read_rows(DATA / "issuer-security-history.csv")
+        headers = {normalized_header(k) for k in rows[0]}
+        self.assertFalse(headers & FORBIDDEN_COLUMNS)
+
     def test_history_register_has_no_personal_data_columns(self):
         rows = read_rows(DATA / "company-history-events.csv")
         headers = {normalized_header(k) for k in rows[0]}
