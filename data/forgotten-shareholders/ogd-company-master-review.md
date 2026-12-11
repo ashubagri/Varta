@@ -51,6 +51,12 @@ The evidence registers now also contain:
 
 The 1999 SEBI notice is a public notice describing allegations and show-cause process; it is not itself a final finding of fraud or a substitute for issuer-specific exchange orders. <https://www.sebi.gov.in/media/public-notices/sep-1999/vanishing-companies-public-notice_18732.html>
 
+### Further issuer-level leads
+
+- **ANKUSH FINSTOCK:** a secondary market report identifies BSE scrip 531519 and reports a BSE delisting batch effective 13-Jul-2022. The original BSE order is still required.
+- **NAISARGIK AGRITECH:** secondary market-data pages identify BSE scrip 531365 and ISIN INE360M01015; a separate SEBI ISIN-directory lead in the register has a conflicting ISIN. The conflict remains open pending original BSE security-master and delisting-order evidence.
+- **KESAR GREENFIELD INTERNATIONAL:** a secondary data page identifies scrip 531967. SEBI's debarred-company list separately includes the company in a dated regulatory entry. A debarment entry is not a delisting order; the reported BSE delisting date remains provisional. <https://www.sebi.gov.in/pmd/debarredco.html>
+
 ## Research treatment
 
 1. Preserve the original 70-company cohort unchanged.
