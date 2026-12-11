@@ -117,3 +117,38 @@ Keep company legal identity, exchange listing, security/ISIN, RTA appointment, I
 - Public aggregate disclosure template: `public-disclosure-evidence-template.csv`; process: `public-disclosure-research-protocol.md`.
 - Private family research: `private-research-security-blueprint.md` — design-only, not activated on the public website.
 - Market valuation: `market-data-integration-contract.md` — blocked until authorised data access and display rights exist.
+
+
+## Research checkpoint — 11 December 2026
+
+This checkpoint records the actual state of the issuer workqueues. It is not a declaration that the 70-company review is complete.
+
+### Current verified coverage counts
+
+- Identity cohort: 70 SEBI-notice issuers. MCA OGD exact-name run returned one exact-name candidate (ACME SPINNERS LIMITED, CIN U01711KA1992PLC013218) and 69 no-exact-name results. A no-exact-name result is not proof that a company is absent, dissolved or never incorporated. Former-name and CIN-history resolution remains open for the cohort.
+- Issuer-year workqueue: 350 rows (70 issuers × FY2021-22 to FY2025-26). All 350 rows remain Not yet checked; they must not be described as annual reports reviewed or filings absent.
+- IEPF workqueue: 140 rows (70 issuers × IEPF-2 and IEPF-4). These are not 140 verified filings. Capture issuer, CIN, form, SRN/filing date where publicly available, FY and aggregate figures only.
+- Dividend disclosure register: 12 issuer-specific records currently present. Each record must retain its own source, period, amount unit and transfer dates; do not convert aggregate figures into holder entitlement.
+- Delisting register: issuer-specific leads are mixed evidence quality. Maa Leafin & Capital Ltd (CSE scrip 23476) is included in the official CSE notice CSE/LD/15801/2023 dated 23-Mar-2023. The notice inclusion is verified, but its separate operative date and exit-offer terms are not stated there. Ankush Finstock, Kesar Greenfield and Naisargik Agritech remain provisional until original exchange orders/security records are captured.
+- Corporate actions: no issuer-level successor ratio should be applied unless the official issuer/exchange scheme or corporate-action notice supplies the ratio, relevant dates, successor identifier and fractional-entitlement treatment.
+
+### Official source handling notes
+
+- MCA Corporate Data Management portal: https://mcacdm.nic.in/company-master-details. The portal displays Company Master Details with an as-of date; the live page observed on 11-Dec-2026 displayed data as of 04-Oct-2026. Use an exported official master dataset or MCA master-data record for each CIN; preserve the dataset as-of date. Do not treat the historical OGD exact-name query as a complete former-name search.
+- MCA IEPF FAQ: https://www.mca.gov.in/content/mca/global/en/help-faq/faqs/iepf-website.html. It defines IEPF-2 as the statement of unclaimed/unpaid amounts and nodal officer details, and IEPF-4 as the statement of shares transferred and information on shares and unpaid/unclaimed dividend not transferred. The FAQ describes mandatory investor-wise Excel attachments for IEPF forms in V3. VARTA's public archive must therefore retain issuer-level filing metadata and aggregate public disclosures only; do not ingest investor-wise attachments.
+- MCA public documents service: annual returns and balance sheets are public documents, but MCA's help states that viewing the documents requires login and payment. Record a document as unavailable to this workflow rather than Not filed if the public document cannot be inspected.
+- NSE/BSE/CSE exchange notice pages and downloadable workbooks are discovery sources. A batch notice/index is not an issuer-level event until the individual issuer row/order is parsed and linked to the correct legal entity and security identifier.
+
+### Completion gates for each workstream
+
+1. **Identity:** exact legal name, CIN and status from MCA; former-name event with effective date and filing evidence; separate security/ISIN/exchange corroboration. No merge on name similarity alone.
+2. **Delisting:** original exchange notice/order, issuer/security identifier, operative date, applicable exit mechanism/price document and any subsequent appeal or revocation. Keep suspension, debarment and delisting as separate event types.
+3. **Annual reports:** inspect the actual report or filing record for each issuer-year; capture page, document date, URL and whether the relevant IEPF/dividend/RTA disclosures are present. Use Not found only after a documented search; use Not accessible where a login/payment barrier prevents inspection.
+4. **IEPF-2/4:** capture filing proof and aggregate data with form, FY, SRN/date and source. Never copy the investor-wise attachment into public VARTA data.
+5. **Dividends:** capture dividend year, amount and unit, record/transfer due date, actual transfer date where disclosed, source page and whether shares were also transferred.
+6. **Corporate actions:** verify official event type, ratio, record/effective dates, successor company/security/ISIN and fractional treatment before allowing calculator use.
+7. **Scanner and recovery guidance:** extracted issuer/security clues remain candidate matches until human review against the verified registers. Recovery steps must link to issuer/RTA/IEPF official instructions and must not imply that a public issuer record proves a particular person's ownership.
+
+### Evidence status vocabulary
+
+Use Verified, Secondary lead, Pending, Conflicting, Not found after documented search, Not accessible or Not applicable. Keep the source URL and retrieval date for every completed check. Never replace an unreviewed row with Not found merely to close the queue.
