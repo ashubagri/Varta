@@ -22,7 +22,7 @@ from urllib.request import Request, urlopen
 ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_INPUT = ROOT / "data/forgotten-shareholders/sebi-vanishing-notice-1999.csv"
 DEFAULT_OUTPUT = ROOT / "data/forgotten-shareholders/ogd-company-master-candidates.csv"
-ENDPOINT = "https://api.data.gov.in/resource/4dbe5667-7b6b-41d7-82af-211562424d9a"
+ENDPOINT = "https://www.data.gov.in/backend/dataapi/v1/resource/4dbe5667-7b6b-41d7-82af-211562424d9a"
 CATALOGUE = "https://www.data.gov.in/catalog/company-master-data"
 RESOURCE_ID = "4dbe5667-7b6b-41d7-82af-211562424d9a"
 OUTPUT_FIELDS = (
@@ -43,7 +43,7 @@ def request_records(params: dict[str, str], api_key: str, timeout: int,
                     retries: int) -> list[dict]:
     query = {"api-key": api_key, "format": "json", **params}
     request = Request(ENDPOINT + "?" + urlencode(query), headers={
-        "Accept": "application/json", "User-Agent": "VARTA-OpenData-Resolver/1.2",
+        "Accept": "application/json", "User-Agent": "Mozilla/5.0 (compatible; VARTA-OpenData-Resolver/1.3)",
     })
     for attempt in range(retries + 1):
         try:
