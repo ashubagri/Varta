@@ -31,7 +31,7 @@ OUTPUT_FIELDS = (
     "company_status", "listing_status", "company_class", "company_category",
     "company_subcategory", "authorised_capital_inr", "paid_up_capital_inr",
     "registration_date", "roc", "state", "nic_code",
-    "industrial_classification", "match_status", "source_catalogue",
+    "industrial_classification", "match_status", "query_variant", "source_catalogue",
     "source_resource_id",
 )
 
@@ -94,6 +94,22 @@ def preflight(api_key: str, timeout: int, retries: int) -> None:
     print("OGD preflight passed: resource returned a valid records response.")
 
 
+def name_query_variants(name: str) -> list[str]:
+    """Generate conservative name variants; variant hits are never identity proof."""
+    base = " ".join(name.replace("&", " AND ").split())
+    expanded = base.replace(" LTD.", " LIMITED").replace(" LTD", " LIMITED")
+    candidates = [name, base, expanded,
+                  " ".join(expanded.replace(".", " ").replace(",", " ").split())]
+    seen: set[str] = set()
+    result: list[str] = []
+    for candidate in candidates:
+        key = candidate.casefold()
+        if candidate and key not in seen:
+            seen.add(key)
+            result.append(candidate)
+    return result
+
+
 def fetch_exact_name(name: str, api_key: str, timeout: int, retries: int) -> list[dict]:
     return request_records({"limit": "100", "filters[CompanyName]": name},
                            api_key, timeout, retries)
@@ -118,6 +134,7 @@ def map_record(issuer: dict, record: dict, status: str) -> dict:
         "nic_code": record.get("nic_code", ""),
         "industrial_classification": record.get("CompanyIndustrialClassification", ""),
         "match_status": status,
+        "query_variant": issuer.get("_query_variant", ""),
         "source_catalogue": CATALOGUE,
         "source_resource_id": RESOURCE_ID,
     }
@@ -135,7 +152,7 @@ def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--input", type=Path, default=DEFAULT_INPUT)
     parser.add_argument("--output", type=Path, default=DEFAULT_OUTPUT)
-    parser.add_argument("--delay", type=float, default=8.0)
+    parser.add_argument("--delay", type=float, default=2.0)
     parser.add_argument("--timeout", type=int, default=12)
     parser.add_argument("--retries", type=int, default=0)
     parser.add_argument("--max-consecutive-errors", type=int, default=3)
@@ -170,15 +187,27 @@ def main() -> int:
     for index, issuer in enumerate(issuers, start=1):
         name = issuer["company_name_as_published"].strip()
         try:
-            records = fetch_exact_name(name, api_key, args.timeout, args.retries)
+            found: dict[str, tuple[dict, str]] = {}
+            variants = name_query_variants(name)
+            for variant in variants:
+                records = fetch_exact_name(variant, api_key, args.timeout, args.retries)
+                for record in records:
+                    cin = str(record.get("CIN", "")).strip()
+                    key = cin or json.dumps(record, sort_keys=True, ensure_ascii=False)
+                    found.setdefault(key, (record, variant))
+                if args.delay > 0:
+                    time.sleep(args.delay)
             consecutive_errors = 0
-            if not records:
-                output.append(map_record(issuer, {}, "No exact match — manual review required"))
+            if not found:
+                output.append(map_record(issuer, {}, "No match across conservative name variants — manual review required"))
             else:
-                status = ("Multiple exact-name records — manual CIN review" if len(records) > 1
-                          else "Exact-name candidate — verify CIN and issuer identity")
-                output.extend(map_record(issuer, rec, status) for rec in records)
-            print(f"[{index}/{len(issuers)}] {issuer['varta_id']}: {len(records)} exact-name candidate(s)")
+                for record, variant in found.values():
+                    candidate = dict(issuer, _query_variant=variant)
+                    exact = " ".join(variant.casefold().split()) == " ".join(name.casefold().split())
+                    status = ("Exact-name candidate — verify CIN and issuer identity" if exact
+                              else "Alias-variant candidate — manual legal-identity review required")
+                    output.append(map_record(candidate, record, status))
+            print(f"[{index}/{len(issuers)}] {issuer['varta_id']}: {len(found)} distinct MCA candidate(s) from {len(variants)} query variants")
         except OGDRequestError as exc:
             errors += 1
             consecutive_errors += 1
