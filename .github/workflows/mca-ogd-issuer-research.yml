@@ -10,7 +10,7 @@ on:
       - ".github/workflows/mca-ogd-issuer-research.yml"
 
 permissions:
-  contents: read
+  contents: write
 
 concurrency:
   group: varta-mca-ogd-issuer-research
@@ -38,6 +38,18 @@ jobs:
         run: python tools/import_ogd_company_master.py --preflight-only --timeout 10 --retries 0
       - name: Query official MCA Company Master Data (bounded requests and early stop)
         run: python tools/import_ogd_company_master.py --delay 8 --timeout 12 --retries 1 --max-consecutive-errors 3
+      - name: Commit completed issuer candidate register
+        if: success()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/forgotten-shareholders/ogd-company-master-candidates.csv
+          if git diff --cached --quiet; then
+            echo "Issuer candidate register is unchanged; no commit required."
+          else
+            git commit -m "Add completed MCA issuer candidate lookup"
+            git push
+          fi
       - name: Upload issuer-level candidate research output
         if: always() && hashFiles('data/forgotten-shareholders/ogd-company-master-candidates.csv') != ''
         uses: actions/upload-artifact@v4
