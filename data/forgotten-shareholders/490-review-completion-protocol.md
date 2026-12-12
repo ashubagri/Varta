@@ -59,3 +59,13 @@ Checked: 12 December 2026
 
 ## IEPF-2 / IEPF-4 issuer-level boundary
 The MCA data framework identifies the underlying IEPF-2 and IEPF-4 datasets as restricted (CAT-3). This is a dataset-level classification, not proof of any individual issuer's filing or non-filing. The 140-row cohort queue therefore remains issuer-specific “not verified” unless a dated issuer/RTA disclosure or authorised MCA/IEPFA record is captured. Public disclosures may support aggregate-only evidence; never store or expose investor-wise names, folios, PAN, addresses, DP IDs, bank details or signatures. Record access limitation separately from filing status.
+
+## Repository delivery verification — 12 December 2026
+
+The following GitHub Actions runs were checked against the current `main` commit `62a2b1109c10343a97a938a5d04ba9a7eb8f9cdd`:
+
+- [VARTA site checks — run 49004499379](https://github.com/ashubagri/Varta/actions/runs/49004499379): **success**; HTML/local-link validation and mobile/tablet browser test job completed successfully.
+- [GitLab mirror — run 49004499317](https://github.com/ashubagri/Varta/actions/runs/49004499317): **success**; repository mirror job completed successfully.
+- [GitHub Pages deployment — run 49004497713](https://github.com/ashubagri/Varta/actions/runs/49004497713): **success**; build, deploy and status-report jobs completed successfully.
+
+These results verify delivery of this commit only. They do not close the research workqueues: the 350-row annual-report queue still requires issuer-period review, and issuer-specific MCA IEPF-2/IEPF-4 filing history remains unverified where restricted access or original records are unavailable. A successful build or deployment is not evidence that research records are complete.
