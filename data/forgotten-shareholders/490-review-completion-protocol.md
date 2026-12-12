@@ -48,3 +48,14 @@ Checked: 12 December 2026
 - Official current claimant FAQ: https://www.mca.gov.in/content/mca/global/en/help-faq/faqs/iepf-website/iepf-5-Claimant.html
 - Official IEPF-5 instruction kit: https://www.iepf.gov.in/content/dam/iepf/pdf/iepf-forms/Instruction-Kit-Form-No-IEPF-5-20240718.pdf
 - Official SEBI FAQ explains that securities in an unclaimed suspense account are claimed from the listed company/RTA in demat mode; securities or money already transferred to IEPF are claimed through IEPFA, not SEBI SCORES: https://www.sebi.gov.in/sebi_data/faqfiles/sep-2024/1727418250017.pdf
+
+
+## Official annual-report discovery routes (free public sources)
+1. Search the issuer's legal name and known exchange symbol on the official NSE Annual Reports page: https://www.nseindia.in/companies-listing/corporate-filings-annual-reports . Save the exact PDF URL, broadcast date, financial year and exchange submission label before marking “Official report located”. The page itself says reports are based on company submissions.
+2. Search the BSE corporate-announcement archive and issuer investor-relations archive using both exact SEBI notice name and any independently proven former name. Keep candidate name matches separate until CIN/ISIN continuity is established.
+3. SEBI Circular 07-May-2010 directs exchanges to make annual reports from FY2009-10 onwards available on exchange websites: https://www.sebi.gov.in/sebi_data/attachdocs/1288155184679.pdf . This does not guarantee every delisted issuer's historical report remains accessible.
+4. MCA XBRL financial statements are available FY2014-15 onwards: https://www.mca.gov.in/content/mca/global/en/xbrl/mca-xbrl-filings.html . Use only as a supplementary financial-statement source; it does not replace a complete annual report review.
+5. For each located report, inspect and cite the actual PDF pages for directors' report, auditor's report, balance sheet/notes, dividend, IEPF, suspense account, RTA and auditor qualifications. Do not mark “reviewed” from a search snippet or metadata alone.
+
+## IEPF-2 / IEPF-4 issuer-level boundary
+The MCA data framework identifies the underlying IEPF-2 and IEPF-4 datasets as restricted (CAT-3). This is a dataset-level classification, not proof of any individual issuer's filing or non-filing. The 140-row cohort queue therefore remains issuer-specific “not verified” unless a dated issuer/RTA disclosure or authorised MCA/IEPFA record is captured. Public disclosures may support aggregate-only evidence; never store or expose investor-wise names, folios, PAN, addresses, DP IDs, bank details or signatures. Record access limitation separately from filing status.
