@@ -189,14 +189,27 @@ def main() -> int:
         try:
             found: dict[str, tuple[dict, str]] = {}
             variants = name_query_variants(name)
-            for variant in variants:
+            # Query the exact SEBI-notice spelling first. Only spend extra
+            # API calls on conservative variants when the exact query is empty.
+            # OGD CompanyName filters are exact/case-sensitive, so querying every
+            # variant for every issuer wastes requests and makes the job needlessly slow.
+            variants_to_query = variants[:1]
+            for variant in variants_to_query:
                 records = fetch_exact_name(variant, api_key, args.timeout, args.retries)
                 for record in records:
                     cin = str(record.get("CIN", "")).strip()
                     key = cin or json.dumps(record, sort_keys=True, ensure_ascii=False)
                     found.setdefault(key, (record, variant))
-                if args.delay > 0 and variant != variants[-1]:
-                    time.sleep(args.delay)
+            if not found:
+                variants_to_query = variants[1:]
+                for variant in variants_to_query:
+                    records = fetch_exact_name(variant, api_key, args.timeout, args.retries)
+                    for record in records:
+                        cin = str(record.get("CIN", "")).strip()
+                        key = cin or json.dumps(record, sort_keys=True, ensure_ascii=False)
+                        found.setdefault(key, (record, variant))
+                    if args.delay > 0 and variant != variants[-1]:
+                        time.sleep(args.delay)
             if not found:
                 output.append(map_record(issuer, {}, "No match across conservative name variants — manual review required"))
             else:
