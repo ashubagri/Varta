@@ -114,6 +114,9 @@ class ForgottenShareholdersEvidenceTests(unittest.TestCase):
         self.assertIn('id="humanReview"', page)
         self.assertIn("if(!document.getElementById('humanReview').checked)", page)
         self.assertIn("No remote AI model is connected", page)
+        self.assertIn('id="searchBtn" type="button" disabled', page)
+        self.assertIn("issuerDataLoaded=true", page)
+        self.assertIn("search is disabled to avoid a false", page)
 
     def test_claim_roadmap_uses_official_iepF5_sequence_and_privacy_boundary(self):
         page = (ROOT / "recovery-pathway.html").read_text(encoding="utf-8")
