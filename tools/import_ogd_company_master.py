@@ -195,10 +195,8 @@ def main() -> int:
                     cin = str(record.get("CIN", "")).strip()
                     key = cin or json.dumps(record, sort_keys=True, ensure_ascii=False)
                     found.setdefault(key, (record, variant))
-                if args.delay > 0:
-                    if variant != variants[-1]:
+                if args.delay > 0 and variant != variants[-1]:
                     time.sleep(args.delay)
-            consecutive_errors = 0
             if not found:
                 output.append(map_record(issuer, {}, "No match across conservative name variants — manual review required"))
             else:
