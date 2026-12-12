@@ -168,3 +168,12 @@ File: `lok-sabha-2000-142-company-status-crosswalk.csv`
 This source-backed crosswalk records 49 matches or explicitly marked name variants between the 70-company SEBI starter cohort and the Government of India's answer to Lok Sabha Unstarred Question 533, answered 28-Feb-2000. The annexure is titled “Present Status of 142 Listed Companies Identified by SEBI as Vanishing Companies” and gives state/region, contemporaneous ROC comments and amounts reported in ₹ crore. Exact matches and spelling/abbreviation variants are distinguished; variants are not silently merged. This is a historical snapshot only, not current company status, verified CIN/ISIN, exchange admission, delisting outcome or shareholder entitlement.
 
 Primary source: https://eparlib.sansad.in/bitstream/123456789/446102/1/6391.pdf
+
+
+## Lok Sabha 2000 not-traceable 24-company crosswalk
+
+File: `lok-sabha-2000-not-traceable-24-crosswalk.csv`
+
+This crosswalk captures 13 names or explicitly marked name variants from the 70-company SEBI cohort that also appear in the 27-Jul-2000 Lok Sabha answer to Question 71. The answer states that the Department of Company Affairs identified 24 companies as not traceable, prosecutions and police complaints had been made, and directions had been issued to file winding-up petitions under sections 433/439 of the Companies Act, 1956. The table includes only the 13 overlapping cohort names; it does not imply all 24 were in the SEBI 70-company cohort. Historical not-traceable status is not proof of a current winding-up order, liquidation, successor identity, or shareholder entitlement.
+
+Primary source: https://eparlib.sansad.in/bitstream/123456789/759370/1/lsd_13_04_27-07-2000.pdf#page=37
