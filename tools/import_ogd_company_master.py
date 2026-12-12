@@ -196,6 +196,7 @@ def main() -> int:
                     key = cin or json.dumps(record, sort_keys=True, ensure_ascii=False)
                     found.setdefault(key, (record, variant))
                 if args.delay > 0:
+                    if variant != variants[-1]:
                     time.sleep(args.delay)
             consecutive_errors = 0
             if not found:
