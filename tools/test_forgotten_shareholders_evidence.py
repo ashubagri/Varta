@@ -40,6 +40,15 @@ class ForgottenShareholdersEvidenceTests(unittest.TestCase):
         self.assertTrue(all(r.get("form_type") in {"IEPF-2", "IEPF-4"} for r in rows))
         self.assertTrue(all(r.get("varta_id") and r.get("notice_company_name") for r in rows))
 
+    def test_iepf_public_access_assessment_is_official_and_not_issuer_specific(self):
+        rows = read_rows(DATA / "iepf-public-access-assessment.csv")
+        self.assertEqual({r.get("form_type") for r in rows}, {"IEPF-2", "IEPF-4"})
+        for row in rows:
+            self.assertEqual(row.get("access_classification"), "Restricted Access (CAT-3)")
+            self.assertTrue((row.get("official_source_url") or "").startswith("https://"))
+            self.assertIn("does not establish", (row.get("what_this_does_not_establish") or "").lower())
+            self.assertIn("Not verified for any individual issuer", row.get("issuer_level_review_status", ""))
+
     def test_iepf_rows_do_not_claim_verification_without_source_evidence(self):
         rows = read_rows(DATA / "iepf-issuer-filing-index.csv")
         for row in rows:
