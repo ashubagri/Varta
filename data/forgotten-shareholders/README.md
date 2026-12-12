@@ -159,3 +159,12 @@ Use Verified, Secondary lead, Pending, Conflicting, Not found after documented s
 A reproducible exact-name cross-check is now stored at `nse-70-cohort-index-crosscheck-2026-12-11.csv`. It compares all 70 names in the 14-Sep-1999 SEBI cohort against the 30 issuer rows currently ingested from the NSE official Delisting Committee order index. The check found **zero exact-name matches**. This is a scoped negative result only: it does not prove that any issuer was never listed on NSE or has no NSE order, because former names, spelling variants, alias chains and the individual order attachments have not all been resolved. The source index itself lists issuer/order dates but individual orders are required to establish operative directions, effective dates and appeal/stay status.
 
 The GitHub Actions checks for commit `0fb8c5ac5b044c615f3cfb7d72cfc1b8be1734c7` subsequently completed successfully: site validation, Pages build/deployment and GitLab mirror. These are deployment checks, not research-completion evidence.
+
+
+## Lok Sabha 2000 vanishing-company status crosswalk
+
+File: `lok-sabha-2000-142-company-status-crosswalk.csv`
+
+This source-backed crosswalk records 49 matches or explicitly marked name variants between the 70-company SEBI starter cohort and the Government of India's answer to Lok Sabha Unstarred Question 533, answered 28-Feb-2000. The annexure is titled “Present Status of 142 Listed Companies Identified by SEBI as Vanishing Companies” and gives state/region, contemporaneous ROC comments and amounts reported in ₹ crore. Exact matches and spelling/abbreviation variants are distinguished; variants are not silently merged. This is a historical snapshot only, not current company status, verified CIN/ISIN, exchange admission, delisting outcome or shareholder entitlement.
+
+Primary source: https://eparlib.sansad.in/bitstream/123456789/446102/1/6391.pdf
