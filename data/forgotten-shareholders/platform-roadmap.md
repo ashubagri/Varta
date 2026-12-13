@@ -71,6 +71,13 @@ Use a separate dated event ledger for company changes and corporate actions. Nev
 - The CSE's 23-Mar-2023 official notice identifies 217 company/scrip pairs under SCRR Rule 21(2)(b); VARTA has begun issuer-level matching from this notice rather than assuming all entries are linked to its 70-company cohort. Supporting linked registers now contain 15 issuer/security identifier records and 27 dated company-history event records. CSV structure was revalidated: all rows match their headers; no malformed field counts remain in the five checked registers.
 - Current register sizes are seed-stage research counts, not national coverage or an exhaustive exchange archive.
 
+### CSE 217-company notice ingestion and search integration (13 December 2026)
+
+- Added `cse-2023-rule21b-delist.csv` containing all 217 company-name/CSE-scrip pairs transcribed from the Calcutta Stock Exchange notice CSE/LD/15801/2023 dated 23-Mar-2023, which states the companies were being delisted under SCRR Rule 21(2)(b).
+- Each row preserves the original notice serial, exact published company name, CSE scrip, notice date, source URL and an explicit limitation statement. The notice's group-level basis must not be mistaken for a company-specific effective date, exit offer, valuation or shareholder entitlement.
+- Old Shares Problem Solver now loads this 217-row register. If a company does not match the 70-company VARTA cohort but exactly matches a CSE notice name or scrip code, the tool shows the historical exchange record and its evidence limitations rather than returning only a no-match result.
+- The 217 entries are an exchange notice index, not 217 verified legal-entity identities or recovered-investor cases. Each requires separate MCA/CIN/name-history, company-history, RTA/security and present-status research.
+
 ### Acceptance tests
 
 - A search beginning with “Calcutta Stock Exchange + old company name + approximate year” can be recorded even when no NSE symbol or ISIN exists.
