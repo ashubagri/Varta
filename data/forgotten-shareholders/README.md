@@ -189,3 +189,8 @@ IEPF workqueue: 140 rows (70 issuers × IEPF-2 and IEPF-4). No issuer-specific o
 ## Identity evidence register checkpoint
 
 The identity evidence register currently contains 62 rows, including 13 new parliamentary cross-reference records for the 27-Jul-2000 DCA not-traceable list. Evidence rows are not verified legal identities: candidate CINs, exchange admission, ISIN continuity and legal successor relationships remain separate checks. The register deliberately preserves unresolved spelling/name variants.
+
+
+## Issuer identity progress — 13 December 2026
+
+VFS-0001 ACME SPINNERS legal identity has been corroborated against an MCA-hosted CIN/name list (L01711KA1992PLC013218), the 2003 Lok Sabha committee report and the 1999 SEBI notice. This does not verify historical BSE admission, scrip code, ISIN or delisting. See the issuer verification register for evidence links and unresolved checks.
