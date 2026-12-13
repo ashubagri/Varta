@@ -87,3 +87,12 @@ The five access-restricted annual-report rows are ACME SPINNERS LTD. FY2021-22 t
 - VFS-0001 identity conflict annotation commit: `de6ee4ee54e059be0ed9d6c39b9a47a6489b4462`.
 - Primary-source identity evidence commit: `80232df8b9707fc2fb7d2087bb0beabbc20bdff1`.
 - This progress-log update is committed separately after those three data commits.
+
+## 13 December 2026 — multi-source expansion: ACE Laboratories / CSE scrip 11064
+
+- Added issuer lead `VFS-0071` outside the original 70-company starter cohort, supported by CSE's official listed-company disclosure page, current CSE company database and the CSE 23-Mar-2023 Rule 21(2)(b) notice.
+- CSE profile page reports initial listing 21-Oct-1993 and trading status SUSPENDED. Current CSE database reports listing 19-Oct-1993 and status De-listed. The 2023 notice includes exact issuer name and scrip 11064 at serial 1. These are preserved as separate observations; no effective individual delisting date is inferred.
+- Added `HLE-0005` and `SEC-0016`. CIN is not supplied by CSE (profile says NA); legal identity, other-exchange continuity, ISIN, current legal status, RTA and successor remain unresolved.
+- Validation performed before commit: identifiers were checked against current register maxima (VFS-0070, HLE-0004, SEC-0015); new identifiers are sequential and unique. Full CSV structural validation and post-commit re-fetch are required before treating this change as complete.
+- Annual-report queue remains 350 periods / original 70 issuers; this expansion is not counted as a report review.
+- Primary sources: https://www.cse-india.com/listi/company (scrip 11064); https://www.cse-india.com/listi/database (scrip 011064); https://www.cse-india.com/upload/cse_notice/NOTICE_FOR_217_DELISTED_COMPANIES.pdf#page=1 (serial 1).
