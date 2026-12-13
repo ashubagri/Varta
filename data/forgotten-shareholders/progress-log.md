@@ -96,3 +96,39 @@ The five access-restricted annual-report rows are ACME SPINNERS LTD. FY2021-22 t
 - Validation performed before commit: identifiers were checked against current register maxima (VFS-0070, HLE-0004, SEC-0015); new identifiers are sequential and unique. Full CSV structural validation and post-commit re-fetch are required before treating this change as complete.
 - Annual-report queue remains 350 periods / original 70 issuers; this expansion is not counted as a report review.
 - Primary sources: https://www.cse-india.com/listi/company (scrip 11064); https://www.cse-india.com/listi/database (scrip 011064); https://www.cse-india.com/upload/cse_notice/NOTICE_FOR_217_DELISTED_COMPANIES.pdf#page=1 (serial 1).
+
+## 13 December 2026 — CSE issuer-profile reconciliation: A R M Polymers Ltd (scrip 11077)
+
+### Research completed
+- Added issuer lead VFS-0072 for A R M POLYMERS LTD from three primary CSE records: listed-company profile, current company database and the 23-Mar-2023 Rule 21(2)(b) delisting notice.
+- CSE profile reports initial listing 07-Aug-1994, trading status SUSPENDED, paid-up capital Rs.44,055,000 and registered office at 31 KM Stone, Sanand-Viramgam Highway, Village Iyava, Taluka Sanand, Ahmedabad, Gujarat.
+- CSE company database reports scrip 011077, listing date 1994-08-05, status De-listed, same paid-up capital and directors Sanjay Seth, Anil Goenka and Rajat Poddar. The 2023 notice includes exact name/scrip at serial 2.
+- Preserved the two-day listing-date discrepancy and conflicting SUSPENDED/De-listed labels. The notice says the companies are being delisted; it does not establish the individual effective delisting date. CSE profile does not supply a CIN. No legal entity, other-exchange security, ISIN, current legal status, RTA, successor or holder entitlement is inferred.
+
+### Files changed
+- `data/forgotten-shareholders/issuer-verification-register.csv` — VFS-0072.
+- `data/forgotten-shareholders/historical-listing-evidence.csv` — HLE-0006.
+- `data/forgotten-shareholders/issuer-security-history.csv` — SEC-0017.
+- `data/forgotten-shareholders/progress-log.md` — this entry.
+
+### Live register counts before this addition
+- Annual-report issuer-period coverage: 350 rows; 10 reviewed; 340 not reviewed. No new annual report was reviewed.
+- IEPF issuer/form queue: 140 rows; 70 IEPF-2 and 70 IEPF-4; original issuer-specific filing checks remain unverified in the current evidence bundle.
+- Issuer verification register: 71 rows before this addition; 72 after this addition. The 70 original cohort identities remain subject to reconciliation; VFS-0071 and VFS-0072 are additional CSE notice leads, not fully verified legal histories.
+- Historical listing evidence: 5 rows before this addition; 6 after.
+- Security history: 16 records before this addition; 17 after.
+- CSE Rule 21(2)(b) notice register: 217 rows; unchanged.
+
+### Commercial workstream
+- No new interviews, enquiries, accepted paid pilots or payments evidenced. Interviews: 0/5 investors and 0/5 professionals; paid pilots 0; revenue ₹0. No outreach sent and no costs incurred.
+
+### Validation and blockers
+- Source content and row append were prepared from official CSE primary pages and notice. Post-commit re-fetch and full CSV parser validation are required before treating the records as validated.
+- Remaining: MCA legal identity/CIN history; operative individual CSE delisting implementation; cross-exchange admission and ISIN; RTA/dividend route; current legal status and corporate events.
+- Annual report retrieval remains issuer-period work; restricted or unavailable records are not labelled not filed.
+- Pages deployment, Actions result and GitLab mirror are not yet verified for the resulting commits.
+
+### Primary sources
+- CSE listed-company profile: https://www.cse-india.com/listi/company (scrip 11077).
+- CSE company database: https://www.cse-india.com/listi/database (scrip 011077).
+- CSE notice CSE/LD/15801/2023, 23-Mar-2023, serial 2: https://www.cse-india.com/upload/cse_notice/NOTICE_FOR_217_DELISTED_COMPANIES.pdf#page=1
