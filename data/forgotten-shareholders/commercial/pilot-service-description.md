@@ -1,47 +1,83 @@
-# VARTA Historical Issuer Research — Pilot Service
+# VARTA — historical issuer research pilot
 
-## Service
-VARTA prepares fixed-scope, source-cited public-record research on Indian companies and their securities, particularly older, renamed, suspended, delisted or difficult-to-trace issuers.
+## Positioning
 
-## Deliverable
-A written issuer-history research pack may cover:
-1. Historical company names and legal-entity identity.
-2. CIN and name-change evidence where available.
-3. BSE/NSE security, scrip and ISIN trail where primary evidence exists.
-4. Delisting, suspension, merger and successor-company records.
-5. Public annual-report, dividend, RTA and aggregate IEPF disclosures.
-6. Corporate-action chronology and calculations only where event terms and security continuity are verified.
-7. Source register with URLs, dates, page/clause references, confidence labels and unresolved questions.
+**IEPFA is the official, free claim and recovery route. VARTA is not a substitute for it.** VARTA must never charge for access to government services, IEPFA searches or IEPF-5 filing instructions.
 
-## Potential customers
-- Practising company secretaries and CA firms.
-- Lawyers and law firms handling shareholder/corporate-record matters.
-- Investor associations and shareholder groups.
-- Authorised intermediaries and professional advisers.
-- Individuals needing a documented public-record research starting point.
+VARTA's possible paid value is independent, source-cited research into difficult historical company and security records that customers or their professional advisers may not have time or specialist resources to reconstruct themselves.
+
+This is a commercial hypothesis, not proven demand. Do not market the service as necessary for every shareholder or imply that it improves the likelihood of a claim being approved.
+
+## Free VARTA layer
+
+Keep these public and free:
+- Links to IEPFA, MCA, BSE, NSE and other official sources.
+- General IEPF process explanations and self-help checklists.
+- Basic issuer search and publicly sourced company identity facts.
+- Basic name-change, delisting and corporate-action education.
+- Clear explanations of what is verified, provisional, conflicting or not found in searched sources.
+- Privacy and fraud-prevention guidance.
+
+## Potential paid deliverables — only after demand validation
+
+1. **Complex historical issuer dossier:** A fixed-scope, source-cited reconstruction of historical legal names, CIN trail, security/scrip/ISIN evidence, listing/suspension/delisting events and successor relationships. Unknowns remain clearly marked.
+2. **Corporate-action reconstruction note:** A documented share-quantity chain across verified bonus, split, consolidation, merger or demerger events, with formulas, assumptions and excluded unresolved events.
+3. **Professional research support:** Scoped archival issuer/security research for CA/CS practices, law firms or other qualified professionals who confirm that this work saves them time.
+4. **Institutional issuer dataset:** A future option only after evidence coverage, data rights, quality controls, update cadence and support obligations are proven.
+
+Customers pay only if the report saves meaningful research time, resolves a difficult issuer/security identity question, or gives a professional a reliable and auditable evidence trail. If discovery interviews do not establish this value, do not sell the product.
+
+## Who is the first customer?
+
+Prioritise professional buyers and referrers over individual shareholders:
+- CA and practising company-secretary firms handling corporate records, audit, forensic accounting or insolvency work.
+- Lawyers handling company, securities or shareholder-record matters.
+- Investor associations as free-education and referral channels, not presumed paying customers.
+- Other professional firms only where a specific research need is confirmed.
+
+Do not assume RTAs are buyers; they may be industry participants, sources of feedback or competitors.
+
+## Validation before charging
+
+1. Conduct at least five discovery conversations with professionals; ask about real recent cases, current research process, time spent and gaps.
+2. Show the sample report and ask whether it would have helped on a real case.
+3. Ask what evidence or format would make the deliverable usable in their workflow.
+4. Seek a concrete paid-pilot expression of interest before investing in a subscription or large-scale sales process.
+5. Record objections and no-interest responses honestly. Do not count downloads, compliments or directory listings as demand.
+6. Quote only after confirming scope, source availability, turnaround and delivery effort. No standard price until willingness to pay and unit economics are tested.
 
 ## Engagement process
-1. Customer provides issuer name and a short public-record research question.
-2. VARTA assesses source availability and confirms whether the request is in scope.
-3. VARTA sends written scope, exclusions, turnaround estimate and fee quotation.
-4. Work starts only after customer approval and agreed payment terms.
-5. Customer receives report, source register, limitations and invoice/receipt.
-6. Factual corrections are reviewed against cited source material.
 
-## Boundaries
-VARTA is not a government portal, RTA, broker, investment adviser or law firm. It does not provide legal opinions, represent customers before authorities, execute transfers, confirm beneficial ownership or guarantee recovery. Regulated/legal execution must be referred to appropriately qualified professionals.
+1. Customer supplies only the issuer name, approximate period/event and public-record question.
+2. VARTA checks whether primary/public sources can support the work and states limitations.
+3. VARTA sends a written scope, exclusions, delivery estimate, fee quote and privacy notice.
+4. Work begins only after explicit customer acceptance and agreed payment terms.
+5. Deliver report, source register, evidence labels, unresolved questions and invoice/receipt.
+6. Review factual corrections against source documents.
 
-Official IEPFA claim filing must use the official government route. VARTA does not charge for access to government services.
+## What VARTA does not sell
 
-## Privacy
-The initial pilot is limited to public corporate/issuer-level research. Do not send PAN, Aadhaar, folio numbers, demat/client IDs, bank details, signatures, OTPs, passwords or original certificates. VARTA will not request credentials. Any future personal-document service requires separate legal, consent, security and retention review.
+- Access to IEPFA, MCA, exchange or other government services.
+- IEPF-5 form filling as a paid necessity, claim submission or recovery guarantee.
+- Legal opinions, ownership determinations, investment advice or representation before authorities.
+- RTA/transfer-agent execution or dematerialisation services.
+- Any promise of claim approval, entitlement, recovery, value or timeline.
 
-## Commercial terms
-Pilot fee: quoted after scope review; no published rate yet.
-Turnaround: confirmed in the written quotation after source availability is assessed.
-Government filing/search fees: VARTA does not charge for official government services.
+Personal claim filing remains with the official government route; legal or regulated execution must be handled by appropriately qualified/registered professionals.
 
-## Enquiry details
-At enquiry stage, provide only issuer/company name, approximate period/event, public-record question, preferred deadline and professional organisation/contact details if applicable. Do not send investor personal identifiers.
+## Privacy and safety
 
-**VARTA — India's Historical Shareholder Intelligence Platform**
+The pilot is limited to public corporate/issuer-level research. Do not request or accept PAN, Aadhaar, folio numbers, demat/client IDs, bank details, signatures, OTPs, passwords or original share certificates. Never upload investor-wise personal data to the public repository. Any future private document workflow requires separate legal, consent, security and retention review.
+
+## Commercial status
+
+- Sample report: prepared for ACME SPINNERS; it explicitly leaves exchange/security continuity unresolved.
+- Pilot service description: this document.
+- Prospect list and outreach drafts: prepared, not sent.
+- Discovery interviews: 0 confirmed.
+- Paying customers: 0.
+- Validated pricing: none.
+- Revenue: ₹0.
+- No outreach may be sent without the user's explicit approval.
+
+**Decision rule:** VARTA earns trust by keeping the official route free and charging, if at all, only for genuinely valuable independent research. If professionals will not pay for that research, change the business model rather than disguising a free government service as a paid one.
