@@ -342,3 +342,10 @@ Sources: https://www.cse-india.com/listi/database/20 ; https://www.cse-india.com
 
 ### Next highest-value task
 - CSE notice serial 12: ASIA PACIFIC FINANCIAL SERVICES LTD, scrip 11050. First obtain its exact CSE profile/database records, then MCA legal-identity evidence and any primary SEBI/BSE/NSE/depository/RTA/court records. Do not infer links from similar names or directory-only BSE/ISIN hints.
+
+### Post-commit verification — 2026-12-13 (serial 11)
+- Re-fetched all three edited CSVs from GitHub after the field-alignment correction. Final live counts: issuer verification 81 rows / 16 columns (SHA `ac2cb026ab055dfa15212705ee97989f8cac7528`); historical listing evidence 15 rows / 27 columns (SHA `4e3fdc5084cc78f412bed3f7f3caf5154a9af7f7e0`); security history 26 rows / 14 columns (SHA `ece209dd062e96442cc6eb410a7b8f1bad0dd638`). CSE notice cohort remains 217 data rows.
+- Validation result: zero malformed-width rows and zero duplicate first-column IDs in all three edited CSVs. The first HLE-0015 write had one missing field; this was caught by the validator and corrected in commit `b5ee514f1793703b28122ceba385c040a4b31216`, then re-fetched and validated at 27 columns. No claim of validation is based on the initial write.
+- Final progress log blob before this verification note: `8b0d4dafa556cdde1bade3f77bc396e908df8592`. Earlier content commits: `fe69485ad67231d083183ee6ec34b345d16a1a2b`, `0fdceb8c71f9610b174a19dd62eacfae4d96ebc9`, `e6b39cd51efd6c06ecf4fea55bcaa91cd71efa98`; HLE correction: `b5ee514f1793703b28122ceba385c040a4b31216`.
+- GitHub Actions lookup for the progress-log commit `67eccfde9ac321930ed1fb1a6821a674764acb1a` returned no workflow runs for the push event. No successful Pages deployment or mirror synchronization is asserted for these commits. Authenticated GitLab mirror controls are not exposed in this run; public search did not identify a verified VARTA mirror endpoint.
+- No end-to-end browser test, deployed-page verification, annual-report queue refresh, or IEPF filing queue refresh was completed in this unit. The previous queue counts remain stale and must not be presented as current.
