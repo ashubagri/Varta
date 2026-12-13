@@ -45,3 +45,67 @@ Development priority is restricted to the following features. Do not start unrel
 ## Not in scope until the five features are stable
 
 Pre-IEPF alerts, unrelated bank/insurance/PF/mutual-fund modules, paid market-data integrations, public family search, broad AI modules and unrelated product work. Keep existing experimental pages archived if needed, but do not allocate new development effort to them.
+
+## Commercialisation roadmap — owner benefit and sustainable revenue
+
+This commercial layer is a planning track, not a claim that the platform is complete or that revenue is guaranteed. It must not displace the five core feature release gates or weaken evidence and privacy standards.
+
+### Intended owner benefits
+
+- Build a durable, differentiated research asset under the VARTA project, with documented methods, reusable issuer-level evidence and maintainable software.
+- Create a credible specialist position in historical Indian issuer/security research and shareholder education.
+- Test recurring revenue through research products and institutional services, rather than relying only on advertising or one-off website traffic.
+- Develop a remote-operable business model that can be managed from Jaipur, subject to customer demand and applicable law.
+- Create reusable intellectual property in the form of research workflows, data schemas, source registers, calculators and educational material, while respecting third-party data and software licences.
+
+### Initial products to validate
+
+1. **Issuer history report** — a paid, source-cited report covering legal-name history, CIN/ISIN status where verified, exchange/security history, corporate actions, delisting/suspension evidence and unresolved questions. Clearly distinguish verified facts from leads and unknowns.
+2. **Corporate-action research note** — a dated, source-backed calculation of share-quantity changes across verified bonus, split, consolidation, merger or demerger events. Exclude unresolved events and state assumptions.
+3. **Shareholder self-help guide** — free basic education plus an optional paid, clearly scoped document checklist or research pack. Do not promise recovery, entitlement, timelines or outcomes.
+4. **Institutional research service** — scoped issuer-history and archival research for qualified professional clients such as law firms, chartered accountants, investor associations and authorised intermediaries. Client-specific work requires separate engagement terms and privacy controls.
+5. **Data/API subscription** — consider only after coverage, provenance, update cadence, licensing rights, security and support obligations are demonstrably reliable.
+
+### Pricing validation — hypotheses, not published commitments
+
+Test willingness to pay before fixing prices. Interview prospective users and professional organisations; offer a small, clearly bounded pilot; record conversion, delivery time, refund requests and support burden. Test one-off report pricing and institutional retainers separately. Do not publish illustrative prices as established market rates or forecast revenue before validation.
+
+### Customer acquisition
+
+- Publish useful free Hindi and English explainers on old share certificates, company name changes, delisting evidence, IEPF processes and corporate actions.
+- Make every factual article link to its underlying official source and show its last-reviewed date.
+- Build search landing pages around specific issuer histories only when the identity and evidence are sufficiently verified.
+- Invite feedback from investor associations, practising CAs, company-secretarial professionals and legal practitioners; do not imply endorsement without permission.
+- Use a transparent enquiry process with scope, fee, turnaround estimate, exclusions and privacy notice before accepting paid work.
+
+### Compliance, trust and customer protection
+
+- VARTA is an information and research platform, not a law firm, RTA, broker, investment adviser, registrar, transfer agent or government portal.
+- Do not provide legal opinions, investment recommendations, transaction execution, representation before authorities or guaranteed recovery unless the service is lawfully provided by an appropriately qualified/registered professional.
+- Route regulated or case-specific legal work to appropriately qualified professionals; clearly disclose any referral or commercial relationship.
+- Never collect or publish PAN, Aadhaar, folio, DP/client ID, bank details, signatures, OTPs, passwords or personal certificate images in the public database. Any future private case workflow requires a separate security, consent, retention and legal review before launch.
+- Use only lawfully accessible sources. Respect MCA/IEPFA access controls, CAPTCHA, terms, licences, copyright, rate limits and third-party database rights.
+- Label every record as verified, provisional, conflicting, not found in searched sources, or not yet reviewed. “Not found” must never be presented as proof that a filing or entitlement does not exist.
+
+### Commercial launch gates and scorecard
+
+Do not launch paid claims until all relevant product release gates and a legal/privacy review are passed. Start with a limited research pilot.
+
+Track monthly:
+- number of issuer records with primary-source identity evidence;
+- number of annual-report periods actually reviewed and number still pending;
+- number of issuer-specific IEPF filing records verified, separately from annual-report disclosures;
+- percentage of published facts with source, page/clause, retrieval date and review status;
+- qualified enquiries, pilot customers, paid conversion and repeat purchase;
+- average delivery hours and gross contribution per product;
+- complaints, corrections, refunds, privacy incidents and unresolved support cases.
+
+### Execution order
+
+1. Complete and quality-check the five priority features and core evidence registers.
+2. Prepare one sample issuer-history report using only verified evidence; mark all gaps visibly.
+3. Conduct customer discovery and test the sample with prospective users before setting prices.
+4. Run a small paid pilot for research deliverables only, with written scope and appropriate professional boundaries.
+5. Consider institutional retainers and data/API access only after repeatable delivery, data rights and support capacity are established.
+
+**Success definition:** a trusted, evidence-led platform with demonstrably useful workflows, a small set of paying customers who value the research, repeatable delivery economics and no misleading claims about recovery or coverage.
