@@ -22,8 +22,10 @@ Checked: 12 December 2026
 - Never convert an unlocated document, missing search result, company status, or statement that IEPF provisions are not applicable into a claim that no filing or no shareholder entitlement exists.
 
 ## Current cohort progress snapshot
-- VFS-0032 Interactive Financial Services: FY2021-22 through FY2025-26 annual reports reviewed. The FY2025-26 report is the issuer-hosted 102-page report at https://www.ifinservices.in/wp-content/uploads/2026/09/annual-report-25-26.pdf. Relevant disclosures include IEPF provisions stated as not applicable for FY2025-26, zero shares in the IEPF shareholding category as at 31-Mar-2026, no dividend recommended for FY2025-26, and RTA identification. These are annual-report disclosures only; original MCA IEPF-2/4 filing-history status remains unverified.
-- The 350-row annual-report workqueue therefore has 5 reviewed rows (one issuer × five years) and 345 not yet reviewed.
+- VFS-0012 Charms Industries: FY2021-22 through FY2025-26 annual reports reviewed (five rows). The issuer reports no dividend recommended in each reviewed year; Section 125/IEPF provisions are described as not applicable in FY2021-22 to FY2024-25. The FY2025-26 searchable report text did not yield an IEPF reference; this is not proof of no filing or zero unclaimed shares. The reports identify Bigshare Services as RTA. Capital reduction from ₹10 to ₹1 was approved by NCLT on 26-Mar-2026 and registered by ROC on 21-Apr-2026; BSE approval for the new ₹1 shares is recorded as 14-Aug-2026. These are report disclosures and corporate-action evidence, not MCA filing-history proof.
+- VFS-0032 Interactive Financial Services: FY2021-22 through FY2025-26 annual reports reviewed (five rows). Reports state IEPF provisions are not applicable; FY2025-26 reports zero shares in the IEPF shareholding category at 31-Mar-2026, no dividend recommended, BSE scrip 539692, ISIN INE064T01018 and Satellite Corporate Services as RTA. These are annual-report disclosures only; original MCA IEPF-2/4 filing-history status remains unverified.
+- Reconciliation against the actual `issuer-year-coverage.csv` register: 10 of 350 annual-report rows are marked reviewed (five Charms Industries + five Interactive Financial Services); 340 remain `Not yet checked`. The prior five-reviewed/345-pending snapshot was stale.
+
 - The 140-row IEPF-2/IEPF-4 workqueue has no issuer-specific original MCA filing history verified. The IFSL annual-report disclosures are separately recorded and must not be misrepresented as proof of MCA filing status.
 - Other issuer identity, security-history, delisting, RTA and public-disclosure evidence is held in the dedicated registers; a populated lead is not automatically a verified identity or shareholder entitlement.
 - This protocol is not a claim that the 490 issuer-period/form checks are complete.
@@ -69,3 +71,13 @@ The following GitHub Actions runs were checked against the current `main` commit
 - [GitHub Pages deployment — run 49004497713](https://github.com/ashubagri/Varta/actions/runs/49004497713): **success**; build, deploy and status-report jobs completed successfully.
 
 These results verify delivery of this commit only. They do not close the research workqueues: the 350-row annual-report queue still requires issuer-period review, and issuer-specific MCA IEPF-2/IEPF-4 filing history remains unverified where restricted access or original records are unavailable. A successful build or deployment is not evidence that research records are complete.
+
+
+## Dated progress log — 13 December 2026
+
+- Re-read the live `issuer-year-coverage.csv` register rather than relying on the earlier protocol snapshot. It contains 350 rows: 10 reviewed across VFS-0012 Charms Industries and VFS-0032 Interactive Financial Services; 340 remain `Not yet checked`.
+- Confirmed all 140 IEPF-2/IEPF-4 workqueue rows remain without issuer-specific original MCA filing-history verification. Issuer annual-report disclosures are not substituted for MCA filing evidence.
+- Confirmed the 70-row issuer verification register is present. Identity evidence rows and verified legal identities remain distinct; unresolved CIN/security links must not be promoted.
+- Files updated in this run: this protocol, `data/forgotten-shareholders/README.md`, and `forgotten-shareholders-platform.html` to correct the stale annual-report completion count.
+- Access limitation: MCA IEPF datasets are classified restricted access (CAT-3) in the cited framework; public open-data absence cannot establish issuer-specific filing or non-filing.
+- No new annual report was newly reviewed in this run; this run reconciles and corrects published progress reporting. No new IEPF filing was independently verified.
