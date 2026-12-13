@@ -163,3 +163,11 @@ Commercial validation unchanged: investor interviews 0/5; professional interview
 Pre-commit CSV parser checks: issuer register 73 rows/16 columns; historical listing evidence 7/27; security history 18/14; all row widths and unique first-column IDs passed. Remaining blockers: MCA-certified name/CIN history, original NSDL notice, current RTA/depository and ISIN, and operative individual CSE delisting implementation. No annual report or IEPF filing was newly verified.
 
 Sources: https://www.cse-india.com/listi/database/20 ; https://www.cse-india.com/upload/cse_notice/NOTICE_FOR_217_DELISTED_COMPANIES.pdf#page=1 ; https://www.sebi.gov.in/sebi_data/commondocs/mcannA_p.pdf#page=24 ; https://watchoutinvestors.com/regu_orders.asp?currentPage=14&indicted_by=NSDL&type=C ; https://www.zaubacorp.com/GENOMICS-BIOTECH-LIMITED-U24231DL1986PLC024162
+
+
+### Primary-source confirmation addendum — ABNER / GENOMICS (13 December 2026)
+
+- Located the official NSDL May-2001 publication, *Demat by NSDL*, page 5. Its “List of Companies That Have Changed Names” explicitly maps Abner Pharmaceuticals Limited to Genomics Biotech Limited and gives ISIN INE974A01018.
+- Located the official MCA 1986 registration list, page 93, which records GENOMICS BIOTECH LIMITED, CIN U24231DL1986PLC024162, registered 08-May-1986.
+- These primary records upgrade the legal name/CIN and NSDL ISIN lineage from a secondary lead to primary-source-supported. The CSE record separately identifies ABNER PHARMACEUTICALS LTD, scrip 11160, listing date 02-May-1987 and status De-listed. The exact bridge between CSE scrip/physical certificates and NSDL ISIN INE974A01018 still requires issuer/RTA/depository confirmation; no certificate-level continuity or holder entitlement is claimed.
+- Updated VFS-0073, HLE-0007 and SEC-0018 with primary sources and the narrower remaining uncertainty. MCA and NSDL sources: https://www.mca.gov.in/Ministry/pdf/llpreg_1986.pdf#page=93 ; https://nsdl.co.in/downloadables/may-2001.pdf#page=5
