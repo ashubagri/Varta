@@ -206,3 +206,13 @@ Review monthly and publish a dated internal snapshot:
 - Commercial validation: qualified enquiries, pilot customers, paid conversion, repeat demand, hours per deliverable and contribution margin.
 
 **Strategic north star:** VARTA should become the most transparent and useful research layer for reconstructing the history of Indian listed companies and their securities—not another generic share-recovery agency.
+
+## First commercial pilot assets — 13 December 2026
+
+- Created a primary-source sample issuer-history report for VFS-0001 ACME SPINNERS LTD. at `data/forgotten-shareholders/commercial/sample-issuer-history-vfs-0001-acme-spinners.md`.
+- The sample uses the SEBI 14-Sep-1999 notice, MCA-hosted company list and 2003 Parliamentary Standing Committee report. It labels exchange/security continuity, scrip/ISIN, delisting, RTA, IEPF filing history and personal entitlement as unverified/not assessed where primary evidence is absent.
+- Created a fixed-scope pilot service description at `data/forgotten-shareholders/commercial/pilot-service-description.md`, including target customer segments, deliverables, engagement process, privacy safeguards and professional boundaries.
+- These are internal/public-repository draft assets, not a launched paid service. No customer has been contacted, no fee has been validated, and no revenue has been earned or recorded.
+- Next commercial gate: obtain independent factual review of the sample, then prepare a prospect list from publicly verifiable professional organisations and draft tailored outreach for user approval. Do not send outreach without explicit approval.
+- GitHub commits: sample report `ba5f255a9fbea75e0f7085913c882a6d631f35db`; pilot service description `311fdcbb9dc331ea9f3a48f833c9806ebfb4dde5`.
+- The two files were re-fetched from GitHub and verified. No workflow runs were returned for the latest commit at the time of checking; deployment and tests remain unconfirmed.
