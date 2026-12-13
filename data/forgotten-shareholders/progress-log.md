@@ -227,3 +227,40 @@ Sources: https://www.cse-india.com/listi/database/20 ; https://www.cse-india.com
 - No deployment, GitHub Actions, Pages or GitLab mirror success is claimed in this research entry.
 - Sources: https://www.cse-india.com/listi/company/100 ; https://www.cse-india.com/listi/database/80 ; https://www.cse-india.com/upload/cse_notice/NOTICE_FOR_217_DELISTED_COMPANIES.pdf#page=1 ; https://www.sebi.gov.in/sebi_data/attachdocs/dec-2026/1796638509964_1.pdf#page=1
 - Next: obtain MCA-certified CIN/name history and primary BSE/depository evidence for the alleged BSE code 514262/ISIN; verify current legal status and RTA/investor route; then proceed to serial 8 ARIHANT THERMOWARE LTD.
+
+
+## 13 December 2026 — CSE notice issuer 8: ARIHANT THERMOWARE LTD (scrip 11274)
+
+- Inspected the live default-branch progress log and all three issuer/security registers before research. The next CSE 217-company notice entry after Ankit Yarns is serial 8, ARIHANT THERMOWARE LTD, scrip 11274.
+- Official CSE company database page 110 reports scrip 011274, listing date 1994-09-28, status De-listed and paid-up capital Rs.91,587,000. The official 23-Mar-2023 Rule 21(2)(b) notice includes exact issuer/scrip at serial 8. CSE's separate Z-category delisting list also records scrip 11274 and an address in Vadodara.
+- Cross-exchange observations are now recorded separately: Delhi Stock Exchange's official 04-Jan-2013 listed-company list includes ARIHANT THERMOWARE LTD, code 6929; DSE's official suspended-company list records code 6929 suspended 08-Jan-2002. This does not prove CSE and DSE codes refer to fungible or identical securities.
+- SEBI's official ISIN directory lists ARIHANT THERMOWARE LIMITED, fully-paid equity ISIN INE006601012, status Active. The directory entry is not proof that CSE scrip 11274 or DSE code 6929 maps to that ISIN.
+- MCA's official Form STK-5 public notice dated 04-Oct-2018 includes exact name ARIHANT THERMOWARE LIMITED and CIN U25200MH1987PLC045661. This is a public notice associated with proposed removal/strike-off process, not evidence that final strike-off occurred. Current MCA master data and final order/restoration status remain to be obtained.
+- SEBI Order WTM/RKA/EFD/DRA II/119/2016 dated 26-Aug-2016 is in respect of Arihant Thermoware Limited. Paras 6–8 record 11 investor complaints pending as at 24-Aug-2016 and restrain the company from accessing the securities market or dealing in securities until it resolves all pending investor grievances. No later compliance/disposal record was captured; do not assume the restraint remains operative today or that grievances were resolved.
+
+### Files changed
+- issuer-verification-register.csv — VFS-0078.
+- historical-listing-evidence.csv — HLE-0012.
+- issuer-security-history.csv — SEC-0023.
+- progress-log.md — this entry.
+
+### Live register audit after changes
+- Issuer verification register: 78 data rows; 16 columns; zero malformed-width rows; zero duplicate first-column IDs.
+- Historical listing evidence: 12 data rows; 27 columns; zero malformed-width rows; zero duplicate first-column IDs.
+- Issuer security history: 23 data rows; 14 columns; zero malformed-width rows; zero duplicate first-column IDs.
+- New IDs VFS-0078 / HLE-0012 / SEC-0023 are sequential and unique. CSE notice register remains 217 entries; this is one additional issuer research record, not a fully verified issuer history.
+- Annual-report and IEPF queues were not re-audited in this unit. The latest progress-log baseline remains 350 annual-report periods (10 reviewed, 340 not reviewed; 5 access-restricted) and 140 IEPF issuer/form rows (70 IEPF-2 + 70 IEPF-4, no issuer-specific original filing evidence captured in that workqueue). These are not newly refreshed counts.
+- Files were fetched again from GitHub after the three data commits and parsed structurally; row-width and unique-ID checks passed. Progress log is committed separately; final re-fetch follows.
+
+### Unresolved / next verification
+- Retrieve current MCA master data and any final strike-off/restoration order for CIN U25200MH1987PLC045661.
+- Obtain original exchange/depository/RTA evidence explicitly mapping or distinguishing CSE 11274, DSE 6929 and ISIN INE006601012.
+- Locate post-26-Aug-2016 SEBI compliance/disposal record and establish current RTA/investor-service route.
+- No individual holder, folio, certificate, ownership or entitlement inference is made.
+- Next CSE notice entry: serial 9, ASEAN INDUSTRIAL STRUCTURES LTD, scrip 11139.
+
+### Release and operations status
+- Expanded usable release target: 20–23 December 2026. Not yet acceptance-tested end-to-end across searchable issuer evidence, Old Shares Problem Solver and five feature user journeys; no completion percentage is assigned.
+- Substantial verified release target: 10–24 January 2027. Historical issuer/security reconciliation, corporate-action logic, local OCR/privacy tests, mobile QA and deployment checks remain incomplete; no completion percentage is assigned.
+- No GitHub Actions run, Pages deployment or GitLab mirror result is asserted for this commit until independently returned and checked.
+- Sources: https://www.cse-india.com/listi/database/110 ; https://www.cse-india.com/upload/cse_notice/NOTICE_FOR_217_DELISTED_COMPANIES.pdf#page=1 ; https://www.cse-india.com/upload/download/List%20of%20Z%20Category%20Companies%20to%20be%20delisted%20from%20CSE.html ; https://www.dseindia.org.in/list_of_companies.pdf#page=5 ; https://www.dseindia.org.in/suspended.pdf#page=3 ; https://www.sebi.gov.in/isin/isin_a.html ; https://www.sebi.gov.in/sebi_data/attachdocs/1472444029859.pdf#page=1 ; https://www.mca.gov.in/Ministry/pdf/PublicNoticeSTK5Mumbai_04102018.pdf#page=52
