@@ -471,3 +471,17 @@ The public `forgotten-shareholders.html` page now includes the section “One co
 - SEBI direct-credit process update (effective 2-Apr-2026): https://www.sebi.gov.in/web/?file=https%3A%2F%2Fwww.sebi.gov.in%2Fsebi_data%2Fattachdocs%2Fjan-2026%2F1769778787692.pdf
 
 **North star:** VARTA is successful only when it can take a confusing old-share problem, reconstruct the evidence across institutions, explain what is known and unknown, and guide the investor to the correct official next step more clearly than disconnected portal visits.
+
+
+### CSE issuer-profile reconciliation update (13 December 2026)
+
+- Rechecked the official CSE listed-company profile and current CSE company database for CILSON Finance & Investment Ltd. The CSE profile for scrip 13069 records initial listing on 05-Aug-1995, trading status **SUSPENDED**, CIN **NA**, and registered office **E 2/3 Malviya Nagar, New Delhi 110017**. The current CSE company database entry (scrip 013069) labels the company **De-listed**. The 23-Mar-2023 Rule 21(2)(b) notice separately includes scrip 13069 at serial 35.
+- These status labels are preserved as distinct source observations; they are not treated as a proven individual effective delisting date. The CSE record does not establish the issuer's CIN. The candidate VFS-0014 CIN/legal entity remains provisional pending MCA historical name/CIN/address records.
+- Maa Leafin & Capital Ltd remains supported by CSE database scrip 023476, initial listing 06-May-1996 and database status De-listed, with the same scrip included at serial 103 of the 2023 notice. The notice alone does not prove the effective delisting date, exit price or any holder's entitlement.
+- Updated `historical-listing-evidence.csv` HLE-0004 to add the current CSE database source and explicitly record the CILSON status discrepancy. The register still contains 4 issuer/exchange evidence rows; this is a quality/reconciliation update, not a new issuer-history completion.
+
+Primary CSE sources:
+- CILSON listed-company profile: https://www.cse-india.com/listi/company/420
+- CSE company database (CILSON and adjacent entries): https://www.cse-india.com/listi/database/410
+- Maa Leafin database entry: https://www.cse-india.com/listi/database/1220
+- 217-company notice: https://www.cse-india.com/upload/cse_notice/NOTICE_FOR_217_DELISTED_COMPANIES.pdf
