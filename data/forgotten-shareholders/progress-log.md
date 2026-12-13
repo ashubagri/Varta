@@ -185,3 +185,17 @@ Sources: https://www.cse-india.com/listi/database/20 ; https://www.cse-india.com
 - Files changed: issuer-verification-register.csv (VFS-0074); historical-listing-evidence.csv (HLE-0008); issuer-security-history.csv (SEC-0019); progress-log.md.
 - Validation: append-only records; subsequent re-fetch and structural CSV/unique-key validation required before declaring validated.
 - Next: obtain primary MCA and depository/RTA crosswalk for Aircommand; then continue CSE notice issuer sequence. Site QA, deployment and mirror must be checked against returned workflow results, not assumed.
+
+
+## 13 December 2026 — CSE notice issuer 5: ALEXCON EXTRUSIONS LTD (scrip 11186)
+
+- Inspected the live main-branch progress log and the issuer/listing/security ledgers before this research unit. The next CSE 217-notice entry after Aircommand is Alexcon Extrusions Ltd, serial 5, scrip 11186.
+- Official CSE company database entry (page 30) reports exact name ALEXCON EXTRUSIONS LTD, scrip 011186, listing date 1991-12-27, status De-listed and paid-up capital Rs.72,951,000. The CSE notice CSE/LD/15801/2023 dated 23-Mar-2023 includes exact scrip/name at serial 5.
+- SEBI Order WTM/RKA/EFD/DRA II/57/2016 dated 31-May-2016 is expressly in respect of Alexcon Extrusions Limited. It records a restraint/prohibition on market access and dealing until SCORES authentication and resolution of pending investor grievances. This is a time-bound regulatory direction; it does not establish present company status or investor entitlement. MSEI Circular 4216/2016 independently summarises the order.
+- Two secondary company directories surfaced materially conflicting CIN candidates/jurisdictions (Maharashtra U27200MH1991PLC062736 and Delhi U27310DL1988PLC033209). Neither is accepted as identity evidence. No CIN, BSE/ISIN continuity, current RTA or present legal status is asserted.
+- Files changed: issuer-verification-register.csv (VFS-0075); historical-listing-evidence.csv (HLE-0009); issuer-security-history.csv (SEC-0020); progress-log.md.
+- Live research baseline from current registers before append: annual-report periods 350 (10 reviewed; 340 not reviewed); IEPF workqueue 140 (70 IEPF-2 and 70 IEPF-4, none issuer-specifically verified in that queue); original identity cohort 70 still requires reconciliation. Added one CSE issuer lead; this is not a completed issuer history or annual-report review.
+- Commercial evidence unchanged: investor interviews 0/5; CA/CS/legal interviews 0/5; paid pilots 0; revenue Rs.0; no outreach sent.
+- Validation: new CSV rows match current header widths (16, 27, 14) and use new sequential IDs. Post-commit re-fetch and duplicate/row-width checks remain required. No deployment or mirror claim is made until workflow results return.
+- Next: resolve CIN via MCA primary master/certified history; verify any BSE code 522114 and ISIN against BSE/SEBI primary records; obtain RTA/depository continuity and current legal status.
+- Sources: https://www.cse-india.com/listi/database/30 ; https://www.cse-india.com/upload/cse_notice/NOTICE_FOR_217_DELISTED_COMPANIES.pdf#page=1 ; https://www.sebi.gov.in/sebi_data/attachdocs/1464697350433.pdf#page=1 ; https://www.msei.in/SX-Content/Circulars/2016/June/Circular-4216.pdf#page=1
