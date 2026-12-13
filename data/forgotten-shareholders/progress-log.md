@@ -399,3 +399,12 @@ Sources: https://www.cse-india.com/listi/database/20 ; https://www.cse-india.com
 - Pre-change counts: 83 / 17 / 27; expected after this unit: issuer verification 83, historical listing evidence 18, security history 28; CSE cohort 217. Post-write re-fetch and CSV validation must confirm these counts before treating the commit as complete.
 - Release gates remain open: expanded usable release target 20–23-Dec-2026 is not end-to-end accepted; substantial verified release target 10–24-Jan-2027 is incomplete. No verified-history percentage is claimed. Annual-report and IEPF workqueues were not refreshed in this unit; their earlier counts are stale.
 - Next highest-value task: CSE notice serial 14, AURANGABAD PAPER MILLS LTD, scrip 11115; first reconcile its exact CSE and other regional-exchange records, then seek primary MCA/CIN and security continuity evidence.
+
+### Post-commit re-fetch and validation — serial 12
+
+- Re-fetched all three issuer/security CSVs from GitHub after the HLE-0018 correction.
+- Final live counts: issuer verification 83 rows / 16 columns (blob SHA `8d02ef4057227da7236f1f2738b47bae41a5442a`); historical listing evidence 18 rows / 27 columns (blob SHA `5dd234d4695a550b1c6ad439114a0478fa171b5e`); security history 28 rows / 14 columns (blob SHA `2004798b1bec2f8c3a7cec88cbabe979ff00335c`).
+- All three files: zero malformed-width rows and zero duplicate first-column IDs. HLE-0018 initially had one missing verification-status field; the validator caught it, the row was realigned to the 27-column header in commit `a58979f804adcc0859f8aa27ff418287785f9408`, and the corrected file was re-fetched and passed validation.
+- Data commits: HLE-0018 `0e969b1d23fc4602912c731e301f1f1d82fb9600`; SEC-0028 `fac095569a1707e5d85417297e2e23f6d485826e`; progress log `13f385f3d67f4fa292445573f84df498e52ccf51`; HLE field-alignment correction `a58979f804adcc0859f8aa27ff418287785f9408`.
+- GitHub Actions lookup for progress commit `13f385f3d67f4fa292445573f84df498e52ccf51` returned no push workflow runs. Pages deployment and GitLab mirror synchronization remain unverified. No site test or mirror success is claimed.
+- The issuer register and CSE cohort were unchanged; the cohort remains 217 notice entries. Counts are data-entry coverage, not fully verified issuer histories.
