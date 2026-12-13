@@ -216,3 +216,13 @@ Review monthly and publish a dated internal snapshot:
 - Next commercial gate: obtain independent factual review of the sample, then prepare a prospect list from publicly verifiable professional organisations and draft tailored outreach for user approval. Do not send outreach without explicit approval.
 - GitHub commits: sample report `ba5f255a9fbea75e0f7085913c882a6d631f35db`; pilot service description `311fdcbb9dc331ea9f3a48f833c9806ebfb4dde5`.
 - The two files were re-fetched from GitHub and verified. No workflow runs were returned for the latest commit at the time of checking; deployment and tests remain unconfirmed.
+
+## First prospect research and outreach preparation — 13 December 2026
+
+- Created `commercial/first-25-prospect-research-list.md` with 25 sourced targets: 10 Jaipur CA firms from ICAI's CA Connect directory, 8 investor/shareholder associations from SEBI's recognised investor-association directory, and 7 SEBI-listed RTA ecosystem participants.
+- Each target is categorised as customer prospect, distribution prospect or industry/channel conversation. RTA firms are explicitly not assumed to be customers and may compete with parts of VARTA's offering.
+- Created `commercial/first-outreach-drafts.md` with separate first-contact drafts for CA firms, investor associations and RTAs, plus one restrained follow-up draft.
+- The first customer-acquisition sequence prioritises five Jaipur firms with listed corporate-law, forensic-accounting, insolvency or valuation capabilities, then five investor associations for free educational-resource discovery.
+- No messages have been sent. No recipient has expressed interest. No customer, partnership, fee or revenue is confirmed. User approval is required before sending any outreach.
+- Sources: ICAI CA Connect Jaipur directory; SEBI Recognised Investors Associations directory; SEBI Registered RTAs directory (page states registered intermediaries as at 12-Dec-2026).
+- Both files were re-fetched from GitHub and verified. Latest outreach-draft commit `f08e3eca59c1b4d272d5a96bc1bc209dca3f3c37`; no workflow runs were returned for that commit at check time, so deployment/tests remain unconfirmed.
