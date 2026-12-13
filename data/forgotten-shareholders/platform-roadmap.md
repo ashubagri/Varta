@@ -226,3 +226,56 @@ Review monthly and publish a dated internal snapshot:
 - No messages have been sent. No recipient has expressed interest. No customer, partnership, fee or revenue is confirmed. User approval is required before sending any outreach.
 - Sources: ICAI CA Connect Jaipur directory; SEBI Recognised Investors Associations directory; SEBI Registered RTAs directory (page states registered intermediaries as at 12-Dec-2026).
 - Both files were re-fetched from GitHub and verified. Latest outreach-draft commit `f08e3eca59c1b4d272d5a96bc1bc209dca3f3c37`; no workflow runs were returned for that commit at check time, so deployment/tests remain unconfirmed.
+
+## Commercial model correction — free government service versus VARTA value (13 December 2026)
+
+### Strategic decision
+
+IEPFA is the official route for unclaimed-share/dividend searches and IEPF claims; the claim filing route is free. VARTA must not charge for access to IEPFA, MCA, exchange or other government services, or imply that paid assistance is required to submit IEPF-5. The official route remains the first destination for personal claim searches and filing.
+
+VARTA's potential paid value is limited to independent research that goes beyond a basic government portal lookup: reconstructing complex historical legal-entity identity, security/scrip/ISIN continuity, listing/suspension/delisting evidence, successor relationships and verified corporate-action chains. Each result must be source-cited and expose unknowns. This is a hypothesis to validate, not proven customer demand.
+
+### Free public layer
+
+- Official IEPFA/MCA/BSE/NSE links and general claim-process education.
+- Basic self-help checklists, fraud-prevention guidance and public issuer facts.
+- Basic company-name and historical-event education where evidence is adequate.
+- Evidence labels and explanations of unresolved records.
+
+### Potential paid layer — only where customers confirm value
+
+- Complex historical issuer dossiers.
+- Source-cited corporate-action reconstruction notes.
+- Professional archival research support for CA/CS practices and law firms.
+- Institutional issuer datasets/API only after data rights, coverage, quality and support gates.
+
+The buyer pays only if the research saves professional time, resolves a difficult historical identity/security question, or creates a usable audit trail. Never sell the impression that VARTA is needed for ordinary IEPF claims or that payment increases recovery chances.
+
+### Revised customer discovery gate
+
+1. Prioritise professional buyers (CA/CS practices and law firms) rather than individual shareholders seeking routine IEPF help.
+2. Complete at least five genuine discovery conversations before investing in subscriptions or scaling outreach. Ask about recent real cases, research time, existing tools, missing evidence and budget authority.
+3. Show the sample report and ask whether it would have helped with a real case; record concrete objections and no-interest responses.
+4. Count only a paid pilot or explicit, scoped willingness to pay as commercial validation. Directory listings, compliments, clicks and downloads are not demand.
+5. Quote only after checking scope, evidence availability, delivery time and unit economics. No standard price is validated.
+6. Investor associations are free-education/referral channels unless they independently confirm a paid need. RTAs are industry feedback/channel contacts, not presumed buyers and may be competitors.
+
+### Commercial guardrails
+
+- Never charge for IEPFA/MCA/exchange access, government claim filing or standard self-help instructions.
+- Never promise claim approval, recovery, ownership, entitlement, value or turnaround.
+- Never request investor PAN/Aadhaar, folio, demat/client ID, bank data, signature, OTP, password or original certificate for the public-research pilot.
+- No outreach is sent without explicit user approval.
+- If five professional discovery conversations do not demonstrate a concrete paid need, revise the offer rather than disguising free government services as paid assistance.
+
+### Current validation status
+
+- Sample issuer-history report: prepared; ACME exchange/security continuity remains unresolved.
+- 25-target prospect research list and outreach drafts: prepared, not sent.
+- Discovery conversations: 0 confirmed.
+- Paying customers: 0.
+- Validated price: none.
+- Actual revenue: ₹0.
+- The revised pilot service description is saved at `commercial/pilot-service-description.md`.
+
+**Strategic principle:** IEPFA handles the official claim route. VARTA may charge only for additional, demonstrably useful historical research — never for access to what the government provides free.
