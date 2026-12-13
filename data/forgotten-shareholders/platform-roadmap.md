@@ -279,3 +279,72 @@ The buyer pays only if the research saves professional time, resolves a difficul
 - The revised pilot service description is saved at `commercial/pilot-service-description.md`.
 
 **Strategic principle:** IEPFA handles the official claim route. VARTA may charge only for additional, demonstrably useful historical research — never for access to what the government provides free.
+
+## Strategic product pivot — solve problems outside the IEPFA claim workflow (13 December 2026)
+
+### Decision
+
+VARTA must not be another IEPFA search page, IEPF-5 explainer, document checklist clone or catalogue of issuer reports. The central product should solve the investor's upstream problem:
+
+**"I have old shares or an old investment record. What exactly happened to this company/security, which authority or institution is responsible now, and what is the correct next step?"**
+
+IEPFA remains the official route when the shares/dividends have been transferred to the Fund. VARTA's role is to help users distinguish IEPF cases from cases that remain with the company/RTA, involve suspended or delisted securities, involve renamed/merged/successor issuers, or need a different official grievance/insolvency/company-law route.
+
+### Evidence for the problem boundary
+
+- IEPFA search and claim facilities are intended for unclaimed shares/dividends/deposits transferred to IEPF; VARTA must direct eligible users to IEPFA and never charge for government filing.
+- SEBI's current SCORES FAQ says complaints against unlisted/delisted companies, struck-off or vanishing companies, liquidated/insolvency companies and other excluded categories cannot be handled through SCORES. It directs certain matters to MCA, insolvency authorities or the relevant stock exchange; complaints concerning IEPF-transferred assets are outside SEBI's SCORES jurisdiction.
+- SEBI's investor FAQ explains that suspended shares cannot be traded through the exchange while suspended, and delisted shares are no longer exchange-traded. This creates a different problem from an IEPF claim.
+- The records and processes are spread across IEPFA, MCA, BSE, NSE, SEBI SCORES, company/RTA disclosures and insolvency sources. VARTA's hypothesis is that investors need a reliable diagnostic and evidence-backed route map across these systems.
+
+Sources:
+- SEBI SCORES FAQ: https://scores.sebi.gov.in/faqs
+- SEBI Common Queries of Investors: https://www.sebi.gov.in/sebi_data/faqfiles/jan-2017/1485857440106.pdf
+- IEPFA official portal: https://www.iepf.gov.in/
+- MCA IEPF services: https://www.mca.gov.in/content/mca/global/en/mca/iepf-related-services.html
+
+### Proposed core product: VARTA Old Shares Problem Solver
+
+Build a guided diagnostic that starts with a company/security situation, not a paid report. It should work without collecting or uploading investor personal identifiers.
+
+1. **IEPFA transfer check route:** If the investor's shares/dividend are shown as transferred to IEPF, explain the official search and free claim route, link to IEPFA/MCA and stop short of acting as a paid filing agent.
+2. **Still with company/RTA route:** If not transferred to IEPF, guide the user to verify the current issuer, RTA, unpaid dividend/suspense-account disclosures and the issuer's official process.
+3. **Suspended security route:** Identify the exchange and security status from dated exchange evidence; explain that trading may not be available while suspended and route complaints to the relevant exchange where appropriate.
+4. **Delisted security route:** Distinguish voluntary, compulsory and other delisting contexts; show official delisting order, dates, public shareholder process or unresolved evidence. Never imply that delisted shares automatically become worthless or guarantee a remedy.
+5. **Renamed/merged/successor issuer route:** Reconstruct the legal entity and security continuity with CIN, ISIN, scrip, scheme/order and effective dates. Similar names alone must never create a match.
+6. **Struck-off, vanishing, liquidation or insolvency route:** Explain that SCORES may not handle these categories and identify the relevant MCA, exchange, IBBI/insolvency or legal route based on verified facts.
+7. **Lost/damaged certificate, deceased holder, transmission or name mismatch:** Provide official issuer/RTA/depository/SEBI process links and a neutral checklist. Do not collect personal documents or make entitlement decisions.
+8. **Corporate-action reconstruction:** Where the identity and event terms are verified, calculate the possible share-quantity chain; show every event, formula, source and excluded uncertainty.
+
+### Product principles and differentiator
+
+- One guided path across fragmented official channels; do not pretend to replace any authority.
+- Explain *why* a route applies, cite the official source and display last-checked date.
+- Separate facts about the issuer/security from the investor's private ownership and entitlement.
+- Provide explicit statuses: verified, provisional, conflicting, not found in searched sources, not reviewed.
+- Inputs should stay in the browser wherever practical; no PAN, Aadhaar, folio, DP/client ID, bank data, signatures, OTPs, passwords or certificate uploads.
+- Provide a free first-line diagnostic. Do not charge investors merely to learn which authority to approach.
+- Any future paid offering must be optional, genuinely additional, and validated with actual users/professionals; no ACME-style report is presumed commercially viable.
+
+### Commercial model — do not force a report business
+
+1. **Free investor utility first:** The diagnostic and official next-step routing should be freely accessible.
+2. **Professional workflow only if validated:** CA/CS/law firms may value bulk issuer-history research, evidence packs or workflow tools, but willingness to pay must be demonstrated through interviews and a live pilot.
+3. **Potential B2B data product later:** Structured issuer/security event data may be licensed only after coverage, data rights, source provenance, QA and update cadence are established.
+4. **No paid IEPF assistance:** Government services, official searches and IEPF-5 filing instructions remain free. VARTA must not imply payment improves claim outcomes.
+
+### Validation gate before more commercial spending
+
+- Interview at least five actual old-share investors with different case types (IEPFA-transferred, still with company/RTA, suspended/delisted, renamed/merged, deceased/lost certificate).
+- Observe where each gets stuck, which official websites they tried, what information they could not reconcile and whether the VARTA diagnostic would give a materially clearer next step.
+- Test the prototype with real, anonymised scenarios. Never request personal identifiers or original documents.
+- Separately interview five CA/CS/legal professionals to assess whether a bulk issuer-history/evidence workflow saves measurable time.
+- Do not count praise, page views or directory listings as validation. Record task completion, wrong-route rate, unresolved cases, time saved and repeat use.
+- If the free diagnostic does not outperform simply sending users to IEPFA/official portals, redesign it before launch.
+- If professional buyers do not confirm a paid use case, do not sell reports or build subscriptions.
+
+### ACME sample report decision
+
+Keep the ACME report only as an internal methodology demonstration of source provenance and honest uncertainty. It is not the flagship product, not proof of investor value and not evidence that customers will pay. Do not use it as the principal sales proposition. Build a complete scenario-led problem-solving demonstration instead.
+
+**North-star test:** Can an investor with a difficult old-share problem identify the correct issuer/security history, responsible institution and next official step more accurately and with less confusion using VARTA than by visiting the official portals separately? If not, VARTA has not yet established a reason to exist.
