@@ -348,3 +348,60 @@ Build a guided diagnostic that starts with a company/security situation, not a p
 Keep the ACME report only as an internal methodology demonstration of source provenance and honest uncertainty. It is not the flagship product, not proof of investor value and not evidence that customers will pay. Do not use it as the principal sales proposition. Build a complete scenario-led problem-solving demonstration instead.
 
 **North-star test:** Can an investor with a difficult old-share problem identify the correct issuer/security history, responsible institution and next official step more accurately and with less confusion using VARTA than by visiting the official portals separately? If not, VARTA has not yet established a reason to exist.
+
+## Expanded VARTA capability promise — beyond individual institutions (13 December 2026)
+
+### Positioning
+
+VARTA is not claiming that IEPFA, MCA, SEBI, BSE, NSE, depositories, companies or RTAs provide no investor guidance. SEBI Investor Support already guides investors on company status, name changes, RTA details, corporate actions and grievance routes. Each institution has its own legal mandate, records and procedures. VARTA's proposed differentiator is an investor-facing integrated investigation that connects the relevant records for one issuer/security problem, reconciles contradictions and maintains a transparent next-step roadmap.
+
+### Capabilities VARTA should provide in addition to official portals
+
+1. **Full issuer/security lineage graph:** historical legal names, CIN, scrip codes, ISINs, exchange listing periods, mergers, demergers, successor entities, delisting/suspension and security-class changes, with source-backed links and no name-only joins.
+2. **Cross-source evidence reconciliation:** compare MCA, IEPFA, SEBI, BSE, NSE, NSDL/CDSL, company/RTA, annual reports, court and insolvency records; expose contradictory dates/identifiers and identify the missing primary record needed to resolve them.
+3. **Asset-location diagnostic:** distinguish possible IEPF transfer, issuer unpaid-dividend account, unclaimed/suspense demat account, active RTA folio, depository, delisted/suspended issuer, insolvency/liquidation or unknown location. Never claim personal ownership/holding from issuer-level data.
+4. **Corporate-action time machine:** reconstruct a verified chronological quantity chain across bonus, split, consolidation, rights, merger, demerger, fractional entitlements and cash-in-lieu. Show formulas, assumptions, sources and excluded unresolved events.
+5. **Privacy-first certificate decoder:** browser-local OCR and human review for candidate issuer, folio/certificate number, share count and face value. No server upload or storage; OCR is not proof of authenticity, ownership or entitlement.
+6. **Case-specific official route builder:** distinguish IEPF, issuer/RTA, suspense accounts, duplicate/reissue, transmission, name/signature mismatch, dematerialisation, delisting, struck-off, vanishing, liquidation and insolvency scenarios. Provide the correct official authority, current instructions, prerequisites and links.
+7. **Evidence-backed grievance preparation:** build a dated chronology, issuer/security identity summary, public evidence index, unresolved question list and draft complaint/letter for user review. Never submit it, represent the user or promise resolution.
+8. **Issuer change watch:** track public notices for RTA appointments, unpaid dividend/suspense disclosures, corporate actions, delisting/suspension, insolvency developments and procedural changes. Display exact coverage denominator and last-checked date.
+9. **Jurisdiction and dead-end explanation:** explain why a matter is outside IEPFA/SCORES or another body's remit and show the alternative route in official guidance; never invent a remedy.
+10. **Multilingual guided explanations:** plain-language Hindi and English initially, with further Indian languages after factual/legal review.
+
+### Official-process updates to reflect in the product
+
+- MCA's IEPF FAQ describes IEPF-2 (unclaimed/unpaid amounts), IEPF-4 (shares transferred and related information) and IEPF-5 (claim application). Personal investor-level searches must remain on official MCA/IEPFA services; no investor-wise data is copied into the public VARTA index.
+- SEBI Investor FAQ (January 2026) lists RTA/issuer services including duplicate securities, suspense-account claims, transmission, transposition, splitting/consolidation and release of corporate benefits.
+- SEBI's January 2026 announcement says the direct-credit process for specified investor-service requests replaces the earlier Letter of Confirmation flow from 2 April 2026. VARTA must use the current process and date its guidance.
+- SEBI Investor Support already offers guidance on issuer status, name changes, RTA details, corporate actions, complaint routes and other regulators. VARTA must not claim these topics are entirely absent from existing support.
+
+### What VARTA can and cannot do
+
+**Can do:** organise public evidence, connect issuer/security records, identify discrepancies, calculate verified corporate actions, explain route options, prepare draft correspondence, create private local checklists and monitor public notices.
+
+**Cannot do:** compel an institution/company/RTA to respond, access restricted investor-wise filings, authenticate an original certificate, determine beneficial ownership or legal entitlement, adjudicate disputes, provide legal representation, file claims on a user's behalf or guarantee recovery.
+
+### Product acceptance tests
+
+- Given an old company name, the user can see all verified aliases and security links, with unverified links clearly separated.
+- Given conflicting CIN/scrip/ISIN/date records, VARTA shows the conflict and the source needed to resolve it; it never silently chooses one.
+- Given a problem category, VARTA routes the user to the right official process and explains why, with current links and last-checked date.
+- Given verified corporate actions, the calculator produces a reproducible quantity chain and excludes unresolved events.
+- Certificate OCR runs locally; no image or personal identifier is sent to the server.
+- The grievance pack contains facts, evidence and questions but no legal conclusions or fabricated allegations.
+- Change alerts disclose which issuers/sources are actually monitored and when last checked.
+- Every page distinguishes official facts, VARTA analysis, user-entered information and unknowns.
+
+### Website update
+
+The public `forgotten-shareholders.html` page now includes the section “One connected investigation for problems that cross institutions”, a nine-capability explanation, a problem-to-route table, implementation requirements and explicit boundaries. The section acknowledges that SEBI already provides investor guidance and defines VARTA's differentiator as joined evidence and case-specific analysis.
+
+### Sources
+
+- SEBI Investor Support: https://investor.sebi.gov.in/Investor-support.html
+- SEBI SCORES FAQ: https://scores.sebi.gov.in/faqs
+- SEBI Investor FAQ (Jan 2026): https://www.sebi.gov.in/sebi_data/faqfiles/jan-2026/1767611333081.pdf
+- MCA IEPF FAQ: https://www.mca.gov.in/content/mca/global/en/help-faq/faqs/iepf-website.html
+- SEBI direct-credit process update (effective 2-Apr-2026): https://www.sebi.gov.in/web/?file=https%3A%2F%2Fwww.sebi.gov.in%2Fsebi_data%2Fattachdocs%2Fjan-2026%2F1769778787692.pdf
+
+**North star:** VARTA is successful only when it can take a confusing old-share problem, reconstruct the evidence across institutions, explain what is known and unknown, and guide the investor to the correct official next step more clearly than disconnected portal visits.
