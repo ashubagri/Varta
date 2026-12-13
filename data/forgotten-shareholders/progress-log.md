@@ -81,3 +81,9 @@ The five access-restricted annual-report rows are ACME SPINNERS LTD. FY2021-22 t
 - Current primary MCA master-data extract and certified historical CIN/name record for ACME are not in the public evidence bundle; the L/U conflict remains unresolved.
 - No new workflow/deployment result is asserted in this entry. Pages deployment and GitLab mirror must be checked against the final commit before release is described as deployed.
 - No product feature, research queue, customer validation, sale or revenue is complete merely because a record or workflow exists.
+
+### Commit references for this run
+- Annual-report coverage annotation commit: `4abccf60f01106ddb8718028b27bcd3c311bbd54`.
+- VFS-0001 identity conflict annotation commit: `de6ee4ee54e059be0ed9d6c39b9a47a6489b4462`.
+- Primary-source identity evidence commit: `80232df8b9707fc2fb7d2087bb0beabbc20bdff1`.
+- This progress-log update is committed separately after those three data commits.
