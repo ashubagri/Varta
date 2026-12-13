@@ -144,3 +144,65 @@ This is a desk review of publicly visible website claims and pages, not an indep
 - Expertvuw search page: https://expertvuw.in/find-old-shares/ — written-note process is provider-published.
 - ARIA article mentioning Jeevantika: https://aria.org.in/beta/article/searchable-database-for-unclaimed-shares-needed/ — historical reference only.
 
+## VARTA competitive advantage matrix and build priorities
+
+This matrix is a strategic product assessment based on the public-facing competitor descriptions recorded above. “Not established” means the reviewed public pages did not demonstrate the capability; it does not prove the provider lacks it. Revalidate competitor capabilities periodically.
+
+| Capability | IEPFA official portal | Recoversy | Share Samadhan | PhysicalShare | Expertvuw | VARTA target |
+|---|---|---|---|---|---|---|
+| Official IEPF claim route | Core | Guidance/search support | Assistance | Assistance | Research support | Link to official route; never impersonate it |
+| Unclaimed-share discovery | Official search | Prominent searchable offering | Recovery-led | Search/assistance | Research-led | Issuer-level evidence index with explicit coverage denominator |
+| Physical certificate support | Official process guidance | Publicly promoted | Assistance | Core service | Research support | Browser-local OCR, user confirmation and privacy-first checklist |
+| Historical legal-entity identity graph | Not its main purpose | Not established | Not established | Not established | Not established | Core differentiator: aliases, CIN, predecessor/successor links with evidence |
+| Historical exchange/security continuity | Not its main purpose | Not established | Not established | Not established | Not established | Separate legal issuer, security, exchange admission, ISIN and delisting facts |
+| Delisted/suspended issuer history | Not its main purpose | Not established | Not established | Not established | Not established | Core research capability, primary-source first |
+| Corporate-action share chain | Not its main purpose | Not established | Not established | Case assistance may cover | Not established | Chronological, source-gated calculator with explicit assumptions |
+| Auditable source/page-level citations | Official records | Public page does not establish full provenance schema | Public page does not establish full provenance schema | Public page does not establish full provenance schema | Written research notes described | Mandatory source, page/clause, date, evidence class and reviewer status |
+| Personal claim execution | Official authority process | Service model | Service model | Service model | Service model | Not a public platform function; refer regulated work to qualified providers |
+| Institutional historical data/API | Not the main purpose | Not established | Not established | Not established | Not established | Long-term option only after rights, quality and coverage gates |
+
+### Defensible advantage: five layers
+
+1. **Issuer identity resolution:** Never collapse similar names without primary evidence; maintain alias, CIN, historic names and entity relationships separately.
+2. **Security continuity:** Link issuer identity to BSE/NSE scrips, ISINs, security status, listing periods and delisting evidence only when supported.
+3. **Event-sourced corporate history:** Store each name change, merger, demerger, bonus, split, suspension and delisting as a dated event with a source and confidence status.
+4. **Transparent calculations:** Derive share quantities only from verified chronological events; show formulas, assumptions, fractional treatment and excluded unresolved events.
+5. **Evidence provenance and correction trail:** Let users see what is known, unknown, conflicting and last reviewed; retain correction history and never imply completeness where coverage is partial.
+
+### Prioritised product backlog
+
+| Priority | Build item | Why it matters | Completion test |
+|---|---|---|---|
+| P0 | Evidence/provenance schema and coverage counters | Trust is the product's foundation | Every published record exposes source, date, status and denominator |
+| P0 | Issuer identity graph and unresolved-alias queue | Prevents false matches and wrong recovery paths | Similar-name cases remain separate until primary evidence links them |
+| P0 | Searchable IEPF issuer/form index | Core discovery utility | Search/filter counts reconcile to 70 issuers / 140 workqueue rows; verified filings are not conflated with annual-report statements |
+| P0 | Company history tracker | Main differentiator | Each event has source, effective date, evidence class and unresolved fields |
+| P1 | Corporate-action calculator | Useful shareholder research output | Test cases cover chronology, ratios, fractional entitlements, cash-in-lieu and excluded events |
+| P1 | Privacy-first certificate scanner | Helps interpret old documents | OCR runs locally; candidate fields require human confirmation; no image upload/storage |
+| P1 | Personalised claim roadmap | Converts research into actionable education | Supported pathways link to current official sources and clearly disclaim outcome guarantees |
+| P1 | Mobile, accessibility and end-to-end QA | Essential for public trust and adoption | Latest commit passes automated checks and manual mobile workflows |
+| P2 | Sample issuer-history report | First paid research product | Complete sample with primary sources, gaps, review date and independent QA |
+| P2 | Customer discovery and paid pilot | Tests commercial demand | Documented interviews, pilot conversion, delivery time, feedback and economics |
+| P3 | Institutional dashboard/API | Potential recurring revenue | Only after verified coverage, data-rights review, access controls, service levels and support model |
+
+### What VARTA should not compete on
+
+- Do not claim the largest database or national completeness until measured and independently supportable.
+- Do not copy competitors' recovery promises, testimonials or pricing without evidence and legal review.
+- Do not charge for official IEPFA filing access or suggest VARTA is a government portal.
+- Do not expose personal investor names, folios, PAN/Aadhaar, bank details, signatures or investor-wise IEPF records.
+- Do not mark an issuer or filing as absent merely because a web search or public dataset did not find it.
+- Do not use a guessed CIN, ISIN or scrip code to join records.
+
+### Management scorecard
+
+Review monthly and publish a dated internal snapshot:
+- 70-company cohort: issuer identity evidence status and unresolved entity joins.
+- Annual reports: reviewed rows / 350, with source and page-level evidence.
+- IEPF index: verified issuer/form rows / 140, separating restricted-access limitations from negative findings.
+- Corporate events: verified / provisional / conflicting / date unresolved.
+- Product quality: search correctness, calculator test pass rate, OCR confirmation rate, roadmap branch tests.
+- Trust: percentage of published facts with complete provenance, correction turnaround, privacy/security incidents.
+- Commercial validation: qualified enquiries, pilot customers, paid conversion, repeat demand, hours per deliverable and contribution margin.
+
+**Strategic north star:** VARTA should become the most transparent and useful research layer for reconstructing the history of Indian listed companies and their securities—not another generic share-recovery agency.
