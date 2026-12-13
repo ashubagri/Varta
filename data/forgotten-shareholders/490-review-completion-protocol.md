@@ -81,3 +81,10 @@ These results verify delivery of this commit only. They do not close the researc
 - Files updated in this run: this protocol, `data/forgotten-shareholders/README.md`, and `forgotten-shareholders-platform.html` to correct the stale annual-report completion count.
 - Access limitation: MCA IEPF datasets are classified restricted access (CAT-3) in the cited framework; public open-data absence cannot establish issuer-specific filing or non-filing.
 - No new annual report was newly reviewed in this run; this run reconciles and corrects published progress reporting. No new IEPF filing was independently verified.
+
+
+## Additional issuer identity review — 13 December 2026
+
+- VFS-0001 ACME SPINNERS: legal identity corroborated by the MCA-hosted company list, which records CIN L01711KA1992PLC013218 for ACME SPINNERS LIMITED. A 2003 Lok Sabha committee report independently records ACME SPINNERS LTD. and incorporation date 04-Jun-1992 in Karnataka; SEBI’s 14-Sep-1999 notice also records the exact issuer name and Bidar, Karnataka address.
+- This resolves the legal-entity identity link for issuer-level research, but does not verify BSE scrip 514342, ISIN, exchange admission or the reported delisting date. The BSE/security trail remains secondary-lead-only until original exchange documents are captured.
+- Updated `issuer-verification-register.csv` in commit `87f7a425d23c7e8fb230c686e906b1cc526b7d95`. Annual-report and IEPF workqueue counts are unchanged by this identity-only review.
