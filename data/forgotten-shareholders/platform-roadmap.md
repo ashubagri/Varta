@@ -109,3 +109,38 @@ Track monthly:
 5. Consider institutional retainers and data/API access only after repeatable delivery, data rights and support capacity are established.
 
 **Success definition:** a trusted, evidence-led platform with demonstrably useful workflows, a small set of paying customers who value the research, repeatable delivery economics and no misleading claims about recovery or coverage.
+
+## Competitor intelligence — public website review (13 December 2026)
+
+This is a desk review of publicly visible website claims and pages, not an independent audit of competitor databases, accuracy, customer numbers or service outcomes. Recheck before making commercial decisions.
+
+### Direct and adjacent comparators
+
+| Platform | Publicly described focus | Commercial / product observations | Implication for VARTA |
+|---|---|---|---|
+| IEPFA — https://www.iepf.gov.in/ | Official government search and claims route for unclaimed shares/dividends | Official source of record for eligible investor searches and claims; PIB states filing a claim with IEPFA is free | VARTA must complement, not imitate or charge for access to official claim filing. Link users to official services. |
+| Recoversy — https://search.recoversy.in/ | Search portal for IEPF and physical/suspense shares | Public page claims coverage of 3,000+ listed/unlisted companies and 180+ crore unclaimed shares; it says data is aggregated from official and third-party providers | Strong direct comparator for searchable unclaimed-share discovery. VARTA should differentiate through issuer identity provenance, historical event chains and explicit evidence confidence, not unsupported coverage-size claims. |
+| Share Samadhan — https://sharesamadhan.com/ | Broad lost/unclaimed investment recovery and advisory services | Public pricing page displays Basic/Premium/Gold registration prices of ₹1,499/₹1,699/₹1,999 and subscription validity of 1/2/3 years; the page also displays a promotional checkout amount, so prices need reconfirmation | Demonstrates a membership/advisory monetisation model. VARTA should test demand for research deliverables rather than copy the model. |
+| PhysicalShare — https://physicalshare.in/ | Physical shares, IEPF, transmission, duplicate certificates, dematerialisation and related recovery paperwork | Promotes a free initial search, written fee proposal and end-to-end paperwork support | Strong service-led competitor. VARTA should provide transparent self-help and evidence reports, and avoid taking on regulated or case-specific execution without qualified partners. |
+| Expertvuw — https://expertvuw.in/find-old-shares/ | Team-conducted searches for old/lost shares and written holding-status notes | Public page describes company/RTA/IEPF checks and a written note showing present company, holding location and next documents | Closest comparator for a written research finding. VARTA can make its research reproducible with source URLs, page/clause references, review dates and uncertainty labels. |
+| Jeevantika — https://jeevantika.com/ | Historical unclaimed-share discovery reference | Mentioned in an Association of Registered Investment Advisers article as a place to search names for forgotten assets; current product coverage was not independently confirmed in this review | Treat as a historical lead, not a fully benchmarked active competitor. Recheck functionality before drawing conclusions. |
+
+### Strategic conclusions
+
+1. Do not position VARTA as the biggest unclaimed-share database. Recoversy already makes substantial scale claims, which have not been independently verified here.
+2. Do not charge users to access or submit official IEPFA claims. The official route should remain clearly linked and distinguished from VARTA's optional research products.
+3. Differentiate on the difficult upstream problem: reconstructing the correct historical legal issuer and security across spelling variants, name changes, CIN/ISIN transitions, exchange admission, suspension, delisting, mergers and corporate actions.
+4. Make every result auditable: source URL, exact document/page/clause, retrieval date, evidence class, reviewer status and explicit unresolved gaps.
+5. Build a public company-history layer from corporate-level sources only. Never turn investor-wise personal records into a public searchable database.
+6. The best first paid pilot is a fixed-scope, source-cited issuer-history report or corporate-action research note, not a promise to recover an individual's shares.
+7. Validate demand with a small number of prospective customers before committing to prices, subscriptions or API products.
+
+### Evidence and caveats
+
+- IEPFA/PIB: https://www.pib.gov.in/PressNoteDetails.aspx?ModuleId=3&NoteId=156739&id=156739&lang=1&reg=3 — PIB describes the IEPFA search facility and says there is no charge for filing an IEPF claim.
+- Recoversy public search page: https://search.recoversy.in/ — company-count and unclaimed-share figures are platform-published claims, not independently verified metrics.
+- Share Samadhan pricing page: https://sharesamadhan.com/price — displayed registration prices and validity are subject to promotions and should be checked again before quoting.
+- PhysicalShare service page: https://physicalshare.in/ — service descriptions and process are provider-published claims.
+- Expertvuw search page: https://expertvuw.in/find-old-shares/ — written-note process is provider-published.
+- ARIA article mentioning Jeevantika: https://aria.org.in/beta/article/searchable-database-for-unclaimed-shares-needed/ — historical reference only.
+
