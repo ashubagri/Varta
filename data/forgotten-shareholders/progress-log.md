@@ -199,3 +199,17 @@ Sources: https://www.cse-india.com/listi/database/20 ; https://www.cse-india.com
 - Validation: new CSV rows match current header widths (16, 27, 14) and use new sequential IDs. Post-commit re-fetch and duplicate/row-width checks remain required. No deployment or mirror claim is made until workflow results return.
 - Next: resolve CIN via MCA primary master/certified history; verify any BSE code 522114 and ISIN against BSE/SEBI primary records; obtain RTA/depository continuity and current legal status.
 - Sources: https://www.cse-india.com/listi/database/30 ; https://www.cse-india.com/upload/cse_notice/NOTICE_FOR_217_DELISTED_COMPANIES.pdf#page=1 ; https://www.sebi.gov.in/sebi_data/attachdocs/1464697350433.pdf#page=1 ; https://www.msei.in/SX-Content/Circulars/2016/June/Circular-4216.pdf#page=1
+
+
+## 13 December 2026 — CSE notice issuer 6: ANAND COTSPIN LTD (scrip 11095)
+
+- Added VFS-0076 / HLE-0010 / SEC-0021 after matching the exact company name and scrip in CSE's 23-Mar-2023 Rule 21(2)(b) notice (serial 6), CSE listed-company profile and current CSE company database.
+- CSE profile page 100 reports initial listing 21-Aug-1994; CSE database page 100 reports 19-Aug-1994, status De-listed and paid-up capital Rs.70,000,000. Preserve the two-day listing-date discrepancy; no effective delisting date inferred.
+- Official SEBI ISIN directory alphabetical page A lists ANAND COTSPIN LTD, equity fully paid-up, ISIN INE532301012, status Active. This is a separate directory observation only. No BSE/depository/RTA source yet links CSE scrip 11095 or old physical certificates to this ISIN.
+- A secondary directory suggests CIN L17119GJ1991PLC016176 and status Under Liquidation. Neither is accepted as verified: no primary MCA master-data extract, certified name history, NCLT order or official liquidator record was captured.
+- Files changed: issuer-verification-register.csv (VFS-0076); historical-listing-evidence.csv (HLE-0010); issuer-security-history.csv (SEC-0021); progress-log.md.
+- Pre-append live counts: 75 / 9 / 20. Post-append expected counts: 76 / 10 / 21. CSV headers: 16 / 27 / 14 fields. New data rows use sequential unique IDs. Post-commit re-fetch and full structural validation are being completed separately.
+- Annual-report queue and IEPF workqueue were not changed or newly reviewed. Last recorded baseline remains 350 annual-report periods (10 reviewed, 340 pending) and 140 IEPF issuer/form checks (70 each form; none issuer-specifically verified in that queue). The 70 original identity cohort remains under reconciliation. These figures are not presented as newly re-audited in this unit.
+- This is one additional CSE issuer research record, not a fully verified issuer history. No annual report or IEPF filing was newly verified. Commercial evidence remains investor interviews 0/5, professional interviews 0/5, paid pilots 0, revenue Rs.0; no outreach sent.
+- Sources: https://www.cse-india.com/listi/company/100 ; https://www.cse-india.com/listi/database/100 ; https://www.cse-india.com/upload/cse_notice/NOTICE_FOR_217_DELISTED_COMPANIES.pdf#page=1 ; https://www.sebi.gov.in/isin/isin_a.html
+- Next: obtain MCA primary CIN/name history and NCLT/liquidator status; obtain explicit BSE/NSDL/CDSL/RTA crosswalk for CSE scrip 11095 to INE532301012; then continue serial 7 ANKIT YARNS LTD.
