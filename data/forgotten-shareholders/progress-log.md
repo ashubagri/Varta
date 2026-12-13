@@ -171,3 +171,17 @@ Sources: https://www.cse-india.com/listi/database/20 ; https://www.cse-india.com
 - Located the official MCA 1986 registration list, page 93, which records GENOMICS BIOTECH LIMITED, CIN U24231DL1986PLC024162, registered 08-May-1986.
 - These primary records upgrade the legal name/CIN and NSDL ISIN lineage from a secondary lead to primary-source-supported. The CSE record separately identifies ABNER PHARMACEUTICALS LTD, scrip 11160, listing date 02-May-1987 and status De-listed. The exact bridge between CSE scrip/physical certificates and NSDL ISIN INE974A01018 still requires issuer/RTA/depository confirmation; no certificate-level continuity or holder entitlement is claimed.
 - Updated VFS-0073, HLE-0007 and SEC-0018 with primary sources and the narrower remaining uncertainty. MCA and NSDL sources: https://www.mca.gov.in/Ministry/pdf/llpreg_1986.pdf#page=93 ; https://nsdl.co.in/downloadables/may-2001.pdf#page=5
+
+
+## 13 December 2026 — Aircommand Airtechnics cross-exchange evidence (CSE scrip 11086)
+
+- Added VFS-0074 / HLE-0008 / SEC-0019 after matching the exact issuer name and CSE scrip 11086 in the official CSE company database and 23-Mar-2023 Rule 21(2)(b) notice (serial 4). CSE database reports listing date 13-Aug-1993 and status De-listed.
+- Located an official Delhi Stock Exchange suspended-company list (as at 29-Oct-2012) that separately records AIRCOMMAND AIRTECHNICS LTD, file/code 6406, suspension date 04-Mar-2002. The CSE and DSE identifiers are deliberately kept distinct; no security equivalence is inferred.
+- SEBI Adjudication Order Order/AA/AR/2019-20/5568 dated 19-Nov-2019 identifies Aircommand Airtechnics Limited. Paras 11–16 record 17 complaints disposed and none pending at the time of that order. This is a time-bounded grievance proceeding, not evidence of current status or holder entitlement.
+- Primary sources: https://www.cse-india.com/listi/database/30 ; https://www.cse-india.com/upload/cse_notice/NOTICE_FOR_217_DELISTED_COMPANIES.pdf#page=1 ; https://www.dseindia.org.in/suspended.pdf#page=1 ; https://www.sebi.gov.in/sebi_data/attachdocs/nov-2019/1574163109822.pdf#page=1
+- Unresolved: MCA CIN/name history, CSE/DSE security-class equivalence, ISIN/depository mapping, operative CSE delisting implementation, current legal status and RTA/investor route.
+- Annual-report, IEPF and identity cohort counts were not changed in this issuer research unit; no annual report or IEPF filing was newly verified. Existing latest audit baseline remains 10/350 reviewed, 340 pending; 140 issuer/form checks unverified; 70 original cohort identity records still require reconciliation. Recalculate from live files on next audit.
+- Commercial evidence unchanged: no verified interviews, paid pilots or revenue; no outreach sent.
+- Files changed: issuer-verification-register.csv (VFS-0074); historical-listing-evidence.csv (HLE-0008); issuer-security-history.csv (SEC-0019); progress-log.md.
+- Validation: append-only records; subsequent re-fetch and structural CSV/unique-key validation required before declaring validated.
+- Next: obtain primary MCA and depository/RTA crosswalk for Aircommand; then continue CSE notice issuer sequence. Site QA, deployment and mirror must be checked against returned workflow results, not assumed.
