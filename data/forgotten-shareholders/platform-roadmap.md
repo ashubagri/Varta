@@ -485,3 +485,10 @@ Primary CSE sources:
 - CSE company database (CILSON and adjacent entries): https://www.cse-india.com/listi/database/410
 - Maa Leafin database entry: https://www.cse-india.com/listi/database/1220
 - 217-company notice: https://www.cse-india.com/upload/cse_notice/NOTICE_FOR_217_DELISTED_COMPANIES.pdf
+
+### Expanded issuer register — ACE Laboratories (13 December 2026)
+
+- Added `VFS-0071` for **A C E LABORATORIES LTD**, CSE scrip `11064`, as an exchange-evidence lead beyond the original 70-issuer starter cohort.
+- CSE's 2014 listed-company disclosure page records initial listing **21-Oct-1993** and trading status **SUSPENDED**; the current CSE company database records listing **19-Oct-1993** and status **De-listed**. The 23-Mar-2023 Rule 21(2)(b) notice includes the same exact name and scrip at serial 1.
+- The two-day listing-date difference and status labels are preserved as source conflicts. CSE profile shows CIN NA. No CIN, operative individual delisting date, successor/ISIN, current legal status or holder entitlement is inferred.
+- Updated issuer verification, historical listing evidence and security-history registers. The original annual-report coverage remains 350 periods across the original 70-company cohort; this new issuer is not counted as an annual report review.
