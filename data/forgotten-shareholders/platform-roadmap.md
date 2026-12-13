@@ -63,6 +63,13 @@ Use a separate dated event ledger for company changes and corporate actions. Nev
 - SEBI 29 December 2008 regional exchange exit guidelines: https://www.sebi.gov.in/legal/circulars/dec-2008/guidelines-in-respect-of-exit-option-to-regional-stock-exchanges_6994.html
 - SEBI 2014 consolidated framework reference: https://www.sebi.gov.in/sebi_data/commondocs/dec-2024/RE_CHAPTER%206%20SE%20%20CC_1_p.pdf
 
+### Current research-register implementation (13 December 2026)
+
+- `regional-exchange-register.csv`: 24 exchange/reference entries seeded from SEBI's stock-exchange directory, SEBI's 1998 regional-area circular and NSE's official history. It includes regional exchanges, national exchanges and historically relevant other exchange categories. Status fields deliberately distinguish a SEBI exit reference from a verified issuer-specific delisting. Calcutta is not marked as exited: SEBI's directory lists it separately, while CSE's 30-Jul-2025 notice described its exit proposal as under process.
+- `historical-listing-evidence.csv`: 3 issuer/exchange evidence rows seeded from existing VARTA source records. Two are issuer-reported historic Ahmedabad/Madras listings for Interactive Financial Services; one is a direct CSE company-database record for Maa Leafin & Capital (CSE scrip 023476; listing date 06-May-1996). These are not 3 fully reconstructed shareholder chains: original scrip/security details and later security continuity remain open where stated.
+- Old Shares Problem Solver now captures an original/regional exchange and approximate original year, loads both registers and displays issuer-specific historical listing evidence, source links and gaps after an exact issuer/VARTA-ID match. If no record is found, it explicitly says that absence from the current index is not proof of no historical listing.
+- Current register sizes are seed-stage research counts, not national coverage or an exhaustive exchange archive.
+
 ### Acceptance tests
 
 - A search beginning with “Calcutta Stock Exchange + old company name + approximate year” can be recorded even when no NSE symbol or ISIN exists.
