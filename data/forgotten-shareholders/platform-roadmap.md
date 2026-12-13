@@ -22,6 +22,57 @@ Development priority is restricted to the following features. Do not start unrel
 | AI Share Certificate Scanner | Browser-local OCR and candidate issuer-name search | better rule-based field coverage, explicit confidence/review cues and safer guided redaction; optional local AI only if a free model can run without sending certificate data to a server |
 | Personalized Claim Roadmap | Browser-local personalized checklist | Better route rules and dated issuer/RTA/IEPF guidance |
 
+## Pre-NSE and regional stock-exchange lineage — priority expansion (13 December 2026)
+
+### Investor problem this must solve
+
+An investor may hold a physical certificate or old dividend record issued when a company traded on a regional stock exchange, decades before NSE's equity market began operations. NSE was incorporated in 1992, recognised in April 1993 and commenced equity trading on 3 November 1994. VARTA must therefore not make NSE admission, a modern ISIN or a current BSE/NSE ticker a prerequisite for starting a company-history investigation.
+
+### Required investigation path
+
+1. Capture the exchange printed on the old certificate, broker contract note or contemporaneous company notice (for example Calcutta, Ahmedabad, Jaipur, Delhi, Madras, Bangalore, Hyderabad, Cochin, Ludhiana, Gauhati, Bhubaneswar, Pune, Vadodara, Saurashtra Kutch, Madhya Pradesh or U.P. Stock Exchange). Allow “other / not known”; do not assume the list is exhaustive.
+2. Capture the historical company name exactly as printed, approximate year/period, share class, face value, certificate date and any old scrip/security number the investor can read. Never require sensitive holder details.
+3. Search historical exchange admission/listing notices, annual official lists, price lists, company annual reports, prospectuses, corporate filings and contemporaneous newspaper/archive evidence. Record the exact source and page/date.
+4. Reconstruct issuer identity independently from security identity: historic legal name and spelling variants; incorporation/ROC jurisdiction and CIN where evidenced; old scrip/security class; later BSE/NSE listing identifiers; ISIN history; RTA changes; and predecessor/successor entities.
+5. Trace every dated event to the present: name changes, mergers/amalgamations, demergers, splits, bonuses, consolidation, suspension, delisting, regional exchange exit, dissemination-board status, insolvency/liquidation, strike-off/restoration, revival and current legal status.
+6. For each transition, state what is proven, what is only a candidate match, what contradicts it, and which primary document would close the gap. Never connect two companies solely because their names resemble each other.
+7. Finish with an issuer/security timeline and a separate “what this means for the investor” route: issuer/RTA, current successor, depository, IEPF, suspense account, liquidator/insolvency process, court/other authority, or unresolved. Do not infer the individual investor's ownership or entitlement from issuer-level records.
+
+### Historical exchange register and data model
+
+Create a maintained `regional-exchange-register.csv` with one record per exchange and documented alias, including exchange ID, official name, known aliases, city/state, recognition period (only where sourced), SEBI exit/de-recognition order/date, official source URL, archive availability, records coverage and review status.
+
+Create a separate `historical-listing-evidence.csv` with one record per issuer/security/exchange/listing period. Minimum fields: VARTA ID; exact historical issuer name; normalized search aliases (not automatic identity links); exchange ID/name; scrip/security number; security class; face value; listing/admission date; suspension/delisting/exit date; contemporaneous company name; CIN (if verified); later BSE/NSE scrip and ISIN (if verified); evidence type; source URL; document title; page/clause; publication/effective date; retrieval date; identity-link assessment; verification status; conflicts; next verification action; reviewer.
+
+Use a separate dated event ledger for company changes and corporate actions. Never overwrite the old exchange/scrip identity with a modern identifier. Keep exchange listing, legal issuer and security continuity as distinct relationships.
+
+### Evidence hierarchy and limitations
+
+- Primary: original exchange circular/listing register/official notice; SEBI order; MCA/ROC record; court/NCLT order; issuer annual report, prospectus or scheme; depository/issuer/RTA notice.
+- Supporting: archived exchange publications, contemporaneous press reports and recognised archival collections. Clearly label secondary evidence.
+- A regional exchange's exit does not by itself prove that an issuer was liquidated, that shares were extinguished, or that a shareholder received an exit offer. Check the exact issuer-specific SEBI/exchange record and applicable legal process.
+- A company may have been exclusively listed on an exiting regional exchange, listed on multiple exchanges, migrated to another exchange, or become delisted by operation of law. These are different histories and must not be collapsed into one outcome.
+- Missing archive material means “not yet verified,” not “never listed.”
+- Public issuer research must not expose investor-wise personal data or imply that a company-level match proves an individual's holding.
+
+### Initial official reference points
+
+- NSE history and milestones: https://www.nse.in/static/national-stock-exchange/history-milestones — NSE incorporation, recognition and operations timeline.
+- SEBI stock-exchange directory: https://www.sebi.gov.in/stock-exchanges.html — includes regional exchanges and recorded SEBI exit orders/dates (page notes last update 17 January 2020).
+- SEBI 30 May 2012 exit policy: https://www.sebi.gov.in/sebi_data/attachdocs/1338376477669.pdf — framework for de-recognised/non-operational exchanges and exclusively listed companies.
+- SEBI 29 December 2008 regional exchange exit guidelines: https://www.sebi.gov.in/legal/circulars/dec-2008/guidelines-in-respect-of-exit-option-to-regional-stock-exchanges_6994.html
+- SEBI 2014 consolidated framework reference: https://www.sebi.gov.in/sebi_data/commondocs/dec-2024/RE_CHAPTER%206%20SE%20%20CC_1_p.pdf
+
+### Acceptance tests
+
+- A search beginning with “Calcutta Stock Exchange + old company name + approximate year” can be recorded even when no NSE symbol or ISIN exists.
+- A verified old exchange listing is displayed as its own dated evidence item and is not silently inferred from a modern listing.
+- If the same issuer later appears on BSE/NSE, the linkage is shown only when legal-entity and security continuity evidence supports it.
+- If the regional exchange exits, the tool distinguishes exchange exit from issuer delisting, company strike-off, liquidation and successor status.
+- The timeline reaches the latest sourced company/security event and displays the last checked date; gaps remain visible.
+- A negative search result states exactly which archives/registers and date ranges were checked.
+- The investor receives a practical next-step route without entering holder personal data.
+
 ## Evidence and privacy rules
 
 - Every published fact must have source URL, retrieval date, evidence class, effective/publication date and review status.
