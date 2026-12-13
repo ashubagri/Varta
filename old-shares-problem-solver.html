@@ -15,6 +15,7 @@
 <div class="grid">
 <div><label for="location">Where do you think the shares or benefits are?</label><select id="location"><option value="unknown">Not known / need to trace</option><option value="iepf">IEPF transfer is confirmed</option><option value="issuer">Company or RTA may still hold the folio</option><option value="suspense">Unclaimed / suspense demat account</option><option value="demat">Already in a demat account</option><option value="closed">Company delisted, struck off, vanished or in insolvency</option></select></div>
 <div><label for="problem">What is the main problem?</label><select id="problem"><option value="trace">Cannot locate shares or unpaid dividends</option><option value="certificate">Old / lost / damaged physical certificate</option><option value="transmission">Shareholder deceased / transmission</option><option value="mismatch">Name, signature or holder-detail mismatch</option><option value="corporate">Company renamed, merged, split or reorganised</option><option value="delisting">Delisting, suspension, liquidation or insolvency</option><option value="grievance">Company/RTA has not responded or rejected request</option></select></div>
+<div><label for="issuerName">Company name (optional; public company name only)</label><input id="issuerName" type="text" maxlength="120" autocomplete="off" placeholder="Current or historical company name"></div>
 <div><label for="format">What form is the holding in?</label><select id="format"><option value="physical">Physical certificate</option><option value="demat">Demat holding</option><option value="unknown">Not known</option></select></div>
 <div><label for="holder">Holder situation</label><select id="holder"><option value="alive">Original holder is alive</option><option value="deceased">Original holder is deceased</option><option value="joint">Joint holding / one holder deceased</option><option value="unknown">Not known / not applicable</option></select></div>
 </div>
@@ -47,14 +48,32 @@ const officialExtra=[['SEBI SCORES FAQs','https://scores.sebi.gov.in/faqs'],['NS
 function link(parent,label,url){const a=document.createElement('a');a.href=url;a.textContent=label;a.target='_blank';a.rel='noopener noreferrer';parent.append(a);}
 function diagnose(){
  const loc=$('location').value,problem=$('problem').value,format=$('format').value,holder=$('holder').value;
- const route=routes[loc]||routes.unknown;
- $('summary').textContent='Based on your selections: '+$('location').selectedOptions[0].text+'. Main issue: '+$('problem').selectedOptions[0].text+'. Holding format: '+$('format').selectedOptions[0].text+'. Holder situation: '+$('holder').selectedOptions[0].text+'.';
- $('primary').textContent=route.primary;
+ let route=routes[loc]||routes.unknown;
+ const issuerName=$('issuerName').value.trim();
+ let primary=route.primary;
+ let routeSteps=[...route.steps];
+ let routeOfficial=[...route.official];
+ if(problem==='transmission'||holder==='deceased'||holder==='joint'){
+   if(loc==='iepf'){
+     primary='Because IEPF transfer is selected, confirm that the deceased/joint holder and the exact security match the IEPF record. Follow the current IEPF-5 claimant route and the issuer/Nodal Officer transmission or succession evidence requirements; IEPFA decides the claim.';
+     routeOfficial=[['MCA IEPF services','https://www.mca.gov.in/content/mca/global/en/mca/iepf-related-services.html'],['MCA IEPF-5 claimant FAQ','https://www.mca.gov.in/content/mca/global/en/help-faq/faqs/iepf-website/iepf-5-Claimant.html']];
+   } else {
+     primary='For a deceased or joint-holder case, begin with the issuer/RTA (or DP/depository if the holding is already dematerialised) and obtain the current transmission checklist for this exact holding. The required legal documents depend on the holder pattern and applicable rules; do not assume a universal probate or succession-document requirement.';
+     routeOfficial=[['SEBI Investor Support','https://investor.sebi.gov.in/Investor-support.html'],...(format==='demat'?[['NSDL','https://www.nsdl.co.in/'],['CDSL','https://www.cdslindia.com/']]:[])];
+   }
+   routeSteps=['Confirm whether the holding is sole or joint and establish the exact issuer/security and current holding location.','Ask the issuer/RTA or DP for the current transmission checklist and the precise documents applicable to this holder pattern.','Submit documents only through the official issuer/RTA/DP channel and retain its acknowledgement.',...routeSteps];
+ }
+ if(problem==='grievance'){
+   primary='First identify the entity and subject of the unresolved complaint. Send a dated written grievance to the issuer/RTA and preserve its acknowledgement. Use SEBI SCORES only if the respondent and subject fall within SCORES jurisdiction; IEPF-transferred assets and certain liquidated, insolvency, struck-off, vanishing or other excluded company matters may require a different route.';
+   routeOfficial=[['SEBI SCORES FAQs and jurisdiction','https://scores.sebi.gov.in/faqs'],['SEBI Investor Support','https://investor.sebi.gov.in/Investor-support.html'],...routeOfficial];
+ }
+ $('summary').textContent=(issuerName?'Company entered (not independently verified): '+issuerName+'. ':'')+'Based on your selections: '+$('location').selectedOptions[0].text+'. Main issue: '+$('problem').selectedOptions[0].text+'. Holding format: '+$('format').selectedOptions[0].text+'. Holder situation: '+$('holder').selectedOptions[0].text+'.';
+ $('primary').textContent=primary;
  const evidence=[...issueNotes[problem]];
  if(format==='physical') evidence.push('Keep the original certificate secure. Do not post or upload it to VARTA; use official issuer/RTA channels for document verification.');
  if(holder==='deceased'||holder==='joint') evidence.push('Ask the issuer/RTA for the current deceased-holder or joint-holder transmission requirements. Do not assume probate, succession certificate or indemnity requirements without checking the applicable case.');
  const ev=$('evidence');ev.replaceChildren();evidence.forEach(x=>{const li=document.createElement('li');li.textContent=x;ev.append(li);});
- const steps=[...route.steps];
+ const steps=[...routeSteps];
  if(loc==='unknown'||loc==='closed') steps.unshift('Do not begin with a claim form until the exact issuer and security have been identified.');
  if(problem==='corporate') steps.push('Only after the event chain is source-verified, use the corporate-action worksheet for an indicative quantity reconstruction.');
  if(problem==='certificate') steps.push('Use the local OCR tool only as a reading aid; verify every extracted field against the original certificate.');
@@ -65,7 +84,7 @@ function diagnose(){
  $('result').hidden=false;$('result').scrollIntoView({behavior:'smooth',block:'start'});
 }
 $('diagnose').addEventListener('click',diagnose);
-$('reset').addEventListener('click',()=>{$('location').value='unknown';$('problem').value='trace';$('format').value='physical';$('holder').value='alive';$('result').hidden=true;});
+$('reset').addEventListener('click',()=>{$('location').value='unknown';$('problem').value='trace';$('format').value='physical';$('holder').value='alive';$('issuerName').value='';$('result').hidden=true;});
 $('print').addEventListener('click',()=>window.print());
 })();
 </script></body></html>
