@@ -310,3 +310,35 @@ Sources: https://www.cse-india.com/listi/database/20 ; https://www.cse-india.com
 - Next verification: obtain MCA-certified master data and complete CIN/name/class history for candidate U01403UP1987PTC008694; establish whether the private-company record is a conversion of the historic CSE issuer or a distinct entity; retrieve original BSE admission/security master for candidate code 526309; obtain explicit NSDL/CDSL/RTA mapping between CSE 11107 and INE009401014; establish current legal status and investor-service route. Next CSE notice entry: serial 11, ASHOK FASHIONS LTD, scrip 11044.
 - Primary sources: https://www.cse-india.com/listi/company/160 ; https://www.cse-india.com/listi/database/170 ; https://www.cse-india.com/upload/cse_notice/NOTICE_FOR_217_DELISTED_COMPANIES.pdf#page=1 ; https://www.sebi.gov.in/isin/isin_a.html
 - Secondary leads, not verified: https://www.zaubacorp.com/ASHA-AGRO-INDUSTRIES-LIMITED-U01403UP1987PTC008694 ; https://www.moneycontrol.com/company-facts/asha/listing/AAI03
+
+## 2026-12-13 — CSE notice serial 11: ASHOK FASHIONS LTD
+
+### Repository inspection and work completed
+- Inspected the current canonical GitHub branch before editing. Baseline immediately before this unit: issuer verification 80 data rows, historical listing evidence 14 data rows, security history 25 data rows, and the CSE Rule 21(2)(b) cohort 217 data rows.
+- Researched CSE notice serial 11 / scrip 11044, ASHOK FASHIONS LTD. Official CSE profile page 160 reports initial listing 1992-12-19 and trading status SUSPENDED; official CSE database page 170 reports listing 1992-12-17 and status De-listed. The CSE 23-Mar-2023 notice includes the exact issuer and scrip under Rule 21(2)(b).
+- Official MCA 1989 incorporation register page 96 records the exact legal name ASHOK FASHIONS LTD, CIN L18101WB1989PLC046587 and incorporation date 30-Mar-1989. This is primary support for the legal incorporation identity; it is not a current master-data extract or proof of present legal status.
+- Secondary company directories report dissolved/liquidated status and an alleged prior CIN L99999WB1989PLC046587. These were not accepted as verified because no primary CIN-change filing, final strike-off/liquidation order or current MCA master data was obtained. Secondary market-data pages are inconsistent about whether a BSE code exists; no BSE code or ISIN was added.
+
+### Files changed
+- `data/forgotten-shareholders/issuer-verification-register.csv` — added VFS-0081.
+- `data/forgotten-shareholders/historical-listing-evidence.csv` — added HLE-0015.
+- `data/forgotten-shareholders/issuer-security-history.csv` — added SEC-0026.
+
+### Evidence and limitations
+- Primary sources: https://www.cse-india.com/listi/company/160 ; https://www.cse-india.com/listi/database/170 ; https://www.cse-india.com/upload/cse_notice/NOTICE_FOR_217_DELISTED_COMPANIES.pdf#page=1 ; https://www.mca.gov.in/Ministry/pdf/llpreg_1989.pdf#page=96
+- The CSE profile/database listing dates differ by two days (19-Dec-1992 versus 17-Dec-1992); status labels also differ (Suspended versus De-listed). Preserve both observations.
+- CSE Rule 21(2)(b) notice inclusion is not evidence of the effective delisting date, dissolution, extinguishment, payment, or holder entitlement. MCA incorporation evidence does not establish current legal status. Security class details, face value, successor, later exchange code, ISIN, RTA and investor route remain unresolved.
+- No personal investor data or restricted investor-wise records were accessed.
+
+### Validation and commit record
+- Changes committed separately: issuer register `fe69485ad67231d083183ee6ec34b345d16a1a2b`; historical listing evidence `0fdceb8c71f9610b174a19dd62eacfae4d96ebc9`; security history `e6b39cd51efd6c06ecf4fea55bcaa91cd71efa98`.
+- Post-write re-fetch, exact CSV field-width validation, duplicate-key validation and Actions/mirror checks are pending in this run; do not treat commits as validated or deployed until those checks return.
+
+### Current data coverage and release gates
+- Pre-validation repository counts: issuer verification 80, historical listing evidence 14, security history 25, CSE notice cohort 217. After these three appended records, expected counts are 81, 15, 26 and 217 respectively; refresh after re-fetch before treating as final.
+- These are data-entry coverage counts, not fully verified issuer-history counts. The issuer-level history acceptance gate remains legal identity + historical security link/class + material corporate events + current legal status + investor route, with explicit unresolved labels permitted only when the missing evidence is documented. No issuer should be marked fully verified on the basis of this unit alone.
+- Expanded usable release target (20–23-Dec-2026): not yet end-to-end accepted; requires tested public issuer search, evidence display, calculation/claim guidance, local-only OCR/privacy checks and deployment verification.
+- Substantial verified release target (10–24-Jan-2027): incomplete; requires substantially reconciled issuer/security histories, corporate-action evidence, five feature acceptance tests, mobile/privacy review and verified deployment.
+
+### Next highest-value task
+- CSE notice serial 12: ASIA PACIFIC FINANCIAL SERVICES LTD, scrip 11050. First obtain its exact CSE profile/database records, then MCA legal-identity evidence and any primary SEBI/BSE/NSE/depository/RTA/court records. Do not infer links from similar names or directory-only BSE/ISIN hints.
