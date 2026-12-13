@@ -349,3 +349,38 @@ Sources: https://www.cse-india.com/listi/database/20 ; https://www.cse-india.com
 - Final progress log blob before this verification note: `8b0d4dafa556cdde1bade3f77bc396e908df8592`. Earlier content commits: `fe69485ad67231d083183ee6ec34b345d16a1a2b`, `0fdceb8c71f9610b174a19dd62eacfae4d96ebc9`, `e6b39cd51efd6c06ecf4fea55bcaa91cd71efa98`; HLE correction: `b5ee514f1793703b28122ceba385c040a4b31216`.
 - GitHub Actions lookup for the progress-log commit `67eccfde9ac321930ed1fb1a6821a674764acb1a` returned no workflow runs for the push event. No successful Pages deployment or mirror synchronization is asserted for these commits. Authenticated GitLab mirror controls are not exposed in this run; public search did not identify a verified VARTA mirror endpoint.
 - No end-to-end browser test, deployed-page verification, annual-report queue refresh, or IEPF filing queue refresh was completed in this unit. The previous queue counts remain stale and must not be presented as current.
+
+
+## Scheduled research run — 2026-12-13 — CSE notice serial 13: ATMA STEELS LTD
+
+### Repository inspection and next task
+- Re-inspected the live issuer verification, historical listing evidence, security history and progress log before editing. The preceding progress log still identified ASIA PACIFIC FINANCIAL SERVICES LTD (serial 12) as the next task; its VFS-0082 and HLE-0016 entries exist, but the DSE/security-history/progress-log completion mentioned in the previous run was not yet reflected in the live progress log. This run prioritized the next profile-backed CSE notice entry, serial 13, while retaining serial 12's remaining reconciliation as open.
+- Refreshed pre-change live counts: issuer verification 82 rows; historical listing evidence 16 rows; security history 26 rows; CSE notice cohort 217 companies.
+
+### Research findings — ATMA STEELS LTD, CSE scrip 11034
+- Official CSE company database page 170 records exact issuer name ATMA STEELS LTD, scrip 011034, listing date 1990-11-29, paid-up capital Rs.36,787,500 and status De-listed: https://www.cse-india.com/listi/database/170
+- Official CSE notice CSE/LD/15801/2023 dated 23-Mar-2023 includes ATMA STEELS LTD, scrip 11034, at serial 13 under SCRR Rule 21(2)(b): https://www.cse-india.com/upload/cse_notice/NOTICE_FOR_217_DELISTED_COMPANIES.pdf#page=1
+- Official Delhi Stock Exchange directory, “List of Listed Companies with Delhi Stock Exchange as on 4-Jan-2013”, separately records ATMA STEELS LTD with file no. 6005 (page 6): https://www.dseindia.org.in/list_of_companies.pdf#page=6. Its column is File No.; it is not treated as a proven trading scrip or security identifier and does not establish security continuity.
+- No primary current MCA master/name-history record, CSE original admission/security-class document, operative delisting implementation record, BSE security master, ISIN crosswalk, RTA or current investor route was obtained.
+- Secondary identity sources conflict. Tofler reports L74110UP1970PLC003353; a 2021 AGM notice for ATMA STEELS LIMITED reproduced in a filing hosted by B.J. Duplex Boards gives C27106UP1990PLC033353; other secondary directories report U74110UP1970PLC003353. These are not reconciled or joined to CSE 11034. A secondary BSE code lead 513313 conflicts with Moneycontrol's own text saying the company is not listed on BSE; no BSE code or ISIN has been accepted.
+- CSE “De-listed” status and 2023 notice inclusion are not proof of legal dissolution, extinguishment, payment or individual entitlement. No holder-level or restricted investor data was accessed.
+
+### Files changed and commits
+- `data/forgotten-shareholders/issuer-verification-register.csv`: added VFS-0083 — commit `831994b71cdd082eae6b0d3ac7f9cb5cf4956975`.
+- `data/forgotten-shareholders/historical-listing-evidence.csv`: added HLE-0017 — commit `344500d879cf456e0d6e3beccc16b9eba49dcf01`.
+- `data/forgotten-shareholders/issuer-security-history.csv`: added SEC-0027 — commit `bba612fd25f64944b30be8c3332cd89c564184b7`.
+
+### Post-commit validation
+- Re-fetched all three edited files from GitHub.
+- Final live counts: issuer verification 83 rows / 16 columns, blob SHA `8d02ef4057227da7236f1f2738b47bae41a5442a`; historical listing evidence 17 rows / 27 columns, blob SHA `e0857090ce5fcb8d387a0ae6ca5dc556cd6d1846`; security history 27 rows / 14 columns, blob SHA `6dce609fcc685de54a93434bda415efd8c376f6a`.
+- All three files: zero malformed-width rows and zero duplicate first-column IDs. New records VFS-0083, HLE-0017 and SEC-0027 present after re-fetch. No automatic full legal/security crosswalk can be asserted from these checks.
+
+### Outstanding work and release gates
+- Serial 12 ASIA PACIFIC FINANCIAL SERVICES LTD remains incomplete: add DSE 7452 evidence to the historical ledger if its source metadata is fully normalized, add the separate SEBI ISIN observation without implying continuity, and update security history/progress log; obtain MCA certified CIN/name history and explicit CSE/DSE/ISIN crosswalk.
+- Serial 13 ATMA STEELS LTD remains provisional: resolve CIN/class/legal-status conflicts through primary MCA/court evidence; obtain original security class/face value, effective delisting evidence, any later exchange/ISIN mapping, RTA and investor route.
+- Expanded usable release target (20–23-Dec-2026): not accepted end-to-end. Required gates remain public issuer search/evidence display, user-facing problem solver, calculator and free claim guidance, browser-local OCR privacy/redaction tests, mobile checks and verified deployment.
+- Substantial verified release target (10–24-Jan-2027): incomplete. Required gates remain issuer/security/legal event reconciliation, material corporate-action evidence, acceptance tests for all five features, privacy/mobile review and deployed-site verification.
+- Data-entry counts are not fully verified issuer histories. No verified-history percentage is claimed in this run. GitHub Actions/Pages and GitLab mirror status were not checked in this unit; deployment and mirror sync are unverified. Authenticated GitLab controls and external Claude/DeepSeek/Gemini/Grok/Meta AI/Bolt/Copilot invocation are not available through this run; no such tools are claimed as used.
+
+### Next highest-value task
+- Complete the interrupted serial 12 ASIA PACIFIC FINANCIAL SERVICES LTD cross-exchange evidence normalization and preserve the unlinked SEBI ISIN as a separate observation; then proceed to serial 14 AURANGABAD PAPER MILLS LTD, scrip 11115.
