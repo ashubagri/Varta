@@ -80,7 +80,7 @@ function diagnose(){
  if(problem==='grievance') steps.push('If the matter is within SCORES jurisdiction, follow its current process; otherwise use the authority responsible for the actual legal or company proceeding.');
  const st=$('steps');st.replaceChildren();steps.forEach(x=>{const li=document.createElement('li');li.textContent=x;st.append(li);});
  const t=$('tools');t.replaceChildren();[['Company History Tracker','company-history-tracker.html'],['Personalized Claim Roadmap','recovery-pathway.html'],['Corporate Action Calculator','corporate-action-calculator.html'],['Local Certificate Scanner','certificate-decoder.html'],['Issuer research archive','forgotten-shareholders.html#company-search']].forEach(([n,u])=>link(t,n,u));
- const o=$('official');o.replaceChildren();[...route.official,...(problem==='grievance'||loc==='closed'?[officialExtra[0]]:[])].forEach(([n,u])=>link(o,n,u));
+ const o=$('official');o.replaceChildren();[...routeOfficial,...(loc==='closed'?[officialExtra[0]]:[])].forEach(([n,u])=>link(o,n,u));
  $('result').hidden=false;$('result').scrollIntoView({behavior:'smooth',block:'start'});
 }
 $('diagnose').addEventListener('click',diagnose);
