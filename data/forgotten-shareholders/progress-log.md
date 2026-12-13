@@ -213,3 +213,17 @@ Sources: https://www.cse-india.com/listi/database/20 ; https://www.cse-india.com
 - This is one additional CSE issuer research record, not a fully verified issuer history. No annual report or IEPF filing was newly verified. Commercial evidence remains investor interviews 0/5, professional interviews 0/5, paid pilots 0, revenue Rs.0; no outreach sent.
 - Sources: https://www.cse-india.com/listi/company/100 ; https://www.cse-india.com/listi/database/100 ; https://www.cse-india.com/upload/cse_notice/NOTICE_FOR_217_DELISTED_COMPANIES.pdf#page=1 ; https://www.sebi.gov.in/isin/isin_a.html
 - Next: obtain MCA primary CIN/name history and NCLT/liquidator status; obtain explicit BSE/NSDL/CDSL/RTA crosswalk for CSE scrip 11095 to INE532301012; then continue serial 7 ANKIT YARNS LTD.
+
+
+## 13 December 2026 — CSE notice issuer 7: ANKIT YARNS LTD (scrip 11096)
+
+- Re-fetched the default-branch progress log and all three issuer/security registers before research. The next CSE 217-notice entry after Anand Cotspin is Ankit Yarns Ltd, serial 7, scrip 11096.
+- Official CSE profile (page 100) reports initial listing 03-Apr-1994 and trading status SUSPENDED. CSE company database (page 80) reports listing 1994-04-01, status De-listed and paid-up capital Rs.41,253,100. The two-day listing-date discrepancy and status-label difference are retained. The CSE 23-Mar-2023 Rule 21(2)(b) notice includes the exact issuer/scrip at serial 7.
+- New official SEBI evidence dated 07-Dec-2026: Recovery Certificate 4382/2021 against Ankit Yarns Limited, drawn 17-Dec-2021 in a matter concerning failure to obtain SCORES authentication and redress investor grievances, was completed after payment of the amount due. This closes that recovery certificate only; it does not establish that all investor grievances were resolved, that shares were extinguished, or that any holder was paid.
+- Secondary directories suggest CIN U17297MH1989PLC054572 and BSE code 514262, but no primary MCA master-data/name-history or original BSE/depository crosswalk was obtained. These are leads only and are not treated as verified legal identity/security continuity. No ISIN or RTA is asserted.
+- Files changed: issuer-verification-register.csv (VFS-0077); historical-listing-evidence.csv (HLE-0011); issuer-security-history.csv (SEC-0022); progress-log.md.
+- Pre-append register rows: issuer verification 76; historical listing evidence 10; security history 21. Expected post-append rows: 77 / 11 / 22. Headers remain 16 / 27 / 14 fields. This is one additional issuer evidence record, not a fully verified issuer history.
+- Annual-report and IEPF queues were not re-audited or changed in this unit. Last live progress-log audit baseline remains 350 annual-report periods (10 reviewed; 340 not reviewed) and 140 IEPF issuer/form checks (70 each; no issuer-specific original filings verified in that queue). Refresh exact counts on the next run.
+- No deployment, GitHub Actions, Pages or GitLab mirror success is claimed in this research entry.
+- Sources: https://www.cse-india.com/listi/company/100 ; https://www.cse-india.com/listi/database/80 ; https://www.cse-india.com/upload/cse_notice/NOTICE_FOR_217_DELISTED_COMPANIES.pdf#page=1 ; https://www.sebi.gov.in/sebi_data/attachdocs/dec-2026/1796638509964_1.pdf#page=1
+- Next: obtain MCA-certified CIN/name history and primary BSE/depository evidence for the alleged BSE code 514262/ISIN; verify current legal status and RTA/investor route; then proceed to serial 8 ARIHANT THERMOWARE LTD.
