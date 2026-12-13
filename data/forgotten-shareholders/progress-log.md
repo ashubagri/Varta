@@ -384,3 +384,18 @@ Sources: https://www.cse-india.com/listi/database/20 ; https://www.cse-india.com
 
 ### Next highest-value task
 - Complete the interrupted serial 12 ASIA PACIFIC FINANCIAL SERVICES LTD cross-exchange evidence normalization and preserve the unlinked SEBI ISIN as a separate observation; then proceed to serial 14 AURANGABAD PAPER MILLS LTD, scrip 11115.
+
+## 2026-12-13 — completion of serial 12 cross-exchange evidence normalization
+
+- Re-inspected the live main-branch issuer, historical-listing, security-history registers and progress log before editing. Pre-change counts: issuer verification 83 rows, historical listing evidence 17 rows, security history 27 rows; CSE notice cohort 217 rows.
+- Completed the interrupted evidence normalization for ASIA PACIFIC FINANCIAL SERVICES LTD, CSE notice serial 12 / CSE scrip 11050.
+- Confirmed the official DSE PDF title and as-of date: “List of Listed Companies with Delhi Stock Exchange as on 4-Jan-2013”. Page 5, entry 224, records exact name ASIA PACIFIC FINANCIAL SERVICES LTD and File No. 7452. The document's field is explicitly “File No.”; this is not relabelled as a trading scrip or proven security identifier.
+- SEBI's official ISIN alphabetical directory separately records ASIA PACIFIC FINANCIAL SERVICES LIMITED, company equity fully paid-up, ISIN INE011101016, status ACTIVE. This remains a distinct identifier observation; no CSE/DSE-to-ISIN continuity is inferred.
+- Added HLE-0018 to the historical listing evidence ledger for the DSE directory observation and SEC-0028 to the security-history ledger for the SEBI ISIN observation. Existing VFS-0082 already records CSE profile scrip 11050, CSE notice inclusion, DSE file no. 7452 and the separate SEBI ISIN lead.
+- Primary sources: CSE profile https://www.cse-india.com/listi/company/160 ; CSE notice https://www.cse-india.com/upload/cse_notice/NOTICE_FOR_217_DELISTED_COMPANIES.pdf#page=1 ; DSE directory https://www.dseindia.org.in/list_of_companies.pdf#page=5 (page 5, entry 224); SEBI ISIN directory https://www.sebi.gov.in/isin/isin_a.html .
+- Remaining serial 12 gaps: no primary MCA master/name/CIN history; CSE profile leaves CIN and initial listing date blank; no original DSE admission/security-class record; no depository/RTA crosswalk linking CSE 11050, DSE file no. 7452 and INE011101016; no verified current investor-service route. Secondary CIN and BSE code leads remain excluded from verified identifiers.
+- CSE suspended status, DSE 2013 directory inclusion and SEBI ISIN Active status are separate source observations. None proves the same security, current legal status, dissolution, payment, extinguishment or individual entitlement.
+- No restricted investor-wise records or personal shareholder data accessed.
+- Pre-change counts: 83 / 17 / 27; expected after this unit: issuer verification 83, historical listing evidence 18, security history 28; CSE cohort 217. Post-write re-fetch and CSV validation must confirm these counts before treating the commit as complete.
+- Release gates remain open: expanded usable release target 20–23-Dec-2026 is not end-to-end accepted; substantial verified release target 10–24-Jan-2027 is incomplete. No verified-history percentage is claimed. Annual-report and IEPF workqueues were not refreshed in this unit; their earlier counts are stale.
+- Next highest-value task: CSE notice serial 14, AURANGABAD PAPER MILLS LTD, scrip 11115; first reconcile its exact CSE and other regional-exchange records, then seek primary MCA/CIN and security continuity evidence.
