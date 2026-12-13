@@ -264,3 +264,32 @@ Sources: https://www.cse-india.com/listi/database/20 ; https://www.cse-india.com
 - Substantial verified release target: 10–24 January 2027. Historical issuer/security reconciliation, corporate-action logic, local OCR/privacy tests, mobile QA and deployment checks remain incomplete; no completion percentage is assigned.
 - No GitHub Actions run, Pages deployment or GitLab mirror result is asserted for this commit until independently returned and checked.
 - Sources: https://www.cse-india.com/listi/database/110 ; https://www.cse-india.com/upload/cse_notice/NOTICE_FOR_217_DELISTED_COMPANIES.pdf#page=1 ; https://www.cse-india.com/upload/download/List%20of%20Z%20Category%20Companies%20to%20be%20delisted%20from%20CSE.html ; https://www.dseindia.org.in/list_of_companies.pdf#page=5 ; https://www.dseindia.org.in/suspended.pdf#page=3 ; https://www.sebi.gov.in/isin/isin_a.html ; https://www.sebi.gov.in/sebi_data/attachdocs/1472444029859.pdf#page=1 ; https://www.mca.gov.in/Ministry/pdf/PublicNoticeSTK5Mumbai_04102018.pdf#page=52
+
+## 13 December 2026 — CSE notice issuer 9: ASEAN INDUSTRIAL STRUCTURES LTD (scrip 11139)
+
+- Re-inspected the live default-branch progress log and all three issuer/security registers before research. Current register baseline before this unit: 78 issuer verification rows, 12 historical listing rows and 23 security-history rows. CSE notice cohort remains 217 entries.
+- Official CSE notice dated 23-Mar-2023 includes ASEAN INDUSTRIAL STRUCTURES LTD, scrip 11139, at serial 9. CSE profile page 160 records initial listing 10-Jul-1996, trading status SUSPENDED, CIN NA and says the company is also listed on BSE. CSE database page 170 instead records listing 08-Jul-1996 and status De-listed; preserve both observations.
+- Official MCA list of companies registered during 1994, page 131, records the exact company name, CIN L45201GJ1994PLC021580 and incorporation date 18-Mar-1994. This supports legal identity at incorporation, not current status.
+- SEBI official ISIN directory lists ASEAN INDUSTRIAL STRUCTURES LIMITED as fully-paid equity, ISIN INE403501013, status Active. This is an exact-name directory observation, not proof that CSE scrip 11139 or any physical certificate maps to that ISIN. CSE profile's BSE venue statement is retained, but no BSE code/admission evidence was found in primary records. Secondary code 531935 remains only a lead and is not entered as verified.
+- CSE Z-category delisting list independently includes scrip 11139 and a Vadodara address. No RTA, current MCA master status, later BSE history or depository crosswalk obtained.
+
+### Files changed and validation
+- issuer-verification-register.csv: VFS-0079.
+- historical-listing-evidence.csv: HLE-0013.
+- issuer-security-history.csv: SEC-0024.
+- Initial CSV QA detected HLE-0013 had one missing field (26 versus 27 columns). Corrected by adding an explicit provisional verification-status field before committing progress. Final re-fetch/validation is required and recorded below.
+- Annual-report and IEPF workqueues not re-audited in this unit; retain prior baseline only, not newly refreshed counts: 350 annual-report periods (10 reviewed; 340 not reviewed, including 5 restricted) and 140 IEPF issuer/form checks (70 each; no issuer-specific original filing evidence captured in that queue).
+
+### Remaining verification
+- Obtain current MCA master data/status and any name-change or legal-status event for CIN L45201GJ1994PLC021580.
+- Retrieve BSE historical security master and official admission/delisting notices for the company; CSE profile says BSE but supplies no code. Verify candidate 531935 only against BSE primary records.
+- Obtain issuer/RTA/NSDL/CDSL evidence explicitly crosswalking CSE 11139, BSE security and ISIN INE403501013; establish current RTA/investor-service route.
+- No inference about ownership, extinguishment, payment or entitlement.
+- Next CSE notice entry: serial 10, ASHA AGRO INDUSTRIES LTD, scrip 11107.
+
+### Milestone status
+- Expanded usable release target 20–23 Dec 2026: not end-to-end accepted; searchable evidence, Old Shares Problem Solver, all five feature journeys and mobile/privacy tests remain to be acceptance-tested. No percentage assigned.
+- Substantial verified release target 10–24 Jan 2027: historical issuer/security reconciliation, corporate-action rules, browser-local OCR/privacy, mobile QA and deployment verification remain incomplete. No percentage assigned.
+- For the three research registers, expected data rows after this unit are 79 / 13 / 24 with 16 / 27 / 14 columns. These are register-entry counts, not fully verified issuer histories.
+- Latest data commits: 7d71bea13f52efc676e254ca8252836318c577f0 (issuer register); 800b3e1cd4d0878d6500832bb5d7f37aedd174de (listing evidence, subsequently corrected by c942fa01604b51a713953f8e687d0ff0e6b91457); b297bf30d5c0e5ff5edbb093f7399e1748d85bae (security history). Workflow run lookup for the security commit returned site checks queued and GitLab mirror pending; combined status list was empty. No success/deployment/sync claim.
+- Sources: https://www.cse-india.com/listi/company/160 ; https://www.cse-india.com/listi/database/170 ; https://www.cse-india.com/upload/cse_notice/NOTICE_FOR_217_DELISTED_COMPANIES.pdf#page=1 ; https://www.cse-india.com/upload/download/List%20of%20Z%20Category%20Companies%20to%20be%20delisted%20from%20CSE.html ; https://www.sebi.gov.in/isin/isin_a.html ; https://www.mca.gov.in/Ministry/pdf/llpreg_1994.pdf#page=131
