@@ -132,3 +132,11 @@ The five access-restricted annual-report rows are ACME SPINNERS LTD. FY2021-22 t
 - CSE listed-company profile: https://www.cse-india.com/listi/company (scrip 11077).
 - CSE company database: https://www.cse-india.com/listi/database (scrip 011077).
 - CSE notice CSE/LD/15801/2023, 23-Mar-2023, serial 2: https://www.cse-india.com/upload/cse_notice/NOTICE_FOR_217_DELISTED_COMPANIES.pdf#page=1
+
+### Post-commit validation addendum — A R M Polymers and live queue reconciliation (13 December 2026)
+
+- Re-fetched all four changed files from GitHub after the commits. CSV parser validation passed: issuer verification register 72 data rows / 16 columns; historical listing evidence 6 rows / 27 columns; security history 17 rows / 14 columns. Every row has the header's field count and first-column identifiers are unique in all three registers.
+- The CSE notice register remains 217 rows. The annual-report queue remains 350 rows; 10 are marked Reviewed and 340 are not. Its first-column identifier is not unique by design (one issuer has multiple financial-year periods); issuer + financial year is the correct composite key.
+- The actual IEPF workqueue `iepf-issuer-filing-index.csv` contains 140 data rows, with 70 IEPF-2 and 70 IEPF-4 rows. All 140 remain marked not verified in this queue; this is not a finding that issuers did not file. Restricted investor-wise data remains excluded.
+- GitHub Actions created two push workflows for the progress-log commit: VARTA site checks run 1097 and GitHub-to-GitLab mirror run 1223. At inspection both were queued; no successful test, Pages deployment or mirror sync is yet confirmed. Combined commit status returned no status checks. Pages URLs were not independently fetchable in this check.
+- Remaining blocker for VFS-0072: MCA legal CIN/name history, operative individual CSE delisting implementation, later exchange/ISIN link, current legal status and RTA/dividend route. The CSE profile/database conflict is preserved, not resolved.
