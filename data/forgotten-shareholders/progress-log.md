@@ -145,3 +145,21 @@ The five access-restricted annual-report rows are ACME SPINNERS LTD. FY2021-22 t
 - GitHub Actions run 1223, “Mirror GitHub repository to GitLab”, completed successfully. Its mirror job reports all steps completed successfully, including authentication configuration and mirroring all branches and tags. This confirms the mirror workflow completed for the CSE data commits that triggered it.
 - GitHub Actions run 1097, “VARTA site checks”, remains in progress. HTML/local-link validation completed successfully; browser dependency installation is in progress and mobile/tablet browser tests have not yet run. No final site-check or deployment conclusion is asserted.
 - The 140-row IEPF workqueue was checked using the correct `issuer_filing_status` field: 140 rows, all 140 explicitly marked “Not verified; no issuer-specific original filing captured” (70 IEPF-2 and 70 IEPF-4). This is a VARTA evidence-capture status, not proof of non-filing.
+
+
+## 13 December 2026 — CSE issuer and historical name-link research: ABNER PHARMACEUTICALS LTD (scrip 11160)
+
+- Added VFS-0073 after matching exact issuer name/scrip across the CSE 23-Mar-2023 Rule 21(2)(b) notice (serial 3) and CSE company database (scrip 011160). CSE database reports listing date 1987-05-02, paid-up capital Rs.56,800,000 and status De-listed; no individual effective delisting date is inferred.
+- SEBI Annexure 5 lists exact issuer name ABNER PHARMACEUTICALS LTD at serial 779 in a list dated 26-Dec-2001. This is a dated regulatory name record, not proof of a particular exchange admission or entitlement.
+- A 2026 NSDL-related notice index identifies GENOMICS BIOTECH LTD as formerly ABNER PHARMACEUTICALS LTD in a notice about long-pending demat requests and registrar non-response. A secondary MCA-derived directory reports candidate CIN U24231DL1986PLC024162 and the former-name link. Both remain leads pending the original NSDL notice and MCA-certified master/name history.
+- No ISIN, BSE/NSE scrip, current legal status, RTA continuity or individual entitlement has been established.
+
+Files changed: issuer-verification-register.csv (VFS-0073); historical-listing-evidence.csv (HLE-0007); issuer-security-history.csv (SEC-0018); progress-log.md.
+
+Live counts before append, re-fetched from main: annual-report coverage 350 (10 reviewed, 340 not reviewed); IEPF queue 140 (70 IEPF-2, 70 IEPF-4; all evidence-capture statuses unverified, not a finding of non-filing); issuer verification 72 rows (70 original identities still require reconciliation; two added CSE leads); historical listing evidence 6; security history 17; CSE notice 217. After append: issuer register 73, listing evidence 7, security history 18.
+
+Commercial validation unchanged: investor interviews 0/5; professional interviews 0/5; paid pilots 0; revenue Rs.0; no outreach sent and no costs incurred.
+
+Pre-commit CSV parser checks: issuer register 73 rows/16 columns; historical listing evidence 7/27; security history 18/14; all row widths and unique first-column IDs passed. Remaining blockers: MCA-certified name/CIN history, original NSDL notice, current RTA/depository and ISIN, and operative individual CSE delisting implementation. No annual report or IEPF filing was newly verified.
+
+Sources: https://www.cse-india.com/listi/database/20 ; https://www.cse-india.com/upload/cse_notice/NOTICE_FOR_217_DELISTED_COMPANIES.pdf#page=1 ; https://www.sebi.gov.in/sebi_data/commondocs/mcannA_p.pdf#page=24 ; https://watchoutinvestors.com/regu_orders.asp?currentPage=14&indicted_by=NSDL&type=C ; https://www.zaubacorp.com/GENOMICS-BIOTECH-LIMITED-U24231DL1986PLC024162
