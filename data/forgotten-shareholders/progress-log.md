@@ -777,3 +777,39 @@ Sources: https://www.cse-india.com/listi/database/20 ; https://www.cse-india.com
 - Next notice-order target: serial 39, DAMANIA CAPITAL MARKETS LTD, scrip 14033; reconfirm against original CSE notice.
 - GitHub Pages deployment, Actions success for this sequence, and GitLab mirror synchronization were not verified.
 - Post-commit validation note (2026-12-14): re-fetched all five changed CSVs. Verified row counts/schema: issuer verification 108/16, historical listing 46/27, security history 61/14, identity observations 79/9, company-history events 29/20; all rows match headers and unique record IDs in the first four record-ID keyed ledgers. Identity evidence intentionally permits multiple observations per VARTA ID. One HLE row was corrected after the first validation pass; final re-fetch confirms 46 rows, 27 columns and zero malformed rows. Progress log re-fetched with serial-38 entry. GitHub Actions push lookup for the final data correction returned no run; the earlier observed GitLab mirror workflow remained pending on its preceding commit. No Pages or mirror success claimed.
+
+## 2026-12-15 — CSE notice serial 39: DAMANIA CAPITAL MARKETS LTD
+
+### Repository inspection before changes
+- Inspected default-branch repository metadata, root tree, latest commits, Actions runs, progress log and issuer-verification, historical-listing, security-history, identity-evidence and CSE notice registers.
+- Confirmed the CSE 23-Mar-2023 notice cohort contains 217 data rows. Existing latest issuer ID was VFS-0108; next sequence VFS-0109.
+- Pre-change data rows: issuer verification 108; historical listing 46; security history 61; identity observations 79; company-history events 29; CSE notice cohort 217.
+
+### Research completed
+- CSE official database page 460: exact issuer DAMANIA CAPITAL MARKETS LTD, scrip 014033, listing date 06-Mar-1995, paid-up capital Rs.190,000,000 and database label De-listed.
+- CSE 23-Mar-2023 notice: serial 39, scrip 14033.
+- DSE official listed-company PDF dated 04-Jan-2013: exact issuer at row 536 with DSE code 8082. This is a separate exchange observation; no security/ISIN join to CSE 14033 is assumed.
+- MCA Pune defaulting-companies PDF page 23/row 1462: exact company name and registration number 41482. Candidate CIN U99999MH1986PLC041482, incorporation date and Active/unlisted status appear only in secondary MCA-derived profiles in this pass and remain provisional pending current primary MCA master/certified history.
+- A secondary index surfaced a SEBI order dated 17-Jul-2015 concerning the company. The primary order was not retrieved; no conclusion about its legal effect is recorded.
+
+### Files changed
+- issuer-verification-register.csv — added VFS-0109 with exchange evidence and explicit CIN/status limitations.
+- historical-listing-evidence.csv — added HLE-0047 for CSE listing observation.
+- issuer-security-history.csv — added SEC-0062 (CSE scrip 14033) and SEC-0063 (DSE code 8082), kept separate.
+- issuer-identity-evidence.csv — added MCA exact-name/registration-number observation and labelled secondary CIN candidate.
+- progress-log.md — this dated entry.
+
+### Validation expectations
+- Expected final data rows: issuer verification 109; historical listing 47; security history 63; identity observations 80; company-history events 29; CSE notice cohort 217.
+- Validate CSV field counts against headers, unique record IDs, exact VARTA-ID joins and re-fetch every edited file. Identity observations intentionally permit multiple observations per VARTA ID.
+- Counts represent data-entry coverage, not fully verified issuer histories. Damania is not fully verified: current CIN/legal status, security class, effective CSE/DSE exits, ISIN, RTA and investor route remain open.
+
+### Next actions and milestones
+1. Retrieve primary SEBI order dated 17-Jul-2015 and determine exact directions, parties and operative effect.
+2. Obtain current MCA master and certified CIN/name history for registration number 41482.
+3. Retrieve CSE/DSE admission and exit documents, security class/face value and issuer-to-ISIN depository record.
+4. Establish current RTA and lawful issuer/depository investor inquiry route.
+5. Next notice target: serial 40, DEWAN STEELS LTD, scrip 14044.
+- Expanded usable release target 20–23-Dec-2026 remains unaccepted pending five feature journeys, browser-local OCR/privacy validation, mobile/evidence usability and verified deployment.
+- Substantial verified release target 10–24-Jan-2027 remains incomplete pending legal/security continuity, material corporate events, current legal status and investor routes.
+- No completion percentage asserted without a verified-history denominator and feature acceptance evidence.
