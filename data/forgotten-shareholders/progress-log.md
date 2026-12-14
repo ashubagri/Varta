@@ -884,3 +884,9 @@ Sources: https://www.cse-india.com/listi/database/20 ; https://www.cse-india.com
 - Expanded usable release target 20–23-Dec-2026: not accepted; five feature journeys, browser-local OCR/privacy, mobile usability, evidence display and deployment verification remain open.
 - Substantial verified release target 10–24-Jan-2027: incomplete; CSE issuer/security lineage, legal status, material events and lawful investor routes remain open. Row counts are data-entry coverage, not verified issuer-history completion.
 - GitHub Actions/Pages and GitLab mirror status require separate returned evidence; no deployment or mirror success is assumed.
+
+
+### Final validation — 15 December 2026
+- Re-fetched all five CSV ledgers from GitHub after correcting VFS-0111 and HLE-0049. The malformed appended rows were repaired; the historical-listing blank line was removed. The issuer-identity ledger permits multiple evidence observations per VARTA ID.
+- Current row counts: issuer verification 111; historical listing evidence 49; security history 65; identity observations 81; company-history events 29; CSE notice cohort 217.
+- VFS-0111 has no CIN and no established CSE-to-ISIN identity bridge. No current legal status, successor, RTA route or holder entitlement is inferred.
