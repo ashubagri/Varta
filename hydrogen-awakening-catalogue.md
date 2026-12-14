@@ -1841,3 +1841,40 @@ The evidence log now checks the exact citation Rigveda 1.2.7 used in a modern se
 
 **Coverage limitation:** RSS is a rolling recent-upload feed. It does not establish complete channel coverage, total upload count, or the absence of older Hydrogen Awakening videos. Existing older discovery batches remain working leads with their earlier review labels; this checkpoint does not silently upgrade their transcript status.
 
+
+
+
+## Public RSS checkpoint — 2026-12-14
+
+**Source:** [Official public YouTube channel RSS feed](https://www.youtube.com/feeds/videos.xml?channel_id=UCP04RXz7t6dRm6u48g-vedA), checked 14 December 2026. This is a rolling recent-upload window, not a complete channel inventory. Feed publication timestamps below are UTC.
+
+### Newly observed uploads
+
+| Video | Published (UTC) | Provisional cluster and review status |
+|---|---:|---|
+| [High-Speed Sitar Performance Live on Stage](https://www.youtube.com/watch?v=rXTdJJXf1QU) | 2026-12-14 | Indian classical performance / music; description reviewed, actual performance and provenance not independently assessed |
+| [All I Want For Christmas Is You](https://www.youtube.com/watch?v=KNrAPHDO2AY) | 2026-12-14 | Seasonal music / likely cover; not treated as an original composition; rights and performance provenance not assessed |
+| [I am nature wishing you a merry christmas and happy new year](https://www.youtube.com/watch?v=gWR1wGNP5ac) | 2026-12-14 | Nature / seasonal greeting; title-only discovery lead |
+| [Why a son always remains his mother's baby](https://www.youtube.com/watch?v=cRABRrI7_cI) | 2026-12-12 | Family attachment / parent-child bonds; description reviewed |
+| [The most important man in women's life](https://www.youtube.com/watch?v=DzlYAoitM0c) | 2026-12-11 | Motherhood and family relationships; description reviewed; broad gender framing is creator opinion, not a universal finding |
+| [The Doors – Roadhouse Blues](https://www.youtube.com/watch?v=ZNnoxFufXqc) | 2026-12-11 | Third-party song / music reference; excluded from original-work and Hydrogen research counts |
+| [हनुमान चालीसा में छिपा सूर्य की दूरी का रहस्य?](https://www.youtube.com/watch?v=QyYlDHADp2k) | 2026-12-10 | Scripture and astronomy; description links VARTA portal; fact-check against the actual verse and modern astronomical measurement, not title alone |
+| [A Mother's Love Needs No Words](https://www.youtube.com/watch?v=uGSCF-gYHME) | 2026-12-10 | Human/animal maternal attachment; description reviewed; anecdotal imagery is not controlled evidence |
+| [Your Parents Are Your Richest Wealth](https://www.youtube.com/watch?v=RquJYW_IQ6I) | 2026-12-06 | Family bonds and gratitude; Hindi description reviewed |
+| [Ego: The Silent Killer of Relationship's](https://www.youtube.com/watch?v=rgCHH7YnU08) | 2026-12-06 | Ego, conflict and relationships; description reviewed |
+| [Change Your Words, Change Your Life](https://www.youtube.com/watch?v=-va6-nQFnq8) | 2026-12-06 | Communication and behaviour; title-only lead in this feed snapshot |
+| [Stop Arguing With Everyone. Choose Peace.](https://www.youtube.com/watch?v=N6q0QLYiez0) | 2026-12-06 | Conflict regulation and boundaries; description reviewed |
+| [Silence Is the Best Answer — Forgiveness Is Freedom](https://www.youtube.com/watch?v=0g4JBXf65hY) | 2026-12-06 | Forgiveness, anger and emotional boundaries; description reviewed |
+| [Stop Expecting Everyone to Have the Same Heart as You](https://www.youtube.com/watch?v=2PVyTUEyqCQ) | 2026-12-06 | Reciprocity and expectations; description reviewed |
+| [The Power of Silence — No Argument, No Revenge, Just Peace](https://www.youtube.com/watch?v=s1O-WgFAyCs) | 2026-12-06 | Silence and non-escalation; description reviewed |
+
+### Grouping and duplicate handling
+
+- **Motherhood and family bonds:** cRABRrI7_cI, DzlYAoitM0c, uGSCF-gYHME, RquJYW_IQ6I. These are distinct uploads with overlapping themes; no exact duplicate is established.
+- **Conflict, ego and communication:** rgCHH7YnU08, -va6-nQFnq8, N6q0QLYiez0, 0g4JBXf65hY, s1O-WgFAyCs. The two silence/peace uploads overlap strongly in message but have distinct IDs; retain both pending direct audiovisual comparison.
+- **Scripture and astronomy:** QyYlDHADp2k is a new Hindi lead related to the existing Hanuman Chalisa/Sun-distance research cluster. Compare it with previously catalogued Hindi, English and long-form uploads before considering another article; avoid multiplying near-identical articles.
+- **Music and seasonal material:** rXTdJJXf1QU is a sitar performance lead; KNrAPHDO2AY and ZNnoxFufXqc reference third-party songs and are not counted as original Hydrogen Awakening compositions. gWR1wGNP5ac is a seasonal nature greeting, not a science source.
+
+**Transcript status:** The RSS feed exposed titles and descriptions for several entries, but no transcript text was retrieved in this checkpoint. No new entry is marked transcript-reviewed. Creator descriptions are discovery material, not independent evidence. No article was published from this batch alone. The existing Hanuman Chalisa fact-check should be cross-linked to the new Hindi upload only after page-level content is checked; the archive should not imply that the verse proves a modern astronomical measurement.
+
+**Coverage limitation:** This checkpoint records the 15 feed entries returned on 14 December, not 15 newly discovered historical Hydrogen Awakening videos and not the whole channel. The feed window can contain unrelated music, greetings and Shorts. Older playlist-index coverage and its review limitations remain unchanged.
