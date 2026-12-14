@@ -921,3 +921,11 @@ A fresh post-commit fetch of all five ledgers corrected the earlier run-note bas
 - Next verification: retrieve current MCA master/certified CIN history; obtain SEBI's 23-Jan-2017 DSE exit order and BSE dissemination-board record; prove or reject the DSE code 7668 crosswalk; obtain ISIN/security-class and RTA/depository evidence.
 - Data coverage after this run (header excluded): issuer verification 114; historical listing evidence 51; security history 67; identity observations 83; company-history events 29; CSE notice cohort 217. These are record counts, not fully verified issuer-history counts.
 - Final CSV field-width and duplicate-key checks and re-fetch of each edited file are required before treating this run as validated.
+
+
+### Final post-cleanup validation — Dynachem research — 15 December 2026
+
+- The issuer-verification CSV contained a quoted empty record (a one-field empty row), not merely a blank physical line. Removed that empty record and reserialized the CSV with all fields quoted. The identity-observation CSV's blank separator was also removed.
+- Final validation is based on a fresh GitHub fetch of all five core ledgers and the CSE cohort. Expected and verified data-row counts: issuer verification 114; historical listing evidence 51; security history 67; identity observations 83; company-history events 29; CSE notice cohort 217. Header widths: 16, 27, 14, 9, 20 and 12 respectively. All records have matching field counts; dedicated IDs in issuer/listing/security/event ledgers are unique; VFS-0113 joins to HLE-0051, SEC-0067 and its identity observation. Identity observations intentionally repeat VARTA IDs because they are source observations, not one-row-per-issuer keys.
+- GitHub Actions for the final progress commit c67009a86d1d65f6d1eba4b6d86cd7f7183d0303 returned VARTA site checks run 49417895442 (queued) and GitHub-to-GitLab mirror run 49417895460 (pending). No successful deployment or mirror sync is claimed.
+- Release acceptance remains open: the five end-to-end feature journeys, privacy-first browser-local OCR, mobile/evidence usability and deployed-site verification have not been accepted. Record counts are not issuer-history verification percentages.
