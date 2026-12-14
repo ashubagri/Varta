@@ -57,6 +57,10 @@ The existing VARTA Supabase project now contains a private `varta_research` sche
 
 The `company-data-import.html` page provides a browser-local CSV preparation workflow for official MCA/OGD company master exports and sourced company-history event records. It maps source columns, validates required fields, removes duplicate CIN rows in a master import, retains source/retrieval metadata and downloads a review CSV. It does not upload files, update GitHub automatically, or mark records as legally verified. Official OGD catalogue: https://data.gov.in/catalog/company-master-data.
 
+## IEPF filing-watch update — 14-Dec-2026
+
+A new issuer-level pre-transfer notice was captured from the NSE archive: **Vipul Organics Limited** (CIN `L24100MH1972PLC015857`). The issuer notice is dated 02-Dec-2026 and appeared in the newspaper publication dated 04-Dec-2026. It concerns shares linked to final dividend FY2018-19 and later unpaid/unclaimed dividends, with the issuer stating a transfer to IEPF during FY2026-27 unless the claim is made by 01-Mar-2027. The notice identifies Bigshare Services Private Limited as RTA and links the issuer's due-for-transfer page: https://www.vipulorganics.com/IEPF.htm. The public disclosure row records issuer metadata, dates and source only. No shareholder list was opened, copied or published; the notice does not establish an IEPF-2/IEPF-4 filing or state an aggregate share count/value. Source: https://nsearchives.nseindia.com/corporate/PowericaNSE_04122026124410_Newspaper_intimation04122026signed.pdf#page=2 (Vipul Organics notice within the NSE-hosted newspaper PDF).
+
 ## Public research workqueues (starter release)
 
 These files are structured research queues, not a completed national dataset:
