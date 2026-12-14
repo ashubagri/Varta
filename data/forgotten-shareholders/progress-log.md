@@ -819,3 +819,36 @@ Sources: https://www.cse-india.com/listi/database/20 ; https://www.cse-india.com
 - All four re-fetched CSVs have zero malformed non-empty rows. All issuer/listing/security joins for the new VFS-0109 row resolve exactly. Record IDs SEC-0062, SEC-0063 and HLE-0047 are unique in their respective keyed ledgers. Identity evidence is an observation ledger and intentionally permits multiple observations per VARTA ID.
 - A first validation pass caught HLE-0047 missing its final last_reviewed field; corrected in commit 44f5796e662c8011c33d9cd70e1519c52570bd30 and re-fetched successfully. Existing blank physical lines in two legacy CSVs are ignored by the non-empty-row validator; they are not counted as data rows.
 - The latest mirror workflow was observed pending on the immediately preceding progress commit; final post-correction workflow result must be checked separately. Pages deployment is not verified. GitLab public project lookup was unavailable through the GitHub-only connector.
+
+
+## 2026-12-15 — CSE notice serial 40: DEWAN STEELS LTD
+
+### Repository inspection and research
+- Inspected the current default-branch repository, progress log, CSE notice register, issuer verification, historical listing, security history and identity-evidence ledgers before editing. The notice cohort contains 217 data rows; prior issuer/listing/security/identity/event rows were 109/47/63/29/80 respectively.
+- Official CSE company database page 520 identifies DEWAN STEELS LTD, scrip 014044, database listing date 1994-11-17, paid-up capital Rs.138,952,000 and status De-listed.
+- Separate official CSE issuer profile page 520 reports initial listing 19-Nov-1994, trading status Suspended, paid-up capital Rs.138,952,000 and UPSE as another exchange. The two CSE records conflict on date and status; both observations are preserved.
+- Official CSE notice CSE/LD/15801/2023 includes serial 40/scrip 14044.
+- Primary MCA 1983 registration list (page 40, row 2796) records exact DEWAN STEELS LIMITED, CIN U25113UP1983PLC018905, registered 26-Mar-1983. MCA Kanpur 2017 director-disqualification register (page 78, rows 1931–1933) independently repeats the company name/CIN and labels the company Active in that historical register. This does not establish current legal status.
+- Important false-match guard: MCA's same-day 1983 registration list separately records DEWAN STEEL PRIVATE LIMITED, CIN U27310DL1983PTC015447. It is a distinct Delhi company and must not be joined to CSE scrip 14044 by name similarity.
+- Secondary MCA-derived profiles report paid-up capital Rs.138,916,000 and current Active/unlisted status; this differs from CSE Rs.138,952,000 and is not treated as current primary proof.
+
+### Files changed and committed
+- issuer-verification-register.csv — VFS-0110.
+- historical-listing-evidence.csv — HLE-0048.
+- issuer-security-history.csv — SEC-0064.
+- issuer-identity-evidence.csv — primary MCA identity observation for VFS-0110.
+- No company-history event added: no merger, name-change, succession or corporate-action event was established in this run.
+- Sources: https://www.cse-india.com/listi/database/520 ; https://www.cse-india.com/listi/company/520 ; https://www.cse-india.com/upload/cse_notice/NOTICE_FOR_217_DELISTED_COMPANIES.pdf#page=2 ; https://www.mca.gov.in/Ministry/pdf/llpreg_1983.pdf#page=40 ; https://www.mca.gov.in/Ministry/pdf/DisqualifiedDirectorsKanpurSearchable19092017.pdf#page=78 .
+
+### Outstanding verification
+- Current MCA master/certified CIN and legal-status history.
+- Original CSE admission, suspension and operative delisting orders to resolve 17-Nov vs 19-Nov 1994 and De-listed vs Suspended conflict.
+- UPSE admission/exit and security identity; CSE profile's UPSE mention alone is not a second-exchange listing proof.
+- Security class, face value, ISIN, depository master, BSE/NSE successor, RTA and lawful current shareholder inquiry route.
+- No individual investor data accessed; no holder entitlement inferred.
+
+### Post-edit validation and release gates
+- Expected new data rows: issuer verification 110; historical listing 48; security history 64; identity observations 81; company-history events 29; CSE notice cohort 217.
+- Re-fetch all four edited CSVs and validate field counts, record IDs and exact VARTA-ID joins before treating the run as validated.
+- Expanded usable release target 20–23-Dec-2026 remains unaccepted pending five feature acceptance journeys, browser-local OCR/privacy validation, mobile/evidence usability and verified deployment. Substantial verified release target 10–24-Jan-2027 remains incomplete pending issuer/security continuity, material corporate events and current investor routes. Data-entry counts are not verified-history completion percentages.
+- GitHub Pages, Actions success for final commits and GitLab mirror synchronization must be checked independently; no success is assumed.
