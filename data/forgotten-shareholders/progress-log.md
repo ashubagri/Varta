@@ -892,3 +892,14 @@ Sources: https://www.cse-india.com/listi/database/20 ; https://www.cse-india.com
 - VFS-0111 has no CIN and no established CSE-to-ISIN identity bridge. No current legal status, successor, RTA route or holder entitlement is inferred.
 
 - Additional schema recheck caught one remaining missing empty field in HLE-0049; inserted the missing `later_isin` placeholder at column 16. Re-fetched row now has all 27 columns. Final validation is based on the latest refetch, not the earlier intermediate check.
+
+
+## 15 December 2026 — CSE notice serial 42: Diaruza Exports
+
+- Inspected canonical repository state and progress log before research. Previous counts: issuer verification 111; historical listing evidence 49; security history 65; identity observations 81; company-history events 29; CSE notice cohort 217.
+- Primary CSE database page (database/520, entry lines 681–691) identifies DIARUZA EXPORTS LTD, scrip 014036, status De-listed, paid-up capital Rs.33,683,000 and listing date 26-Feb-1997. CSE notice CSE/LD/15801/2023 dated 23-Mar-2023 identifies it as serial 42, scrip 14036.
+- Added VFS-0112, HLE-0050 and SEC-0066. Added a separate identity observation for secondary candidate CIN U51900MH1988PLC049295; explicitly provisional, not verified. Secondary profile reports previous name DIARUZA EXPORTS PVT LTD, inactive for e-filing/unlisted and paid-up capital Rs.0, while CSE reports Rs.33,683,000. Secondary page conflicts on incorporation date (19-Dec-1988 narrative versus 19-Oct-1988 basic details). No merger, ISIN, current legal status, RTA or holder entitlement inferred.
+- CSE notice and database page inspected directly; secondary company profile treated only as a lead. MCA CDM portal is CAPTCHA-gated; no bypass attempted.
+- Final counts: issuer verification 112; historical listing evidence 50; security history 66; identity observations 82; company-history events 29; CSE notice cohort 217. Counts reflect data-entry, not fully verified issuer histories.
+- Four changed CSVs were re-fetched after sequential commits; appended records checked against header widths and IDs. No company-history event added because no material corporate event has primary evidence.
+- Remaining: current MCA master and certified name/capital history; original CSE admission/exit order; security class/face value; NSDL/CDSL ISIN crosswalk; RTA and lawful investor route. No Pages deployment or authenticated GitLab mirror sync verified in this run.
