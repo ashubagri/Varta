@@ -694,3 +694,15 @@ Sources: https://www.cse-india.com/listi/database/20 ; https://www.cse-india.com
 - Expected post-update rows: issuer 102; historical listing 40; security history 55; identity observations 73; CSE notice cohort 217. These are data-entry counts, not fully verified issuer histories. Annual-report and IEPF queues not refreshed.
 - Expanded usable release target 20–23-Dec-2026 remains unaccepted pending five feature acceptance journeys, browser-local OCR/privacy, mobile/evidence-display and deployment checks. Substantial verified target 10–24-Jan-2027 remains incomplete pending primary legal/security continuity, corporate events and investor routes. No verified-history completion percentage asserted.
 - Next target: serial 33, CHAIN IMPEX LTD, CSE scrip 13059; reconfirm against original notice before research.
+
+
+## 2026-12-14 — CSE notice serial 33: CHAIN IMPEX LTD
+
+- Inspected live progress log and all four evidence ledgers. Starting rows: issuer 102; historical listing 40; security history 55; identity evidence 73; CSE notice cohort 217. Original CSE notice page 2 confirms serial 33, scrip 13059, CHAIN IMPEX LTD.
+- Official CSE listed-company profile (company/400) returns exact name/scrip 13059, paid-up capital Rs.36,996,000, CIN NA, initial listing date 0000-00-00 and trading status SUSPENDED. CSE database page 410 independently identifies exact name/scrip 013059, paid-up capital Rs.36,996,000, listing date 1994-02-05 and status De-listed. Preserve profile/database date and status discrepancies.
+- Added VFS-0103, HLE-0041, SEC-0056 and one identity observation. No CIN, ISIN, successor, RTA or investor route invented. No restricted investor-wise data or personal shareholder identifiers accessed.
+- Sources reviewed 2026-12-14: https://www.cse-india.com/listi/company/400 ; https://www.cse-india.com/listi/database/410 ; https://www.cse-india.com/upload/cse_notice/NOTICE_FOR_217_DELISTED_COMPANIES.pdf#page=2.
+- Remaining: obtain MCA exact-name CIN/name history and current master; original CSE admission/security-class and operative exit records; reconcile profile's 0000-00-00 date/SUSPENDED status with database's 1994-02-05/De-listed observations; establish ISIN, RTA and NSDL/CDSL route. Exchange status does not prove dissolution, extinguishment, payment or entitlement.
+- Post-update counts: issuer 103; historical listing 41; security history 56; identity evidence 74; CSE notice 217. These are data-entry counts, not fully verified issuer histories. Annual-report and IEPF queues not refreshed.
+- Expanded usable release target 20–23-Dec-2026 remains unaccepted pending five feature journeys, browser-local OCR/privacy, mobile/evidence display and deployment checks. Substantial verified target 10–24-Jan-2027 remains incomplete pending primary legal/security continuity, corporate events and investor routes. No verified-history completion percentage asserted.
+- Next target: serial 34, CHINAR EXPORTS LTD, CSE scrip 13179; reconfirm against original notice before research.
