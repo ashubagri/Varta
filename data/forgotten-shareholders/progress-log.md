@@ -813,3 +813,9 @@ Sources: https://www.cse-india.com/listi/database/20 ; https://www.cse-india.com
 - Expanded usable release target 20–23-Dec-2026 remains unaccepted pending five feature journeys, browser-local OCR/privacy validation, mobile/evidence usability and verified deployment.
 - Substantial verified release target 10–24-Jan-2027 remains incomplete pending legal/security continuity, material corporate events, current legal status and investor routes.
 - No completion percentage asserted without a verified-history denominator and feature acceptance evidence.
+### Final re-fetch validation — 2026-12-15
+- Re-fetched all four edited CSV ledgers from GitHub after the HLE-0047 field-count correction.
+- Final exact data-row counts: issuer verification 109 (16 columns); historical listing evidence 47 (27 columns); issuer security history 63 (14 columns); issuer identity observations 80 (9 columns); company-history events 29 (not edited); CSE notice cohort 217 (not edited).
+- All four re-fetched CSVs have zero malformed non-empty rows. All issuer/listing/security joins for the new VFS-0109 row resolve exactly. Record IDs SEC-0062, SEC-0063 and HLE-0047 are unique in their respective keyed ledgers. Identity evidence is an observation ledger and intentionally permits multiple observations per VARTA ID.
+- A first validation pass caught HLE-0047 missing its final last_reviewed field; corrected in commit 44f5796e662c8011c33d9cd70e1519c52570bd30 and re-fetched successfully. Existing blank physical lines in two legacy CSVs are ignored by the non-empty-row validator; they are not counted as data rows.
+- The latest mirror workflow was observed pending on the immediately preceding progress commit; final post-correction workflow result must be checked separately. Pages deployment is not verified. GitLab public project lookup was unavailable through the GitHub-only connector.
