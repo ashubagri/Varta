@@ -903,3 +903,8 @@ Sources: https://www.cse-india.com/listi/database/20 ; https://www.cse-india.com
 - Final counts: issuer verification 112; historical listing evidence 50; security history 66; identity observations 82; company-history events 29; CSE notice cohort 217. Counts reflect data-entry, not fully verified issuer histories.
 - Four changed CSVs were re-fetched after sequential commits; appended records checked against header widths and IDs. No company-history event added because no material corporate event has primary evidence.
 - Remaining: current MCA master and certified name/capital history; original CSE admission/exit order; security class/face value; NSDL/CDSL ISIN crosswalk; RTA and lawful investor route. No Pages deployment or authenticated GitLab mirror sync verified in this run.
+
+
+### Final repository count reconciliation — 15 December 2026
+
+A fresh post-commit fetch of all five ledgers corrected the earlier run-note baseline for the issuer register. Exact non-empty data-row counts (header excluded) are: issuer verification 113; historical listing evidence 50; security history 66; identity observations 82; company-history events 29. CSE notice cohort remains 217 entries. All five CSV files were re-fetched; header widths are respectively 16, 27, 14, 9 and 20 columns. The Diaruza records VFS-0112, HLE-0050 and SEC-0066 are present in their ledgers. Identity observations for VFS-0112 are present as a separate provisional observation. Do not infer that all issuer rows are fully verified.
