@@ -890,3 +890,5 @@ Sources: https://www.cse-india.com/listi/database/20 ; https://www.cse-india.com
 - Re-fetched all five CSV ledgers from GitHub after correcting VFS-0111 and HLE-0049. The malformed appended rows were repaired; the historical-listing blank line was removed. The issuer-identity ledger permits multiple evidence observations per VARTA ID.
 - Current row counts: issuer verification 111; historical listing evidence 49; security history 65; identity observations 81; company-history events 29; CSE notice cohort 217.
 - VFS-0111 has no CIN and no established CSE-to-ISIN identity bridge. No current legal status, successor, RTA route or holder entitlement is inferred.
+
+- Additional schema recheck caught one remaining missing empty field in HLE-0049; inserted the missing `later_isin` placeholder at column 16. Re-fetched row now has all 27 columns. Final validation is based on the latest refetch, not the earlier intermediate check.
