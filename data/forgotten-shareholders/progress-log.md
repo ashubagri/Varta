@@ -524,3 +524,17 @@ Sources: https://www.cse-india.com/listi/database/20 ; https://www.cse-india.com
 - After data commits expected rows: issuer 92, historical evidence 29, security history 40; notice cohort 217. These are research coverage counts, not completed issuer histories.
 - Release gates: expanded usable release target 20–23-Dec-2026 remains unaccepted pending five feature acceptance journeys, browser-local OCR/privacy tests, mobile/evidence display and deployment verification. Substantial verified release target 10–24-Jan-2027 remains incomplete pending primary legal/security lineage, corporate events and investor routes. No verified-history completion percentage asserted.
 - Next notice-order target: serial 22, BEST BOARDS LTD, scrip 12158.
+
+
+## Automation research update — 2026-12-14 (CSE notice serial 22: BEST BOARDS LTD)
+
+- Re-inspected live registers and this progress log before edits. Starting rows: issuer 92, historical evidence 29, security history 40; CSE notice cohort 217.
+- Official CSE Company Database page 290 records BEST BOARDS LTD, scrip 012158, listing date 1988-02-26, paid-up capital Rs.44,900,000 and status De-listed. CSE notice CSE/LD/15801/2023 dated 23-Mar-2023 includes exact issuer/scrip at serial 22.
+- Official Delhi Stock Exchange delisting list page 17 separately records BEST BOARDS LTD., DSE code 5743, date 12-Jul-2004. This is a separate exchange observation; no equivalence or continuous-security link to CSE 12158 is asserted.
+- Secondary directory and institutional leads were not promoted into legal identity. No primary CIN, current MCA legal status, ISIN, RTA or depository crosswalk was captured. A DRT case-list mention and company-petition listing are not treated as proof of winding-up outcome.
+- Added VFS-0093, HLE-0030 and SEC-0041/SEC-0042. No investor-wise data, holder names, folio/certificate numbers or private documents accessed.
+- Sources: https://www.cse-india.com/listi/database/290 ; https://www.cse-india.com/upload/cse_notice/NOTICE_FOR_217_DELISTED_COMPANIES.pdf#page=1 ; https://www.dseindia.org.in/delisting.pdf#page=17 . Reviewed 2026-12-14.
+- Remaining: obtain MCA current master/certified CIN and name history; original CSE and DSE admission/security-class records; effective CSE delisting details; historical ISIN and RTA/NSDL/CDSL crosswalk; current legal status and investor route. CSE/DSE delisting does not establish dissolution, extinguishment, payment or entitlement.
+- Expected rows after data commits: issuer 93, historical evidence 30, security history 42; notice cohort 217. Counts are research coverage, not fully verified issuer histories.
+- Expanded usable release target 20–23-Dec-2026 remains unaccepted pending five feature acceptance journeys, browser-local OCR/privacy, mobile/evidence tests and deployment verification. Substantial verified release target 10–24-Jan-2027 remains incomplete pending primary legal/security lineage, corporate events and investor routes.
+- Next notice-order target: serial 23, BHARATPUR NUTRITIONAL PRODUCTS LTD, scrip 14025.
