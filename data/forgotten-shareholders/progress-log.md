@@ -659,3 +659,11 @@ Sources: https://www.cse-india.com/listi/database/20 ; https://www.cse-india.com
 - Post-commit GitHub re-fetch counts: issuer verification 100 rows/16 columns; historical listing evidence 38/27; security history 53/14; identity evidence 71/9. Structural checks and unique primary IDs passed (see validation below). CSE notice remains 217 rows. Data-entry counts are not fully verified issuer histories.
 - Expanded usable release target 20–23-Dec-2026 remains unaccepted pending five feature journeys, browser-local OCR/privacy, mobile/evidence-display and deployment checks. Substantial verified release target 10–24-Jan-2027 remains incomplete pending primary legal/security continuity, corporate events and investor routes. No verified-history completion percentage asserted. Annual-report and IEPF queues were not refreshed in this unit.
 - Next target: serial 31, CAUVERY SOFTWARE ENGINEERING SYSTEM LTD, CSE scrip 13076; reconfirm against the notice before research.
+
+
+### CI evidence-quality correction — 2026-12-14
+
+- Inspection of GitHub Actions run 1254 (commit 0656343) showed the site-check job failed in `test_security_history_records_have_traceable_sources_and_limits`: SEC-0048 (Blue Diamond ISIN) had an empty `what_it_does_not_prove` field. This was a pre-existing record from the preceding research unit, not the new serial-30 rows.
+- Corrected SEC-0048 to state explicitly that the SEBI ISIN observation does not prove current ISIN status, BSE/NSE status, continuity with CSE scrip 12083 or physical certificates, current legal status, ownership, payment or entitlement. Commit: 45000209a106b393552ff8c31362e753b5e3767d.
+- The failing run had 15 tests pass and one fail; no claim of passing CI. A fresh workflow run is expected from the correction commit and must be checked before treating the issue as resolved. This illustrates why each security observation must contain an explicit limitations field.
+- Serial 30 research commits: VFS-0100 973ae1b4e9e7d9a8b2d4daaf536086fa37842fd6; HLE-0038 b6fadeb2565de63c6398e637ba09561fdf706f56; SEC-0053 3445b7867c8c97783f99d31286aef2632437df0f; identity evidence 06563438847f1fbdc1aa93d308acb7f5ca791491; progress log fb23c475827534faff0e2bc16566e6925c18caac.
