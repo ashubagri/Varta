@@ -852,3 +852,35 @@ Sources: https://www.cse-india.com/listi/database/20 ; https://www.cse-india.com
 - Re-fetch all four edited CSVs and validate field counts, record IDs and exact VARTA-ID joins before treating the run as validated.
 - Expanded usable release target 20–23-Dec-2026 remains unaccepted pending five feature acceptance journeys, browser-local OCR/privacy validation, mobile/evidence usability and verified deployment. Substantial verified release target 10–24-Jan-2027 remains incomplete pending issuer/security continuity, material corporate events and current investor routes. Data-entry counts are not verified-history completion percentages.
 - GitHub Pages, Actions success for final commits and GitLab mirror synchronization must be checked independently; no success is assumed.
+
+
+## Research run — 15 December 2026 — CSE notice serial 41
+
+### DHAR INDUSTRIES LTD (CSE scrip 14129)
+- Re-inspected the live repository progress log and all four working CSV ledgers before editing. Pre-edit data rows: issuer verification 110; historical listing evidence 48; security history 64; identity observations 81; company-history events 29; CSE notice cohort 217.
+- CSE's live company database record for DHAR INDUSTRIES LTD (scrip 014129) reports listing date 17-Nov-1994, paid-up capital Rs.95,007,000 and status De-listed. CSE's 23-Mar-2023 Rule 21(2)(b) notice lists the company at serial 41/scrip 14129.
+- SEBI's official ISIN directory independently lists DHAR INDUSTRIES LIMITED as equity fully paid-up, ISIN INE065301017, status ACTIVE. This is an issuer-name/ISIN observation only. No CIN or issuer/depository document linking this ISIN to CSE scrip 14129 was retrieved; therefore no automatic join was made.
+- A secondary regulatory-order index surfaced a BSE compulsory-delisting entry dated 11-Oct-2004 for DHAR INDUSTRIES LTD, with old name DHAR ISPAT LTD. This is a research lead, not primary evidence; it is not used to establish alias, CIN, or ISIN continuity.
+- Important status distinction: SEBI ISIN directory status ACTIVE does not override CSE's historical De-listed status. They may concern different security/exchange dimensions; current legal and security status remains unresolved.
+
+### Files changed
+- issuer-verification-register.csv — VFS-0111 (provisional security lead; no CIN assigned).
+- historical-listing-evidence.csv — HLE-0049 (CSE issuer/scrip observation only).
+- issuer-security-history.csv — SEC-0065 (SEBI ISIN observation kept separate pending identity bridge).
+- No identity-evidence or company-history event added: no primary CIN, name-change, merger, successor or effective corporate-action evidence was established.
+
+### Sources retrieved 15-Dec-2026
+- CSE Company Database — https://www.cse-india.com/listi/database/500 — exact issuer/scrip, date, capital and exchange status.
+- CSE Rule 21(2)(b) notice dated 23-Mar-2023 — https://www.cse-india.com/upload/cse_notice/NOTICE_FOR_217_DELISTED_COMPANIES.pdf#page=2 — serial 41/scrip 14129.
+- SEBI ISIN_D directory — https://www.sebi.gov.in/isin/isin_d.html — DHAR INDUSTRIES LIMITED, INE065301017, equity fully paid-up, status ACTIVE.
+- Secondary lead only: https://watchoutinvestors.com/regu_orders.asp?currentPage=1703&indicted_by=BSE&type=C — reported BSE compulsory-delisting entry dated 11-Oct-2004 and former-name lead DHAR ISPAT LTD; original BSE order not retrieved.
+
+### Post-edit validation
+- Expected rows: issuer verification 111; historical listing evidence 49; security history 65; identity observations 81; company-history events 29; CSE notice cohort 217.
+- Validate all appended row widths, IDs, exact VARTA-ID joins, and re-fetch each edited file from GitHub before considering this run complete.
+- Current MCA master/CIN, original CSE and BSE orders, ISIN-to-CSE bridge, security face value/class, RTA and investor route remain unresolved. No investor-wise records or holder data accessed.
+
+### Release acceptance status
+- Expanded usable release target 20–23-Dec-2026: not accepted; five feature journeys, browser-local OCR/privacy, mobile usability, evidence display and deployment verification remain open.
+- Substantial verified release target 10–24-Jan-2027: incomplete; CSE issuer/security lineage, legal status, material events and lawful investor routes remain open. Row counts are data-entry coverage, not verified issuer-history completion.
+- GitHub Actions/Pages and GitLab mirror status require separate returned evidence; no deployment or mirror success is assumed.
