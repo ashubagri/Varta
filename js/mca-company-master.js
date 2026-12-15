@@ -17,11 +17,12 @@
     add(original);
     add(original.replace(/&/g,' AND '));
     add(original.replace(/\bAND\b/g,'&'));
-    add(original.replace(/\bLTD\.?\b/g,'LIMITED'));
+    add(original.replace(/\bLTD\.?/g,'LIMITED'));
     add(original.replace(/\bLIMITED\b/g,'LTD'));
-    add(original.replace(/\bPVT\.?\b/g,'PRIVATE'));
+    add(original.replace(/\bPVT\.?/g,'PRIVATE'));
     add(original.replace(/\bPRIVATE\b/g,'PVT'));
-    const expanded=original.replace(/&/g,' AND ').replace(/\bLTD\.?\b/g,'LIMITED').replace(/[.,]/g,' ').replace(/\s+/g,' ').trim();
+    if(!/\b(LTD\.?|LIMITED|PVT\.?|PRIVATE)\s*$/.test(original)){add(original+' LIMITED');add(original+' LTD');}
+    const expanded=original.replace(/&/g,' AND ').replace(/\bLTD\.?/g,'LIMITED').replace(/[.,]/g,' ').replace(/\s+/g,' ').trim();
     add(expanded);
     add(expanded.replace(/\bAND\b/g,'&'));
     add(expanded.replace(/\bLIMITED\b/g,'LTD'));
