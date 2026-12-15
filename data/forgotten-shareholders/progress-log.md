@@ -1244,3 +1244,11 @@ The issuer-verification file contained one quoted empty record. After removing i
 - Re-fetched queue, tracker, module and tests. Queue is 217 rows × 27 columns, zero row-width errors, 217 unique internal IDs.
 - Commits: queue `d320ce10767d21f79fe6e9866de787c26f36b524`; tracker link `2c5383fa0ac3f7511253dec471eb8e7206a4f992`; tests `c221ded656cb470dc7f104290ceb73f87625f614`; matrix `b410c594d4a9fad38ad743442f686d8504f14ed0`.
 - No CSE issuer-lineage status was upgraded to verified in this unit. This creates a parallel review workqueue; it does not complete the 217 issuer histories.
+
+
+### CSE browser test added to responsive suite — 15 December 2026
+- Extended `tools/check_mobile_pages.py` to exercise CSE search by exact company-name substring (XEDD TELECOM), scrip code (34001), no-match and clear/reset.
+- The responsive page sweep already covers 360px, 390px and 768px widths; the functional CSE interaction is executed at desktop width after the viewport sweep. Mobile rendering is covered by the page sweep, while the CSE control interaction still needs a passing real-browser run.
+- Added a unit regression assertion for the CSE browser cases.
+- Commits: browser suite `34d8efe0e9d0fda6e7b3e249923019b99ac76ce8`; unit test `063cbcee271bd0a68fa7f548cccbcc4dd0d2886c`; matrix `282cde432470f6db1160c4431424bf6f9ecca38a`.
+- No browser pass is claimed; CI must execute the final head.
