@@ -161,6 +161,33 @@ class ForgottenShareholdersEvidenceTests(unittest.TestCase):
         self.assertIn("company-history-events.csv", page)
         self.assertIn("No automatic identity merge", page)
 
+    def test_cse_217_notice_index_has_217_unique_serials_and_codes(self):
+        rows = read_rows(DATA / "cse-2023-rule21b-delist.csv")
+        self.assertEqual(len(rows), 217)
+        self.assertEqual({r["notice_date"] for r in rows}, {"2023-03-23"})
+        self.assertEqual({r["notice_reference"] for r in rows}, {"CSE/LD/15801/2023"})
+        self.assertEqual(len({r["serial_number"] for r in rows}), 217)
+        self.assertEqual(len({r["cse_scrip_code"] for r in rows}), 217)
+        for row in rows:
+            self.assertTrue(row["historical_company_name"])
+            self.assertTrue(row["source_url"].startswith("https://www.cse-india.com/"))
+            self.assertIn("does not", row["what_this_record_does_not_prove"].lower())
+
+    def test_cse_search_module_uses_text_nodes_and_checks_217_rows(self):
+        module = (ROOT / "js" / "cse-217-search.js").read_text(encoding="utf-8")
+        self.assertIn("data/forgotten-shareholders/cse-2023-rule21b-delist.csv", module)
+        self.assertIn("records.length!==217", module)
+        self.assertIn("textContent", module)
+        self.assertNotIn("innerHTML", module)
+        self.assertIn("data-load failure", module)
+
+    def test_company_history_tracker_exposes_cse_217_search(self):
+        page = (ROOT / "company-history-tracker.html").read_text(encoding="utf-8")
+        self.assertIn('id="cse217Search"', page)
+        self.assertIn('id="cseQuery"', page)
+        self.assertIn('js/cse-217-search.js', page)
+        self.assertIn("not proof of current legal status", page)
+
     def test_national_mca_search_uses_official_ogd_api_without_persisting_key(self):
         client = (ROOT / "js" / "mca-company-master.js").read_text(encoding="utf-8")
         self.assertIn("4dbe5667-7b6b-41d7-82af-211562424d9a", client)
