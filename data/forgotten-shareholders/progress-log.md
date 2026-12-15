@@ -1547,3 +1547,16 @@ No national coverage or Stage 1 completion is claimed. Stage 2–5 remain frozen
 - Sources: https://www.cse-india.com/listi/database/100 ; https://www.cse-india.com/listi/company/100 ; https://www.cse-india.com/listi/database/150 ; https://www.cse-india.com/upload/cse_notice/NOTICE_FOR_217_DELISTED_COMPANIES.pdf
 - Queue commit: b4e5f9211e4ee4ce1e918e728b6c74765144679a. Updated CSV re-fetched from main; all three records and the Ankit Yarns discrepancy confirmed.
 - Next: continue exact-name primary-source batches; obtain MCA CIN/name history and issuer/security evidence before any identity merge.
+
+
+## 15 December 2026 — CSE issuer records 13–16: official exchange database evidence
+
+- Reviewed the next four names in the 217-company CSE notice against the official CSE company database.
+- CSE217-013 ATMA STEELS LTD: scrip 011034; database status De-listed; paid-up capital Rs. 36,787,500; listing date 1990-11-29.
+- CSE217-014 AURANGABAD PAPER MILLS LTD: scrip 011115; database status De-listed; paid-up capital Rs. 58,141,380; listing date 1991-03-23.
+- CSE217-015 B C L FINANCIAL SERVICES LTD: scrip 012051; database status De-listed; paid-up capital Rs. 53,754,000; listing date 1994-12-29.
+- CSE217-016 B T W INDUSTRIES LTD: scrip 012031; database status De-listed; paid-up capital Rs. 342,750,000; listing date 1992-09-04.
+- Updated only these four rows with exact-name exchange observations and source URLs. All remain partially verified: CSE database status is not a CIN match, security continuity, current legal status, successor, or investor entitlement.
+- Sources: https://www.cse-india.com/listi/database/150 ; https://www.cse-india.com/listi/database/200 ; https://www.cse-india.com/upload/cse_notice/NOTICE_FOR_217_DELISTED_COMPANIES.pdf
+- Queue commit: 78f81bc338be3d0fe12957a5b0af41aa23ae5f54. Fresh site-check on the prior data revision exposed a test wording assertion for CSE217-007; fixed in commit 5a65d6a625139a533bb85119b82ea9107e3ce4da. The later queue update is now awaiting its own full validation.
+- Next: continue CSE primary-source review in bounded batches; reconcile exact CIN and security identifiers from MCA/SEBI/issuer records before any lineage promotion.
