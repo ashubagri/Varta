@@ -1115,3 +1115,32 @@ The issuer-verification file contained one quoted empty record. After removing i
 - Commits: browser test `15cde5cf15a84160f3fec3eec44ae723d5aa9d87`; Python guard `4d30c32a5f6de9fcc7e3e57da34fd60e143791a9`; acceptance matrix `c97ae796a94cb9e9a307fa3dbd442e56784146ff`.
 - Runtime result is **pending** until the final post-documentation commit's GitHub Actions run completes. No pass is claimed yet. The test intentionally fails if it cannot observe a started recognition call, settled termination or a clean post-reset state.
 - Next: inspect the final site-check run, correct any failure, then verify Pages deployment and GitLab mirror for the same final revision.
+
+
+## 15 December 2026 — Old Shares Problem Solver linked to Company History Tracker
+
+### Product change
+- Connected the Old Shares Problem Solver to the existing public company-identity alias register. An exact historical/canonical alias can now resolve to the associated VARTA issuer record rather than requiring the user to know the notice-name spelling.
+- Each matched issuer result now links directly to the Company History Tracker using its VARTA ID, opening the related company, alias, event and security-history context.
+- The solver already loads issuer verification, identity evidence, security history, company-history events, historical listing evidence and the separate CSE notice cohort. The new link makes the tracker the deeper history view while the solver retains the case-specific route and official next-step guidance.
+- Similar names are not automatically merged. Existing evidence-status, conflict and “what this source does not prove” limitations remain visible. No holder personal information is requested or transferred between pages.
+
+### Files changed
+- `old-shares-problem-solver.html`
+- `tools/test_forgotten_shareholders_evidence.py`
+
+### Commits
+- Solver integration: `ebf77aad51cf51f56ff9bb2e0030ce52fbc923e6`
+- Static regression test: `01342ccff7ede8e7527e691e2b71ae9a171f9933`
+
+### Validation status
+- Both changed files were re-fetched from the GitHub default branch after commit.
+- A new regression test asserts that alias matching, company-history deep-linking, security/event evidence sources and the no-automatic-merge safeguard remain present.
+- GitHub Actions site-check run `49469114423` for final commit `01342ccff7ede8e7527e691e2b71ae9a171f9933` was queued at this checkpoint. Browser/CI pass, Pages deployment and live-page verification are not yet claimed.
+- This is an integration milestone, not full acceptance of the five-journey MVP. Full mobile workflows, search/error/export cases, evidence coverage and manual privacy/accessibility checks remain open.
+
+### Next
+1. Verify the new CI run and repair any failures.
+2. Test exact historical alias, VARTA ID, unmatched name and ambiguous candidate cases in a real browser.
+3. Confirm the tracker opens with the matching VARTA ID and renders associated aliases, events and security evidence.
+4. Continue primary-source issuer identity and event research; never infer entitlement from issuer-level evidence.
