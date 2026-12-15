@@ -152,3 +152,53 @@ The public IEPF workqueue contains 140 issuer/form rows (70 issuers × IEPF-2 an
 - [x] Static regression coverage added for both behaviours.
 - [ ] Confirm both behaviours in the real browser suite and on deployed Pages.
 - Commits: `1d809eea03ba51379aff94ebf356fe895564e76e`, `a2acb54ef52fea17cc6d8747546a9e4ac38333eb`, documentation `a33e7d6ebafd1d347f63912c1eaa6dc6932165e0`.
+
+
+## 15 December 2026 — Parallel MVP / CSE cohort search workstream
+
+### Track A — Five-journey acceptance snapshot (repository review; not release acceptance)
+| Journey | Current repository capability | This run's evidence / result | Release gate still open |
+|---|---|---|---|
+| Public issuer-level IEPF evidence | 140 issuer/form workqueue rows (70 × IEPF-2/IEPF-4), issuer-level public-disclosure register and access-classification note | Re-fetched CSVs; schema/header and restricted-data safeguards present. MCA framework categorises underlying IEPF-2/4 datasets as restricted CAT-3; no investor-wise scraping. | Public search/filter/export/error/empty-state browser acceptance and issuer-level primary-source review. Restricted does not mean not filed. |
+| Company history | 70-name SEBI cohort, aliases, event and security evidence; national OGD exact-name/CIN lookup; now a separate local search of the official CSE 217 notice | Added a client-side CSE search over the 217-row official notice CSV, with name/scrip/serial search, source links, load-error state and strict 217-row integrity check. | Full desktop/mobile browser journey; historical issuer/security lineages remain incomplete. |
+| Corporate-action calculator | User-configurable sourced event ledger and scheme-ratio arithmetic | Existing calculator reviewed: only manually attested "reviewer verified" events are applied; pending/conflicting excluded; HTTPS source and clause required. It explicitly does not authenticate documents or establish entitlement. | Browser tests for invalid dates/ratios, source rejection, multiple successors, rights, fractional/cash terms, mobile and accessibility. Manual attestation is not independent review. |
+| Local certificate scanner | In-browser OCR, local rule-based hints, manual review, no remote AI; worker cleanup/reset protections and synthetic-fixture browser test added in prior work | Source review confirms cohort-limited search and human-review gate; no remote model claim. | Execute actual browser OCR + reset test on current head; verify network requests and object/file cleanup; test mobile and keyboard flow. |
+| Personalized claim roadmap | Free-first route guidance with issuer/RTA, DP, IEPF, transmission and other routes; issuer evidence linkage | Source review confirms it keeps no-match and missing issuer/RTA/IEPF evidence distinct and states that issuer evidence is not personal entitlement. | End-to-end browser route cases, sensitive-input review, mobile/accessibility and official link validation. |
+
+**MVP decision:** repository-ready preview only. Not accepted as a released MVP: all five journeys have not passed on the same final deployed revision, mobile/browser gates are not all complete, and Pages deployment has not been verified for this run.
+
+### CSE 217 search addition
+- [x] Added `js/cse-217-search.js` to search the existing CSE 23-Mar-2023 Rule 21(2)(b) notice index by company-name substring, CSE scrip code or notice serial.
+- [x] Added a dedicated section to Company History Tracker and a direct CSV download.
+- [x] Each result links to the CSE primary notice; source label and limits are explicit. No automatic CIN/ISIN/issuer merge.
+- [x] Static checks require 217 rows, unique serials and unique scrip codes, notice date 2023-03-23, reference CSE/LD/15801/2023, official CSE URLs, safe DOM text rendering and explicit data-load failure.
+- [x] Independent row check in this run: 217 parsed rows, 217 unique serials, 217 unique scrip codes, one notice date and one notice reference.
+- [ ] Execute site/browser test and mobile test on final deployment.
+- [ ] Research CSE issuers separately for CIN, admission date, class, legal status, successor, BSE/NSE/ISIN, RTA and investor route.
+
+### Issuer research counters
+- CSE 23-Mar-2023 notice cohort: 217 notice entries indexed; this is not 217 completed issuer histories.
+- SEBI 1999 starter cohort: 70 notice names.
+- IEPF workqueue: 140 issuer/form rows; underlying CAT-3 filing datasets remain inaccessible for general public issuer-by-issuer scraping. Issuer-specific public annual-report/notice evidence only counts when actually captured.
+- Annual-report review: use the separate issuer-year register; a row marked restricted/access required is not reviewed and is not "not filed".
+- This run did not promote any CSE issuer to verified legal/security lineage. No new issuer-specific verification count is claimed.
+
+### Files / commits in this run
+- `js/cse-217-search.js` — `f7e1ef6ee8b808e9602717d65ccbed8b54db0e17`
+- `company-history-tracker.html` — `76fe4bf275064a24d1794d6a66ed4636aba720df`
+- `tools/test_forgotten_shareholders_evidence.py` — `455e37b212351b21aff7f018a025cdf4bffd4db1`
+
+### Validation / workflow status at checkpoint
+- Re-fetched changed JS, HTML and Python test files from GitHub after writes.
+- CSE CSV structural check: 217 records, no duplicate serials or scrip codes, source URLs point to cse-india.com.
+- Full Python/browser test suite has not been executed locally in this run; static tests are committed for CI.
+- Previous site-check workflow 49469624766 was cancelled; its only job "Validate HTML, links and mobile rendering" was cancelled. It is not a pass.
+- Previous Pages run 49469623118 built successfully, but deploy and report-build-status jobs were cancelled. It is not a deployment confirmation.
+- Previous GitLab mirror run 49469624816 remained pending with no jobs returned. No mirror sync is claimed.
+- Latest code commits trigger new workflows; inspect those runs on the latest head before release.
+
+### Next execution priorities
+1. Allow one final-head Actions cycle to complete; avoid rapid documentation-only commits that cancel in-progress site checks/deployments.
+2. Run the browser suite against CSE name/code/serial/no-match/load-error, all five journeys, mobile widths and keyboard/accessibility paths.
+3. Fix any calculator evidence-gate or scanner network/privacy failures before MVP acceptance.
+4. Start CSE issuer batch 1 with primary MCA/CSE/BSE/NSE/issuer/court sources; record one evidence dimension per source and leave unresolved fields blank.
