@@ -1308,3 +1308,28 @@ The issuer-verification file contained one quoted empty record. After removing i
 2. Research CSE serials 2–5 only from exact-name primary evidence; do not create name-based merges.
 3. Perform manual reviewer checks for calculator entitlement separation, scanner no-upload behaviour, roadmap route separation and IEPF empty/restricted states.
 4. Re-count annual-report and IEPF workqueues from current CSVs before publishing new totals.
+
+
+## 15 December 2026 — Automation run 4: current-head release audit and CSE issuer 2
+
+### Product / repository
+- Re-fetched the README, data README, current feature pages, CSE research queue and MVP acceptance matrix.
+- On head `da8f71918f933f892e4463a54de2cf96c4adb9f5`, site checks run `49486371090` passed; job `152341967083` completed Python maintenance-tool compilation, HTML/local-link checks and real-browser mobile/tablet tests.
+- Pages deployment run `49486368513` passed all build/upload/deploy jobs. GitLab mirror run `49486371056` completed successfully on the same head.
+- Added a current-head release audit to `mvp-acceptance-matrix.md`, committed as `ed483d0dcb9bd011ce0fb903a3038c2d80f9354e`; fetched the exact commit's raw file and confirmed the audit text.
+- Release remains a deployed preview. Manual five-journey business-branch acceptance, independent scanner network/supply-chain review, keyboard/accessibility review and independent live-browser inspection remain open.
+
+### CSE serial 2 — A R M POLYMERS LTD
+- Official CSE 2023 Rule 21(2)(b) notice records serial 2, scrip 11077 and exact name A R M POLYMERS LTD: https://www.cse-india.com/upload/cse_notice/NOTICE_FOR_217_DELISTED_COMPANIES.pdf
+- Official CSE company page for scrip 11077 records the same exact name, initial listing date 07-Aug-1994, CIN NA, trading status SUSPENDED, listing-agreement compliance Non-compliant, paid-up capital 44055000 and registered office at 31 KM Stone, Sanand-Viramgam Highway, Iyava, Sanand, Gujarat: https://www.cse-india.com/listi/company
+- Updated only source-supported CSE issuer observations in `cse-217-issuer-research-queue.csv`. Status is explicitly partial. CIN, security class, legal continuity, successor, BSE/NSE code, ISIN, RTA and investor route remain unresolved.
+- Kept historical CSE trading suspension distinct from the later 2023 delisting notice. Neither establishes dissolution or personal entitlement.
+- Commit: `df1b4706221bc3952cbad923c73b71d902586e00`. Re-fetched the exact commit's raw CSV and confirmed the updated row and evidence limitation.
+- CSE queue now has 2 partial official exchange-history observations, 215 untouched/pending rows, and 0 complete verified issuer lineages.
+
+### Research boundaries
+- CSE notice population: 217; two partial CSE database matches; no complete issuer lineage claimed.
+- SEBI starter cohort: 70; remains separate from CSE cohort and is not national coverage.
+- Annual-report queue: 350 rows; latest audited baseline 10 reviewed, 5 access-restricted and 335 not yet checked; no new annual reports reviewed in this run.
+- IEPF queue: 140 issuer/form rows; no new issuer-specific original filing evidence captured in this run. Restricted investor-wise MCA/IEPFA datasets were not accessed.
+- These counts are evidence-ledger statuses, not counts of investors or entitlements.
