@@ -1623,3 +1623,18 @@ No national coverage or Stage 1 completion is claimed. Stage 2–5 remain frozen
 - CSE database/detail discrepancies retained separately. These are historical exchange observations only, not CIN, security continuity, current legal status or holder entitlement.
 - Sources: https://www.cse-india.com/listi/database/400 ; /listi/database/440 ; /listi/database/480 ; /listi/database/500 ; /listi/database/510 ; /listi/database/520 ; /listi/database/580 ; /listi/database/600 ; detail pages /listi/company/440 and /listi/company/520.
 - Queue commit: b31b96cbc3758a164aee4d94c5489ff4f9f973ad. All eight remain partially verified pending primary MCA/CIN and security evidence.
+
+
+## 15 December 2026 — CSE issuer records 45–52: official database batch
+
+- CSE217-045 EIDER INFOTECH LTD — scrip 015205; De-listed; paid-up capital Rs. 199,900,000; listing date 1997-02-26.
+- CSE217-046 ELEGANT PHARMACEUTICALS LTD — scrip 015210; De-listed; paid-up capital Rs. 44,000,000; listing date 1993-05-28.
+- CSE217-047 ELITE APPLIANCES LTD — scrip 015052; De-listed; paid-up capital Rs. 30,356,000; listing date 1997-02-26.
+- CSE217-048 EPIC ENZYMES PHARMACEUTICAL And INDST. CHEM. LTD — no exact-name match found in the returned official CSE database search results during this pass; left pending rather than substituting a similarly named issuer.
+- CSE217-049 G P INDUSTRIES LTD — scrip 017073; De-listed; paid-up capital Rs. 73,090,000; listing date 1994-03-30.
+- CSE217-050 GANESH FOUNDRY And CASTINGS LTD — scrip 017075; De-listed; paid-up capital Rs. 44,020,000; listing date 1997-02-26.
+- CSE217-051 GEMINI AGRITECH LTD — scrip 017178; De-listed; paid-up capital Rs. 48,745,000; listing date 1997-02-26.
+- CSE217-052 GLORIA CHEMICALS INDUSTRICES LTD — scrip 017144; De-listed; paid-up capital Rs. 15,750,000; listing date 1981-08-19.
+- Source pages: https://www.cse-india.com/listi/database/590 ; /listi/database/610 ; /listi/database/690 ; /listi/database/710 ; /listi/database/760.
+- These are historical exchange observations only; CIN, ISIN/security lineage, legal continuity, successor, current legal status and holder entitlement remain unverified. Seven rows were updated; EPIC ENZYMES remains pending pending exact evidence.
+- Queue commit: 6cf163c3df1e122528839e0ef19b9dcc08f681df. Earlier CSE CI wording issue on rows 32–34, 37 and 40 was corrected in commit 6d9c08b0466266f95f606a0627c5f88336193944; full test rerun is required on the latest head.
