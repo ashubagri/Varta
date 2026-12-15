@@ -140,6 +140,16 @@ class ForgottenShareholdersEvidenceTests(unittest.TestCase):
         self.assertIn("file.value=''", page)
         self.assertIn("ocrText.value=''", page)
 
+    def test_browser_suite_exercises_active_ocr_reset_with_real_worker(self):
+        browser_suite = (ROOT / "tools" / "check_mobile_pages.py").read_text(encoding="utf-8")
+        self.assertIn("originalCreateWorker", browser_suite)
+        self.assertIn("worker.recognize = ", browser_suite)
+        self.assertIn("worker.terminate = ", browser_suite)
+        self.assertIn("window.__ocrAudit.resetClicked = true", browser_suite)
+        self.assertIn("terminateSettled", browser_suite)
+        self.assertIn("staleWriteCount", browser_suite)
+        self.assertIn('for field in ["#ocrText", "#issuer", "#year", "#face", "#qty", "#security", "#calcQty", "#price", "#priceDate", "#isinCheck"]', browser_suite)
+
     def test_claim_roadmap_uses_official_iepF5_sequence_and_privacy_boundary(self):
         page = (ROOT / "recovery-pathway.html").read_text(encoding="utf-8")
         self.assertIn("IEPF-5 official claim sequence", page)
