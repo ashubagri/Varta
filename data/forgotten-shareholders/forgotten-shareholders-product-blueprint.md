@@ -164,3 +164,47 @@ Important gaps remain: BSE 2018 annexures are indexed but not extracted; many NS
 3. Add a source/evidence panel to every result and make coverage gaps visible.
 4. Expand the national issuer/event datasets in auditable cohorts, not unsupported bulk claims.
 5. Build the claim-guidance decision tree and dated contact directory after the underlying source register is stable.
+
+
+---
+
+## Investor Entitlement Reconstruction — end-to-end case engine specification
+
+**User outcome:** An investor supplies a starting holding record and the available evidence. VARTA reconstructs each legally distinct successor-security branch from the original holding date through the latest verified event date, separately calculates evidenced unpaid dividends, identifies current holding-location checks, and generates a case-specific action checklist. The result must never imply that an arithmetic quantity is a registered holding or an approved claim.
+
+### Required case inputs (private / local only)
+- Historical issuer name exactly as shown on the old certificate or statement; share class and face value; starting quantity; acquisition/holding date or clearly labelled estimate; evidence type.
+- Holder situation: living, deceased/legal-heir, joint, changed name/signature/address, or unknown.
+- Holding-location hypothesis: physical, demat, issuer/RTA, suspense/escrow, IEPF, or unknown.
+- No PAN, Aadhaar, bank details, OTP, passwords, full folio, DP/client IDs, signatures or certificate images in the public site. No personal investor lookup endpoint. Any future encrypted private document workflow requires a separate privacy/security/legal review and explicit consent.
+
+### Calculation engine — separate ledgers
+1. **Identity ledger:** map old issuer name → legal entity/CIN → security/ISIN/scrip → successor entity/security. Preserve effective dates, source, confidence, conflicts and unlinked entities. No name-only auto-merger.
+2. **Corporate-action ledger:** each action has action ID, issuer/security before and after, event type, announcement/approval/record/ex/effective dates, eligibility condition, ratio numerator/denominator, consideration, fractional/cash-in-lieu terms, source URL/page, evidence status and reviewer.
+3. **Branching entitlement graph:** demergers create independent successor branches; mergers redirect a branch to successor securities; subsequent splits/bonuses/consolidations apply only to the security/branch eligible at that event. Never multiply all later events indiscriminately across every successor. Handle multiple share classes and multiple record dates.
+4. **Dividend ledger:** calculate per record date using the quantity eligible on that record date and the declared dividend per share. Track paid, unpaid with issuer/RTA, transferred to IEPF, disputed and unknown as separate states. Do not accrue hypothetical dividends or assume unpaid status from silence.
+5. **Location / status ledger:** reconcile issuer/RTA register confirmation, depository ISIN/quantity statement, suspense/escrow, IEPF transfer evidence, prior transfer/transmission/sale/cancellation and unclaimed corporate benefits. Mark unverified records as unknown, not zero.
+6. **Claim pathway:** route by actual state: issuer/RTA unpaid dividend or share register; physical certificate duplicate/exchange/transmission; demat/DP/depository discrepancy; unclaimed suspense/escrow; IEPF-5 only where IEPF transfer is evidenced; delisted/insolvent/struck-off issuer to the legally relevant exchange, liquidator, court or authority. Include source version/date and exact official contact.
+7. **Output:** dated event-by-event calculation; every successor security and share quantity; fractional treatment; dividend line items and status; evidence citations; confidence/status per field; unresolved questions; document checklist; authority/contact; draft investor query letter; printable and exportable report; as-of date and data coverage warning.
+
+### Non-negotiable result labels
+- **Calculated from verified scheme terms** — arithmetic only.
+- **Allotment confirmed by issuer/RTA** — allotment record exists.
+- **Current holding confirmed** — issuer/RTA or depository confirms today's registered/demat balance.
+- **Dividend unpaid with issuer/RTA confirmed** — unpaid amount specifically evidenced.
+- **Transferred to IEPF confirmed** — transfer supported by issuer/IEPF evidence.
+- **Claim submitted / approved / credited** — only from actual SRN/status or issuer/IEPF confirmation.
+- **Unknown / conflict / not reviewed** — never silently converted to zero or “not entitled”.
+
+### Present implementation and limitations (15-Dec-2026)
+A first browser-local worksheet is published at `/investor-entitlement-checker.html`. It accepts a starting holding, holder situation and suspected location; lets the user add separately sourced successor-security corporate-action rows and dividend record-date rows; excludes pending/conflicting/unknown eligibility rows from verified arithmetic; and exports a CSV / print report. It stores no investor data on VARTA servers.
+
+This is a manual case worksheet, not yet the requested automatic national engine. The current corporate-action CSV is a small curated sample, not a complete event master; identity/security coverage is incomplete; dividend data is not comprehensive; and there is no live connection to private issuer/RTA/depository/IEPF holder records. The platform must not claim “everything to date” until the full issuer universe and event history have been ingested and reconciled, and a case's current holding status is confirmed by the relevant authority.
+
+### Completion gates before calling the feature fully operational
+- National issuer/security identity master with dated former names, CIN/ISIN/scrip histories and unresolved conflicts.
+- Source-backed complete corporate-action chain per covered security, including all branches, record dates, eligibility, fractional terms, cash consideration and cancelled/replaced securities.
+- Dated dividend declarations and unpaid/paid/IEPF states, sourced per record date and security.
+- Automated deterministic calculation tests for bonus, split, consolidation, demerger, merger, capital reduction, fractional entitlements, rights, buyback and multi-branch cases.
+- Issuer/RTA/depository/IEPF confirmation workflow with explicit user consent, privacy/security controls, audit trail and no credential collection.
+- Mobile, accessibility, export, security and deployment tests; clear as-of date and coverage status.
