@@ -161,6 +161,17 @@ class ForgottenShareholdersEvidenceTests(unittest.TestCase):
         self.assertIn("company-history-events.csv", page)
         self.assertIn("No automatic identity merge", page)
 
+    def test_issuer_iepf_evidence_csv_has_consistent_row_width_and_unique_record_ids(self):
+        rows = read_rows(DATA / "issuer-iepfevidence-register.csv")
+        self.assertTrue(rows)
+        ids = [r.get("record_id", "") for r in rows]
+        self.assertTrue(all(ids))
+        self.assertEqual(len(ids), len(set(ids)))
+        with (DATA / "issuer-iepfevidence-register.csv").open(encoding="utf-8-sig", newline="") as handle:
+            parsed = list(csv.reader(handle))
+        width = len(parsed[0])
+        self.assertTrue(all(len(row) == width for row in parsed[1:]))
+
     def test_cse_217_notice_index_has_217_unique_serials_and_codes(self):
         rows = read_rows(DATA / "cse-2023-rule21b-delist.csv")
         self.assertEqual(len(rows), 217)
