@@ -983,3 +983,13 @@ The issuer-verification file contained one quoted empty record. After removing i
 - CIN match remains deliberately unresolved: secondary data shows U99999UP1991PLC013892 with former name SWARN DHARA OIL MILL LIMITED and current name KHAITAN SOYA LIMITED, plus a separate U15140MP1999PLC013839 Khaitan Soya Limited at the same Ratlam location and reported amalgamated status. KCFL's public annual report does not identify the transferor CIN. No automatic merge and no CIN asserted as final.
 - Updated the Radico case dossier with the new evidence hierarchy, revised pathway match statuses and remaining certified-document requirements. No personal/holder-level data accessed; no CSV counts changed.
 - Commit: `f8eac01d5282a7a7185f4d33163a23de31fdc82b`. Dossier re-fetch validation pending at log-entry time.
+
+
+## 15 December 2026 — Investor Entitlement Reconstruction worksheet
+
+- Added `investor-entitlement-checker.html`, a browser-local case worksheet for original holdings, dated corporate-action branches, separate dividend record-date ledger, evidence gating, gap list, CSV export and print/PDF.
+- Added a link from `forgotten-shareholders-platform.html` and a detailed end-to-end case-engine specification to the product blueprint.
+- The worksheet does not transmit or save user inputs to VARTA. It explicitly prohibits PAN/Aadhaar, bank data, credentials, OTPs, full folios, DP/client IDs, signatures and unredacted certificate images.
+- Calculation is intentionally conditional: only user-marked primary-source-reviewed rows with affirmative record-date eligibility are applied. Pending, conflicting and unknown rows are excluded/flagged. Dividend totals include only rows explicitly confirmed unpaid with a source; IEPF, paid, unknown and disputed amounts remain separately labelled.
+- Official process references incorporated: MCA IEPF forms / IEPF-5 claimant FAQ; SEBI January 2026 Investor Service FAQ; SEBI circular dated 30-Jan-2026 removing Letter of Confirmation for covered service requests and providing direct demat credit after issuer/RTA due diligence (effective 2-Apr-2026).
+- **Not complete at national automatic-engine level:** issuer/security identity, historical corporate actions and dividend disclosures are not yet comprehensive; no live access to personal issuer/RTA/depository/IEPF records exists. The worksheet is a first usable private reconstruction interface, not a guarantee or final determination. National data ingestion, event graph, test coverage, private verification workflow and deployment validation remain required.
