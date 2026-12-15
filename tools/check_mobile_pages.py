@@ -18,6 +18,10 @@ PAGES = [
     "certificate-decoder.html",
     "corporate-action-calculator.html",
     "recovery-pathway.html",
+    "old-shares-problem-solver.html",
+    "claim-assistance.html",
+    "recipient-verification.html",
+    "investor-entitlement-checker.html",
     "pre-iepf-watchlist.html",
     "company-history-tracker.html",
     "iepf-filing-index.html",
@@ -125,7 +129,94 @@ def main():
             page.locator("#build").click()
             roadmap = page.locator("#steps").inner_text()
             assert "IEPF-5" in roadmap and "duplicate-certificate" in roadmap
-            checks += 5
+            # Problem solver: IEPF/deceased-holder route and unresolved-company grievance route.
+            page.goto(f"{base}/old-shares-problem-solver.html", wait_until="domcontentloaded")
+            page.locator("#location").select_option("iepf")
+            page.locator("#problem").select_option("transmission")
+            page.locator("#format").select_option("physical")
+            page.locator("#holder").select_option("deceased")
+            page.locator("#issuerName").fill("Synthetic Test Issuer Ltd")
+            page.locator("#diagnose").click()
+            assert not page.locator("#result").is_hidden()
+            assert "IEPF" in page.locator("#primary").inner_text()
+            assert page.locator("#evidence li").count() >= 2
+            assert page.locator("#tools a").count() >= 4
+            page.locator("#reset").click()
+            page.locator("#location").select_option("closed")
+            page.locator("#problem").select_option("grievance")
+            page.locator("#diagnose").click()
+            assert "jurisdiction" in page.locator("#primary").inner_text().lower()
+
+            # Correspondence builder: exercise every route and verify route-specific draft/checklist.
+            page.goto(f"{base}/claim-assistance.html", wait_until="domcontentloaded")
+            page.locator("#issuer").fill("Synthetic Test Issuer Ltd")
+            page.locator("#qty").fill("100 indicative shares; balance unconfirmed")
+            page.locator("#source").fill("https://issuer.example.test/investors")
+            for route in ["rta", "iepf", "suspense", "duplicate", "transmission", "dp", "grievance"]:
+                page.locator("#route").select_option(route)
+                page.locator("#make").click()
+                assert page.locator("#subject").input_value().strip()
+                assert page.locator("#draft").input_value().strip()
+                assert page.locator("#checklist label").count() >= 3
+            page.locator("#status").select_option("Email sent")
+            page.locator("#tracking").fill("TEST-REF-001")
+            page.locator("#notes").fill("Synthetic smoke-test note only")
+            with page.expect_download() as download_info:
+                page.locator("#exportTracker").click()
+            assert download_info.value.suggested_filename.endswith(".txt")
+
+            # Recipient directory: public workqueue search/filter and local-only record save/export.
+            page.goto(f"{base}/recipient-verification.html", wait_until="domcontentloaded")
+            page.wait_for_function("document.querySelector('#cohortCount').textContent.includes('70 cohort records')")
+            assert page.locator("#cohortRows tr").count() == 70
+            page.locator("#cohortStatus").select_option("Verified")
+            page.wait_for_timeout(100)
+            assert "1 of 70" in page.locator("#cohortCount").inner_text()
+            page.locator("#cohortStatus").select_option("")
+            page.locator("#cohortSearch").fill("VFS-0032")
+            page.wait_for_timeout(100)
+            assert page.locator("#cohortRows tr").count() == 1
+            page.locator("#issuer").fill("Synthetic Test Issuer Ltd")
+            page.locator("#url1").fill("https://issuer.example.test/investors")
+            page.locator("#checked").fill("2026-12-15")
+            page.locator("#status").select_option("unverified")
+            page.locator("#evidence").fill("Synthetic automated test; not a real recipient.")
+            page.locator("#save").click()
+            assert "Synthetic Test Issuer Ltd" in page.locator("#records").inner_text()
+            with page.expect_download() as download_info:
+                page.locator("#export").click()
+            assert download_info.value.suggested_filename.endswith(".json")
+
+            # Entitlement worksheet: verified event chain, dividend evidence and CSV export.
+            page.goto(f"{base}/investor-entitlement-checker.html", wait_until="domcontentloaded")
+            page.locator("#originalIssuer").fill("Synthetic Test Issuer Ltd")
+            page.locator("#quantity").fill("100")
+            page.locator("#holdingDate").fill("2020-01-01")
+            page.locator("#eventDate").fill("2021-01-01")
+            page.locator("#branch").fill("Synthetic Successor Equity")
+            page.locator("#num").fill("2")
+            page.locator("#den").fill("1")
+            page.locator("#eventEligibility").select_option("yes")
+            page.locator("#evidence").select_option("verified")
+            page.locator("#eventSource").fill("https://issuer.example.test/scheme")
+            page.locator("#eventNote").fill("Synthetic scheme notice, page 1; 2:1")
+            page.locator("#addEvent").click()
+            assert page.locator("#eventRows tr").count() == 1
+            page.locator("#divDate").fill("2022-01-01")
+            page.locator("#divIssuer").fill("Synthetic Successor Equity")
+            page.locator("#divQty").fill("200")
+            page.locator("#divRate").fill("1.5")
+            page.locator("#divStatus").select_option("unpaid")
+            page.locator("#divSource").fill("https://issuer.example.test/dividend")
+            page.locator("#addDividend").click()
+            assert page.locator("#divRows tr").count() == 1
+            page.locator("#calculate").click()
+            assert "300" in page.locator("#summary").inner_text()
+            assert "200" in page.locator("#branchResults").inner_text()
+            with page.expect_download() as download_info:
+                page.locator("#export").click()
+            assert download_info.value.suggested_filename.endswith(".csv")
+            checks += 4
             page.close()
             browser.close()
     finally:
