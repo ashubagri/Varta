@@ -60,6 +60,16 @@ function download(name,type,data){const a=document.createElement('a'),u=URL.crea
 $('export').addEventListener('click',()=>download('varta-recipient-directory.json','application/json',JSON.stringify(load(),null,2)));
 $('csv').addEventListener('click',()=>{const rows=load(),cols=keys,cell=v=>'"'+String(v||'').replace(/"/g,'""')+'"';download('varta-recipient-directory.csv','text/csv',[cols.join(','),...rows.map(r=>cols.map(k=>cell(r[k])).join(','))].join('\n'))});
 $('erase').addEventListener('click',()=>{if(confirm('Delete every VARTA recipient record stored in this browser?')){localStorage.removeItem(storageKey);render()}});
+async function loadCohort(){
+ const body=$('cohortRows'),count=$('cohortCount');let rows=[];
+ function parseLine(line){const a=[];let v='',q=false;for(let i=0;i<line.length;i++){const c=line[i];if(q){if(c==='"'&&line[i+1]==='"'){v+='"';i++;}else if(c==='"')q=false;else v+=c;}else if(c==='"')q=true;else if(c===','){a.push(v);v='';}else v+=c;}a.push(v);return a;}
+ try{const response=await fetch('data/forgotten-shareholders/issuer-rta-contact-directory.csv');if(!response.ok)throw new Error('HTTP '+response.status);const lines=(await response.text()).trim().split(/\r?\n/);const heads=parseLine(lines.shift());rows=lines.map(line=>{const vals=parseLine(line);return Object.fromEntries(heads.map((h,i)=>[h,vals[i]||'']));});}
+ catch(e){count.textContent='Could not load the public CSV. Use the download link below.';body.innerHTML='<tr><td colspan="4">Public dataset unavailable in this browser session.</td></tr>';return;}
+ function esc(v){return String(v||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+ function draw(){const q=$('cohortSearch').value.toLowerCase(),s=$('cohortStatus').value;const shown=rows.filter(r=>(!s||r.verification_status.startsWith(s))&&[r.varta_id,r.historical_notice_name,r.current_issuer_name,r.rta_name].join(' ').toLowerCase().includes(q));count.textContent='Showing '+shown.length+' of '+rows.length+' cohort records.';body.innerHTML=shown.map(r=>'<tr><td><strong>'+esc(r.varta_id)+'</strong><br>'+esc(r.historical_notice_name)+'</td><td>'+esc(r.current_issuer_name||'Not verified')+(r.cin?'<br><small>'+esc(r.cin)+'</small>':'')+'</td><td>'+esc(r.rta_name||'Not verified')+(r.rta_email?'<br>'+esc(r.rta_email):'')+(r.rta_postal_address?'<br>'+esc(r.rta_postal_address):'')+'</td><td>'+esc(r.verification_status)+(r.evidence_source_url?'<br><a href="'+esc(r.evidence_source_url)+'" target="_blank" rel="noopener">Official source</a>':'')+'</td></tr>').join('')||'<tr><td colspan="4">No matching records.</td></tr>';}
+ $('cohortSearch').addEventListener('input',draw);$('cohortStatus').addEventListener('change',draw);draw();
+}
+loadCohort();
 render();
 })();
 </script></body></html>
