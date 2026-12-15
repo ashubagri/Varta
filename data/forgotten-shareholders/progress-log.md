@@ -1472,3 +1472,11 @@ The exchange database and detail page expose different status fields/snapshots. 
 - Added a narrowly scoped <=480px tracker-header layout rule: header wraps, navigation occupies a bounded full-width row, links may wrap, and tracker headings/paragraphs can break long text. This is a preventive correction to the likely narrow viewport pressure point; it is not yet confirmed by a fresh 360px browser run.
 - Commit: bc70dac6b11b082b839820398566995bdbd6d459. Changed HTML was re-fetched and the new rule confirmed.
 - Current acceptance status: 87 viewport checks not yet verified on this revision; IEPF browser loading and full search/filter acceptance still require a successful latest-head browser run. No Stage 1 completion claim.
+
+
+## 15 December 2026 — CI evidence wording repair
+
+- The first post-fix site-check run (49537860970, commit bc70dac6) again failed before browser execution. Exact failure: CSE evidence unit test required the substring “does not establish”; Asia Pacific Financial Services row CSE217-012 said “they do not establish”. This was not a 360px browser failure.
+- Updated only the sentence to “this evidence does not establish”, preserving the conflicting CSE status observations and unresolved classification.
+- Data commit: 23c60b263653ff1c48e95e93bdf7339fd45540d9. CSE queue re-fetched; updated wording confirmed.
+- The 360px CSS hardening commit is bc70dac6b11b082b839820398566995bdbd6d459. The responsive change has not yet passed browser tests; previous attempts did not reach Playwright because the unit test failed first.
