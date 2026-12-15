@@ -1393,3 +1393,34 @@ The issuer-verification file contained one quoted empty record. After removing i
 - Updated VFS-0012 issuer verification and added source-backed identity/security evidence. No personal shareholder data was copied from the public announcement. No individual demat credit, IEPF transfer, ownership or entitlement is inferred.
 - Remaining checks: later BSE resumption notice, NSDL/CDSL corporate-action completion, current ISIN master, RTA confirmation and final open-offer status.
 - Sources: https://www.sebi.gov.in/sebi_data/commondocs/oct-2026/Charms%20Industries%20Limited-pa_p.pdf ; https://www.bseindia.com/xml-data/corpfiling/AttachHis/5c040726-675d-47d7-8821-5d277a00e3b8.pdf ; https://www.bseindia.com/xml-data/corpfiling/AttachHis/6dc46f6e-b5a0-43f6-90da-dfc12843b8db.pdf ; https://www.mca.gov.in/Ministry/pdf/llpreg_1992.pdf .
+
+
+## 15 December 2026 — CSE issuer records 9–11: official exchange status cross-check
+
+### Research completed
+Reviewed the next three records in the 217-company CSE Rule 21(2)(b) notice against the exchange's current database and issuer-detail page:
+
+| CSE research ID | Issuer | Scrip | CSE database observation | Additional detail-page observation |
+|---|---|---:|---|---|
+| CSE217-009 | ASEAN INDUSTRIAL STRUCTURES LTD | 11139 | De-listed; initial listing 1996-07-08; paid-up capital Rs. 233,170,000 | CIN NA; trading suspended; listing-agreement compliance marked compliant; BSE named as another exchange |
+| CSE217-010 | ASHA AGRO INDUSTRIES LTD | 11107 | De-listed; initial listing 1993-09-28; paid-up capital Rs. 52,467,000 | CIN NA; trading suspended; listing-agreement non-compliant |
+| CSE217-011 | ASHOK FASHIONS LTD | 11044 | De-listed; initial listing 1992-12-17; paid-up capital Rs. 84,360,560 | CIN NA; trading suspended; listing-agreement non-compliant |
+
+Primary sources:
+- CSE 2023 delisting notice: https://www.cse-india.com/upload/cse_notice/NOTICE_FOR_217_DELISTED_COMPANIES.pdf
+- CSE database page: https://www.cse-india.com/listi/database/170
+- CSE company detail page: https://www.cse-india.com/listi/company/160
+
+### Evidence limitations
+The exchange database and detail page expose different status fields/snapshots. For ASEAN, the database says De-listed while the detail page says trading suspended and compliant; for ASHA AGRO and ASHOK FASHIONS, the detail page says trading suspended and non-compliant while the database says De-listed. These are retained as separate observations, not silently reconciled. CSE detail page shows CIN NA for these issuers; no CIN, ISIN, BSE/NSE security continuity, successor, current legal status or investor entitlement is inferred. The 2023 notice is an exchange delisting notice under Rule 21(2)(b), not proof of dissolution or extinguishment of share ownership.
+
+### Repository changes
+- Updated exactly three existing rows (CSE217-009 to CSE217-011) in `cse-217-issuer-research-queue.csv`.
+- Preserved the original 217-row population and issuer IDs; no duplicate issuers created.
+- Captured CSE listing dates, paid-up capital, separate status observations, CIN gaps, source URLs and next research steps.
+- No director PANs or personal contact data copied.
+
+### Remaining
+- These three records are partially researched, not fully verified issuer lineages.
+- Continue CSE217-012 onward with official exchange and MCA identity evidence.
+- Stage 1 annual-report and IEPF queues remain open; this batch does not reduce their counts.
