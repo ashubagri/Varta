@@ -1608,3 +1608,18 @@ No national coverage or Stage 1 completion is claimed. Stage 2–5 remain frozen
 - CSE company database and detail pages are preserved as separate exchange observations where they disagree. No CIN, successor, ISIN, cross-exchange lineage, current legal status or entitlement is inferred.
 - Sources: https://www.cse-india.com/listi/database/350 ; https://www.cse-india.com/listi/database/390 ; https://www.cse-india.com/listi/database/370 ; https://www.cse-india.com/listi/database/380 ; https://www.cse-india.com/listi/database/400 ; https://www.cse-india.com/listi/database/420 ; company-detail pages https://www.cse-india.com/listi/company/400 and https://www.cse-india.com/listi/company/420.
 - Queue commit: 842c7cda805c298724f4f977c672912fb9b78632. These 8 entries remain partially verified pending MCA CIN/name history and original security evidence.
+
+
+## 15 December 2026 — CSE issuer records 37–44: official database observations
+
+- CSE217-037 CODURAS EXPORTS LTD — scrip 013096; database De-listed; paid-up capital Rs. 88,500,000; listing date 1996-01-18. CSE detail page separately gives 20-Jan-1996, CIN NA, trading SUSPENDED and non-compliant listing agreement.
+- CSE217-038 CRYSTAL CREDIT CORPORATION LTD — scrip 013086; De-listed; paid-up capital Rs. 71,005,400; listing date 1995-06-15.
+- CSE217-039 DAMANIA CAPITAL MARKETS LTD — scrip 014033; De-listed; paid-up capital Rs. 190,000,000; listing date 1995-03-06.
+- CSE217-040 DEWAN STEELS LTD — scrip 014044; database De-listed; paid-up capital Rs. 138,952,000; listing date 1994-11-17. CSE detail page separately gives 19-Nov-1994, CIN NA, trading SUSPENDED, non-compliant listing agreement and UPSE as another exchange.
+- CSE217-041 DHAR INDUSTRIES LTD — scrip 014129; De-listed; paid-up capital Rs. 95,007,000; listing date 1994-11-17.
+- CSE217-042 DIARUZA EXPORTS LTD — scrip 014036; De-listed; paid-up capital Rs. 33,683,000; listing date 1997-02-26.
+- CSE217-043 DYNACHEM PHARMACEUTICALS EXPORTS LTD — scrip 014131; De-listed; paid-up capital Rs. 115,785,000; listing date 1997-02-26.
+- CSE217-044 EGGRO PAPER MOULDS LTD — scrip 015030; De-listed; paid-up capital Rs. 38,025,000; listing date 1995-07-04.
+- CSE database/detail discrepancies retained separately. These are historical exchange observations only, not CIN, security continuity, current legal status or holder entitlement.
+- Sources: https://www.cse-india.com/listi/database/400 ; /listi/database/440 ; /listi/database/480 ; /listi/database/500 ; /listi/database/510 ; /listi/database/520 ; /listi/database/580 ; /listi/database/600 ; detail pages /listi/company/440 and /listi/company/520.
+- Queue commit: b31b96cbc3758a164aee4d94c5489ff4f9f973ad. All eight remain partially verified pending primary MCA/CIN and security evidence.
