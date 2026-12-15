@@ -14,7 +14,7 @@ Do not call the product a completed MVP until every journey below has passed ful
 | Search public IEPF issuer evidence | `iepf-filing-index.html` | Load both public CSV sources; search by issuer and VARTA ID; filter form/status; open source links; show empty/error states; clearly distinguish unverified, restricted and confirmed evidence | Built; automated smoke test passed for 140-row count, 3 disclosures, VFS-0032 search (2 rows) and source links; full filter/error-state acceptance not yet evidenced |
 | Reconstruct company history | `company-history-tracker.html` | Load issuer, listing, security and event registers; search exact issuer/VARTA ID; display source and evidence status; keep conflicting CIN/name/security links separate; export results | Built; automated smoke test passed for 70-company cohort, event rendering and verified-status filter; search/export/conflict cases still need full acceptance |
 | Calculate corporate actions | `corporate-action-calculator.html` | Reject missing source/reviewer evidence; enforce chronology and supported event types; calculate only accepted events; export event ledger; label result as indicative quantity, not proof of ownership/current balance | Built; automated smoke test passed for chronology rejection, missing page/clause evidence and a 100 × 2:1 = 200 calculation; export and broader event-type cases still need acceptance |
-| Scan a share certificate | `certificate-decoder.html` | Process a synthetic image locally; verify no upload/network transfer of image or OCR text; show redaction warning; treat OCR and issuer matches as suggestions; clear temporary data on reset/close | Synthetic-image OCR passed in Chromium; OCR recovered the unique `928314` sentinel. Request monitor observed only GET/HEAD requests, no request bodies and no sentinel in URLs. Manual network review and reset/close cleanup still open |
+| Scan a share certificate | `certificate-decoder.html` | Process a synthetic image locally; verify no upload/network transfer of image or OCR text; show redaction warning; treat OCR and issuer matches as suggestions; clear temporary data on reset/close | Synthetic-image OCR passed in Chromium; OCR recovered the unique `928314` sentinel. Request monitor observed only GET/HEAD requests, no request bodies and no sentinel in URLs. Explicit per-run Tesseract worker termination on reset/pagehide is implemented; runtime cancellation-under-load and independent manual network review remain open |
 | Create a claim roadmap | `recovery-pathway.html` and `claim-assistance.html` | Test physical/demat, alive/deceased holder, IEPF, suspense, duplicate-certificate and transmission branches; show official-source checks; never promise recovery or ask for unnecessary identifiers | Automated smoke test passed for IEPF + deceased/no-Will + lost-certificate branch; remaining branches and correspondence builder need full acceptance |
 
 ## Cross-cutting release gates
@@ -27,7 +27,7 @@ Do not call the product a completed MVP until every journey below has passed ful
 - [ ] CSV registers have consistent field counts, unique IDs where required, and no broken exact-key joins.
 - [ ] No private shareholder identity, folio, certificate number, PAN/Aadhaar, bank details, address or unredacted certificate is committed to public research data.
 - [x] Automated synthetic-image OCR/network smoke test passed: actual OCR recovered the unique text sentinel; browser request monitoring saw only GET/HEAD requests, no request bodies and no sentinel in URLs. This verifies the tested path, not every browser internal or third-party CDN supply-chain behaviour.
-- [ ] Independent manual network review and reset/close cleanup verification remain open.
+- [ ] Independent manual network review remains open. Explicit worker termination is implemented; runtime reset/pagehide cancellation-under-load still requires a browser test.
 - [ ] Keyboard focus, labels, button names, table headings and visible error messages are usable.
 - [ ] Every material claim or corporate-action event links to source evidence and carries a verification state.
 - [ ] Coverage limits and restricted-data boundaries are visible to users.
@@ -38,7 +38,7 @@ Do not call the product a completed MVP until every journey below has passed ful
 
 ## Remaining release blockers
 
-1. Test actual synthetic-image OCR and inspect browser network traffic to verify no certificate image or OCR text is transmitted; confirm reset/close cleanup.
+1. Run a browser test that starts OCR, resets or navigates away while recognition is active, and confirms worker termination without stale output; independently review network traffic.
 2. Complete the full manual branch matrix for claim roadmap and claim correspondence builder.
 3. Complete search/filter/export/error-state checks for the IEPF and company-history tools, plus broader corporate-action event/export cases.
 4. Complete keyboard, accessibility and visible error-state review.
@@ -94,3 +94,17 @@ The public IEPF workqueue contains 140 issuer/form rows (70 issuers × IEPF-2 an
 - Next priority: run the active-OCR reset/cleanup test and independent live-browser/network review; then complete manual accessibility/branch acceptance. Continue CSE issuer research in a separate small batch (next register serial 52) only after primary-source matching is available.
 
 - Final re-fetch QA detected three pre-existing malformed CSV rows (one historical-listing row missing its trailing `last_reviewed` field and two company-history rows missing their trailing `review_notes` field). Added only the missing trailing empty fields; no source claims or event values were changed. Re-fetched all eight checked CSVs: row widths now match headers in every record; unique VFS/HLE/SEC keys remain clean and there are zero orphan issuer references in listing/security registers.
+
+
+## 15 December 2026 — Automation run 12: active OCR worker lifecycle repair
+
+- Inspected current README, progress log, acceptance matrix, certificate scanner, scanner tests, eight research/workqueue CSVs and recent commits/workflows before editing.
+- Refreshed live row counts: issuer verification 121; historical listing 60; security history 78; identity observations 91; company-history events 31; IEPF issuer/form 140; annual-report periods 350; SEBI 1999 starter cohort 70; CSE notice cohort 217. These are register rows, not fully verified issuer histories. Annual-report status distribution was not recomputed in this unit.
+- Repaired scanner lifecycle: replaced convenience Tesseract.recognize with a per-run Tesseract worker, terminated it in run cleanup, and explicitly terminated active OCR on reset and pagehide. A worker created after reset is immediately terminated before activation. CDN delivery remains disclosed.
+- Extended Python regression assertions for createWorker/recognize/terminate and reset/pagehide hooks. This is static coverage, not a real browser cancellation-under-load test.
+- Commits: scanner `636d41ac461520109facf2b6dc6fd353208ec380`; regression test `a825d2a64c1c67fd0be5747a0cfef8a5a4731330`.
+- Re-fetched eight CSVs: rows/columns 121/16, 60/27, 78/14, 91/9, 31/20, 140/16, 350/12 and 70/9. CSE cohort remains 217. No CSV data changed in this unit.
+- Workflow status for implementation commit: site checks run 49467006406 pending; GitLab mirror run 49467006377 queued. Earlier success for da0edb8a does not establish success for this code.
+- MVP remains a preview, not accepted. Runtime active-reset test, manual network review, keyboard/accessibility, full mobile journeys, remaining IEPF/company-history filter/export/error tests and broader corporate-action event cases remain open.
+- No new issuer research in this product-focused unit. Next research queue remains CSE notice serial 52, Gloria Chemicals Industries Ltd, subject to primary-source matching.
+- No restricted investor-wise data, personal shareholder data, certificate images or secrets accessed or committed. No external AI service invoked.
