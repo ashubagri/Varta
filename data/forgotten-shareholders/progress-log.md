@@ -1593,3 +1593,18 @@ No national coverage or Stage 1 completion is claimed. Stage 2–5 remain frozen
 - These are historical CSE observations only, not CIN/security identity or proof of current legal status, successor, IEPF filing, transfer or entitlement. All eight remain partially verified pending primary MCA and issuer/security records.
 - Sources: https://www.cse-india.com/listi/database/250 ; https://www.cse-india.com/listi/database/290 ; https://www.cse-india.com/listi/database/310 ; https://www.cse-india.com/listi/database/350 ; official 2023 notice https://www.cse-india.com/upload/cse_notice/NOTICE_FOR_217_DELISTED_COMPANIES.pdf
 - Queue commit: 0247105cd07dbf90d3710a9dd2488af8c1ca1edf. The next serial, CSE217-029 BROTHER FLORATECH INDIA LTD, remains pending until an exact-name official exchange record is located.
+
+
+## 15 December 2026 — CSE issuer records 29–36: official database and detail-page observations
+
+- CSE217-029 BROTHER FLORATECH INDIA LTD — CSE scrip 012115; database status De-listed; paid-up capital Rs. 87,072,000; listing date 1996-09-02.
+- CSE217-030 CARBON COMPOSITES INDIA LTD — scrip 013050; De-listed; paid-up capital Rs. 42,794,520; listing date 1993-04-05.
+- CSE217-031 CAUVERY SOFTWARE ENGINEERING SYSTEM LTD — scrip 013076; De-listed; paid-up capital Rs. 85,660,000; listing date 1993-09-08.
+- CSE217-032 CAWNPORE SUGAR WORKS LTD — scrip 013020; database says De-listed; paid-up capital Rs. 3,600,000; database listing date 1997-02-26. Separate company-detail page says CIN NA, initial listing 28-Feb-1997, trading SUSPENDED and listing non-compliant.
+- CSE217-033 CHAIN IMPEX LTD — scrip 013059; database says De-listed; paid-up capital Rs. 36,996,000; database listing date 1994-02-05. Separate company-detail page says CIN NA, initial listing 0000-00-00, trading SUSPENDED and listing non-compliant.
+- CSE217-034 CHINAR EXPORTS LTD — scrip 013179; database says De-listed; paid-up capital Rs. 99,800,000; database listing date 1994-06-16. Separate company-detail page says CIN NA, initial listing 18-Jun-1994, trading SUSPENDED and listing non-compliant.
+- CSE217-035 CILSON FINANCE And INVESTMENT LTD — scrip 013069; De-listed; paid-up capital Rs. 31,941,000; listing date 1995-08-03.
+- CSE217-036 CILSON ORGANICS LTD — scrip 013326; De-listed; paid-up capital Rs. 160,192,000; listing date 1997-02-28.
+- CSE company database and detail pages are preserved as separate exchange observations where they disagree. No CIN, successor, ISIN, cross-exchange lineage, current legal status or entitlement is inferred.
+- Sources: https://www.cse-india.com/listi/database/350 ; https://www.cse-india.com/listi/database/390 ; https://www.cse-india.com/listi/database/370 ; https://www.cse-india.com/listi/database/380 ; https://www.cse-india.com/listi/database/400 ; https://www.cse-india.com/listi/database/420 ; company-detail pages https://www.cse-india.com/listi/company/400 and https://www.cse-india.com/listi/company/420.
+- Queue commit: 842c7cda805c298724f4f977c672912fb9b78632. These 8 entries remain partially verified pending MCA CIN/name history and original security evidence.
