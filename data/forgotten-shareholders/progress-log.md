@@ -1223,3 +1223,14 @@ The issuer-verification file contained one quoted empty record. After removing i
 1. Wait for one final-head CI + Pages + mirror cycle; avoid rapid extra commits that cancel deployment.
 2. Run browser tests for CSE name/code/serial/no-match/fetch failure and all five journeys on desktop and mobile.
 3. Research CSE issuers in small primary-source batches. CSE notice proves the listed name/scrip entry and notice context only; CIN, security class, admission date, successor, ISIN and RTA require separate source evidence.
+
+
+### CSE search coverage clarification and CSV repair — 15 December 2026
+- Added the CSE 217 search module to Company History Tracker and updated the coverage statement to distinguish the 70-name SEBI cohort, separate 217-entry CSE notice, historical evidence registers and optional OGD company snapshot.
+- Quote-aware structural validation of seven key CSV registers found a malformed pair of fields in `issuer-iepfevidence-register.csv`: two unquoted commas created 12-field data rows under an 11-column header. Corrected both verification-note fields; revalidation now reports 12 data rows × 11 columns with zero row-width errors.
+- Also revalidated: CSE notice 217 × 12; IEPF workqueue 140 × 16; company history events 31 × 20; security history 78 × 14; issuer verification 121 × 16; issuer-year coverage 350 × 12. All row widths match headers.
+- Duplicate VARTA IDs in the IEPF workqueue and annual-report register are expected because each issuer has multiple form/year rows; they are not treated as unique record IDs. CSE serials and scrip codes were separately checked unique.
+- Added regression tests for CSE index row count/unique serials/codes, safe search rendering, tracker integration and IEPF CSV row width/record ID uniqueness.
+- Commits: CSE module `f7e1ef6ee8b808e9602717d65ccbed8b54db0e17`; tracker integration `76fe4bf275064a24d1794d6a66ed4636aba720df`; CSE tests `455e37b212351b21aff7f018a025cdf4bffd4db1`; IEPF CSV repair `1ecd86ca431de5fa1824bff1ca391a9212e76c42`; CSV test `1c3ec73b352ad216451e93743ee64adc97241517`; coverage clarification `018122329b2643fceec691694dadf8cd1dc9e99a`; acceptance matrix `bdaaf21259a47993092f60f4e2296cc430288b7e`.
+- No new issuer-level legal/security lineage was verified. CSE 217 notice rows remain exchange notice entries only.
+- CI/Pages/mirror for the current head are queued/pending at this checkpoint; no browser pass, deployed release or mirror sync is claimed.
