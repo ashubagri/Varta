@@ -1357,3 +1357,12 @@ The issuer-verification file contained one quoted empty record. After removing i
 - Latest inspected default-branch commit before this entry: 7cd84d494452e26ec702ae45cdd8741b42c8a8e4.
 - The five product journeys remain an implementation inventory, not a newly completed end-to-end acceptance run. No MVP acceptance or new deployment success is claimed in this entry.
 - Next: obtain official CSE database pages for serials 6–8 where exact entries can be independently located; then pursue MCA legal identity and original admission/security evidence. In parallel, run the latest site-check, Pages and mirror workflows against the resulting commit.
+
+## 15 December 2026 — local MCA OGD 70-issuer lookup completed
+
+- The local Windows helper `tools/run_ogd_company_master_windows.ps1` completed the 70-issuer candidate lookup against the MCA Company Master OGD resource.
+- User-provided run output confirms 70/70 issuer queries processed and 0 API failures. The checkpoint was saved to `data/forgotten-shareholders/ogd-company-master-candidates.csv`.
+- The uploaded CSV contains 70 rows: 1 exact-name candidate, 34 alias-variant candidates requiring manual legal-identity review, and 35 with no match across conservative name variants. There are 35 populated CIN candidates; no duplicate CIN appears in this 70-row result.
+- The uploaded file's Git blob SHA matches the current repository file exactly; therefore no CSV replacement was necessary. The result is already present in the repository.
+- Candidate name/CIN matches are not verified historical issuer/security lineages. OGD listing status is a current company-master field and does not establish historic exchange admission, delisting, ISIN continuity, IEPF filing, shareholder ownership or personal entitlement. No-match rows are not proof that an issuer never existed.
+- Next: manually review the 35 CIN candidates against issuer-specific primary legal identity and exchange/security evidence; research the 35 no-match names through alternate primary sources without promoting fuzzy name matches; keep the annual-report and IEPF workqueues separate.
