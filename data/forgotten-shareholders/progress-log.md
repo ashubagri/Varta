@@ -1480,3 +1480,58 @@ The exchange database and detail page expose different status fields/snapshots. 
 - Updated only the sentence to “this evidence does not establish”, preserving the conflicting CSE status observations and unresolved classification.
 - Data commit: 23c60b263653ff1c48e95e93bdf7339fd45540d9. CSE queue re-fetched; updated wording confirmed.
 - The 360px CSS hardening commit is bc70dac6b11b082b839820398566995bdbd6d459. The responsive change has not yet passed browser tests; previous attempts did not reach Playwright because the unit test failed first.
+
+
+## 15 December 2026 — Stage 1 scheduled-run re-audit: browser acceptance confirmed; national evidence remains open
+
+### Repository head and scope
+- Default branch head at audit start: `01e20196a9c259664249cfb0d5f7895e9682077b` (MCA sync outcome manifest).
+- Work remained confined to Stage 1 in this repository. No Stage 2–5 work or new product features were started.
+- README identifies the public Forgotten Shareholders page and describes the wider VARTA platform; this audit does not treat the README as a release certification.
+
+### Browser and mobile evidence
+- Site-check run `49547457080`, on commit `972f04b134559cb41510808a82ab8eee302bb1d9`, completed successfully.
+- Job `Validate HTML, links and mobile rendering`: success.
+- Logs explicitly report: 87 responsive page/viewport checks passed across 29 pages and 3 widths; functional smoke checks completed for nine recovery journeys.
+- Logs also report 169 HTML files parsed and all local href/src targets and sitemap URLs present.
+- Active OCR reset test terminated the real worker; session fields remained cleared and no stale OCR result was written.
+- This validates the tracker mobile correction on the tested revision. The latest head `01e20196` changes only the OGD sync outcome manifest after that site-check commit; no site-check run for that exact latest SHA was present in the fetched Actions run list at this audit.
+- The browser run is successful evidence for the recorded suite; it does not replace a separate human accessibility audit or guarantee every external browser/device combination.
+
+### Deployment and mirror
+- GitHub Pages deployment run `49547670158` on latest head `01e20196a9c259664249cfb0d5f7895e9682077b`: all build, report-build-status and deploy jobs succeeded.
+- GitLab mirror run `49547457045` on parent commit `972f04b134559cb41510808a82ab8eee302bb1d9`: mirror job and its authentication/push steps succeeded.
+- No successful GitLab mirror run for the later latest head `01e20196` was found in the fetched latest Actions runs. Latest-head mirror status therefore remains not confirmed.
+
+### Live default-branch register counts
+Counts were freshly fetched from the repository and count CSV data rows (header excluded):
+- CSE notice research queue: 217 rows, 27 columns.
+- Annual issuer-year coverage: 350 rows, 12 columns.
+- IEPF issuer/form filing index: 140 rows, 16 columns.
+- Issuer verification register: 121 rows, 16 columns.
+- Issuer security history: 79 rows, 14 columns.
+- Company history events: 31 rows, 20 columns.
+- Public issuer-level IEPF disclosures: 3 rows, 10 columns.
+- OGD company-master candidates: 70 rows, 20 columns.
+- Issuer identity evidence register: 94 rows, 9 columns (re-fetched separately in this audit).
+- CSE queue retains its 217-entry cohort. These rows are research tasks/observations, not 217 completed issuer lineages.
+- The 140 IEPF rows remain issuer/form workqueue records; they are not 140 filings. The 3 public disclosure rows are distinct aggregate issuer-level observations and must not be expanded into investor-wise data.
+- The 350 annual-report rows remain issuer-period checks. The latest progress entry still records 10 actually reviewed and 340 outstanding; no new annual report was reviewed in this run.
+- The 121 issuer-verification rows are not 121 verified legal identities. Identity evidence and security-history observations must be reconciled issuer by issuer.
+
+### Source URL and access assessment
+- The 217 CSE queue rows carry a common official CSE notice URL; some researched rows also carry official CSE database/detail-page URLs. URL presence is not the same as a fresh HTTP reachability or document-content validation for every row.
+- The 3 public IEPF disclosure records have issuer/exchange source URLs. Their notes distinguish issuer indexes and pre-transfer notices from proof of completed IEPF transfer or IEPF-4 filing.
+- MCA IEPF investor-wise CAT-3 records remain restricted and were not accessed, copied or exposed.
+- OGD sync run `49547457092` failed at HTTPS connectivity to `api.data.gov.in` after DNS resolution; API query and candidate import steps were skipped. The API key secret was configured according to the workflow's key-presence check. This is a runner-to-host timeout, not evidence of a wrong key or of missing companies.
+- OGD manifest at latest head records 70 candidate rows, unknown dataset vintage, no successful sync and scope limited to the SEBI 1999 starter cohort.
+
+### Stage 1 decision
+Passed in the tested revision: responsive browser suite (87 checks), nine functional smoke journeys, HTML/local-link/sitemap validation, active OCR reset, and Pages deployment on latest head.
+Still open: latest-head GitLab mirror confirmation; fresh site-check on exact latest head; exhaustive issuer identity/CIN/name/security reconciliation; 340 outstanding annual-report periods; 140 issuer/form filing checks (with restricted/inaccessible kept distinct); source URL content validation beyond URL presence; and national OGD import.
+No national coverage or Stage 1 completion is claimed. Stage 2–5 remain frozen.
+
+### Next action
+- Re-run site checks against latest head if a workflow-dispatch/write path is available; otherwise retain the successful parent-revision test evidence and explicitly keep exact-head CI pending.
+- Confirm GitLab mirror for latest head.
+- Continue Stage 1 primary-source issuer research and annual-report review in bounded batches; never infer filing/transfer/entitlement from absence, a queue row, annual-report schedule, delisting or public notice.
