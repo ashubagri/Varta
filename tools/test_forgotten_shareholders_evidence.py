@@ -150,6 +150,17 @@ class ForgottenShareholdersEvidenceTests(unittest.TestCase):
         self.assertIn("staleWriteCount", browser_suite)
         self.assertIn('for field in ["#ocrText", "#issuer", "#year", "#face", "#qty", "#security", "#calcQty", "#price", "#priceDate", "#isinCheck"]', browser_suite)
 
+    def test_problem_solver_links_alias_search_to_company_history_tracker(self):
+        page = (ROOT / "old-shares-problem-solver.html").read_text(encoding="utf-8")
+        self.assertIn("company-identity-aliases.csv", page)
+        self.assertIn("alias_or_variant", page)
+        self.assertIn("canonical_issuer_label", page)
+        self.assertIn("company-history-tracker.html?issuer=", page)
+        self.assertIn("Open complete linked company history", page)
+        self.assertIn("issuer-security-history.csv", page)
+        self.assertIn("company-history-events.csv", page)
+        self.assertIn("No automatic identity merge", page)
+
     def test_claim_roadmap_uses_official_iepF5_sequence_and_privacy_boundary(self):
         page = (ROOT / "recovery-pathway.html").read_text(encoding="utf-8")
         self.assertIn("IEPF-5 official claim sequence", page)
