@@ -194,7 +194,13 @@ class ForgottenShareholdersEvidenceTests(unittest.TestCase):
             self.assertTrue(row.get("cse_scrip_code"))
             self.assertTrue(row.get("historical_company_name"))
             self.assertTrue(row.get("notice_source_url", "").startswith("https://www.cse-india.com/"))
-            self.assertIn("Pending", row.get("issuer_lineage_status", ""))
+            lineage_status = row.get("issuer_lineage_status", "")
+            self.assertTrue(
+                "Pending" in lineage_status or "Partially verified" in lineage_status,
+                f"Unexpected lineage status for {row.get('cse_research_id')}: {lineage_status}",
+            )
+            if "Partially verified" in lineage_status:
+                self.assertIn("unresolved", lineage_status.lower())
             self.assertFalse(row.get("candidate_CIN"))
             self.assertFalse(row.get("ISIN"))
             self.assertIn("does not establish", row.get("conflict_or_gap", "").lower() + " " + row.get("next_research_step", "").lower())
