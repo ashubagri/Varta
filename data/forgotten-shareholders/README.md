@@ -208,3 +208,10 @@ VFS-0001 ACME SPINNERS legal identity has been corroborated against an MCA-hoste
 ### Radico three-company case — entity-match audit (15 December 2026)
 
 The 1997 BSE-hosted Radico annual report directly confirms the 62:16:22 shareholder allotment per 100 original shares. The KCFL 2000–01 and 2001–02 annual reports confirm the Khaitan Soya → KCFL 4:11 conversion, 1,835,756 KCFL shares issued, court order and subsequent certificate-exchange instructions. KCFL's official history and contemporaneous 2002 shareholder reporting corroborate the Swaran Dhara → Khaitan Soya company-name/business bridge. Two different secondary CIN records remain unresolved; neither is marked as the conclusively identified KCFL merger party. See the case dossier for the evidence hierarchy and exact outstanding primary documents.
+
+
+## Investor entitlement reconstruction
+
+- [Open the browser-local Investor Entitlement Reconstruction worksheet](../../investor-entitlement-checker.html) — enter an original holding, source-backed corporate-action branches and dated dividend evidence; calculate eligible successor quantities; export a case report.
+- [Read the end-to-end case-engine specification](forgotten-shareholders-product-blueprint.md#investor-entitlement-reconstruction--end-to-end-case-engine-specification).
+- This is an initial manual reconstruction worksheet, not a national auto-matching database or live RTA/depository/IEPF lookup. Current registered holdings, actual allotments and unpaid/IEPF status require official confirmation.
