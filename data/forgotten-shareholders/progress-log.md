@@ -1178,3 +1178,11 @@ The issuer-verification file contained one quoted empty record. After removing i
 2. Run browser tests for exact CIN, exact legal name, no exact match, API error, key non-persistence and links between the two journeys.
 3. If the user wants broad fuzzy search without a visitor-supplied key, add a server-side scheduled national snapshot importer using a private GitHub Actions secret; do not put the key in static client code.
 4. Continue a separate historical issuer/security research pipeline; current national master data must not be described as full old-share coverage.
+
+
+### Additional tracker integration repair — 15 December 2026
+- Corrected the Company History Tracker so security-history rows render after the asynchronous CSV load completes (previously the table render could run before the data arrived).
+- Corrected the `?issuer=VFS-…` deep link so it triggers the search render after pre-filling the VARTA ID.
+- Added a regression test for both behaviours.
+- Commits: `1d809eea03ba51379aff94ebf356fe895564e76e` (tracker fix), `a2acb54ef52fea17cc6d8747546a9e4ac38333eb` (test).
+- CI for the final documentation/code head remains pending; no live browser pass claimed.
