@@ -1855,3 +1855,27 @@ No national coverage or Stage 1 completion is claimed. Stage 2–5 remain frozen
 - Sources: CSE database pages https://www.cse-india.com/listi/database/2050 ; /listi/database/2100 ; /listi/database/2150 ; /listi/database/2200 ; /listi/database/2250 ; detail pages /listi/company/2060 ; /listi/company/2080 ; /listi/company/2120 ; /listi/company/2140 ; /listi/company/2160.
 - Twenty entries advanced to partial review. The Somani Swiss CIN is a CSE-reported candidate only, pending MCA validation. All other legal identity, security continuity, final legal status and holder entitlement remain open.
 - Queue commit: pending combined commit with this log update.
+
+
+## 15 December 2026 — CSE issuer records 201–217: final notice-cohort batch
+
+- CSE217-201 SUVARNA AQUA FARM And EXPORTS LTD — scrip 029166; De-listed; paid-up capital Rs. 166,700,000; listing date 1994-03-30.
+- CSE217-202 TECHNEST SOLUTIONS LTD — database De-listed; paid-up capital Rs. 34,200,000; database date 1995-11-17. Detail page separately reports 19-Nov-1995, CIN NA, SUSPENDED and non-compliant.
+- CSE217-203 TERRYFAB I LTD — database name TERRYFAB I LTD, scrip 030061; De-listed; paid-up capital Rs. 111,000,000; date 1997-02-26. Detail page spells it TERRYFAB (I) LTD, 28-Feb-1997, CIN NA, SUSPENDED/non-compliant.
+- CSE217-204 TRIDENT STEELS LTD — scrip 030115; De-listed; paid-up capital Rs. 80,500,000; date 1994-03-30.
+- CSE217-205 U P MINERAL PRODUCTS LTD — database De-listed; paid-up capital Rs. 64,500,000; date 1994-01-15. Detail page gives CIN NA, no listing date, SUSPENDED/non-compliant and DSE as other exchange.
+- CSE217-206 UNILITE INDUSTRIES LTD — database De-listed; paid-up capital Rs. 38,450,000; date 1992-07-24. Detail page separately reports 26-Jul-1992, CIN NA, SUSPENDED but compliant and DSE/ASE as other exchanges.
+- CSE217-207 UNIROLL LEATHER INDIA LTD — database De-listed; paid-up capital Rs. 49,984,000; date 1994-07-09. Detail page separately reports 11-Jul-1994, CIN NA, SUSPENDED/non-compliant and DSE as other exchange.
+- CSE217-208 UNITY AGROTECH INDUSTRIES LTD — detail scrip 031035; CIN NA; initial listing 01-Apr-1995; SUSPENDED/non-compliant; paid-up capital Rs. 93,997,000; DSE/ASE other exchanges. 2023 notice includes exact name/scrip; final delisting outcome remains unresolved.
+- CSE217-209 V H E L INDUSTRIES LTD — scrip 032009; De-listed; paid-up capital Rs. 85,590,750; date 1997-02-26.
+- CSE217-210 VEDVYAS CEMENT LTD — scrip 032046; De-listed; paid-up capital Rs. 63,157,000; date 1995-11-02.
+- CSE217-211 VINI METASPIN STEELS LTD — scrip 032162; De-listed; paid-up capital Rs. 123,366,000; date 1997-02-26.
+- CSE217-212 VINIYOGA CLOTHEX LTD — scrip 032154; De-listed; paid-up capital Rs. 110,000,000; date 1994-01-24.
+- CSE217-213 VISHWAKARMA CEMENTS LTD — scrip 032157; De-listed; paid-up capital Rs. 78,972,000; date 1994-05-06.
+- CSE217-214 WESTERN FOODS LTD — database De-listed; paid-up capital Rs. 47,075,000; date 1995-02-09. Detail page separately reports 11-Feb-1995, CIN NA, SUSPENDED/non-compliant and DSE/HSE as other exchanges.
+- CSE217-215 WESTERN INDIA SHIPYARD LTD — database De-listed; paid-up capital Rs. 4,535,245,500; date 1995-11-09. Detail page separately reports date 0000-00-00, CIN NA, SUSPENDED/non-compliant, BSE as other exchange and last CSE filing FY 2012-13.
+- CSE217-216 WESTON ELECTRONICS LTD — database De-listed; paid-up capital Rs. 31,491,530; date 1997-02-26. Detail page separately reports 12-Feb-1984, ACTIVE and compliant. Material conflict retained.
+- CSE217-217 XEDD TELECOM LTD — database De-listed; paid-up capital Rs. 56,000,000; date 1997-02-26. Detail page separately reports 28-Feb-1997, CIN NA, SUSPENDED/non-compliant and DSE/HSE/ASE as other exchanges.
+- Sources: CSE database pages https://www.cse-india.com/listi/database/2250 ; /listi/database/2300 ; /listi/database/2400 ; /listi/database/2450 ; /listi/database/2500 ; /listi/database/2550 ; detail pages /listi/company/2300 ; /listi/company/2320 ; /listi/company/2400 ; /listi/company/2420 ; /listi/company/2520 ; /listi/company/2540.
+- All 217 entries now have at least an issuer-level review status in the queue, but the remaining 8 entries are still pending because exact-name primary CSE evidence was not located. No CIN, legal succession, security/ISIN continuity, final delisting outcome or investor entitlement has been inferred from notice inclusion or similar names.
+- Queue commit: pending combined commit with this log update.
