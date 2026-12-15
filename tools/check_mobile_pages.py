@@ -141,7 +141,7 @@ def main():
               return canvas.toDataURL('image/png');
             }""")
             image_bytes = base64.b64decode(data_url.split(",", 1)[1])
-            page.locator("#file").set_input_files({"name":"synthetic-share-certificate.png","mimeType":"image/png","buffer":image_bytes})
+            page.locator("#certPhoto").set_input_files({"name":"synthetic-share-certificate.png","mimeType":"image/png","buffer":image_bytes})
             page.locator("#ocrBtn").click()
             page.wait_for_function("document.querySelector('#ocrStatus').textContent.includes('OCR finished')", timeout=120000)
             actual_ocr = page.locator("#ocrText").input_value()
