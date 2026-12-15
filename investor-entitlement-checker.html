@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Investor Entitlement Reconstruction | VARTA</title>
+<meta name="description" content="Private, browser-local worksheet to reconstruct old share quantities, successor securities and unpaid dividend evidence from verified corporate actions.">
+<link rel="canonical" href="https://ashubagri.github.io/Varta/investor-entitlement-checker.html"><meta name="robots" content="index,follow"><link rel="stylesheet" href="css/style.css">
+<style>
+.ie{max-width:1120px;margin:auto;padding:28px 18px}.ie .panel{background:#fff;border:1px solid #dbe3ec;border-radius:13px;padding:18px;margin:16px 0}.ie .note{padding:14px 16px;border-left:4px solid #b45309;background:#fff7ed;border-radius:8px;line-height:1.65}.ie .safe{padding:14px 16px;border-left:4px solid #0f766e;background:#f0fdfa;border-radius:8px;line-height:1.65}.ie .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.ie label{display:block;font-weight:650;margin:10px 0 4px}.ie input,.ie select,.ie textarea{width:100%;padding:10px;border:1px solid #94a3b8;border-radius:7px}.ie textarea{min-height:75px}.ie button{padding:10px 14px;border:0;border-radius:8px;background:#174b8c;color:#fff;cursor:pointer;margin:6px 6px 6px 0}.ie button.secondary{background:#475569}.ie .scroll{overflow:auto}.ie table{border-collapse:collapse;width:100%;min-width:780px}.ie th,.ie td{padding:9px;border-bottom:1px solid #e2e8f0;text-align:left;vertical-align:top}.ie .result{padding:14px;background:#f1f5f9;border-radius:9px;line-height:1.7}.ie .muted{color:#64748b;font-size:.92rem}.ie .kpi{font-size:1.25rem;font-weight:750}.ie .status{font-weight:700}.ie .steps li{margin:7px 0}@media(max-width:720px){.ie .grid{grid-template-columns:1fr}.ie{padding:20px 13px}.ie button{width:100%}}
+</style></head><body><header class="site-header"><div class="container header-wrap"><a href="index.html" class="brand">VARTA</a><nav class="main-nav"><a href="forgotten-shareholders.html">Forgotten Shareholders</a><a href="company-history-tracker.html">Company History</a><a href="recovery-pathway.html">Recovery Pathway</a></nav></div></header>
+<main class="ie"><p><a href="forgotten-shareholders-platform.html">← Forgotten Shareholders platform</a></p>
+<h1>Investor Entitlement Reconstruction</h1>
+<p>Build a private, evidence-led reconstruction from an old holding to possible successor securities and unpaid dividends. The worksheet separates calculated quantities from holdings actually confirmed by an issuer, RTA, depository or IEPF.</p>
+<div class="safe"><strong>Privacy by design:</strong> this tool runs in your browser tab. It does not send or save entries to VARTA. Do not enter PAN, Aadhaar, bank details, passwords, OTPs, full folio numbers, DP/client IDs, signatures or unredacted certificate images. Use a private case reference of your own choosing. Downloaded reports stay on your device.</div>
+<div class="note"><strong>Important limitation:</strong> VARTA does not yet have a complete verified national issuer/corporate-action/dividend database or live access to private RTA, depository or IEPF investor records. This is a reconstruction worksheet, not an automatic entitlement determination. Only apply an event after checking its primary document, record-date eligibility, exact security identity and fractional terms. An unknown result is not zero.</div>
+<section class="panel"><h2>1. Original holding</h2><div class="grid">
+<div><label for="caseRef">Your private case reference (optional)</label><input id="caseRef" maxlength="60" placeholder="e.g. Family file 01"></div>
+<div><label for="originalIssuer">Company name printed on old certificate / statement</label><input id="originalIssuer" maxlength="180" placeholder="Exact historical name"></div>
+<div><label for="originalSecurity">Share class / face value / ISIN if known</label><input id="originalSecurity" maxlength="180" placeholder="e.g. Equity ₹10; old ISIN if known"></div>
+<div><label for="quantity">Original number of shares</label><input id="quantity" type="number" min="0.000001" step="0.000001" placeholder="e.g. 100"></div>
+<div><label for="holdingDate">Acquisition / holding date (or best known date)</label><input id="holdingDate" type="date"></div>
+<div><label for="recordBasis">Evidence for starting quantity</label><select id="recordBasis"><option value="certificate">Original share certificate</option><option value="demat">Depository statement</option><option value="company">Issuer / RTA confirmation</option><option value="other">Other / not yet confirmed</option></select></div>
+</div><label for="holderSituation">Holder situation</label><select id="holderSituation"><option value="living">Original holder is alive</option><option value="deceased">Original holder is deceased — legal heir / nominee route may apply</option><option value="joint">Joint holding / one or more joint holders</option><option value="changed">Name, signature or address changed</option><option value="unknown">Not sure</option></select>
+<label for="holdingFormat">Where are the securities believed to be?</label><select id="holdingFormat"><option value="physical">Old physical certificate / not dematerialised</option><option value="demat">Already in demat account</option><option value="iepf">Known or suspected IEPF transfer</option><option value="suspense">Issuer suspense / escrow account</option><option value="unknown">Unknown — needs tracing</option></select>
+</section>
+<section class="panel"><h2>2. Add every corporate action in date order</h2><p class="muted">Add one row per event and per successor security. For a demerger creating two companies, add two separate entitlement rows with the same effective/record date but different successor names. The starting holding for each independent branch is the original quantity; subsequent events on that branch are then applied in date order.</p>
+<div class="grid">
+<div><label for="eventDate">Record / effective date used</label><input id="eventDate" type="date"></div>
+<div><label for="eventType">Corporate action</label><select id="eventType"><option value="split">Split / subdivision</option><option value="bonus">Bonus issue</option><option value="consolidation">Consolidation</option><option value="merger">Merger / scheme exchange</option><option value="demerger">Demerger allotment</option><option value="capitalReduction">Capital reduction</option></select></div>
+<div><label for="eventEligibility">Was this holding eligible on the record date?</label><select id="eventEligibility"><option value="yes">Yes — supported by evidence</option><option value="no">No — not eligible</option><option value="unknown">Unknown / not yet checked</option></select></div>
+<div><label for="branch">Successor issuer / security branch</label><input id="branch" maxlength="180" placeholder="Exact successor company + share class"></div>
+<div><label for="num">New shares / entitlement numerator</label><input id="num" type="number" min="0.000001" step="0.000001" value="1"></div>
+<div><label for="den">Old shares denominator</label><input id="den" type="number" min="0.000001" step="0.000001" value="1"></div>
+<div><label for="evidence">Evidence status</label><select id="evidence"><option value="pending">Pending review — do not apply</option><option value="verified">Primary source checked by user</option><option value="conflict">Conflicting / disputed — do not apply</option></select></div>
+<div><label for="eventSource">Primary source URL (HTTPS)</label><input id="eventSource" type="url" placeholder="Issuer / MCA / NCLT / BSE / NSE / SEBI URL"></div>
+<div><label for="eventNote">Page, clause, ratio, rounding and security note</label><input id="eventNote" maxlength="500" placeholder="Quote the exact ratio basis and eligibility rule"></div>
+</div><button id="addEvent">Add corporate action</button>
+<div class="scroll"><table><thead><tr><th>Date</th><th>Action</th><th>Successor branch</th><th>Ratio</th><th>Eligibility</th><th>Evidence</th><th>Source</th><th></th></tr></thead><tbody id="eventRows"><tr><td colspan="8">No corporate actions entered.</td></tr></tbody></table></div>
+</section>
+<section class="panel"><h2>3. Add dividend records separately</h2><p class="muted">Do not estimate years of dividends from today's share count. A dividend is payable only to the holder eligible on that dividend's record date. Add only a documented dividend-per-share amount and mark it unpaid only when the company/RTA evidence supports that status.</p>
+<div class="grid">
+<div><label for="divDate">Dividend record date</label><input id="divDate" type="date"></div>
+<div><label for="divIssuer">Issuer / security at that date</label><input id="divIssuer" maxlength="180" placeholder="Company and share class"></div>
+<div><label for="divQty">Eligible shares on that date</label><input id="divQty" type="number" min="0" step="0.000001" placeholder="Use event chain result"></div>
+<div><label for="divRate">Dividend per share (₹)</label><input id="divRate" type="number" min="0" step="0.0001" placeholder="Documented amount"></div>
+<div><label for="divStatus">Payment / transfer status</label><select id="divStatus"><option value="unknown">Unknown — ask issuer/RTA</option><option value="unpaid">Unpaid with issuer — confirmed</option><option value="iepf">Transferred to IEPF — confirmed</option><option value="paid">Paid / credited — confirmed</option><option value="disputed">Disputed / conflicting</option></select></div>
+<div><label for="divSource">Issuer / RTA / IEPF evidence URL</label><input id="divSource" type="url" placeholder="HTTPS source, if available"></div>
+</div><button id="addDividend">Add dividend record</button>
+<div class="scroll"><table><thead><tr><th>Record date</th><th>Issuer</th><th>Eligible shares</th><th>₹ / share</th><th>Gross amount</th><th>Status</th><th>Evidence</th><th></th></tr></thead><tbody id="divRows"><tr><td colspan="8">No dividends entered.</td></tr></tbody></table></div>
+</section>
+<section class="panel"><h2>4. Calculate and review the case</h2><button id="calculate">Reconstruct entitlement</button><button class="secondary" id="export">Download case report (CSV)</button><button class="secondary" id="print">Print / save PDF</button>
+<div id="summary" class="result" aria-live="polite">Enter the original holding and evidence-backed events, then calculate.</div>
+<div id="branchResults" class="scroll"></div>
+<h3>What is still not confirmed?</h3><ul id="gaps"><li>Not calculated yet.</li></ul>
+</section>
+<section class="panel"><h2>5. Official verification and claim route</h2>
+<ol class="steps">
+<li><strong>Issuer / RTA first:</strong> ask for original allotment, folio status, all corporate-action allotments, unpaid dividend ledger, current holding, suspense/escrow status and any IEPF transfer details. Request a written response and exact deficiency list.</li>
+<li><strong>Demat / depository:</strong> if shares may already be dematerialised, compare ISIN, quantity and corporate-action credits using the investor's own NSDL/CDSL statement and DP. VARTA cannot access that private account.</li>
+<li><strong>IEPF:</strong> use the official MCA IEPF-5 route only where transfer to IEPF is confirmed. MCA's official claimant guide describes online filing, SRN, supporting evidence and company verification steps. Filing is free; do not pay an agent claiming government appointment.</li>
+<li><strong>Service requests:</strong> SEBI's January 2026 FAQ covers duplicate certificates, transmission, transposition, suspense claims and outstanding corporate benefits. The January 30, 2026 SEBI circular removes the Letter of Confirmation step for covered requests and provides for direct demat credit after issuer/RTA verification, effective April 2, 2026.</li>
+<li><strong>Escalation:</strong> if the issuer/RTA does not resolve a service request, keep dated correspondence and use the relevant official grievance route. The correct forum depends on whether the issue is issuer/RTA, depository, IEPF, exchange, insolvency or court-related.</li>
+</ol>
+<p><a href="https://www.mca.gov.in/content/mca/global/en/help-faq/faqs/iepf-website.html" target="_blank" rel="noopener">MCA IEPF forms and official FAQ</a> · <a href="https://www.mca.gov.in/content/mca/global/en/help-faq/faqs/iepf-website/iepf-5-Claimant.html" target="_blank" rel="noopener">IEPF-5 claimant guide</a> · <a href="https://www.sebi.gov.in/sebi_data/faqfiles/jan-2026/1767611333081.pdf" target="_blank" rel="noopener">SEBI investor service FAQ (January 2026)</a> · <a href="https://www.sebi.gov.in/sebi_data/attachdocs/jan-2026/1769773760624.pdf" target="_blank" rel="noopener">SEBI circular dated 30-Jan-2026</a></p>
+</section>
+<div class="note"><strong>What this result means:</strong> “Calculated” means arithmetic from the rows you entered and marked as primary-source checked. It does not mean shares are presently in the investor's name, that unpaid dividend is recoverable, or that an IEPF claim will be approved. Only issuer/RTA, depository and IEPF records can confirm those matters. No market value is calculated because a current price does not prove title or claimability.</div>
+</main><footer class="site-footer"><div class="container"><p>© 2026 VARTA Awakening</p></div></footer>
+<script>
+(function(){
+'use strict';
+const $=id=>document.getElementById(id);let actions=[],dividends=[],last=null;
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const urlOK=s=>{try{const u=new URL(s);return u.protocol==='https:'&&!u.username&&!u.password&&!!u.hostname;}catch(_){return false;}};
+function draw(){
+ const er=$('eventRows');er.replaceChildren();if(!actions.length){er.innerHTML='<tr><td colspan="8">No corporate actions entered.</td></tr>';}else actions.forEach((e,i)=>{const tr=document.createElement('tr');[e.date,e.type,e.branch,e.n+'/'+e.d,e.eligibility,e.evidence,e.source].forEach(v=>{const td=document.createElement('td');td.textContent=v;tr.append(td);});const td=document.createElement('td'),b=document.createElement('button');b.className='secondary';b.textContent='Remove';b.onclick=()=>{actions.splice(i,1);draw();};td.append(b);tr.append(td);er.append(tr);});
+ const dr=$('divRows');dr.replaceChildren();if(!dividends.length){dr.innerHTML='<tr><td colspan="8">No dividends entered.</td></tr>';}else dividends.forEach((d,i)=>{const tr=document.createElement('tr');[d.date,d.issuer,d.qty,d.rate,(d.qty*d.rate).toFixed(2),d.status,d.source||'Not supplied'].forEach(v=>{const td=document.createElement('td');td.textContent=v;tr.append(td);});const td=document.createElement('td'),b=document.createElement('button');b.className='secondary';b.textContent='Remove';b.onclick=()=>{dividends.splice(i,1);draw();};td.append(b);tr.append(td);dr.append(tr);});
+}
+$('addEvent').onclick=()=>{
+ const e={date:$('eventDate').value,type:$('eventType').value,eligibility:$('eventEligibility').value,branch:$('branch').value.trim(),n:Number($('num').value),d:Number($('den').value),evidence:$('evidence').value,source:$('eventSource').value.trim(),note:$('eventNote').value.trim()};
+ if(!e.date||!e.branch||!Number.isFinite(e.n)||e.n<=0||!Number.isFinite(e.d)||e.d<=0||!urlOK(e.source)||!e.note){alert('Enter the date, exact successor security, positive ratio, HTTPS source and page/clause note.');return;}
+ if(e.date<($('holdingDate').value||'0000-01-01')){alert('The action date cannot be before the starting holding date.');return;}
+ actions.push(e);actions.sort((a,b)=>a.date.localeCompare(b.date));draw();
+};
+$('addDividend').onclick=()=>{
+ const d={date:$('divDate').value,issuer:$('divIssuer').value.trim(),qty:Number($('divQty').value),rate:Number($('divRate').value),status:$('divStatus').value,source:$('divSource').value.trim()};
+ if(!d.date||!d.issuer||!Number.isFinite(d.qty)||d.qty<0||!Number.isFinite(d.rate)||d.rate<0){alert('Enter a record date, issuer/security, eligible share quantity and dividend per share.');return;}
+ if(['unpaid','iepf','paid'].includes(d.status)&&!urlOK(d.source)){alert('For confirmed paid/unpaid/IEPF status, provide an HTTPS issuer/RTA/IEPF evidence URL.');return;}
+ dividends.push(d);dividends.sort((a,b)=>a.date.localeCompare(b.date));draw();
+};
+function calculate(){
+ const q=Number($('quantity').value),start=$('holdingDate').value,issuer=$('originalIssuer').value.trim();
+ if(!issuer||!start||!Number.isFinite(q)||q<=0){$('summary').textContent='Enter the exact original issuer, holding date and positive share quantity.';return;}
+ const eligible=actions.filter(e=>e.eligibility==='yes'&&e.evidence==='verified');
+ const branches=[...new Set(eligible.map(e=>e.branch))];let results=[];
+ if(!actions.length)results.push({branch:issuer,qty:q,applied:0,pending:0,unknown:0});
+ else branches.forEach(branch=>{
+   let qty=q,applied=0,pending=0,unknown=0,notEligible=0;
+   actions.filter(e=>e.branch===branch).sort((a,b)=>a.date.localeCompare(b.date)).forEach(e=>{
+     if(e.eligibility==='no'){notEligible++;return;}
+     if(e.eligibility==='unknown'||e.evidence!=='verified'){if(e.eligibility==='unknown')unknown++;else pending++;return;}
+     qty=qty*e.n/e.d;applied++;
+   });
+   results.push({branch,qty,applied,pending,unknown,notEligible});
+ });
+ const unverified=actions.filter(e=>e.evidence!=='verified'||e.eligibility==='unknown').length;
+ const unpaid=dividends.filter(d=>d.status==='unpaid'&&urlOK(d.source));
+ const iepf=dividends.filter(d=>d.status==='iepf'&&urlOK(d.source));
+ const paid=dividends.filter(d=>d.status==='paid'&&urlOK(d.source));
+ const unknownDiv=dividends.filter(d=>['unknown','disputed'].includes(d.status));
+ const unpaidTotal=unpaid.reduce((s,d)=>s+d.qty*d.rate,0),iepfTotal=iepf.reduce((s,d)=>s+d.qty*d.rate,0);
+ last={results,unpaidTotal,iepfTotal,unpaid,iepf,paid,unknownDiv,unverified,issuer,start,q};
+ $('summary').innerHTML='<div class="kpi">Reconstruction completed — not an ownership confirmation</div><p><strong>Original holding:</strong> '+esc(q)+' shares of '+esc(issuer)+' (date '+esc(start)+')</p><p><strong>Verified unpaid dividends entered:</strong> ₹'+unpaidTotal.toLocaleString('en-IN',{maximumFractionDigits:2})+' across '+unpaid.length+' record(s).</p><p><strong>Dividends entered as transferred to IEPF:</strong> ₹'+iepfTotal.toLocaleString('en-IN',{maximumFractionDigits:2})+' across '+iepf.length+' record(s); use IEPF-5 only after checking official claimant eligibility and records.</p><p><strong>Dividends with unknown/disputed status:</strong> '+unknownDiv.length+' record(s) excluded from totals. <strong>Paid records:</strong> '+paid.length+' excluded.</p><p><strong>Corporate-action rows not fully verified/eligible:</strong> '+unverified+' excluded or flagged.</p>';
+ const body=$('branchResults');body.replaceChildren();if(!results.length){body.textContent='No successor branch has a corporate-action row marked both eligible and primary-source verified. This is not proof of zero entitlement.';}else{const table=document.createElement('table');table.innerHTML='<thead><tr><th>Successor security</th><th>Calculated shares</th><th>Applied events</th><th>Pending / unknown</th><th>Not eligible</th></tr></thead>';const tb=document.createElement('tbody');results.forEach(r=>{const tr=document.createElement('tr');[r.branch,r.qty.toLocaleString('en-IN',{maximumFractionDigits:6}),r.applied,(r.pending||0)+(r.unknown||0),r.notEligible].forEach(v=>{const td=document.createElement('td');td.textContent=v;tr.append(td);});tb.append(tr);});table.append(tb);body.append(table);}
+ const gaps=[];if(!actions.length)gaps.push('No corporate actions entered. Obtain a complete issuer/security event chain from the original date to today.');if(unverified)gaps.push(unverified+' corporate-action row(s) are pending, disputed or have unknown record-date eligibility.');if(unknownDiv.length)gaps.push(unknownDiv.length+' dividend record(s) need issuer/RTA/IEPF payment-status confirmation.');gaps.push('Current registered holding, suspense/escrow location and IEPF balance must be confirmed directly by issuer/RTA or depository.');gaps.push('Check any unrecorded bonus, split, merger, demerger, rights, buyback, capital reduction, dividend, transfer, transmission or sale before treating this as complete.');gaps.push('If the original holder is deceased or joint, verify the applicable nominee/legal-heir and transmission documents with the RTA.');const ul=$('gaps');ul.replaceChildren();gaps.forEach(g=>{const li=document.createElement('li');li.textContent=g;ul.append(li);});
+}
+$('calculate').onclick=calculate;
+function csv(v){return '"'+String(v??'').replace(/"/g,'""')+'"';}
+$('export').onclick=()=>{if(!last)calculate();if(!last)return;const rows=[['VARTA Investor Entitlement Reconstruction',''],['Case reference',$('caseRef').value],['Original issuer',last.issuer],['Original security',$('originalSecurity').value],['Original shares',last.q],['Holding date',last.start],['Holder situation',$('holderSituation').value],['Holding format',$('holdingFormat').value],[],['Corporate actions'],['date','type','branch','numerator','denominator','eligibility','evidence','source','note'],...actions.map(e=>[e.date,e.type,e.branch,e.n,e.d,e.eligibility,e.evidence,e.source,e.note]),[],['Dividends'],['record_date','issuer','eligible_shares','dividend_per_share','status','source'],...dividends.map(d=>[d.date,d.issuer,d.qty,d.rate,d.status,d.source]),[],['Calculated successor branches'],['branch','calculated_shares','events_applied','pending','unknown','not_eligible'],...last.results.map(r=>[r.branch,r.qty,r.applied,r.pending||0,r.unknown||0,r.notEligible||0]),['Verified unpaid dividend subtotal INR',last.unpaidTotal],['IEPF-labelled dividend subtotal INR',last.iepfTotal],['Disclaimer','Arithmetic worksheet only; issuer/RTA/depository/IEPF confirmation required.']];const blob=new Blob([rows.map(r=>r.map(csv).join(',')).join('\r\n')],{type:'text/csv;charset=utf-8'});const a=document.createElement('a'),u=URL.createObjectURL(blob);a.href=u;a.download='varta-investor-entitlement-case.csv';a.click();URL.revokeObjectURL(u);};
+$('print').onclick=()=>{if(!last)calculate();window.print();};
+})();
+</script></body></html>
