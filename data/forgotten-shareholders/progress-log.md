@@ -1756,3 +1756,21 @@ No national coverage or Stage 1 completion is claimed. Stage 2–5 remain frozen
 - Sources: https://www.cse-india.com/listi/database/1430 ; /listi/database/1440 ; /listi/database/1470 ; /listi/database/1480 ; /listi/database/1500 ; /listi/database/1530 ; /listi/database/1700 ; detail pages /listi/company/1520 ; /listi/company/1540 ; /listi/company/1560 ; /listi/company/1620 ; /listi/company/1660 ; /listi/company/1680.
 - Eighteen records advanced to partial review; OSWAL SPINNING and PARAKARAM remain pending. All exchange evidence remains distinct from legal identity, security continuity, final delisting outcome and holder entitlement.
 - Queue commit: pending combined commit with this log update.
+
+
+## 15 December 2026 — CSE issuer records 90–100: official database/detail batch
+
+- CSE217-090 KIRAN OVERSEAS EXPORTS LTD — scrip 021068; database De-listed; paid-up capital Rs. 288,500,000; database date 1994-03-11. Detail page separately reports 13-Mar-1994, CIN NA, SUSPENDED and non-compliant.
+- CSE217-091 KNITWORTH EXPORTS LTD — scrip 021088; database De-listed; paid-up capital Rs. 51,002,000; database date 1996-03-15. CSE detail page reports candidate CIN L17111WB1994PLC065138, initial listing 17-Mar-1996, SUSPENDED and non-compliant. Candidate CIN recorded as CSE-reported only; MCA validation outstanding.
+- CSE217-092 KRIPAL SPRINGS INDIA LTD — scrip 021090; De-listed; paid-up capital Rs. 50,742,000; database date 1996-06-20. Detail page separately reports 22-Jun-1996, CIN NA, SUSPENDED and non-compliant.
+- CSE217-093 KRISONS ELECTRONIC SYSTEMS LTD — scrip 021076; De-listed; paid-up capital Rs. 71,051,430; database date 1993-09-08. Detail page separately reports 10-Sep-1993, CIN NA, SUSPENDED and non-compliant.
+- CSE217-094 KUKAR SONS INDO-FRENCH EXPORTS LTD — scrip 021077; De-listed; paid-up capital Rs. 68,835,000; database date 1997-02-26. Detail page separately reports 28-Feb-1997, CIN NA, SUSPENDED and non-compliant.
+- CSE217-095 KUSUM INGOT And ALLOYS LTD — scrip 021174; De-listed; paid-up capital Rs. 152,850,000; listing date 1991-03-28.
+- CSE217-096 LA MEDICAL DEVICES LTD — scrip 022023; De-listed; paid-up capital Rs. 55,882,000; listing date 1995-03-06.
+- CSE217-097 LILAC EXPORTS LTD — scrip 022015; De-listed; paid-up capital Rs. 33,900,000; database date 1997-02-26. Detail page separately reports 28-Feb-1997, CIN NA, SUSPENDED and non-compliant.
+- CSE217-098 LOHIA POLYESTER LTD — scrip 022031; De-listed; paid-up capital Rs. 65,750,000; listing date 1992-11-05.
+- CSE217-099 LUNAR DIAMONDS LTD — scrip 022032; De-listed; paid-up capital Rs. 96,600,000; listing date 1994-06-16.
+- CSE217-100 LYONS INDUSTRIAL ENTERPRISES LTD — scrip 022039; De-listed; paid-up capital Rs. 106,100,000; listing date 1997-02-26.
+- Sources: CSE database pages https://www.cse-india.com/listi/database/1100 ; /listi/database/1120 ; /listi/database/1160 ; /listi/database/1170 ; /listi/database/1210 ; /listi/database/1220 ; /listi/database/1240 ; detail pages /listi/company/1120 ; /listi/company/1140 ; /listi/company/1160 ; /listi/company/1200.
+- Eleven entries advanced to partial review. All are exchange-level observations; the candidate CIN for KNITWORTH is CSE-reported and awaits MCA verification. No final legal status, security continuity or holder entitlement inferred.
+- Queue commit: pending combined commit with this log update.
