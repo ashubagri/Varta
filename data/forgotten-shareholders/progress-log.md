@@ -971,3 +971,15 @@ The issuer-verification file contained one quoted empty record. After removing i
 - Critical unresolved point preserved: two secondary-data CIN candidates appear under the Khaitan Soya name. The exact CIN of the 2001 merger party and the certified Swaran Dhara → Khaitan Soya ROC bridge remain unverified; no automatic identity merge was made. Individual folio/allotment, certificate-exchange and IEPF status remain registrar/IEPFA checks.
 - No investor-wise or restricted personal data accessed. No claim of individual entitlement or guaranteed recovery made. No CSV ledger rows changed.
 - Sources and detailed limitations are recorded in the case dossier. Deployment/Actions status was not part of this research unit and is not claimed.
+
+
+## 15 December 2026 — Radico restructuring entity match audit
+
+- Rechecked the BSE-hosted Radico 55th Annual Report (1997), which explicitly states that each 100 original shares would receive 62 residual Radico shares, 16 fertiliser-company shares and 22 agro-company shares. This is a direct shareholder allotment statement, not a balance-sheet ratio inference. The report records shareholder approvals dated 17-Jan-1998 and makes the scheme subject to financial-institution/creditor/High Court process.
+- Cross-checked the Radico official reproduced BIFR scheme: the three-way restructuring effective 01-Jan-1997, transferee names Maheshwari Drinks and Swaran Dhara Oil Mills, and High Court approval dated 27-Nov-1998.
+- Retrieved KCFL official product-history page and 2001–02 annual report. The former identifies Khaitan Soya as the Ratlam soya division spin-off and says it merged into KCFL in Feb-2001; the latter contains a notice asking erstwhile Khaitan Soya certificate holders to exchange certificates for KCFL shares.
+- Rechecked KCFL 2000–01 annual report: 4 KCFL ₹10 shares for each 11 fully paid Khaitan Soya ₹10 shares; 1,835,756 KCFL shares issued; High Court order 08-Feb-2001; appointed date 01-Apr-1999; ROC filing 14-Feb-2001.
+- Contemporaneous Economic Times shareholder correspondence (28-Apr-2002) calls Khaitan Soya formerly Swaran Dhara OTI Mills and reports a final exchange notice dated 05-Feb-2002. Treated as corroboration, not a primary order.
+- CIN match remains deliberately unresolved: secondary data shows U99999UP1991PLC013892 with former name SWARN DHARA OIL MILL LIMITED and current name KHAITAN SOYA LIMITED, plus a separate U15140MP1999PLC013839 Khaitan Soya Limited at the same Ratlam location and reported amalgamated status. KCFL's public annual report does not identify the transferor CIN. No automatic merge and no CIN asserted as final.
+- Updated the Radico case dossier with the new evidence hierarchy, revised pathway match statuses and remaining certified-document requirements. No personal/holder-level data accessed; no CSV counts changed.
+- Commit: `f8eac01d5282a7a7185f4d33163a23de31fdc82b`. Dossier re-fetch validation pending at log-entry time.
