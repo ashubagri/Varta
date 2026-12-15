@@ -221,3 +221,11 @@ The public IEPF workqueue contains 140 issuer/form rows (70 issuers × IEPF-2 an
 - [x] Re-fetched queue, tracker, search module and tests. Queue validation: 217 rows × 27 columns; zero row-width errors; 217 unique research IDs.
 - [ ] Start batch research using primary sources only; do not promote rows until each dimension has evidence.
 - Commits: queue `d320ce10767d21f79fe6e9866de787c26f36b524`; tracker link `2c5383fa0ac3f7511253dec471eb8e7206a4f992`; regression tests `c221ded656cb470dc7f104290ceb73f87625f614`.
+
+
+### Responsive browser acceptance extended for CSE search — 15 December 2026
+- [x] Added Playwright smoke steps for CSE name search (XEDD TELECOM), scrip-code search (34001), no-match and clear/reset.
+- [x] The CSE browser journey runs as part of the functional suite after the responsive page sweep; it is not yet a pass until the workflow executes.
+- [x] Added a unit assertion that the mobile suite contains these CSE test cases.
+- Commits: browser suite `34d8efe0e9d0fda6e7b3e249923019b99ac76ce8`; unit assertion `063cbcee271bd0a68fa7f548cccbcc4dd0d2886c`.
+- [ ] CI/browser suite still pending for final head.
