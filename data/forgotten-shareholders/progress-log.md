@@ -1087,3 +1087,17 @@ The issuer-verification file contained one quoted empty record. After removing i
 - Next priority: run the active-OCR reset/cleanup test and independent live-browser/network review; then complete manual accessibility/branch acceptance. Continue CSE issuer research in a separate small batch (next register serial 52) only after primary-source matching is available.
 
 - Final re-fetch QA detected three pre-existing malformed CSV rows (one historical-listing row missing its trailing `last_reviewed` field and two company-history rows missing their trailing `review_notes` field). Added only the missing trailing empty fields; no source claims or event values were changed. Re-fetched all eight checked CSVs: row widths now match headers in every record; unique VFS/HLE/SEC keys remain clean and there are zero orphan issuer references in listing/security registers.
+
+
+## 15 December 2026 — Automation run 12: product-first OCR lifecycle repair
+
+- Re-inspected the live README, progress log, MVP acceptance matrix, scanner page, scanner privacy tests, core research CSVs and recent GitHub commits/workflows before edits.
+- Refreshed current live row counts: issuer verification 121; historical listing 60; security history 78; identity observations 91; company-history events 31; IEPF issuer/form 140; annual-report periods 350; SEBI 1999 starter cohort 70; CSE notice cohort 217. These are record counts, not fully verified legal histories. Annual-report status distribution was not recalculated in this unit.
+- Repaired certificate-decoder.html: switched from Tesseract.recognize convenience API to a per-run worker, terminate worker after processing, explicitly terminate active worker on reset/pagehide, and terminate a worker created after a reset before activation. CDN library/language delivery remains disclosed as a third-party dependency.
+- Added static regression assertions for worker creation, recognition, termination and reset/pagehide cancellation. This does not yet prove runtime cancellation-under-load.
+- Commits: `636d41ac461520109facf2b6dc6fd353208ec380` scanner; `a825d2a64c1c67fd0be5747a0cfef8a5a4731330` regression test; `e432ffb10c126211269cd1756901d115b95459bb` acceptance matrix. This progress-log update is committed separately.
+- Eight live CSVs were re-fetched and checked for consistent field counts: 121/16, 60/27, 78/14, 91/9, 31/20, 140/16, 350/12 and 70/9. CSE notice cohort remains 217. No CSV changed in this unit.
+- Site-check workflow 49467006406 was pending and GitLab mirror workflow 49467006377 queued for the scanner implementation commit. Earlier successful runs for commit `da0edb8a...` do not prove the new code was built, deployed or mirrored.
+- MVP remains a preview, not accepted. Outstanding gates: runtime OCR cancellation test, independent manual network review, keyboard/accessibility, full mobile journeys, IEPF/company-history search/filter/export/error acceptance, broader corporate-action event cases, and Pages verification after the latest code.
+- No new issuer record added. Next research target remains CSE notice serial 52, Gloria Chemicals Industries Ltd, after primary CSE profile/database evidence is rechecked.
+- No restricted investor-wise data, personal shareholder data, certificate images or secrets accessed or committed. No external AI service invoked.
