@@ -44,7 +44,7 @@ Do not call the product a completed MVP until every journey below has passed ful
 
 ## Current evidence snapshot
 
-The latest research run recorded these register sizes: 116 issuer-verification rows, 54 historical-listing evidence rows, 70 security-history rows, 86 identity observations, 29 company-history events and a 217-name CSE notice cohort. These are row counts, not counts of fully verified companies. The 70-company starter cohort and the CSE 217-name cohort are separate research populations.
+The latest research run recorded these register sizes: 117 issuer-verification rows, 55 historical-listing evidence rows, 71 security-history rows, 87 identity observations, 29 company-history events and a 217-name CSE notice cohort. These are row counts, not counts of fully verified companies. The 70-company starter cohort and the CSE 217-name cohort are separate research populations.
 
 The public IEPF workqueue contains 140 issuer/form rows (70 issuers × IEPF-2 and IEPF-4). The annual-report workqueue contains 350 issuer-period rows; the latest recorded audit counted 10 reviewed and 340 not reviewed. Restricted investor-wise IEPF records are not accessed or copied.
 
