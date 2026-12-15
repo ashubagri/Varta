@@ -129,3 +129,18 @@ The public IEPF workqueue contains 140 issuer/form rows (70 issuers × IEPF-2 an
 - [ ] The source-backed issuer history remains cohort-limited; no national coverage or holder-level entitlement is implied.
 - **Implementation commits:** `ebf77aad51cf51f56ff9bb2e0030ce52fbc923e6` (solver), `01342ccff7ede8e7527e691e2b71ae9a171f9933` (regression test), `eece7d9529f1f1418de8c12080e1668aafcae87b` (progress log).
 - **Documentation log commit:** `eece7d9529f1f1418de8c12080e1668aafcae87b`. Re-run site checks and deployment for the current default-branch head before claiming the integrated change is live.
+
+
+## 15 December 2026 — National company search expansion
+
+- [x] Added reusable browser-side client for official MCA RoC-wise Company Master Data resource on data.gov.in.
+- [x] Company History Tracker now supports exact legal company name or CIN/LLPIN lookup beyond the 70-name SEBI starter cohort.
+- [x] Old Shares Problem Solver now offers the same optional national exact-name lookup and links national results back to the history tracker.
+- [x] API key is visitor-entered, not embedded in source, and not stored in local/session browser storage or sent to VARTA. It is transmitted only to the official data.gov.in API request.
+- [x] Exact-match limitations and safe no-match/API-failure language are explicit; no false claim of fuzzy or complete historical search.
+- [x] Dataset vintage is disclosed: OGD catalogue metadata updated 13-Oct-2026; resource page states underlying company records are up to 03-Nov-2023.
+- [ ] Browser/API acceptance with a real user key: exact CIN, exact legal name, no match, invalid key/quota, network/CORS failure, and no key persistence.
+- [ ] Verify links and end-to-end journey on deployed Pages, desktop and mobile.
+- [ ] Add a secure server-side scheduled national snapshot importer for fuzzy local search only after a private GitHub Actions secret is configured. Do not expose the key in static HTML/JS or commit history.
+- [ ] Expand historical company-name, exchange/scrip, ISIN, corporate-action and successor evidence independently of the national company master; a national company identity row is not old-share entitlement evidence.
+- **Implementation commits:** `f9529cb456575f1bea4733fad96910b0b0147a22` (API client), `a8dd2e481e49c7e14683ff44a720e3add99b6ca7` (tracker), `6cd7ea5371838c914a0adc3588f20c065a261df2` (solver), `71a22990d543cb87504c3fdc35563805d786f5bf` (static tests), `fc18fa9f1449e2a444e60431c1c9977154c366b6` (data-vintage disclosure), `bc6a26ed1cf9e07d4919480251959094628c6566` (progress log).
