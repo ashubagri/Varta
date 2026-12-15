@@ -1463,3 +1463,12 @@ The exchange database and detail page expose different status fields/snapshots. 
 - Updated only CSE217-012 in `cse-217-issuer-research-queue.csv`; cohort remains 217 entries.
 - Sources: https://www.cse-india.com/listi/database/170 ; https://www.cse-india.com/listi/company/160 ; https://www.cse-india.com/upload/download/List%20of%20Z%20Category%20Companies%20to%20be%20delisted%20from%20CSE.html ; original cohort notice https://www.cse-india.com/upload/cse_notice/NOTICE_FOR_217_DELISTED_COMPANIES.pdf
 - Next: obtain exact-name MCA/CIN and historical name evidence, original CSE delisting/admission documents and any BSE/NSE/ISIN/RTA records before making a lineage match.
+
+
+## 15 December 2026 — 360px company-history tracker overflow hardening
+
+- Inspected the current tracker markup, scoped responsive CSS, shared header CSS, browser test harness and latest site-check job logs.
+- The latest observed CI failure (run 49534235434, commit 1e300ff4) occurred in Python unit tests before Playwright/mobile checks. It was a CSE evidence-wording assertion for VFS-0121, not a recorded 360px browser failure. The failing assertion expected the phrase “does not establish”; the row used “they do not establish”.
+- Added a narrowly scoped <=480px tracker-header layout rule: header wraps, navigation occupies a bounded full-width row, links may wrap, and tracker headings/paragraphs can break long text. This is a preventive correction to the likely narrow viewport pressure point; it is not yet confirmed by a fresh 360px browser run.
+- Commit: bc70dac6b11b082b839820398566995bdbd6d459. Changed HTML was re-fetched and the new rule confirmed.
+- Current acceptance status: 87 viewport checks not yet verified on this revision; IEPF browser loading and full search/filter acceptance still require a successful latest-head browser run. No Stage 1 completion claim.
