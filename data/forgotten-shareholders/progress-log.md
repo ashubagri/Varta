@@ -1801,3 +1801,30 @@ No national coverage or Stage 1 completion is claimed. Stage 2–5 remain frozen
 - Sources: CSE database pages https://www.cse-india.com/listi/database/1700 ; /listi/database/1750 ; /listi/database/1800 ; /listi/database/1850 ; /listi/database/1900 ; detail pages /listi/company/1720 ; /listi/company/1780 ; /listi/company/1820 ; /listi/company/1840.
 - Twenty entries advanced to partial review. CINs for the two Prudential issuers are only CSE-reported candidate values; MCA validation remains open. All conflicts retained; no holder entitlement inferred.
 - Queue commit: pending combined commit with this log update.
+
+
+## 15 December 2026 — CSE issuer records 161–180: official database/detail batch
+
+- CSE217-161 RUSODAY SECURITIES LTD — database scrip 028165; De-listed; paid-up capital Rs. 50,000,000; date 1996-04-19. Detail page separately reports 21-Apr-1996, CIN NA, SUSPENDED and non-compliant.
+- CSE217-162 S M DYECHEM LTD — database scrip 029038; De-listed; paid-up capital Rs. 490,112,380; date 1993-08-14. Detail page separately reports date 0000-00-00, CIN NA, SUSPENDED/non-compliant and paid-up capital Rs. 4,941,123,800. Large discrepancy retained.
+- CSE217-163 S N CORPORATION LTD — scrip 029218; De-listed; paid-up capital Rs. 27,100,000; listing date 1997-02-26.
+- CSE217-164 S S K FISCAL SERVICES LTD — database scrip 029172; De-listed; paid-up capital Rs. 31,019,000; date 1995-10-19. Detail page separately reports 21-Oct-1995, CIN NA, SUSPENDED and non-compliant.
+- CSE217-165 SAHAS CEMENTS LTD — scrip 029109; De-listed; paid-up capital Rs. 52,967,000; listing date 1995-09-29.
+- CSE217-166 SAI TELEVISIONS LTD — scrip 029101; De-listed; paid-up capital Rs. 50,900,300; listing date 1995-09-12.
+- CSE217-167 SAKET EXTRUSION LTD — scrip 029110; De-listed; paid-up capital Rs. 31,860,000; listing date 1997-02-26.
+- CSE217-168 SAKURA SEIMITSU INDIA LTD — scrip 029111; De-listed; paid-up capital Rs. 59,830,000; listing date 1993-06-01.
+- CSE217-169 SANDERSON INDUSTRIES LTD — scrip 029004; De-listed; paid-up capital Rs. 149,901,660; listing date 1986-09-04.
+- CSE217-170 SANKARDEV COKE PRODUCTS LTD — scrip 029965; De-listed; paid-up capital Rs. 51,001,000; listing date 1996-09-12.
+- CSE217-171 SAROVAR METALLWORKE INDUSTRIES LTD — scrip 029250; De-listed; paid-up capital Rs. 33,990,000; listing date 1994-12-08.
+- CSE217-172 SATKAR ELECTRONICS LTD — scrip 029119; De-listed; paid-up capital Rs. 56,619,000; listing date 1994-11-17.
+- CSE217-173 SATYAM CEMENT LTD — database scrip 029120; De-listed; paid-up capital Rs. 68,225,000; date 1994-09-10. Detail page separately reports 12-Sep-1994 and CIN NA.
+- CSE217-174 SAVITRI OVERSEAS LTD — database scrip 029121; De-listed; paid-up capital Rs. 38,414,000; date 1994-04-14. Detail page separately reports 16-Apr-1994, CIN NA, SUSPENDED and non-compliant.
+- CSE217-175 SAWANT FOOD PRODUCTS LTD — database scrip 029122; De-listed; paid-up capital Rs. 61,037,000; date 1997-02-26. Detail page separately reports 28-Feb-1997, CIN NA, SUSPENDED and non-compliant.
+- CSE217-176 SCIENTIFIC INSTRUMENT CO LTD — database scrip 029208; De-listed; paid-up capital Rs. 70,171,810; date 1997-02-26. Detail page separately reports 28-Feb-1997, CIN NA, SUSPENDED and non-compliant.
+- CSE217-177 SCRUPLES CLOTHING LTD — database scrip 029966; De-listed; paid-up capital Rs. 54,076,000; date 1996-09-02. Detail page separately reports 04-Sep-1996, CIN NA, SUSPENDED and non-compliant.
+- CSE217-178 SEARSOLE CHEMICALS LTD — scrip 029269; De-listed; paid-up capital Rs. 16,980,480; listing date 1986-07-18.
+- CSE217-179 SHIVANI VANASPATI LTD — database scrip 029195; De-listed; paid-up capital Rs. 73,000,000; date 1996-05-02. Detail page separately reports 04-May-1996, CIN NA, SUSPENDED and non-compliant.
+- CSE217-180 SHREE NEELACHAL LABORATORIES LTD — database scrip 029185; De-listed; paid-up capital Rs. 56,927,000; date 1996-02-20. Detail page separately reports 22-Feb-1996, CIN NA, SUSPENDED and non-compliant.
+- Sources: CSE database pages https://www.cse-india.com/listi/database/1900 ; /listi/database/1950 ; /listi/database/1971 ; /listi/database/2000 ; /listi/database/2050 ; detail pages /listi/company/1880 ; /listi/company/1900 ; /listi/company/1980 ; /listi/company/2040 ; /listi/company/2060.
+- Twenty entries advanced to partial review. Exchange database/detail discrepancies remain visible; no final legal status, security continuity or holder entitlement inferred.
+- Queue commit: pending combined commit with this log update.
