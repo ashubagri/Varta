@@ -1577,3 +1577,19 @@ No national coverage or Stage 1 completion is claimed. Stage 2–5 remain frozen
 - Official source pages: https://www.cse-india.com/listi/database/150 ; https://www.cse-india.com/listi/database/200 ; https://www.cse-india.com/listi/database/210 ; https://www.cse-india.com/listi/database/220 ; https://www.cse-india.com/listi/database/240 ; original 217-company notice: https://www.cse-india.com/upload/cse_notice/NOTICE_FOR_217_DELISTED_COMPANIES.pdf
 - Queue commits: 78f81bc338be3d0fe12957a5b0af41aa23ae5f54 (13–16), dbff1f8082081f822a6db9ed18206b61c803a893 (17–20). These changes are queued for automated checks/deployment.
 - Next: keep moving through the official CSE cohort while resolving primary MCA/CIN and security evidence separately; no national coverage claim.
+
+
+## 15 December 2026 — CSE issuer records 21–28: official exchange database batch
+
+- Reviewed notice serials 21–28 against exact-name official CSE database entries and recorded the exchange observations in the CSE research queue.
+- CSE217-021 BEMCO JACKS And ALLIED PRODUCTS LTD — scrip 012153; De-listed; paid-up capital Rs. 5,000,000; listing date 1986-11-13.
+- CSE217-022 BEST BOARDS LTD — scrip 012158; De-listed; paid-up capital Rs. 44,900,000; listing date 1988-02-26.
+- CSE217-023 BHARATPUR NUTRITIONAL PRODUCTS LTD — scrip 014025; De-listed; paid-up capital Rs. 15,000,000; listing date 1997-02-26.
+- CSE217-024 BHUTTA PRINTING And ALLIED INDUSTRIES LTD — scrip 012081; De-listed; paid-up capital Rs. 47,600,000; listing date 1994-05-06.
+- CSE217-025 BHUVAN TRIPURA INDUSTRIES LTD — scrip 012053; De-listed; paid-up capital Rs. 150,000,000; listing date 1995-01-20.
+- CSE217-026 BLUE DIAMOND SECURITIES And FINANCE LTD — scrip 012083; De-listed; paid-up capital Rs. 51,500,000; listing date 1995-08-18.
+- CSE217-027 BONANZA PHARMACEUTICALS LTD — scrip 012021; De-listed; paid-up capital Rs. 34,500,000; listing date 1997-02-26.
+- CSE217-028 BOSS TECHNOLOGIES LTD — scrip 012218; De-listed; paid-up capital Rs. 340,000,000; listing date 1997-02-26.
+- These are historical CSE observations only, not CIN/security identity or proof of current legal status, successor, IEPF filing, transfer or entitlement. All eight remain partially verified pending primary MCA and issuer/security records.
+- Sources: https://www.cse-india.com/listi/database/250 ; https://www.cse-india.com/listi/database/290 ; https://www.cse-india.com/listi/database/310 ; https://www.cse-india.com/listi/database/350 ; official 2023 notice https://www.cse-india.com/upload/cse_notice/NOTICE_FOR_217_DELISTED_COMPANIES.pdf
+- Queue commit: 0247105cd07dbf90d3710a9dd2488af8c1ca1edf. The next serial, CSE217-029 BROTHER FLORATECH INDIA LTD, remains pending until an exact-name official exchange record is located.
