@@ -1879,3 +1879,15 @@ No national coverage or Stage 1 completion is claimed. Stage 2–5 remain frozen
 - Sources: CSE database pages https://www.cse-india.com/listi/database/2250 ; /listi/database/2300 ; /listi/database/2400 ; /listi/database/2450 ; /listi/database/2500 ; /listi/database/2550 ; detail pages /listi/company/2300 ; /listi/company/2320 ; /listi/company/2400 ; /listi/company/2420 ; /listi/company/2520 ; /listi/company/2540.
 - All 217 entries now have at least an issuer-level review status in the queue, but the remaining 8 entries are still pending because exact-name primary CSE evidence was not located. No CIN, legal succession, security/ISIN continuity, final delisting outcome or investor entitlement has been inferred from notice inclusion or similar names.
 - Queue commit: pending combined commit with this log update.
+
+
+## 15 December 2026 — six additional exact CSE database matches; two unresolved
+
+- CSE217-048 EPIC ENZYMES PHARMACEUTICAL And INDST. CHEM. LTD — scrip 015058; database De-listed; paid-up capital Rs. 85,878,990; listing date 1997-02-26. Source https://www.cse-india.com/listi/database/630.
+- CSE217-054 GODAVERI CERAMICS LTD — scrip 017077; De-listed; paid-up capital Rs. 45,965,000; listing date 1997-02-26. Source https://www.cse-india.com/listi/database/730.
+- CSE217-067 HIND WIRE INDUSTRIES LTD — scrip 018139; De-listed; paid-up capital Rs. 7,500,000; listing date 1997-02-26. Source https://www.cse-india.com/listi/database/820.
+- CSE217-068 HINDUSTAN AGRO CHEMICALS LTD — scrip 018063; De-listed; paid-up capital Rs. 78,710,000; listing date 1993-04-05. Source https://www.cse-india.com/listi/database/820.
+- CSE217-085 KALINGA CEMENT LTD — scrip 021081; database status Suspended; paid-up capital Rs. 67,968,050; listing date 1995-10-12. Source https://www.cse-india.com/listi/database/1040. The notice includes this issuer, but database status is Suspended; final delisting outcome not inferred.
+- CSE217-087 KEDIA DISTILLERIES LTD — scrip 021032; De-listed; paid-up capital Rs. 86,400,000; listing date 1994-06-16. Source https://www.cse-india.com/listi/database/1100.
+- Exact-name CSE database matches not confirmed for CSE217-131 OSWAL SPINNING And WEAVING MILLS LTD (scrip 025003) and CSE217-132 PARAKARAM TECHNOFAB LTD (scrip 026044). Both remain pending; 2023 notice alone is not enough to establish an issuer lineage or final status.
+- Queue commit: pending combined commit with this log update. Six of eight formerly pending rows now have exact-name CSE database evidence; two remain pending.
