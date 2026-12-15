@@ -181,6 +181,12 @@ class ForgottenShareholdersEvidenceTests(unittest.TestCase):
         self.assertIn("No exact match in this MCA snapshot", page)
         self.assertIn("An API failure is not a", page)
 
+    def test_company_history_tracker_renders_security_rows_after_csv_load_and_deep_link(self):
+        page = (ROOT / "company-history-tracker.html").read_text(encoding="utf-8")
+        self.assertIn("function renderSecurities()", page)
+        self.assertIn("render();renderSecurities();", page)
+        self.assertIn("q.dispatchEvent(new Event('input'))", page)
+
     def test_problem_solver_offers_national_mca_identity_check(self):
         page = (ROOT / "old-shares-problem-solver.html").read_text(encoding="utf-8")
         self.assertIn('id="ogdApiKey"', page)
