@@ -199,6 +199,14 @@ class ForgottenShareholdersEvidenceTests(unittest.TestCase):
             self.assertFalse(row.get("ISIN"))
             self.assertIn("does not establish", row.get("conflict_or_gap", "").lower() + " " + row.get("next_research_step", "").lower())
 
+    def test_mobile_browser_suite_exercises_cse_name_code_empty_and_clear_states(self):
+        suite = (ROOT / "tools" / "check_mobile_pages.py").read_text(encoding="utf-8")
+        self.assertIn("#cseQuery", suite)
+        self.assertIn("XEDD TELECOM", suite)
+        self.assertIn('"34001"', suite)
+        self.assertIn("No match in the 217-entry", suite)
+        self.assertIn("#cseClear", suite)
+
     def test_company_history_links_cse_lineage_queue(self):
         page = (ROOT / "company-history-tracker.html").read_text(encoding="utf-8")
         self.assertIn("cse-217-issuer-research-queue.csv", page)
