@@ -128,4 +128,4 @@ The public IEPF workqueue contains 140 issuer/form rows (70 issuers × IEPF-2 an
 - [ ] Confirm the company-history tracker renders the intended issuer after following the deep link on desktop and mobile.
 - [ ] The source-backed issuer history remains cohort-limited; no national coverage or holder-level entitlement is implied.
 - **Implementation commits:** `ebf77aad51cf51f56ff9bb2e0030ce52fbc923e6` (solver), `01342ccff7ede8e7527e691e2b71ae9a171f9933` (regression test), `eece7d9529f1f1418de8c12080e1668aafcae87b` (progress log).
-- **Latest final-docs commit:** `eece7d9529f1f1418de8c12080e1668aafcae87b`. Re-run site checks and deployment for this SHA before claiming the integrated change is live.
+- **Documentation log commit:** `eece7d9529f1f1418de8c12080e1668aafcae87b`. Re-run site checks and deployment for the current default-branch head before claiming the integrated change is live.
