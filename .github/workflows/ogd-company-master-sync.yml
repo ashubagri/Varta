@@ -53,6 +53,38 @@ jobs:
         run: |
           echo "::error::Add DATA_GOV_IN_API_KEY under repository Settings > Secrets and variables > Actions. Never paste it into chat or commit it."
           exit 1
+      - name: Diagnose official OGD host reachability without exposing credentials
+        if: steps.key_check.outputs.configured == 'true'
+        shell: bash
+        run: |
+          python - <<'PY'
+          import socket, ssl, urllib.error, urllib.request
+          hosts = ["api.data.gov.in", "data.gov.in", "www.data.gov.in"]
+          for host in hosts:
+              try:
+                  addresses = sorted({item[4][0] for item in socket.getaddrinfo(host, 443, type=socket.SOCK_STREAM)})
+                  print(f"{host}: DNS_OK addresses={','.join(addresses)}")
+              except Exception as exc:
+                  print(f"{host}: DNS_FAIL {type(exc).__name__}: {exc}")
+                  continue
+              try:
+                  with socket.create_connection((host, 443), timeout=8) as sock:
+                      with ssl.create_default_context().wrap_socket(sock, server_hostname=host):
+                          print(f"{host}: TLS_OK")
+              except Exception as exc:
+                  print(f"{host}: TLS_CONNECT_FAIL {type(exc).__name__}: {exc}")
+          # Probe the documented API host without credentials to distinguish
+          # host reachability from API-key rejection. Never print query strings.
+          url = "https://api.data.gov.in/resource/4dbe5667-7b6b-41d7-82af-211562424d9a?format=json&limit=1"
+          try:
+              req = urllib.request.Request(url, headers={"Accept": "application/json", "User-Agent": "VARTA-OGD-Diagnostic/1.0"})
+              with urllib.request.urlopen(req, timeout=10) as response:
+                  print(f"api.data.gov.in HTTP={response.status} (unauthenticated probe)")
+          except urllib.error.HTTPError as exc:
+              print(f"api.data.gov.in HTTP={exc.code} (host reachable; unauthenticated probe)")
+          except Exception as exc:
+              print(f"api.data.gov.in REQUEST_FAIL {type(exc).__name__}: {getattr(exc, 'reason', str(exc))}")
+          PY
       - name: Test OGD connectivity from GitHub runner
         if: steps.key_check.outputs.configured == 'true'
         env:
