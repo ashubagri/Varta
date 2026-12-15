@@ -1376,3 +1376,11 @@ The issuer-verification file contained one quoted empty record. After removing i
 - VFS-0006 AMIGO EXPORTS: official MCA/SEBI/Lok Sabha sources support historic issuer-name references; the OGD CIN candidate U18104TN1989PLC018350 is not independently corroborated by a primary MCA extract in this review. Kept CIN and security lineage unresolved.
 - VFS-0010 AVR SECURITIES: secondary company-data pages show a possible name/CIN candidate U67120TZ1994PLC005500, but no primary MCA or exchange evidence was captured in this review. Kept unresolved.
 - No entitlement, current ownership, IEPF transfer, or claim route was inferred. This batch added two evidence records; it did not mark any of the five candidates as a fully verified issuer lineage.
+
+## 15 December 2026 — VFS-0011 Bhavna Steel Cast status-conflict review
+
+- Reconciled the 2026 local OGD Company Master result for VFS-0011 (CIN L27109GJ1989PLC012346), which returns listing_status=Listed, with a separate 2018 MCA-derived public snapshot reproduced by Economic Times, which reports listing_status=Unlisted and last AGM 31-Dec-1992 / last balance sheet 31-Mar-1992.
+- The two dated company-master observations conflict. Neither identifies an exchange, scrip, ISIN or operative admission/delisting order. The current exchange/security status is therefore left unresolved.
+- The existing MCA 1989 registration-list evidence supports the exact legal name/CIN association. The existing 2000 Lok Sabha DCA not-traceable entry remains historical government context only; it is not treated as a current liquidation order or proof of holder entitlement.
+- Updated only the VFS-0011 verification note and next-evidence requirement in issuer-verification-register.csv. No exchange status, ISIN, delisting date, IEPF transfer or entitlement was inferred.
+- Sources reviewed: https://www.data.gov.in/catalog/company-master-data ; https://economictimes.indiatimes.com/company/bhavna-steel-cast-limited/L27109GJ1989PLC012346 ; https://www.mca.gov.in/Ministry/pdf/llpreg_1989.pdf .
