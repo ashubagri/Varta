@@ -104,9 +104,9 @@ jobs:
           from pathlib import Path
           path = Path("data/forgotten-shareholders/ogd-sync-status.json")
           previous = json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
-          key_ok = os.environ.get("KEY_CONFIGURED") == "true"
+          key_state = os.environ.get("KEY_CONFIGURED", "")
           outcome = os.environ.get("IMPORT_OUTCOME", "")
-          status = "skipped_missing_secret" if not key_ok else ("success" if outcome == "success" else "failed")
+          status = "skipped_missing_secret" if key_state == "false" else ("success" if outcome == "success" else "failed")
           candidates = Path("data/forgotten-shareholders/ogd-company-master-candidates.csv")
           dates, observed, rows = set(), set(), 0
           if candidates.exists():
