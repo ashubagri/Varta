@@ -1928,3 +1928,12 @@ No national coverage or Stage 1 completion is claimed. Stage 2–5 remain frozen
 - On this exact commit, GitHub site checks completed successfully: 31 Python unit tests passed; HTML/local-link validation passed; 87 responsive page/viewport checks passed across 29 pages at 360px, 390px and 768px; nine recovery-journey functional smoke checks passed; active OCR reset/privacy regression passed.
 - GitHub Pages deployment completed successfully and GitLab mirror completed successfully for the same commit.
 - These software and deployment checks do not complete the issuer research: 335 annual-report rows remain unchecked, 5 reports are restricted, 140 issuer/form rows remain without verified issuer-specific original filings, MCA sync remains failed/no successful sync timestamp, and legal/security lineage and national coverage remain incomplete.
+
+
+## 15 December 2026 — latest HEAD validation and deployment confirmation
+
+- Repository HEAD validated: bd4457e8c199e3c107081e803df3a9a319cc3dd9 (documentation/count-correction commit).
+- GitHub site-check run 49577370581 completed successfully. The job log confirms 31 Python tests passed; 87 responsive checks passed across 29 pages at 360px, 390px and 768px; nine recovery-journey smoke checks passed; and the active OCR reset/privacy regression passed.
+- GitHub Pages deployment run 49577364346 completed successfully for this exact HEAD. The deployment log reports the Pages build version as bd4457e8c199e3c107081e803df3a9a319cc3dd9 and the published URL https://ashubagri.github.io/Varta/.
+- GitLab mirror run 49577370560 completed successfully; the mirror log confirms main advanced from 638c381 to bd4457e.
+- This confirms software validation and publishing for this revision only. It does not close Stage 1 research coverage: 335 annual-report rows remain not checked, 5 remain restricted, all 140 IEPF issuer/form index rows remain unverified for original issuer-specific filings, MCA OGD sync remains failed, and the Parakaram exact issuer record plus broader legal/security lineage remain unresolved.
