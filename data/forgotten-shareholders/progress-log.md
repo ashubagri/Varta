@@ -1535,3 +1535,15 @@ No national coverage or Stage 1 completion is claimed. Stage 2–5 remain frozen
 - Re-run site checks against latest head if a workflow-dispatch/write path is available; otherwise retain the successful parent-revision test evidence and explicitly keep exact-head CI pending.
 - Confirm GitLab mirror for latest head.
 - Continue Stage 1 primary-source issuer research and annual-report review in bounded batches; never infer filing/transfer/entitlement from absence, a queue row, annual-report schedule, delisting or public notice.
+
+
+## 15 December 2026 — CSE issuer records 6–8: official exchange database evidence
+
+- Re-fetched the 217-row CSE lineage queue and reviewed the next three exact-name entries against official CSE database records.
+- CSE217-006 ANAND COTSPIN LTD: official CSE database scrip 011095, database status De-listed, paid-up capital Rs. 70,000,000, listing date 1994-08-19.
+- CSE217-007 ANKIT YARNS LTD: official CSE database scrip 011096, database status De-listed, paid-up capital Rs. 41,253,100, listing date 1994-04-01. The separate CSE company-detail page reports initial listing 03-Apr-1994, trading SUSPENDED, listing-agreement non-compliant and CIN NA. Both source observations are preserved; date/status discrepancy is not silently resolved.
+- CSE217-008 ARIHANT THERMOWARE LTD: official CSE database scrip 011274, database status De-listed, paid-up capital Rs. 91,587,000, listing date 1994-09-28; the 2023 CSE Rule 21(2)(b) notice independently records the same issuer name and scrip.
+- Updated only these three queue rows. No CIN, ISIN, successor, current legal status, cross-exchange security continuity or investor entitlement was inferred. All three remain partially verified pending primary MCA and original security/admission/delisting evidence.
+- Sources: https://www.cse-india.com/listi/database/100 ; https://www.cse-india.com/listi/company/100 ; https://www.cse-india.com/listi/database/150 ; https://www.cse-india.com/upload/cse_notice/NOTICE_FOR_217_DELISTED_COMPANIES.pdf
+- Queue commit: b4e5f9211e4ee4ce1e918e728b6c74765144679a. Updated CSV re-fetched from main; all three records and the Ankit Yarns discrepancy confirmed.
+- Next: continue exact-name primary-source batches; obtain MCA CIN/name history and issuer/security evidence before any identity merge.
