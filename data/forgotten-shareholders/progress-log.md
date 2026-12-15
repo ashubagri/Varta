@@ -1774,3 +1774,30 @@ No national coverage or Stage 1 completion is claimed. Stage 2–5 remain frozen
 - Sources: CSE database pages https://www.cse-india.com/listi/database/1100 ; /listi/database/1120 ; /listi/database/1160 ; /listi/database/1170 ; /listi/database/1210 ; /listi/database/1220 ; /listi/database/1240 ; detail pages /listi/company/1120 ; /listi/company/1140 ; /listi/company/1160 ; /listi/company/1200.
 - Eleven entries advanced to partial review. All are exchange-level observations; the candidate CIN for KNITWORTH is CSE-reported and awaits MCA verification. No final legal status, security continuity or holder entitlement inferred.
 - Queue commit: pending combined commit with this log update.
+
+
+## 15 December 2026 — CSE issuer records 141–160: official database/detail batch
+
+- CSE217-141 PROFITCORE PIPES LTD — scrip 026160; database De-listed; paid-up capital Rs. 34,916,000; database date 1995-09-12. Detail page separately reports 14-Sep-1995, CIN NA, SUSPENDED and non-compliant.
+- CSE217-142 PRUDENTIAL STOCK And SECURITIES LTD — database scrip 026181, De-listed, paid-up capital Rs. 67,252,700, date 1996-05-03. Detail page reports CIN L67120WB1994PLC061959, date 05-May-1996, SUSPENDED/non-compliant and paid-up capital Rs. 144,886,700. CIN is CSE-reported candidate only; date/capital conflict unresolved.
+- CSE217-143 PRUDENTIAL STOCK BROKING SERVICES LTD — database scrip 026174, De-listed, paid-up capital Rs. 50,000,000, date 1994-02-20. Detail page reports CIN L65993WB1990PLC050123, date 0000-00-00, SUSPENDED/non-compliant and paid-up capital Rs. 672,527,000. CIN candidate only; conflict unresolved.
+- CSE217-144 QUALITY PHARMACEUTICALS LTD — scrip 027003; De-listed; paid-up capital Rs. 40,942,000; listing date 1994-05-06.
+- CSE217-145 R C S VANASPATI INDUSTRIES LTD — scrip 028020; De-listed; paid-up capital Rs. 39,062,000; listing date 1991-07-03.
+- CSE217-146 R E P L ENGINEERING LTD — scrip 028122; De-listed; paid-up capital Rs. 259,565,060; listing date 1992-09-04.
+- CSE217-147 RADHIKA SPINNING MILLS LTD — database De-listed; paid-up capital Rs. 54,052,000; date 1995-09-29. Detail page separately reports 01-Oct-1995, CIN NA, SUSPENDED and non-compliant.
+- CSE217-148 RAJASTHAN AMBUJA INDUSTRIES LTD — database De-listed; paid-up capital Rs. 120,000,000; date 1993-10-04. Detail page says CIN NA, SUSPENDED and non-compliant but no listing date.
+- CSE217-149 RAJASTHAN BREWERIES LTD — database De-listed; paid-up capital Rs. 202,659,200; date 1994-11-18. Detail page separately reports 20-Nov-1994, CIN NA, SUSPENDED and non-compliant.
+- CSE217-150 RAJINDER ALLOYS LTD — scrip 028126; De-listed; paid-up capital Rs. 48,077,000; listing date 1993-05-17.
+- CSE217-151 RAJINDER PIPES LTD — scrip 028088; De-listed; paid-up capital Rs. 4,835,800,000; listing date 1990-11-08.
+- CSE217-152 RAJINDER STEELS LTD — scrip 028127; De-listed; paid-up capital Rs. 501,773,800; listing date 1997-02-26.
+- CSE217-153 RANAKPURJI EXPORTS And INDUSTRIES LTD — scrip 028098; De-listed; paid-up capital Rs. 46,660,000; listing date 1994-03-11.
+- CSE217-154 RAVI HI-TECH LTD — database De-listed; paid-up capital Rs. 34,825,700; date 1991-12-30. Detail page separately reports 01-Jan-1992, CIN NA, SUSPENDED and non-compliant.
+- CSE217-155 RAVILEELA DAIRY PRODUCTS LTD — database De-listed; paid-up capital Rs. 69,300,000; date 1994-04-14. Detail page confirms exact scrip/name and CIN NA; listing/status fields not fully exposed in the retrieved extract.
+- CSE217-156 REAL VALUE APPLIANCES LTD — database De-listed; paid-up capital Rs. 124,300,000; date 1993-03-19. Detail page separately reports 21-Mar-1993, CIN NA, SUSPENDED and non-compliant.
+- CSE217-157 REVATI ORGANICS LTD — database De-listed; paid-up capital Rs. 30,000,000; date 1994-05-27. Detail page separately reports 29-May-1994, CIN NA, SUSPENDED and non-compliant.
+- CSE217-158 RISHABH AGRO INDUSTRIES LTD — scrip 028146; De-listed; paid-up capital Rs. 87,121,000; listing date 1994-01-15.
+- CSE217-159 RITESH POLYESTERS LTD — scrip 028150; De-listed; paid-up capital Rs. 68,914,000; listing date 1995-05-31.
+- CSE217-160 RUSODAY And CO LTD — scrip 028039; De-listed; paid-up capital Rs. 69,442,000; listing date 1994-02-17.
+- Sources: CSE database pages https://www.cse-india.com/listi/database/1700 ; /listi/database/1750 ; /listi/database/1800 ; /listi/database/1850 ; /listi/database/1900 ; detail pages /listi/company/1720 ; /listi/company/1780 ; /listi/company/1820 ; /listi/company/1840.
+- Twenty entries advanced to partial review. CINs for the two Prudential issuers are only CSE-reported candidate values; MCA validation remains open. All conflicts retained; no holder entitlement inferred.
+- Queue commit: pending combined commit with this log update.
