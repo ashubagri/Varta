@@ -1,6 +1,6 @@
 # VARTA Forgotten Shareholders — MVP acceptance matrix
 
-**Checkpoint:** 15 December 2026, after synthetic OCR/browser run 49453872766; later issuer-data commits are queued for fresh validation  
+**Checkpoint:** 15 December 2026, after successful site-check 49457789527, Pages deployment 49457787492 and GitLab mirror 49457789168 for commit `96de3166c156fafb109425a9150e936c0b463583`  
 **Scope:** five priority investor journeys. This is a test plan and evidence ledger; passing smoke tests do not by themselves establish full production acceptance.
 
 ## Release rule
@@ -45,17 +45,17 @@ Do not call the product a completed MVP until every journey below has passed ful
 
 ## Current evidence snapshot
 
-The latest research checkpoint records 119 issuer-verification rows, 57 historical-listing evidence rows, 74 security-history rows, 89 identity observations, 29 company-history events and a 217-name CSE notice cohort. These are row counts, not counts of fully verified companies. The 70-company starter cohort and the CSE 217-name cohort are separate research populations.
+The live default-branch checkpoint at commit `96de3166c156fafb109425a9150e936c0b463583` records 121 issuer-verification rows, 60 historical-listing evidence rows, 78 security-history rows, 91 identity observations, 31 company-history events and a 217-name CSE notice cohort. These are row counts, not counts of fully verified companies. The 70-company starter cohort and the CSE 217-name cohort are separate research populations.
 
 The public IEPF workqueue contains 140 issuer/form rows (70 issuers × IEPF-2 and IEPF-4). The annual-report workqueue contains 350 issuer-period rows; the latest recorded audit counted 10 reviewed and 340 not reviewed. Restricted investor-wise IEPF records are not accessed or copied.
 
 ## Next execution order
 
-1. Verify the latest queued GitHub Pages deployment and re-fetch the live platform page.
-2. Complete independent manual network/privacy and reset/close cleanup review for the certificate scanner.
-3. Complete keyboard, accessibility and manual mobile workflow acceptance.
+1. Independently re-open the deployed platform and five feature journeys in a live browser; the web page fetch attempt was inaccessible in this run even though the Pages deploy job succeeded.
+2. Complete manual network/privacy review and confirm OCR reset/pagehide cleanup; the synthetic OCR sentinel/network test passed, but reset during an active OCR worker has not been tested.
+3. Complete keyboard/accessibility and manual mobile workflow acceptance.
 4. Finish IEPF/company-history search, export and error-state checks plus broader corporate-action event cases.
-5. Continue the CSE serial 49 cohort research while maintaining the issuer/security identity boundary.
+5. Continue the CSE serial 52 cohort research while maintaining the issuer/security identity boundary.
 
 ## Status vocabulary
 
@@ -77,3 +77,18 @@ The public IEPF workqueue contains 140 issuer/form rows (70 issuers × IEPF-2 an
 - Remaining blockers: wait for the current synthetic OCR/privacy browser test and site-check; verify the Pages deployment after the latest commit; confirm the sitemap warnings are cleared; perform an independent browser-network review (the automated assertion covers browser-observed requests but does not inspect all browser internals); complete manual keyboard/accessibility and branch acceptance. The OCR engine script is loaded from a public CDN, while the selected certificate image is passed to in-browser Tesseract; CDN delivery is a third-party code dependency and must remain disclosed/subject to supply-chain review.
 - MVP status: deployed MVP preview only, not accepted. All five feature pages exist; automated workflow coverage has expanded substantially, but the latest OCR privacy test and deployment are not yet passed.
 - Next work: inspect current run results; if OCR test passes, record it and rerun site checks after any corrections. Then verify live Pages deployment, complete manual route/accessibility checks, and continue the CSE issuer queue separately.
+
+## 15 December 2026 — Automation run 11: product-first release-gate refresh
+
+- Inspected the live default-branch README, forgotten-shareholders landing/platform pages, Old Shares Problem Solver, corporate-action calculator, certificate scanner, claim-assistance page, MVP acceptance matrix, progress log, data README, all six research/workqueue CSVs, workflow definitions, recent commits and current GitHub Actions runs before editing.
+- Current default-branch head at inspection: `96de3166c156fafb109425a9150e936c0b463583`. The repository is public, writable by the connected GitHub app, and uses `main`.
+- Refreshed exact CSV data rows from the live default branch: issuer verification 121; historical listing evidence 60; security history 78; identity observations 91; company history events 31; IEPF issuer/form index 140; annual-report issuer-period coverage 350; original SEBI 1999 starter cohort 70; CSE 2023 notice cohort 217. These are row counts, not completed issuer histories. Annual-report statuses remain 10 reviewed, 5 marked restricted/login-or-paid-access, and 335 not yet checked. Restricted means unavailable through the permitted public route; it is not a “not filed” conclusion.
+- Inspected the scanner implementation. It accepts supported raster formats up to 15 MB, processes the selected File in the browser via Tesseract.js, warns users to redact sensitive fields, does not persist OCR text/image, and clears form state on reset/pagehide. The run-ID guard prevents stale OCR completion from repopulating the form after reset. The underlying convenience `Tesseract.recognize` operation is not explicitly cancelled on reset; active-worker termination/reset-under-load remains a manual test gap. The OCR library and language data are loaded from jsDelivr CDN, which remains a third-party code dependency and supply-chain/privacy disclosure.
+- Current acceptance matrix already records the synthetic OCR test as passed: Chromium extracted the unique synthetic sentinel; browser request monitor observed only GET/HEAD requests, no request bodies and no sentinel in request URLs. This test is scoped to the exercised path, not every browser internal or CDN supply-chain behaviour.
+- Latest GitHub Actions site-check run 49457789527 completed successfully for the current head. Job 152247054818 passed: 169 HTML files and local links validated; SEO audit reported zero warnings; 87 responsive page/viewport checks passed across 29 pages at 360, 390 and 768 px; nine functional recovery journeys passed. The workflow's Python compile/unit-test step also completed successfully; the acceptance matrix's prior recorded baseline is 16 Python tests.
+- GitHub Pages deployment run 49457787492 completed successfully for the same commit; the build, report-build-status and deploy jobs all returned success. GitLab mirror run 49457789168 also completed successfully; the “Configure GitLab authentication” and “Mirror all branches and tags” steps succeeded. These results apply to the inspected SHA only.
+- Attempted an independent web open of the deployed platform URL, but the web page fetch returned an internal accessibility error. Therefore deployment workflow success is verified, while independent live-page rendering could not be confirmed in this run.
+- No issuer research rows were added in this product-first run. The research status snapshot is 121 issuer rows / 60 listing records / 78 security records / 91 identity observations / 31 company-history events; no aggregate “fully verified issuer” count is asserted because status strings are heterogeneous and several records intentionally preserve conflicting or provisional observations.
+- Updated this acceptance matrix and progress log to replace stale run IDs/counts and record the successful OCR smoke test, site checks, Pages deploy and GitLab mirror. No restricted investor-wise data or personal certificate data was accessed or added.
+- MVP decision: repository/deployed preview is available, but MVP is **not accepted**. Remaining gates include independent live-browser verification, manual reset/pagehide cleanup under active OCR, manual keyboard/accessibility review, full mobile workflow tests, and remaining IEPF/company-history search/filter/export/error-state plus broader corporate-action event acceptance.
+- Next priority: run the active-OCR reset/cleanup test and independent live-browser/network review; then complete manual accessibility/branch acceptance. Continue CSE issuer research in a separate small batch (next register serial 52) only after primary-source matching is available.
