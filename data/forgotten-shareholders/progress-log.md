@@ -1653,3 +1653,18 @@ No national coverage or Stage 1 completion is claimed. Stage 2–5 remain frozen
 - CSE database/detail observations remain separate; no CIN, security continuity, current legal status or entitlement inferred. Seven rows updated; Godavari Ceramics left pending.
 - Sources: https://www.cse-india.com/listi/database/730 ; /listi/database/740 ; /listi/database/800 ; /listi/database/810 ; detail page https://www.cse-india.com/listi/company/800.
 - Queue commit: bc71ac6cb3b6cbbed2c3c06c26d104a5c75276c2. Latest CSE CI wording correction commit: 6d9c08b0466266f95f606a0627c5f88336193944; latest full-head checks still need confirmation.
+
+
+## 15 December 2026 — CSE issuer records 61–69: official database batch
+
+- CSE217-061 HANSAFLON PLASTO CHEM LTD — scrip 018055; De-listed; paid-up capital Rs. 65,600,000; listing date 1993-06-19.
+- CSE217-062 HARIPARVAT MERRY LAND And RESORTS LTD — scrip 018056; De-listed; paid-up capital Rs. 30,239,000; listing date 1994-09-09.
+- CSE217-063 HARRINGTONS INDUSTRIES LTD — scrip 018135; De-listed; paid-up capital Rs. 79,105,400; listing date 1995-10-12.
+- CSE217-064 HARYANA SURAJ MALTINGS LTD — scrip 018058; De-listed; paid-up capital Rs. 55,819,000; listing date 1994-05-27.
+- CSE217-065 HERMAN MILKFOODS LTD — scrip 018060; De-listed; paid-up capital Rs. 86,222,000; listing date 1994-08-05.
+- CSE217-066 HEXONE PHARMACEUTICALS LTD — scrip 018061; De-listed; paid-up capital Rs. 37,401,000; listing date 1993-03-06.
+- CSE217-067 HIND WIRE INDUSTRIES LTD — exact-name match not located on checked official CSE database page; remains pending.
+- CSE217-068 HINDUSTAN AGRO CHEMICALS LTD — exact-name match not located on checked official CSE database page; remains pending.
+- CSE217-069 H-LON HOSIERY LTD — scrip 018348; De-listed; paid-up capital Rs. 81,438,000; listing date 1993-03-11.
+- Source: CSE official database page https://www.cse-india.com/listi/database/810. Database describes records as latest information available with the Exchange and disclaims errors/omissions. Historical exchange observations only; no CIN, security continuity, successor, current legal status or investor entitlement inferred.
+- Queue commit: 151976d5d1d1b21f35f5e69d4ec15cef4be04858. Seven rows advanced to partially verified; two remain pending.
