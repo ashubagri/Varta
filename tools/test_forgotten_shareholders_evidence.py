@@ -127,6 +127,15 @@ class ForgottenShareholdersEvidenceTests(unittest.TestCase):
         self.assertIn("issuerDataLoaded=true", page)
         self.assertIn("search is disabled to avoid a false", page)
 
+    def test_scanner_has_session_reset_and_stale_ocr_guard(self):
+        page = (ROOT / "certificate-decoder.html").read_text(encoding="utf-8")
+        self.assertIn('id="resetBtn"', page)
+        self.assertIn("ocrRunId++", page)
+        self.assertIn("if(runId!==ocrRunId)return", page)
+        self.assertIn("window.addEventListener('pagehide'", page)
+        self.assertIn("file.value=''", page)
+        self.assertIn("ocrText.value=''", page)
+
     def test_claim_roadmap_uses_official_iepF5_sequence_and_privacy_boundary(self):
         page = (ROOT / "recovery-pathway.html").read_text(encoding="utf-8")
         self.assertIn("IEPF-5 official claim sequence", page)
