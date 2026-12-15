@@ -1910,3 +1910,11 @@ No national coverage or Stage 1 completion is claimed. Stage 2–5 remain frozen
 - Added explicit “does not establish” language to three CSE database/detail discrepancy notes so each partially verified row states its evidence boundary.
 - Validation target: 217 unique CSE research IDs; every partially verified row includes “unresolved”; every row has an evidence-boundary statement; no unverified candidate CIN or ISIN is promoted in the queue.
 - This is a data-quality correction, not a claim that legal identity, final delisting or security continuity has been completed.
+
+
+## 15 December 2026 — OSWAL SPINNING exact CSE profile located
+
+- CSE217-131 OSWAL SPINNING And WEAVING MILLS LTD now partially verified from CSE's official listed-company detail page: scrip 25003; initial listing 27-Jan-1988; trading SUSPENDED; listing-agreement non-compliant; paid-up capital Rs. 144,661,000; CIN shown as NA. The 2023 CSE delisting notice independently lists exact issuer name/scrip at serial 131.
+- The detail page is a historical exchange disclosure based on information available to CSE; the notice establishes inclusion in a delisting cohort, not final individual delisting implementation. No CIN, security continuity, successor, ISIN or investor entitlement is inferred.
+- Source: https://www.cse-india.com/listi/company/1580 and https://www.cse-india.com/upload/cse_notice/NOTICE_FOR_217_DELISTED_COMPANIES.pdf#page=4.
+- One CSE queue entry remains pending exact issuer-level CSE evidence: PARAKARAM TECHNOFAB LTD (scrip 26044). This is not a completed 217/217 legal lineage exercise.
