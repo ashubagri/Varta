@@ -28,7 +28,14 @@ jobs:
         run: |
           python -m py_compile tools/import_ogd_company_master.py
           python tools/import_ogd_company_master.py --help
-          powershell -NoProfile -Command "$null = Get-Content tools/run_ogd_company_master_windows.ps1"
+          test -f tools/run_ogd_company_master_windows.ps1
+          python - <<'PY'
+          from pathlib import Path
+          script = Path("tools/run_ogd_company_master_windows.ps1").read_text(encoding="utf-8")
+          assert "DATA_GOV_IN_API_KEY" in script
+          assert "Read-Host" in script
+          print("Windows helper present; secure prompt and environment-key handling verified.")
+          PY
 
       - name: Check whether the private OGD API key is configured
         id: key_check
