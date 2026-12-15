@@ -23,7 +23,7 @@ from urllib.request import Request, urlopen
 ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_INPUT = ROOT / "data/forgotten-shareholders/sebi-vanishing-notice-1999.csv"
 DEFAULT_OUTPUT = ROOT / "data/forgotten-shareholders/ogd-company-master-candidates.csv"
-ENDPOINT = "https://www.data.gov.in/backend/dataapi/v1/resource/4dbe5667-7b6b-41d7-82af-211562424d9a"
+ENDPOINT = "https://api.data.gov.in/resource/4dbe5667-7b6b-41d7-82af-211562424d9a"
 CATALOGUE = "https://www.data.gov.in/catalog/company-master-data"
 RESOURCE_ID = "4dbe5667-7b6b-41d7-82af-211562424d9a"
 OUTPUT_FIELDS = (
