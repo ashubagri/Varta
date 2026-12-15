@@ -1280,3 +1280,31 @@ The issuer-verification file contained one quoted empty record. After removing i
 ### MVP decision
 - Status: deployed MVP preview, not accepted. Current-head site-check, Pages deployment and GitLab mirror are confirmed. Automated responsive/functional smoke tests and active OCR reset test passed. Manual keyboard/accessibility and complete mobile interaction acceptance remain open; full five-journey search/filter/error/export branch matrix and independent live-site/network review remain open.
 - Next: re-fetch and validate the updated CSE CSV; trigger a new OGD workflow run after the Linux fix; continue CSE issuer research in small source-backed batches without promoting unresolved CIN/security links.
+
+
+## 15 December 2026 — release-gate confirmation on current main head
+
+### Repository and CI evidence
+- Audited the live default-branch README, Forgotten Shareholders research README, progress log, CSE 217-company queue and evidence/privacy test module.
+- Current main head at audit: `04a2195b2c6241153f958f2082b6a9210af03c64` (CSE evidence-limit wording clarification).
+- Site checks run `49480444575` completed successfully on this exact head. Job `152322338173`: Python maintenance-tool compilation, HTML/local-link checks and real-browser mobile/tablet tests all completed successfully.
+- GitHub Pages deployment run `49480442434` completed successfully on this exact head; build, artifact upload and deploy jobs succeeded.
+- GitLab mirror run `49480444533` completed successfully on this exact head; authentication and mirror steps succeeded.
+- These are workflow confirmations, not an independent manual audit of every deployed journey or a guarantee of accessibility conformance.
+
+### Research ledger
+- CSE queue remains 217 notice-derived candidates. CSE217-001 (A C E LABORATORIES LTD) has partial official CSE database evidence: scrip formatting 011064, listing date 1993-10-19 and database status De-listed; the separate 2023 notice uses 11064. CIN, security class, successor, BSE/NSE code, ISIN and RTA remain unresolved. No complete verified lineage was added in this run.
+- CSE217-002 through CSE217-217 remain pending in the queue; notice inclusion alone is not issuer/security lineage verification.
+- Existing starter cohort remains 70 SEBI notice names; this is not national coverage.
+- Prior documented research baselines remain 350 annual-report periods (10 reviewed, 340 outstanding) and 140 IEPF issuer/form checks (no issuer-specific original filing evidence captured in that register snapshot). These counts are carried forward from the last audited register entry and were not re-counted in this workflow-only verification.
+- Restricted investor-wise IEPF/MCA information was not accessed. No holder-level personal data was added.
+
+### Product status and release decision
+- Repository preview on the audited head has successful automated site/mobile checks, Pages deployment and GitLab mirror.
+- Do not label the product a fully accepted MVP yet: the automation evidence does not independently certify all five journeys' full end-to-end business rules, accessibility, privacy threat model or deployed-site manual verification. Continue with a focused manual five-journey reviewer gate and explicit limited-coverage notice.
+
+### Next tasks
+1. Run the OGD importer from an environment with lawful network access to api.data.gov.in; hosted-runner network access was previously blocked. Keep the API key in the user's local secure prompt/environment, never in chat or committed files.
+2. Research CSE serials 2–5 only from exact-name primary evidence; do not create name-based merges.
+3. Perform manual reviewer checks for calculator entitlement separation, scanner no-upload behaviour, roadmap route separation and IEPF empty/restricted states.
+4. Re-count annual-report and IEPF workqueues from current CSVs before publishing new totals.
