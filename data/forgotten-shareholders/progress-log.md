@@ -1384,3 +1384,12 @@ The issuer-verification file contained one quoted empty record. After removing i
 - The existing MCA 1989 registration-list evidence supports the exact legal name/CIN association. The existing 2000 Lok Sabha DCA not-traceable entry remains historical government context only; it is not treated as a current liquidation order or proof of holder entitlement.
 - Updated only the VFS-0011 verification note and next-evidence requirement in issuer-verification-register.csv. No exchange status, ISIN, delisting date, IEPF transfer or entitlement was inferred.
 - Sources reviewed: https://www.data.gov.in/catalog/company-master-data ; https://economictimes.indiatimes.com/company/bhavna-steel-cast-limited/L27109GJ1989PLC012346 ; https://www.mca.gov.in/Ministry/pdf/llpreg_1989.pdf .
+
+## 15 December 2026 — VFS-0012 Charms Industries primary security-history verification
+
+- Verified exact legal issuer identity and CIN L72900GJ1992PLC017494 through MCA's 1992 registration list and BSE issuer-originated filings.
+- SEBI's October 2026 public announcement independently identifies Charms Industries Limited, CIN L72900GJ1992PLC017494, BSE scrip 531327, old ISIN INE442C01012 (marked suspended), new ISIN INE442C01020 and temporary ISIN IN8442C01029.
+- The announcement records an NCLT Ahmedabad capital-reduction order dated 26-Mar-2026 reducing face value from ₹10 to ₹1; BSE listing approval dated 14-Aug-2026 for 4,106,100 shares of ₹1 face value; and says corporate action to NSDL/CDSL was still in process and trading was suspended for procedural reasons as of the announcement. This is a dated suspension/corporate-action transition, not delisting.
+- Updated VFS-0012 issuer verification and added source-backed identity/security evidence. No personal shareholder data was copied from the public announcement. No individual demat credit, IEPF transfer, ownership or entitlement is inferred.
+- Remaining checks: later BSE resumption notice, NSDL/CDSL corporate-action completion, current ISIN master, RTA confirmation and final open-offer status.
+- Sources: https://www.sebi.gov.in/sebi_data/commondocs/oct-2026/Charms%20Industries%20Limited-pa_p.pdf ; https://www.bseindia.com/xml-data/corpfiling/AttachHis/5c040726-675d-47d7-8821-5d277a00e3b8.pdf ; https://www.bseindia.com/xml-data/corpfiling/AttachHis/6dc46f6e-b5a0-43f6-90da-dfc12843b8db.pdf ; https://www.mca.gov.in/Ministry/pdf/llpreg_1992.pdf .
