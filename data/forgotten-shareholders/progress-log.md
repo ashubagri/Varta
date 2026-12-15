@@ -1668,3 +1668,21 @@ No national coverage or Stage 1 completion is claimed. Stage 2–5 remain frozen
 - CSE217-069 H-LON HOSIERY LTD — scrip 018348; De-listed; paid-up capital Rs. 81,438,000; listing date 1993-03-11.
 - Source: CSE official database page https://www.cse-india.com/listi/database/810. Database describes records as latest information available with the Exchange and disclaims errors/omissions. Historical exchange observations only; no CIN, security continuity, successor, current legal status or investor entitlement inferred.
 - Queue commit: 151976d5d1d1b21f35f5e69d4ec15cef4be04858. Seven rows advanced to partially verified; two remain pending.
+
+
+## 15 December 2026 — CSE issuer records 70–80: official database and detail-page batch
+
+- CSE217-070 INCAB INDUSTRIES LTD — scrip 019036; database De-listed; paid-up capital Rs. 432,716,950; database listing date 1990-05-17. Separate detail page gives 19-May-1990, CIN NA, trading SUSPENDED and non-compliant. Discrepancy retained.
+- CSE217-071 INDIAN POLYFINS LTD — scrip 019077; De-listed; paid-up capital Rs. 44,166,670; listing date 1997-02-26.
+- CSE217-072 INDO AMERICAN CEMENT CORPORATION LTD — scrip 019270; De-listed; paid-up capital Rs. 130,000,000; listing date 1993-09-08.
+- CSE217-073 INDO BOSCH GEMS And JEWELLERY LTD — scrip 019081; De-listed; paid-up capital Rs. 53,000,000; listing date 1993-11-12.
+- CSE217-074 INDO BRITAIN AGRO FARMS LTD — scrip 019053; De-listed; paid-up capital Rs. 66,493,000; listing date 1995-07-26.
+- CSE217-075 INDO VANILLON CHEMICALS LTD — scrip 019091; De-listed; paid-up capital Rs. 62,421,000; listing date 1995-11-17.
+- CSE217-076 INDO-GERMA PRODUCTS LTD — scrip 019048; De-listed; paid-up capital Rs. 54,000,000; listing date 1995-04-27.
+- CSE217-077 INSUTECH INDIA LTD — scrip 019097; De-listed; paid-up capital Rs. 52,176,900; listing date 1997-02-26.
+- CSE217-078 J V G DEPARTMENTAL STORES LTD — scrip 020244; database De-listed; paid-up capital Rs. 165,473,000; listing date 1997-04-11. Separate detail page reports CIN NA, SUSPENDED trading, non-compliance and no listing date.
+- CSE217-079 JAYANTI BUSINESS MACHINES LTD — scrip 020055; database De-listed; paid-up capital Rs. 192,621,000; listing date 1994-04-01. Separate detail page reports CIN NA, 0000-00-00 listing date, SUSPENDED trading and non-compliance.
+- CSE217-080 JENSON And NICHOLSON FINANCIAL SERVICES LTD — scrip 020023; CSE database reports Suspended, paid-up capital Rs. 81,904,920 and listing date 1993-04-20; 2023 notice includes this issuer/scrip but does not establish final delisting outcome.
+- Sources: CSE database pages https://www.cse-india.com/listi/database/890 ; /listi/database/900 ; /listi/database/980 ; /listi/database/1020 ; detail pages https://www.cse-india.com/listi/company/900 ; /listi/company/960 ; /listi/company/1000 ; 2023 delisting notice https://www.cse-india.com/upload/cse_notice/NOTICE_FOR_217_DELISTED_COMPANIES.pdf.
+- These are exchange observations only. CIN, ISIN/security continuity, successor, current legal status and holder entitlement remain unverified. Eleven records advanced to partial review, with status conflicts retained.
+- Queue commit: 3ccfabe1b2cb9972e49aea34e2ade696b520499a.
