@@ -1101,3 +1101,6 @@ The issuer-verification file contained one quoted empty record. After removing i
 - MVP remains a preview, not accepted. Outstanding gates: runtime OCR cancellation test, independent manual network review, keyboard/accessibility, full mobile journeys, IEPF/company-history search/filter/export/error acceptance, broader corporate-action event cases, and Pages verification after the latest code.
 - No new issuer record added. Next research target remains CSE notice serial 52, Gloria Chemicals Industries Ltd, after primary CSE profile/database evidence is rechecked.
 - No restricted investor-wise data, personal shareholder data, certificate images or secrets accessed or committed. No external AI service invoked.
+
+
+- Follow-up after Run 12 commit: GitHub mirror run 49467006377 completed successfully for test commit `a825d2a64c1c67fd0be5747a0cfef8a5a4731330`. Site-check run 49467006406 was cancelled during dependency installation when newer commits superseded it; the run was explicitly re-queued via GitHub's retry action and is now queued. No pass is claimed until the retry finishes. The progress-log and matrix documentation commits are later than the test commit and are not covered by that mirror result.
