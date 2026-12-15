@@ -184,6 +184,25 @@ class ForgottenShareholdersEvidenceTests(unittest.TestCase):
             self.assertTrue(row["source_url"].startswith("https://www.cse-india.com/"))
             self.assertIn("does not", row["what_this_record_does_not_prove"].lower())
 
+    def test_cse_issuer_research_queue_preserves_notice_only_evidence(self):
+        rows = read_rows(DATA / "cse-217-issuer-research-queue.csv")
+        self.assertEqual(len(rows), 217)
+        ids = [r.get("cse_research_id", "") for r in rows]
+        self.assertTrue(all(ids))
+        self.assertEqual(len(ids), len(set(ids)))
+        for row in rows:
+            self.assertTrue(row.get("cse_scrip_code"))
+            self.assertTrue(row.get("historical_company_name"))
+            self.assertTrue(row.get("notice_source_url", "").startswith("https://www.cse-india.com/"))
+            self.assertIn("Pending", row.get("issuer_lineage_status", ""))
+            self.assertFalse(row.get("candidate_CIN"))
+            self.assertFalse(row.get("ISIN"))
+            self.assertIn("does not establish", row.get("conflict_or_gap", "").lower() + " " + row.get("next_research_step", "").lower())
+
+    def test_company_history_links_cse_lineage_queue(self):
+        page = (ROOT / "company-history-tracker.html").read_text(encoding="utf-8")
+        self.assertIn("cse-217-issuer-research-queue.csv", page)
+
     def test_cse_search_module_uses_text_nodes_and_checks_217_rows(self):
         module = (ROOT / "js" / "cse-217-search.js").read_text(encoding="utf-8")
         self.assertIn("data/forgotten-shareholders/cse-2023-rule21b-delist.csv", module)
