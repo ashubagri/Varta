@@ -1937,3 +1937,46 @@ No national coverage or Stage 1 completion is claimed. Stage 2–5 remain frozen
 - GitHub Pages deployment run 49577364346 completed successfully for this exact HEAD. The deployment log reports the Pages build version as bd4457e8c199e3c107081e803df3a9a319cc3dd9 and the published URL https://ashubagri.github.io/Varta/.
 - GitLab mirror run 49577370560 completed successfully; the mirror log confirms main advanced from 638c381 to bd4457e.
 - This confirms software validation and publishing for this revision only. It does not close Stage 1 research coverage: 335 annual-report rows remain not checked, 5 remain restricted, all 140 IEPF issuer/form index rows remain unverified for original issuer-specific filings, MCA OGD sync remains failed, and the Parakaram exact issuer record plus broader legal/security lineage remain unresolved.
+
+
+## 15 December 2026 — automation run: Stage 1 live repository and official-source audit
+
+### Live default-branch snapshot
+Re-fetched the current default-branch commit `ff79623b4a1c2e6f78ec20ec7889c7a7a7749150` and the core CSV registers. CSV row counts below exclude headers.
+
+| Register | Rows | Interpretation |
+|---|---:|---|
+| Annual-report issuer-period coverage | 350 | Current status distribution remains 10 reviewed, 5 restricted, 335 not yet checked |
+| IEPF issuer/form index | 140 | All 140 issuer/form filing histories remain unverified in the register |
+| CSE 217 notice research queue | 217 | Notice cohort records; not proof of operative individual delisting or holder entitlement |
+| Issuer identity evidence | 94 | Evidence rows, not 94 verified identities |
+| Issuer security history | 79 | Identifier/evidence rows, not 79 complete security lineages |
+| Issuer verification register | 121 | Mixed verification states; row count is not a verified issuer count |
+| Historical listing evidence | 60 | Event/evidence rows; conflicts and gaps remain |
+
+CSV headers were present and row counts were re-read from GitHub. No personal/investor-wise IEPF-4 data was requested, copied or published.
+
+### Release verification on current HEAD
+- Site checks run `49588196571`: completed successfully; job `Validate HTML, links and mobile rendering` passed.
+- The workflow's reported test coverage on this release includes 31 Python tests, 87 responsive viewport checks (29 pages × 3 widths), nine recovery-journey smoke checks and the OCR reset/privacy regression.
+- GitHub Pages deployment run `49588191142`: success for the same HEAD.
+- GitLab mirror run `49588196570`: success for the same HEAD.
+- Current HEAD at audit start: `ff79623b4a1c2e6f78ec20ec7889c7a7a7749150` (“Fix IEPF disclosure filtering by VARTA ID”).
+
+### Official-source access finding
+- MCA OGD RoC-wise Company Master Data resource page: https://data.gov.in/resource/registrars-companies-roc-wise-company-master-data . Page reports update 13-Oct-2026, monthly granularity, and explicitly says data is up to 3-Nov-2023. It is not a live/current national company register.
+- MCA Corporate Data Management portal company-master page: https://www.mcacdm.nic.in/company-master-details . The public page exposes state and industrial-classification filters, CAPTCHA and Export Data controls. This run did not submit CAPTCHA, automate protected export, or bypass access controls.
+- MCA IEPF services: https://www.mca.gov.in/content/mca/global/en/mca/iepf-related-services.html lists IEPF-2 and IEPF-4 as separate filing services.
+- MCA IEPF FAQ: https://www.mca.gov.in/content/mca/global/en/help-faq/faqs/iepf-website.html distinguishes IEPF-2 (unclaimed/unpaid amounts) and IEPF-4 (shares transferred and related unclaimed/unpaid dividend not transferred). A queue entry or annual-report wording is not treated as an original filing or proof of transfer.
+- MCA company-name search: https://www.mca.gov.in/content/mca/global/en/mca/fo-llp-services/company-llp-name-search.html provides a public name-search route; search results alone still require issuer-specific reconciliation and are not evidence of share ownership or IEPF transfer.
+
+### Stage 1 decision and remaining work
+Stage 1 is NOT complete. The mobile/IEPF loading and filter release checks passed on the current HEAD, but issuer-level evidence gates remain open:
+1. 335 annual-report rows remain not checked; 5 restricted rows are not reviewed reports.
+2. 140 IEPF-2/IEPF-4 issuer/form histories remain unverified against original issuer-specific filing evidence.
+3. The 217 CSE notice cohort requires issuer-by-issuer legal identity, security continuity and operative delisting/exit evidence; notice inclusion is only cohort evidence.
+4. The 121 issuer verification rows and 60 historical listing evidence rows contain partial/unresolved/conflicting cases; they are not a national verified-issuer count.
+5. MCA OGD's 3-Nov-2023 data cutoff and the CDM portal's CAPTCHA/export controls prevent claiming a complete live bulk reconciliation from these sources. Lawful public-source/manual review remains required.
+6. Final public search/filter behavior must continue to be tested against real public pages and representative records; the passing CI smoke tests do not establish full historical-data completeness.
+
+Stage 2–5 remain frozen. No new feature work was started. No evidence status was upgraded merely because a source page or queue row exists.
