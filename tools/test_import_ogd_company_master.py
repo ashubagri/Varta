@@ -4,7 +4,7 @@ import unittest
 from unittest.mock import patch
 from urllib.parse import urlparse, parse_qs
 
-from import_ogd_company_master import fetch_exact_name, map_record
+from import_ogd_company_master import ENDPOINT, fetch_exact_name, map_record
 
 
 class FakeResponse:
@@ -22,6 +22,9 @@ class FakeResponse:
 
 
 class OGDResolverTests(unittest.TestCase):
+    def test_uses_official_resource_api_endpoint(self):
+        self.assertEqual(ENDPOINT, "https://api.data.gov.in/resource/4dbe5667-7b6b-41d7-82af-211562424d9a")
+
     def test_map_record_keeps_company_identity_fields_and_not_personal_data(self):
         issuer = {"varta_id": "VFS-0001", "company_name_as_published": "EXAMPLE LTD."}
         record = {
