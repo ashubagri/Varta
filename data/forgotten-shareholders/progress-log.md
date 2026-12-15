@@ -2047,3 +2047,40 @@ Official source URLs:
 - https://www.mcacdm.nic.in/company-master-details
 - https://www.mca.gov.in/content/mca/global/en/data-and-reports/company-llp-info/incorporated-closed-month/archive.html
 - https://www.mca.gov.in/content/mca/global/en/data-and-reports/company-llp-info/under-alert/vanishing-companies.html
+
+
+## 16 December 2026 — official NSE/BSE Stage 1 source expansion
+
+A new official-source research pass expanded the exchange evidence map. No non-Stage-1 feature work was undertaken.
+
+### Official sources added
+Five source records were appended to `official-data-access-register.csv` (23 to 28 data rows; eight columns):
+
+1. NSE Company Status portal — public NSE-only active/suspended/delisted status view with search and CSV export. The portal itself states that the data pertains exclusively to NSE Limited. No CSV export was captured in this run, so this is a verified source route, not an imported dataset.
+2. NSE Delisting Committee orders index — dated orders, with the current index listing entries through 09-Oct-2026. Individual orders must be retrieved and matched to issuer and security before an issuer record can be promoted.
+3. NSE compulsory delisting final public notices — current index lists the 45th notice dated 07-Nov-2026. Notice cohort/effective-date details require issuer-level extraction and must not be treated as CIN/ISIN proof or IEPF transfer proof.
+4. NSE delisted-companies download index — advertises an XLSX list of delisted companies, proposed delisting list, voluntary application status and quarterly reports; index says updated 17-Nov-2026. The XLSX itself was not downloaded in this run, so no raw hash, rows or identity matches are claimed.
+5. BSE compulsory-delisting procedure — official procedure describes stages from suspension/advisory and show-cause through committee hearing, final public notice and detailed order. This is procedural evidence only, not a company-specific delisting event.
+
+### Important distinction retained
+- NSE's public status portal is exchange-scoped; it does not establish BSE or CSE status.
+- A proposed-delisting list, suspension, hearing notice, committee index entry and final public notice are separate procedural evidence classes. Do not collapse them into one “delisted” status.
+- BSE's published process confirms that final public notice and detailed order occur after earlier procedural stages. The 24-Oct-2026 BSE-hosted notice surfaced in search is an invitation to hearing/proposed compulsory-delisting process, not itself proof that delisting took effect.
+- No issuer in the 70-name starter cohort was automatically marked delisted from these general index pages. No name/CIN/ISIN continuity was inferred from name similarity.
+
+### Retrieval and data-batch controls
+- Retrieval date: 2026-12-16.
+- Source URLs are recorded in the access register.
+- No NSE XLSX, BSE bulk dataset or MCA company-master raw file was downloaded in this run. Accordingly raw-file hashes, source-file row counts, coverage range, duplicate checks and identity match totals for those non-downloaded datasets are not applicable/not available, not fabricated.
+- Official NSE portal page was reachable, but its dynamic status table remained in “Loading data…” state in text extraction. Treat actual export as pending.
+- MCA archive page again returned “No results found / Something went wrong” in text extraction; this is a portal/listing retrieval failure, not proof of no monthly archive records.
+- MCA CDM master export continues to display CAPTCHA. No CAPTCHA or access control was bypassed.
+
+### Existing research registers unchanged
+- 350 annual-report issuer-year rows: previous audited snapshot 10 reviewed, 5 restricted, 335 not checked.
+- 140 IEPF issuer/form index rows: no issuer-specific original filing evidence captured in that register snapshot.
+- 217 CSE notice queue rows: queue membership remains a research lead, not issuer identity or final delisting proof.
+- No investor-wise IEPF-4 data was collected or published.
+
+### Stage decision
+Stage 1 remains OPEN. The new work improves source coverage and procedure classification but does not satisfy national data ingestion, complete BSE/NSE issuer-level event extraction, 350 issuer-year review, or issuer-level IEPF filing evidence requirements. Stages 2–5 remain frozen.
