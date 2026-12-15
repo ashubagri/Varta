@@ -1,6 +1,6 @@
 # VARTA Forgotten Shareholders — MVP acceptance matrix
 
-**Checkpoint:** 15 December 2026, automation run 10; latest completed browser run 49453135020; follow-up OCR privacy test is running on commit `ad6afb11e0ca8e6e61765805e313f46ebaa9ca7d`  
+**Checkpoint:** 15 December 2026, after site-check run 49453872766 on commit `90bb5a99a190e5ecf2a110d97e9a85453c07f026`  
 **Scope:** five priority investor journeys. This is a test plan and evidence ledger; passing smoke tests do not by themselves establish full production acceptance.
 
 ## Release rule
@@ -14,25 +14,26 @@ Do not call the product a completed MVP until every journey below has passed ful
 | Search public IEPF issuer evidence | `iepf-filing-index.html` | Load both public CSV sources; search by issuer and VARTA ID; filter form/status; open source links; show empty/error states; clearly distinguish unverified, restricted and confirmed evidence | Built; automated smoke test passed for 140-row count, 3 disclosures, VFS-0032 search (2 rows) and source links; full filter/error-state acceptance not yet evidenced |
 | Reconstruct company history | `company-history-tracker.html` | Load issuer, listing, security and event registers; search exact issuer/VARTA ID; display source and evidence status; keep conflicting CIN/name/security links separate; export results | Built; automated smoke test passed for 70-company cohort, event rendering and verified-status filter; search/export/conflict cases still need full acceptance |
 | Calculate corporate actions | `corporate-action-calculator.html` | Reject missing source/reviewer evidence; enforce chronology and supported event types; calculate only accepted events; export event ledger; label result as indicative quantity, not proof of ownership/current balance | Built; automated smoke test passed for chronology rejection, missing page/clause evidence and a 100 × 2:1 = 200 calculation; export and broader event-type cases still need acceptance |
-| Scan a share certificate | `certificate-decoder.html` | Process a synthetic image locally; verify no upload/network transfer of image or OCR text; show redaction warning; treat OCR and issuer matches as suggestions; clear temporary data on reset/close | Automated smoke test passed for heuristic hints using synthetic text; actual synthetic-image OCR and browser network/privacy inspection not yet evidenced |
+| Scan a share certificate | `certificate-decoder.html` | Process a synthetic image locally; verify no upload/network transfer of image or OCR text; show redaction warning; treat OCR and issuer matches as suggestions; clear temporary data on reset/close | Synthetic-image OCR passed in Chromium; OCR recovered the unique `928314` sentinel. Request monitor observed only GET/HEAD requests, no request bodies and no sentinel in URLs. Manual network review and reset/close cleanup still open |
 | Create a claim roadmap | `recovery-pathway.html` and `claim-assistance.html` | Test physical/demat, alive/deceased holder, IEPF, suspense, duplicate-certificate and transmission branches; show official-source checks; never promise recovery or ask for unnecessary identifiers | Automated smoke test passed for IEPF + deceased/no-Will + lost-certificate branch; remaining branches and correspondence builder need full acceptance |
 
 ## Cross-cutting release gates
 
 - [x] Automated Chromium smoke tests cover the five journeys at desktop width (IEPF, company tracker, corporate-action calculator, certificate text-hint logic and one claim-roadmap branch).
-- [x] Automated Chromium checks passed for 29 pages at 360px, 390px and 768px widths (91 page/viewport checks); the suite also exercises the five priority journeys plus problem solver, correspondence builder, recipient directory and entitlement worksheet. This is not full manual mobile workflow acceptance.
+- [x] Automated Chromium checks passed for 29 pages at 360px, 390px and 768px widths (87 responsive page/viewport checks); nine functional recovery journeys also passed, including all seven correspondence routes, recipient directory save/search/filter/export and entitlement arithmetic. This is not full manual mobile workflow acceptance.
 - [ ] Full manual end-to-end workflow testing for all five journeys in a current desktop browser.
 - [ ] Full interactive workflow testing for all five journeys at a narrow mobile viewport.
 - [ ] Search datasets load successfully and provide a clear failure message if a CSV cannot be fetched.
 - [ ] CSV registers have consistent field counts, unique IDs where required, and no broken exact-key joins.
 - [ ] No private shareholder identity, folio, certificate number, PAN/Aadhaar, bank details, address or unredacted certificate is committed to public research data.
-- [ ] Certificate image/OCR data stays in the browser; network inspection confirms no upload. A synthetic-image OCR + request-method/body/sentinel test was added in commit `e6399b07f6cbfa4a6c4a3bc8ca0de7ffe85440d5`, strengthened in `ad6afb11e0ca8e6e61765805e313f46ebaa9ca7d`; its current site-check run has not yet completed.
+- [x] Automated synthetic-image OCR/network smoke test passed: actual OCR recovered the unique text sentinel; browser request monitoring saw only GET/HEAD requests, no request bodies and no sentinel in URLs. This verifies the tested path, not every browser internal or third-party CDN supply-chain behaviour.
+- [ ] Independent manual network review and reset/close cleanup verification remain open.
 - [ ] Keyboard focus, labels, button names, table headings and visible error messages are usable.
 - [ ] Every material claim or corporate-action event links to source evidence and carries a verification state.
 - [ ] Coverage limits and restricted-data boundaries are visible to users.
-- [x] GitHub Actions site-check workflow 49453135020 completed successfully for commit `07c1a983b0b208035985a07a28b9caec2fa704c8`; HTML/local-link validation, Python unit tests and 91 Chromium page/viewport checks passed. The site checker emitted eight sitemap-coverage warnings at that commit; a follow-up sitemap commit was made, but its site-check run is still pending.
-- [x] GitHub Pages deployment workflow 49452562283 completed successfully; the deployed platform page was fetched and the corrected release checkpoint was confirmed live.
-- [x] GitLab mirror workflow for commit `07c1a983b0b208035985a07a28b9caec2fa704c8` completed successfully; the later mirror workflow for `ad6afb11e0ca8e6e61765805e313f46ebaa9ca7d` also returned success.
+- [x] GitHub Actions site-check workflow 49453872766 completed successfully for commit `90bb5a99a190e5ecf2a110d97e9a85453c07f026`; 16 Python unit tests passed, 169 HTML files and local links validated, SEO audit reported zero warnings, 87 responsive checks and nine functional recovery journeys passed, including synthetic-image OCR privacy assertions.
+- [ ] GitHub Pages deployment workflow 49453871271 is still queued for commit `90bb5a99a190e5ecf2a110d97e9a85453c07f026`; live verification of this latest commit remains pending.
+- [x] GitLab mirror workflow 49453872668 completed successfully for commit `90bb5a99a190e5ecf2a110d97e9a85453c07f026`.
 - [ ] Re-run these release checks after any subsequent code change. The current site-check run for `ad6afb11e0ca8e6e61765805e313f46ebaa9ca7d` is in progress; Pages deployment is queued.
 
 ## Remaining release blockers
@@ -44,17 +45,17 @@ Do not call the product a completed MVP until every journey below has passed ful
 
 ## Current evidence snapshot
 
-The latest research run recorded these register sizes: 117 issuer-verification rows, 55 historical-listing evidence rows, 71 security-history rows, 87 identity observations, 29 company-history events and a 217-name CSE notice cohort. These are row counts, not counts of fully verified companies. The 70-company starter cohort and the CSE 217-name cohort are separate research populations.
+The latest research checkpoint records 118 issuer-verification rows, 56 historical-listing evidence rows, 72 security-history rows, 88 identity observations, 29 company-history events and a 217-name CSE notice cohort. These are row counts, not counts of fully verified companies. The 70-company starter cohort and the CSE 217-name cohort are separate research populations.
 
 The public IEPF workqueue contains 140 issuer/form rows (70 issuers × IEPF-2 and IEPF-4). The annual-report workqueue contains 350 issuer-period rows; the latest recorded audit counted 10 reviewed and 340 not reviewed. Restricted investor-wise IEPF records are not accessed or copied.
 
 ## Next execution order
 
-1. Run browser tests for the five journeys and fix broken links, fetch paths, filters, exports and branch logic.
-2. Verify certificate OCR privacy in browser network tools using synthetic data only.
-3. Run mobile and accessibility checks; fix blockers.
-4. Verify GitHub Actions and the deployed GitHub Pages pages.
-5. Only then mark the MVP accepted; continue issuer research as a parallel workstream.
+1. Verify the queued GitHub Pages deployment for commit `90bb5a99a190e5ecf2a110d97e9a85453c07f026` and re-fetch the live platform page.
+2. Complete independent manual network/privacy and reset/close cleanup review for the certificate scanner.
+3. Complete keyboard, accessibility and manual mobile workflow acceptance.
+4. Finish IEPF/company-history search, export and error-state checks plus broader corporate-action event cases.
+5. Continue the CSE serial 49 cohort research while maintaining the issuer/security identity boundary.
 
 ## Status vocabulary
 
