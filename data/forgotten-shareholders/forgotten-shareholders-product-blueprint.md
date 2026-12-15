@@ -208,3 +208,24 @@ This is a manual case worksheet, not yet the requested automatic national engine
 - Automated deterministic calculation tests for bonus, split, consolidation, demerger, merger, capital reduction, fractional entitlements, rights, buyback and multi-branch cases.
 - Issuer/RTA/depository/IEPF confirmation workflow with explicit user consent, privacy/security controls, audit trail and no credential collection.
 - Mobile, accessibility, export, security and deployment tests; clear as-of date and coverage status.
+
+## Free-first claim support and optional professional assistance
+
+Product principle: the investor's core self-service journey must remain free. VARTA should not charge a percentage of recovered shares, dividends or other assets, and must not present paid assistance as mandatory.
+
+Free core capabilities:
+- Source-linked entitlement reconstruction with clear calculated-versus-confirmed labels and explicit unknowns.
+- Claim route identification, official form/portal links, current recipient verification instructions and dated source references.
+- Editable issuer/RTA, IEPF, suspense/escrow, duplicate certificate, transmission, depository and grievance correspondence drafts.
+- Case-specific document checklist, physical dispatch cover sheet, proof-of-posting guidance and follow-up tracker.
+- Explanations of official filing steps and escalation routes, with clear limitations and no guarantee of recovery.
+
+Optional professional assistance:
+- Only surface specialist help when the case has a genuine complexity trigger (for example disputed succession/title, conflicting issuer identity, court/probate requirement, contested corporate-action entitlement or a formal legal proceeding).
+- Any future professional directory must verify identity, relevant qualification/current registration and permission to be listed; retain verification date, evidence source, scope and expiry/recheck date. Do not imply endorsement or guarantee outcomes.
+- Show written scope, fixed/stage-based fee where agreed, deliverables, exclusions, taxes, out-of-pocket expenses, payment milestones, cancellation/refund terms and responsibility for filings before engagement.
+- No VARTA-promoted percentage-of-recovery fee, guaranteed recovery claim, special-access claim, hidden referral commission or handling of investor claim proceeds. Investor contracts and pays the professional directly.
+- Do not imply all percentage-based arrangements are unlawful; VARTA's policy is to avoid promoting them and to encourage transparent, informed comparison. Professional fees may be appropriate for genuinely specialist work.
+- Never ask investors to share OTPs, passwords, full account credentials or unnecessary sensitive identity/financial data with VARTA or an intermediary.
+
+The claim-assistance page includes an illustrative comparison calculator for percentage-based versus fixed fees. It is an educational arithmetic tool only, not a market survey, legal conclusion or fee quotation. Taxes and expenses may apply. VARTA is not a law firm, CA firm, RTA, depository or government agent and does not certify title or guarantee claim approval.
