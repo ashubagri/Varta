@@ -1343,3 +1343,17 @@ The issuer-verification file contained one quoted empty record. After removing i
 - CI run 49496416555 failed because CSE217-002's conflict note used “neither establishes” while a test required the literal “does not establish”. Corrected the wording in commit 754baa4d4c704ebd25c94c08abd28000bcbd5106 and re-fetched the file. No evidence fields were changed.
 - Added CSE database observations for serials 3–5 in commit e715acac456afc19924630bdba1e5a333c0d54cb; re-fetched the CSV and confirmed the updated blob SHA. New site-check, Pages and mirror results must be checked against the latest main head before any release claim.
 - Public CSE database labels are exchange-reported current database status; they do not establish company dissolution, shareholder entitlement or security continuity. Restricted investor-wise data remains inaccessible.
+
+
+## 15 December 2026 — CSE serials 6–8 archival address evidence
+
+- Re-fetched the official CSE 23-Mar-2023 Rule 21(2)(b) notice and the CSE-hosted archival Z-category list. The notice identifies ANAND COTSPIN LTD (scrip 11095, serial 6), ANKIT YARNS LTD (11096, serial 7) and ARIHANT THERMOWARE LTD (11274, serial 8). The separate CSE archival list repeats the exact names/codes and provides historical contact addresses for all three.
+- Added only those historical address observations and the official CSE source URL to the three existing queue rows. The addresses are explicitly not represented as current addresses, and no listing date, CIN, security class, legal status, successor, ISIN or RTA was inferred.
+- Research classification remains Pending — no issuer-lineage review yet. These are additional exchange-published archival observations, not completed identity matches or verified investor routes.
+- Validation: three intended IDs matched exactly; no other queue row was changed. Full CSV width/unique-ID validation is not claimed by this connector write and remains part of repository CI.
+- Sources: https://www.cse-india.com/upload/cse_notice/NOTICE_FOR_217_DELISTED_COMPANIES.pdf ; https://www.cse-india.com/upload/download/List%20of%20Z%20Category%20Companies%20to%20be%20delisted%20from%20CSE.html
+
+### Product and release gates
+- Latest inspected default-branch commit before this entry: 7cd84d494452e26ec702ae45cdd8741b42c8a8e4.
+- The five product journeys remain an implementation inventory, not a newly completed end-to-end acceptance run. No MVP acceptance or new deployment success is claimed in this entry.
+- Next: obtain official CSE database pages for serials 6–8 where exact entries can be independently located; then pursue MCA legal identity and original admission/security evidence. In parallel, run the latest site-check, Pages and mirror workflows against the resulting commit.
