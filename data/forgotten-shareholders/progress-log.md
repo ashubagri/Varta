@@ -1056,3 +1056,16 @@ The issuer-verification file contained one quoted empty record. After removing i
 - Latest register counts after addition: 120 issuer-verification rows, 59 historical-listing evidence rows, 77 security-history rows, 90 identity observations, 31 company-history events and a 217-name CSE notice cohort. These are research records, not fully verified issuer histories.
 - Next checks: obtain original BSE delisting circular/order and public exit-offer/fair-value outcome; reconcile CIN prefix and legal status from MCA; verify ISIN and current RTA from NSDL/CDSL/issuer primary records; continue with CSE serial 51, Gemini Agritech Ltd.
 - MVP remains a deployed preview, not accepted; product QA and manual release gates continue separately.
+
+
+## 15 December 2026 — CSE notice serial 51: Gemini Agritech Ltd
+
+- Added VFS-0121 GEMINI AGRITECH LTD as an additional CSE research lead outside the original 70-company SEBI 1999 cohort.
+- Primary CSE company database page 710 records scrip 017178, listing date 1997-02-26, paid-up capital Rs.48,745,000 and status De-listed.
+- CSE's listed-company profile page 720 separately records scrip 17178, CIN as NA, initial listing Feb 28 1997 and trading status SUSPENDED. These observations conflict with the database's De-listed label and differ by two days on listing date; both are retained without choosing one.
+- CSE notice CSE/LD/15801/2023 dated 23-Mar-2023 lists Gemini Agritech at serial 51/code 17178 among 217 companies being delisted under Rule 21(2)(b). The notice is not an individual effective-date order and is not used to infer an exit date.
+- Added issuer verification row VFS-0121, historical listing evidence HLE-0060, security-history record SEC-0078 and issuer identity evidence observation. No CIN, ISIN, other-exchange link, current RTA, current legal status or holder entitlement is asserted. No personal data was copied from CSE profile pages.
+- Annual-report workqueue remains 350 rows; no annual report was reviewed in this identity-only update. IEPF issuer/form workqueue remains 140 rows; no original issuer-specific IEPF-2/IEPF-4 filing was verified.
+- Source URLs: https://www.cse-india.com/listi/database/710 ; https://www.cse-india.com/listi/company/720 ; https://www.cse-india.com/upload/cse_notice/NOTICE_FOR_217_DELISTED_COMPANIES.pdf#page=2 .
+- Updated README coverage note to VFS-0121 and clarified that the expanded CSE lead set is separate from the original SEBI cohort. Counts are research rows, not verified legal histories.
+- Next: continue serial 52 Gloria Chemicals Industries Ltd only after independent primary CSE profile/database retrieval; resolve identity and status conflicts before adding any claim route.
