@@ -1452,3 +1452,14 @@ The exchange database and detail page expose different status fields/snapshots. 
 - Run all Python tests after the wording repair; then HTML/local-link checks and the full 87 viewport checks.
 - Re-check CSV schema, unique IDs, cohort joins and source URLs.
 - Continue Stage 1 only. Do not begin Stage 2 while Stage 1 identity, annual-report and issuer-level IEPF acceptance gates remain open.
+
+
+## 15 December 2026 — CSE issuer record 12: Asia Pacific Financial Services
+
+- Matched CSE217-012 to the official CSE database entry for scrip 011050: exact issuer name, database status De-listed, paid-up capital Rs. 50,000,000 and initial listing date 1994-08-05.
+- The separate CSE company-detail page for scrip 11050 reports CIN NA, trading SUSPENDED, listing-agreement non-compliance and registered office 8 Camac Street, Shantiniketan, Calcutta 700017.
+- The CSE archival Z-category list independently records the same historical registered-office address. This is a historical exchange-published contact observation, not a current address.
+- Preserved the difference between the database De-listed status and the detail-page SUSPENDED trading/compliance fields. No CIN, ISIN, security continuity, successor, legal status or investor entitlement is inferred.
+- Updated only CSE217-012 in `cse-217-issuer-research-queue.csv`; cohort remains 217 entries.
+- Sources: https://www.cse-india.com/listi/database/170 ; https://www.cse-india.com/listi/company/160 ; https://www.cse-india.com/upload/download/List%20of%20Z%20Category%20Companies%20to%20be%20delisted%20from%20CSE.html ; original cohort notice https://www.cse-india.com/upload/cse_notice/NOTICE_FOR_217_DELISTED_COMPANIES.pdf
+- Next: obtain exact-name MCA/CIN and historical name evidence, original CSE delisting/admission documents and any BSE/NSE/ISIN/RTA records before making a lineage match.
