@@ -1560,3 +1560,20 @@ No national coverage or Stage 1 completion is claimed. Stage 2–5 remain frozen
 - Sources: https://www.cse-india.com/listi/database/150 ; https://www.cse-india.com/listi/database/200 ; https://www.cse-india.com/upload/cse_notice/NOTICE_FOR_217_DELISTED_COMPANIES.pdf
 - Queue commit: 78f81bc338be3d0fe12957a5b0af41aa23ae5f54. Fresh site-check on the prior data revision exposed a test wording assertion for CSE217-007; fixed in commit 5a65d6a625139a533bb85119b82ea9107e3ce4da. The later queue update is now awaiting its own full validation.
 - Next: continue CSE primary-source review in bounded batches; reconcile exact CIN and security identifiers from MCA/SEBI/issuer records before any lineage promotion.
+
+
+## 15 December 2026 — CSE issuer records 13–20: official exchange database batch
+
+- Added exact-name CSE database observations for notice serials 13–20 where the official exchange database provided a matching issuer record.
+- CSE217-013 ATMA STEELS LTD — scrip 011034; De-listed; paid-up capital Rs. 36,787,500; listing date 1990-11-29.
+- CSE217-014 AURANGABAD PAPER MILLS LTD — scrip 011115; De-listed; paid-up capital Rs. 58,141,380; listing date 1991-03-23.
+- CSE217-015 B C L FINANCIAL SERVICES LTD — scrip 012051; De-listed; paid-up capital Rs. 53,754,000; listing date 1994-12-29.
+- CSE217-016 B T W INDUSTRIES LTD — scrip 012031; De-listed; paid-up capital Rs. 342,750,000; listing date 1992-09-04.
+- CSE217-017 BAGRI MINERALS And CHEMICALS LTD — scrip 012056; De-listed; paid-up capital Rs. 72,001,000; listing date 1995-03-30.
+- CSE217-018 BALAJI STEEL TUBES And PIPES LTD — scrip 012089; De-listed; paid-up capital Rs. 64,083,100; listing date 1994-11-17.
+- CSE217-019 BARAR VANSPATI LTD — scrip 012090; De-listed; paid-up capital Rs. 34,900,000; listing date 1992-02-17.
+- CSE217-020 BASERA CEMENTS LTD — scrip 012077; De-listed; paid-up capital Rs. 64,806,000; listing date 1995-05-23.
+- Each observation is exchange-reported historical evidence only. CIN, current legal status, security class/ISIN, successor, cross-exchange continuity, corporate actions and holder entitlement remain unresolved unless independently evidenced. No identity merges were made.
+- Official source pages: https://www.cse-india.com/listi/database/150 ; https://www.cse-india.com/listi/database/200 ; https://www.cse-india.com/listi/database/210 ; https://www.cse-india.com/listi/database/220 ; https://www.cse-india.com/listi/database/240 ; original 217-company notice: https://www.cse-india.com/upload/cse_notice/NOTICE_FOR_217_DELISTED_COMPANIES.pdf
+- Queue commits: 78f81bc338be3d0fe12957a5b0af41aa23ae5f54 (13–16), dbff1f8082081f822a6db9ed18206b61c803a893 (17–20). These changes are queued for automated checks/deployment.
+- Next: keep moving through the official CSE cohort while resolving primary MCA/CIN and security evidence separately; no national coverage claim.
