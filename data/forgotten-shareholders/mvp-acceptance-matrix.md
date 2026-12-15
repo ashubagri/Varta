@@ -108,3 +108,12 @@ The public IEPF workqueue contains 140 issuer/form rows (70 issuers × IEPF-2 an
 - MVP remains a preview, not accepted. Runtime active-reset test, manual network review, keyboard/accessibility, full mobile journeys, remaining IEPF/company-history filter/export/error tests and broader corporate-action event cases remain open.
 - No new issuer research in this product-focused unit. Next research queue remains CSE notice serial 52, Gloria Chemicals Industries Ltd, subject to primary-source matching.
 - No restricted investor-wise data, personal shareholder data, certificate images or secrets accessed or committed. No external AI service invoked.
+
+
+## 15 December 2026 — Active OCR reset browser regression added
+
+- Added an end-to-end Playwright regression to `tools/check_mobile_pages.py`, which is already executed by the existing GitHub Actions site-check workflow.
+- The test uses a generated synthetic PNG and the real Tesseract.js worker. It instruments (does not replace) `createWorker`, `recognize` and `terminate`; waits until `recognize()` has started; clicks Clear this session; then requires termination to settle.
+- It checks the file input, OCR text, issuer/year/face value/share quantity/security and valuation fields remain empty; OCR is disabled; the status remains reset; and no post-reset non-empty write reaches the OCR textarea.
+- Static regression assertions were added to the Python unit suite. The existing workflow installs Playwright and Chromium, so no paid browser service or additional hosted secret is required.
+- **Runtime status: pending CI execution.** Code and assertions are committed, but the test is not marked passed until a complete site-check run executes this exact revision and reports success. If the real OCR engine finishes before the reset interaction, or the worker cannot be terminated cleanly, the browser test will fail rather than record a false pass.
