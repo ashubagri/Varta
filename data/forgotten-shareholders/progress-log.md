@@ -1638,3 +1638,18 @@ No national coverage or Stage 1 completion is claimed. Stage 2–5 remain frozen
 - Source pages: https://www.cse-india.com/listi/database/590 ; /listi/database/610 ; /listi/database/690 ; /listi/database/710 ; /listi/database/760.
 - These are historical exchange observations only; CIN, ISIN/security lineage, legal continuity, successor, current legal status and holder entitlement remain unverified. Seven rows were updated; EPIC ENZYMES remains pending pending exact evidence.
 - Queue commit: 6cf163c3df1e122528839e0ef19b9dcc08f681df. Earlier CSE CI wording issue on rows 32–34, 37 and 40 was corrected in commit 6d9c08b0466266f95f606a0627c5f88336193944; full test rerun is required on the latest head.
+
+
+## 15 December 2026 — CSE issuer records 53–60: official database observations
+
+- CSE217-053 GLORY CHEMICALS LTD — scrip 017090; De-listed; paid-up capital Rs. 12,000,000; listing date 1996-02-27.
+- CSE217-054 GODAVERI CERAMICS LTD — no exact-name official CSE database result located in this pass; remains pending.
+- CSE217-055 GOLD MULTIFAB LTD — scrip 017091; De-listed; paid-up capital Rs. 50,374,000; listing date 1996-05-09.
+- CSE217-056 GOLDEN FERTILIZER LTD — scrip 017079; De-listed; paid-up capital Rs. 105,083,000; listing date 1997-02-26.
+- CSE217-057 GUJARAT INVESTMENT CASTINGS LTD — scrip 017084; De-listed; paid-up capital Rs. 52,900,000; listing date 1997-02-26.
+- CSE217-058 H P M INDUSTRIES LTD — scrip 018080; database De-listed, paid-up capital Rs. 75,212,000, listing date 1996-04-02. Separate detail page says 04-Apr-1996, CIN NA, trading SUSPENDED and non-compliant.
+- CSE217-059 HALLMARK HEALTHCARE LTD — scrip 018054; database De-listed, paid-up capital Rs. 16,390,000, listing date 1992-05-14. Separate detail page says 16-May-1992, CIN NA, trading SUSPENDED and non-compliant.
+- CSE217-060 HAMCO MINING And SMELTING LTD — scrip 018028; De-listed; paid-up capital Rs. 58,900,000; listing date 1993-05-28.
+- CSE database/detail observations remain separate; no CIN, security continuity, current legal status or entitlement inferred. Seven rows updated; Godavari Ceramics left pending.
+- Sources: https://www.cse-india.com/listi/database/730 ; /listi/database/740 ; /listi/database/800 ; /listi/database/810 ; detail page https://www.cse-india.com/listi/company/800.
+- Queue commit: bc71ac6cb3b6cbbed2c3c06c26d104a5c75276c2. Latest CSE CI wording correction commit: 6d9c08b0466266f95f606a0627c5f88336193944; latest full-head checks still need confirmation.
