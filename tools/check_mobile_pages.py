@@ -104,12 +104,12 @@ def main():
             page.wait_for_function("document.querySelector('#iepfCount').textContent.includes('3 public disclosures; 140 form-status rows')")
             assert page.locator("#iepfRows tr").count() == 143
             assert page.locator("#iepfRows a").count() >= 140
-            page.locator("#q").fill("VFS-0012")
+            page.locator("#q").fill("VFS-0032")
             page.wait_for_timeout(100)
-            assert page.locator("#iepfRows tr").count() == 3
+            assert page.locator("#iepfRows tr").count() == 4
             page.locator("#iepfType").select_option("filing")
             assert page.locator("#iepfRows tr").count() == 2
-            assert all("Not verified" in value for value in page.locator("#iepfRows").inner_text().splitlines() if "VFS-0012" in value)
+            assert all("Not verified" in value for value in page.locator("#iepfRows").inner_text().splitlines() if "VFS-0032" in value)
             page.locator("#q").fill("NO SUCH ISSUER 999999")
             assert "No matching public IEPF record" in page.locator("#iepfRows").inner_text()
             page.locator("#q").fill("")
