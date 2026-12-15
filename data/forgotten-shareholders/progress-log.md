@@ -1104,3 +1104,14 @@ The issuer-verification file contained one quoted empty record. After removing i
 
 
 - Follow-up after Run 12 commit: GitHub mirror run 49467006377 completed successfully for test commit `a825d2a64c1c67fd0be5747a0cfef8a5a4731330`. Site-check run 49467006406 was cancelled during dependency installation when newer commits superseded it; the run was explicitly re-queued via GitHub's retry action and is now queued. No pass is claimed until the retry finishes. The progress-log and matrix documentation commits are later than the test commit and are not covered by that mirror result.
+
+
+## 15 December 2026 — Automation run 13: free active-OCR reset test
+
+- Added a Playwright browser regression to the existing `tools/check_mobile_pages.py` suite. It creates a synthetic certificate image, uses the actual Tesseract.js worker, instruments worker lifecycle methods, waits for recognition to start, and clicks Clear this session.
+- Assertions require real worker termination to settle, no termination error, empty file input and all session fields, disabled OCR button, reset status, and zero stale OCR textarea writes after queued continuations have had time to run.
+- Added Python static regression assertions so the browser test cannot silently disappear from the CI suite.
+- No paid browser service, wallet credits, personal documents or shareholder identifiers are used. The existing GitHub Actions site-check workflow installs Playwright and Chromium and will execute the test.
+- Commits: browser test `15cde5cf15a84160f3fec3eec44ae723d5aa9d87`; Python guard `4d30c32a5f6de9fcc7e3e57da34fd60e143791a9`; acceptance matrix `c97ae796a94cb9e9a307fa3dbd442e56784146ff`.
+- Runtime result is **pending** until the final post-documentation commit's GitHub Actions run completes. No pass is claimed yet. The test intentionally fails if it cannot observe a started recognition call, settled termination or a clean post-reset state.
+- Next: inspect the final site-check run, correct any failure, then verify Pages deployment and GitLab mirror for the same final revision.
