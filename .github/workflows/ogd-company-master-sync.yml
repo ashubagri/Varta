@@ -30,7 +30,21 @@ jobs:
           python tools/import_ogd_company_master.py --help
           powershell -NoProfile -Command "$null = Get-Content tools/run_ogd_company_master_windows.ps1"
 
+      - name: Check whether the private OGD API key is configured
+        id: key_check
+        env:
+          DATA_GOV_IN_API_KEY: ${{ secrets.DATA_GOV_IN_API_KEY }}
+        run: |
+          if [ -n "$DATA_GOV_IN_API_KEY" ]; then
+            echo "configured=true" >> "$GITHUB_OUTPUT"
+            echo "Private OGD API key is configured."
+          else
+            echo "configured=false" >> "$GITHUB_OUTPUT"
+            echo "OGD sync safely skipped: add DATA_GOV_IN_API_KEY under repository Settings > Secrets and variables > Actions. The secret value is never requested in chat or printed."
+          fi
+
       - name: Test OGD connectivity from GitHub runner
+        if: steps.key_check.outputs.configured == 'true'
         env:
           DATA_GOV_IN_API_KEY: ${{ secrets.DATA_GOV_IN_API_KEY }}
         run: |
@@ -56,11 +70,13 @@ jobs:
           PY
 
       - name: Query official OGD company master data
+        if: steps.key_check.outputs.configured == 'true'
         env:
           DATA_GOV_IN_API_KEY: ${{ secrets.DATA_GOV_IN_API_KEY }}
         run: python tools/import_ogd_company_master.py
 
       - name: Commit refreshed issuer-level candidates
+        if: steps.key_check.outputs.configured == 'true'
         run: |
           if git diff --quiet -- data/forgotten-shareholders/ogd-company-master-candidates.csv; then
             echo "No changes in OGD company master candidates."
