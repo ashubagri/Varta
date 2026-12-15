@@ -40,7 +40,7 @@ jobs:
       - name: Check whether the private OGD API key is configured
         id: key_check
         env:
-          DATA_GOV_IN_API_KEY: \${{ secrets.DATA_GOV_IN_API_KEY }}
+          DATA_GOV_IN_API_KEY: ${{ secrets.DATA_GOV_IN_API_KEY }}
         run: |
           if [ -n "$DATA_GOV_IN_API_KEY" ]; then
             echo "configured=true" >> "$GITHUB_OUTPUT"
@@ -56,7 +56,7 @@ jobs:
       - name: Test OGD connectivity from GitHub runner
         if: steps.key_check.outputs.configured == 'true'
         env:
-          DATA_GOV_IN_API_KEY: \${{ secrets.DATA_GOV_IN_API_KEY }}
+          DATA_GOV_IN_API_KEY: ${{ secrets.DATA_GOV_IN_API_KEY }}
         run: |
           python - <<'PY'
           import json, os
@@ -75,7 +75,7 @@ jobs:
         id: import
         if: steps.key_check.outputs.configured == 'true'
         env:
-          DATA_GOV_IN_API_KEY: \${{ secrets.DATA_GOV_IN_API_KEY }}
+          DATA_GOV_IN_API_KEY: ${{ secrets.DATA_GOV_IN_API_KEY }}
         run: python tools/import_ogd_company_master.py --retries 2 --delay 1
       - name: Commit refreshed issuer-level candidates
         if: steps.import.outcome == 'success'
@@ -92,11 +92,11 @@ jobs:
       - name: Record source vintage and sync outcome
         if: always()
         env:
-          KEY_CONFIGURED: \${{ steps.key_check.outputs.configured }}
-          IMPORT_OUTCOME: \${{ steps.import.outcome }}
-          RUN_ID: \${{ github.run_id }}
-          RUN_ATTEMPT: \${{ github.run_attempt }}
-          EVENT_NAME: \${{ github.event_name }}
+          KEY_CONFIGURED: ${{ steps.key_check.outputs.configured }}
+          IMPORT_OUTCOME: ${{ steps.import.outcome }}
+          RUN_ID: ${{ github.run_id }}
+          RUN_ATTEMPT: ${{ github.run_attempt }}
+          EVENT_NAME: ${{ github.event_name }}
         run: |
           python - <<'PY'
           import csv, json, os
