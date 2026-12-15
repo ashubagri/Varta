@@ -2115,3 +2115,14 @@ The NSE Company Status portal was rechecked. It describes active, suspended and 
 The MCA Corporate Data Management Company Master Details page was rechecked and visibly presents a CAPTCHA control before export. No CAPTCHA was solved or bypassed and no export was obtained. Source: https://www.mcacdm.nic.in/company-master-details.php (retrieved 2026-12-16). The MCA homepage KPI and NSE 155-company aggregate were added as two dated source records to official-data-access-register.csv (28 to 30 rows; eight columns). No raw files were downloaded, so no raw hashes, dataset row counts, duplicate checks or identity matches are claimed for these aggregate sources.
 
 Delivery verification for the preceding HEAD e11afd23bab6c14a0514d437ce958d3339797ceb: site checks run 49650814100 passed; Pages build/deploy run 49650810456 passed; GitLab mirror run 49650813246 passed. The source-register change is a new commit and its own delivery checks are pending. The 350 issuer-year register, 140 IEPF issuer/form index and 217 CSE notice research queue remain distinct research populations; no investor-wise IEPF-4 data was accessed. Stage 1 remains OPEN; Stages 2–5 remain frozen.
+
+
+## 16 December 2026 — official source register integrity repair
+
+- Re-fetched `data/forgotten-shareholders/official-data-access-register.csv` from the default branch and found two adjacent quoted records concatenated without a record separator: the BSE compulsory-delisting procedure row and the NSE Dissemination Board aggregate benchmark row. This made the source register structurally invalid despite the text appearing present.
+- Repaired the missing newline in commit `8e998db0458c8c16df67d3f3ff0b0ceaa09a6081` and re-fetched the file.
+- Post-commit quote-aware CSV parser validation: 30 data rows, 8 columns in every row including header; zero malformed rows; zero unclosed quoted fields. Last three records independently parsed as BSE procedure, NSE Dissemination Board aggregate and MCA active-company KPI.
+- No source data was added or removed by the repair. No raw dataset was downloaded; no raw-file hash or issuer-level national import is claimed.
+- Current official MCA OGD resource page still states data only through 03-Nov-2023 despite catalogue/resource page update 13-Oct-2026. MCA CDM export page exposes a CAPTCHA; no bypass attempted. Source references: https://data.gov.in/catalog/company-master-data ; https://data.gov.in/resource/registrars-companies-roc-wise-company-master-data ; https://www.mcacdm.nic.in/company-master-details .
+- The repair commit has triggered fresh site-check, Pages and GitLab workflows. At audit time all were queued; delivery for this commit is pending.
+- Stage 1 remains open. The 350 annual-report queue, 140 IEPF issuer/form checks, historical BSE/NSE issuer reconciliation and lawful national MCA issuer-level dataset ingestion remain incomplete or unresolved. Stages 2–5 remain frozen.
