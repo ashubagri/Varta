@@ -958,3 +958,16 @@ The issuer-verification file contained one quoted empty record. After removing i
 - Sources: https://www.cse-india.com/listi/database/590 ; https://www.cse-india.com/upload/cse_notice/NOTICE_FOR_217_DELISTED_COMPANIES.pdf#page=2 ; https://www.msei.in/SX-Content/Circulars/2015/December/Circular-3605.pdf#page=1 ; https://www.mca.gov.in/Ministry/pdf/DisqualifiedDirectorsChandigarhSearchable18092017.pdf#page=1 . Secondary CIN leads: https://www.tofler.in/eider-infotech-limited/company/U72200CH1990PLC010436 and https://www.zaubacorp.com/EIDER-INFOTECH-LIMITED-U72200CH1990PLC010436.
 - Next verification: current MCA master/name history; original SEBI order; primary depository ISIN/security bridge; current RTA/investor route. Next issuer: ELEGANT PHARMACEUTICALS LTD, serial 46, scrip 15210.
 - Product acceptance, local OCR/privacy, mobile QA and release deployment remain open. This issuer is not marked fully verified.
+
+
+## 15 December 2026 — Radico Khaitan three-company restructuring case
+
+- Added `radico-khaitan-three-company-restructuring-case.md` as a separate issuer-level historical case dossier. It is intentionally not inserted into the SEBI 70-company starter cohort or the CSE 217-company delisting cohort; no issuer-register IDs or CSV row counts were changed.
+- Reconciled the 1997 shareholder allocation stated in the original Radico annual report: 62 residual Radico, 16 Maheshwari Drinks (fertiliser) and 22 Swaran Dhara Oil Mills (soya) shares for each 100 original shares.
+- Verified the residual Radico 1:1 reverse-merger route into Abhishek Cements / renamed Radico and the later 5:1 ₹10-to-₹2 subdivision.
+- Verified the Maheshwari Drinks → Rampur Fertilizers identity from the issuer website; FY2024–25 annual report confirms CIN, ISIN, CSE/MSEI listing, MAS RTA, ₹10 face value, and the public/physical-shareholder distribution. Its auditor stated no amounts were required to be transferred to IEPF for FY2024–25.
+- Retrieved the official KCFL 2000–01 annual report: Khaitan Soya amalgamation order 08-Feb-2001, effective 01-Apr-1999, ROC filing 14-Feb-2001, 4 KCFL ₹10 shares for every 11 Khaitan Soya ₹10 shares, and 1,835,756 shares issued. KCFL's 2011 ₹10-to-₹1 split produces an illustrative 80 KCFL shares per 100 original Radico shares through the 22-share soya allocation.
+- FY2025–26 KCFL annual report reports 3,385,299 shares held by IEPF Authority at 31-Mar-2026 (company-wide). Radico FY2025–26 report confirms IEPF transfers and current KFin contact; 4,650 shares in Radico's suspense escrow account are separately identified and not treated as IEPF holdings.
+- Critical unresolved point preserved: two secondary-data CIN candidates appear under the Khaitan Soya name. The exact CIN of the 2001 merger party and the certified Swaran Dhara → Khaitan Soya ROC bridge remain unverified; no automatic identity merge was made. Individual folio/allotment, certificate-exchange and IEPF status remain registrar/IEPFA checks.
+- No investor-wise or restricted personal data accessed. No claim of individual entitlement or guaranteed recovery made. No CSV ledger rows changed.
+- Sources and detailed limitations are recorded in the case dossier. Deployment/Actions status was not part of this research unit and is not claimed.
