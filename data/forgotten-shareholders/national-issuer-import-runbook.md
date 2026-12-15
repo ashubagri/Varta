@@ -57,3 +57,19 @@ The repository contains a manual GitHub Actions workflow, `.github/workflows/ogd
 If the secret is absent, the workflow now reports a safe skip and does not fail or start a partial import. The importer uses the official `https://api.data.gov.in/resource/{resource_id}` endpoint; the key is read only from the process environment and is never written to output CSVs.
 
 **Scope warning:** this workflow resolves the existing SEBI 70-issuer starter cohort. It is not the full national company-master import and must not be described as such. A national fuzzy-search index still requires a separate bulk-data ingestion/storage design and validation of the source's current pagination and licensing limits.
+
+
+## Secure GitHub Actions setup
+
+The repository contains a manual GitHub Actions workflow, `.github/workflows/ogd-company-master-sync.yml`, for the 70-issuer candidate resolver. It does not run without a private key.
+
+1. Open the VARTA repository on GitHub.
+2. Go to **Settings → Secrets and variables → Actions → New repository secret**.
+3. Set the secret name exactly to `DATA_GOV_IN_API_KEY`.
+4. Paste the key into GitHub's secret-value field and save. Do not paste it into a commit, issue, workflow input, public discussion or ChatGPT.
+5. Open **Actions → VARTA Government Company Data Sync → Run workflow**.
+6. Review the run logs. They must show OGD preflight success before issuer queries begin.
+
+If the secret is absent, the workflow reports a safe skip and does not start a partial import. The importer uses the official `https://api.data.gov.in/resource/{resource_id}` endpoint; the key is read only from the process environment and is never written to output CSVs.
+
+**Scope warning:** this workflow resolves the existing SEBI 70-issuer starter cohort. It is not the full national company-master import. A national fuzzy-search index still requires a separate bulk-data ingestion/storage design and validation of the source's current pagination and licensing limits.
