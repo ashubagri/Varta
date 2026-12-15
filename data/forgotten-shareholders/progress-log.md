@@ -1729,3 +1729,30 @@ No national coverage or Stage 1 completion is claimed. Stage 2–5 remain frozen
 - Sources: https://www.cse-india.com/listi/database/1220 ; /listi/database/1240 ; /listi/database/1270 ; /listi/database/1280 ; /listi/database/1300 ; /listi/database/1320 ; /listi/database/1340 ; /listi/database/1360 ; /listi/database/1370 ; /listi/database/1410 ; /listi/database/1430 ; detail pages /listi/company/1260 ; /listi/company/1320 ; /listi/company/1380.
 - All are exchange-level observations only; no CIN, ISIN/security continuity, successor, current legal status or holder entitlement is inferred. Twenty entries advanced to partial review.
 - Queue commit: pending combined commit with this log update.
+
+
+## 15 December 2026 — CSE issuer records 121–140: official database/detail batch
+
+- CSE217-121 NAPA PAPERS LTD — scrip 024076; De-listed; paid-up capital Rs. 82,089,000; listing date 1995-09-12.
+- CSE217-122 NATCO POLYPLAST LTD — scrip 024129; De-listed; paid-up capital Rs. 104,090,360; listing date 1995-03-06.
+- CSE217-123 NOBLE BROTHERS IMPEX LTD — scrip 024074; De-listed; paid-up capital Rs. 55,385,000; listing date 1995-06-30.
+- CSE217-124 NORTECH INDIA LTD — scrip 024135; De-listed; paid-up capital Rs. 42,795,000; listing date 1992-09-04.
+- CSE217-125 NOVA ELECTRO MAGNETICS LTD — database De-listed; paid-up capital Rs. 164,105,000; database listing date 1992-10-14. Detail page separately says 16-Oct-1992, CIN NA, SUSPENDED, non-compliant and UPSE as another exchange.
+- CSE217-126 NOVA STEEL INDIA LTD — scrip 024104; De-listed; paid-up capital Rs. 469,745,420; listing date 1993-01-20.
+- CSE217-127 OCEAN INFRASTRUCTURE LTD — database De-listed; paid-up capital Rs. 77,000,000; database listing date 2019-11-14. Detail page separately says 26-Sep-1995, CIN NA, SUSPENDED and non-compliant.
+- CSE217-128 ORDE TEXTILES LTD — database De-listed; paid-up capital Rs. 130,000,000; database listing date 1994-03-11. Detail page separately says 13-Mar-1994, CIN NA, SUSPENDED and non-compliant.
+- CSE217-129 ORIENTAL REMEDIES And HERBALS LTD — scrip 025027; De-listed; paid-up capital Rs. 31,200,000; listing date 1995-04-27.
+- CSE217-130 ORIGIN AGROSTAR LTD — database De-listed; paid-up capital Rs. 132,447,000; database listing date 1995-10-26. Detail page separately says 28-Oct-1995, CIN NA, SUSPENDED and non-compliant.
+- CSE217-131 OSWAL SPINNING And WEAVING MILLS LTD — exact-name CSE database/detail match not confirmed in this pass; remains pending.
+- CSE217-132 PARAKARAM TECHNOFAB LTD — exact-name CSE database/detail match not confirmed in this pass; remains pending.
+- CSE217-133 PATODIA POLYTEX LTD — detail scrip 026137; CIN NA; initial listing 05-Mar-1994; SUSPENDED/non-compliant; paid-up capital Rs. 57,323,750. The 2023 notice lists it for delisting; final outcome unresolved.
+- CSE217-134 PENTA CAPSULES LTD — detail scrip 026050; CIN NA; initial listing 21-Jul-1995; SUSPENDED/non-compliant; paid-up capital Rs. 74,069,000. Notice-list inclusion is not final-outcome proof.
+- CSE217-135 POLAR MARMO AGGLOMERATES LTD — detail scrip 026148; CIN NA; initial listing 14-Jul-1991; SUSPENDED/non-compliant; paid-up capital Rs. 118,604,370. Notice-list inclusion is not final-outcome proof.
+- CSE217-136 PREMIER LAMINATES LTD — database De-listed; paid-up capital Rs. 30,081,000; database date 1995-08-24. Detail page separately says 26-Aug-1995, CIN NA, SUSPENDED and non-compliant.
+- CSE217-137 PREMIER TUBES LTD — database De-listed; paid-up capital Rs. 9,000,000; database date 1997-02-26. Detail page separately says 10-Jul-1983, CIN NA, SUSPENDED and non-compliant; date discrepancy retained.
+- CSE217-138 PREMIUM INDUSTRIES INDIA LTD — scrip 026034; De-listed; paid-up capital Rs. 98,769,000; listing date 1994-10-07.
+- CSE217-139 PRIMUS CHEMICALS LTD — scrip 026169; De-listed; paid-up capital Rs. 87,119,000; listing date 1996-01-24.
+- CSE217-140 PRISM MILLS LTD — scrip 026156; De-listed; paid-up capital Rs. 50,000,000; listing date 1994-05-06.
+- Sources: https://www.cse-india.com/listi/database/1430 ; /listi/database/1440 ; /listi/database/1470 ; /listi/database/1480 ; /listi/database/1500 ; /listi/database/1530 ; /listi/database/1700 ; detail pages /listi/company/1520 ; /listi/company/1540 ; /listi/company/1560 ; /listi/company/1620 ; /listi/company/1660 ; /listi/company/1680.
+- Eighteen records advanced to partial review; OSWAL SPINNING and PARAKARAM remain pending. All exchange evidence remains distinct from legal identity, security continuity, final delisting outcome and holder entitlement.
+- Queue commit: pending combined commit with this log update.
