@@ -8,6 +8,7 @@ from http.server import ThreadingHTTPServer, SimpleHTTPRequestHandler
 from pathlib import Path
 from threading import Thread
 from functools import partial
+import base64
 import sys
 from playwright.sync_api import sync_playwright
 
@@ -121,6 +122,32 @@ def main():
             page.locator("#ocrText").fill("ACME INDUSTRIES LIMITED\nNumber of shares: 100\nFace value Rs. 10")
             hints = page.locator("#fieldHints").inner_text()
             assert "100" in hints and "10" in hints and "ACME INDUSTRIES LIMITED" in hints
+
+            # Actual synthetic-image OCR: image and extracted text must not leave the browser.
+            page.goto(f"{base}/certificate-decoder.html", wait_until="domcontentloaded")
+            page.wait_for_function("!!window.Tesseract", timeout=30000)
+            sentinel = "VARTA PRIVACY TEST 928314"
+            observed_requests = []
+            page.on("request", lambda req: observed_requests.append((req.method, req.url, req.post_data)))
+            data_url = page.evaluate("""() => {
+              const canvas = document.createElement('canvas');
+              canvas.width = 1800; canvas.height = 420;
+              const ctx = canvas.getContext('2d');
+              ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, canvas.width, canvas.height);
+              ctx.fillStyle = '#000'; ctx.font = 'bold 78px Arial';
+              ctx.fillText('Number of shares: 100', 45, 150);
+              ctx.fillText('Face value Rs. 10', 45, 290);
+              return canvas.toDataURL('image/png');
+            }""")
+            image_bytes = base64.b64decode(data_url.split(",", 1)[1])
+            page.locator("#file").set_input_files({"name":"synthetic-share-certificate.png","mimeType":"image/png","buffer":image_bytes})
+            page.locator("#ocrBtn").click()
+            page.wait_for_function("document.querySelector('#ocrStatus').textContent.includes('OCR finished')", timeout=120000)
+            actual_ocr = page.locator("#ocrText").input_value()
+            assert "100" in actual_ocr and "10" in actual_ocr
+            assert all(method in ("GET", "HEAD") for method, _url, _body in observed_requests), "Unexpected non-read network request during OCR"
+            assert all(not body for _method, _url, body in observed_requests), "Unexpected request body during local OCR"
+            assert all(sentinel not in url for _method, url, _body in observed_requests), "Synthetic OCR sentinel appeared in a request URL"
 
             page.goto(f"{base}/recovery-pathway.html", wait_until="domcontentloaded")
             page.locator("#holding").select_option("iepf")
