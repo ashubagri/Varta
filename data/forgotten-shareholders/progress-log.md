@@ -1902,3 +1902,11 @@ No national coverage or Stage 1 completion is claimed. Stage 2–5 remain frozen
 - MCA OGD candidate import: 70-name starter cohort only; sync status remains failed, with no successful sync timestamp. It is not full historical BSE/NSE coverage and candidate matches do not prove CIN/security continuity or entitlement.
 - Therefore Stage 1 is not complete. Remaining blockers include the two CSE exact-match gaps; 335 annual-report rows not checked; 5 restricted annual-report rows; 139 unverified IEPF index rows; MCA source sync and identity reconciliation; source URL/content validation; and final responsive/accessibility, privacy and recovery-journey acceptance on the current revision.
 - Current queue/log revision before this snapshot: 7db43fadd46d970ca1bbe974bd10cb12d8d0d21a. New snapshot commit follows this entry.
+
+
+## 15 December 2026 — CSE queue evidence-gate consistency correction
+
+- Re-audited all 217 queue records against the repository evidence-gate unit test. Four CIN values previously captured from CSE detail pages were removed from the `candidate_CIN` field because they remain CSE-reported leads, not independently MCA-verified legal identifiers. Their provenance and discrepancies remain documented in the evidence notes; the queue does not promote them to verified CINs.
+- Added explicit “does not establish” language to three CSE database/detail discrepancy notes so each partially verified row states its evidence boundary.
+- Validation target: 217 unique CSE research IDs; every partially verified row includes “unresolved”; every row has an evidence-boundary statement; no unverified candidate CIN or ISIN is promoted in the queue.
+- This is a data-quality correction, not a claim that legal identity, final delisting or security continuity has been completed.
