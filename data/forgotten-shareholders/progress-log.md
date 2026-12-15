@@ -1186,3 +1186,40 @@ The issuer-verification file contained one quoted empty record. After removing i
 - Added a regression test for both behaviours.
 - Commits: `1d809eea03ba51379aff94ebf356fe895564e76e` (tracker fix), `a2acb54ef52fea17cc6d8747546a9e4ac38333eb` (test).
 - CI for the final documentation/code head remains pending; no live browser pass claimed.
+
+
+## 15 December 2026 — CSE 217 searchable index and five-journey release-gate review
+
+### Work completed
+- Added `js/cse-217-search.js` and integrated it into `company-history-tracker.html`.
+- Users can now search the official CSE notice cohort by company-name substring, CSE scrip code or notice serial; results open the source notice and the full 217-row CSV is downloadable.
+- The UI explicitly labels the 23-Mar-2023 CSE/LD/15801/2023 Rule 21(2)(b) notice as historical exchange evidence only. It does not imply current legal status, dissolution, exit price, successor identity, ownership or entitlement.
+- Added static regression tests for 217 row count, unique serials/codes, date/reference, official source URLs, safe text rendering and load-error handling.
+- Re-fetched changed files after GitHub writes.
+
+### Research and evidence counts
+- CSE notice cohort: 217 entries; 217 unique serials and 217 unique CSE scrip codes; one notice date (23-Mar-2023) and one reference (CSE/LD/15801/2023). These are notice entries, not completed issuer histories.
+- SEBI 1999 starter cohort: 70 notice names.
+- IEPF workqueue: 140 issuer/form rows (70 × IEPF-2/IEPF-4). CAT-3 restricted data remain inaccessible for public investor-wise extraction; no issuer is marked "not filed" solely because the restricted data are unavailable.
+- Annual-report register remains issuer-period based; restricted/access-required rows are not counted as reviewed.
+- No CSE issuer was promoted to verified legal/security lineage in this run. No new verified/provisional issuer-lineage count is claimed.
+
+### Five-journey QA review
+- IEPF database: issuer-level queue and public aggregate evidence exist; interactive public search/export/error/mobile acceptance remains open.
+- Company history: SEBI 70 cohort, alias/event/security evidence, OGD national snapshot lookup, and CSE 217 notice search are present; deployed desktop/mobile acceptance remains open.
+- Calculator: user-configurable HTTPS-source event ledger; pending/conflicting events excluded; "reviewer verified" is only a user attestation and VARTA does not authenticate the document. Scheme arithmetic is not personal entitlement. Edge-case browser tests remain open.
+- Scanner: browser-local OCR and heuristic field hints; manual review required; no remote AI model; worker cleanup/reset safeguards exist. Current-head real browser OCR/network/mobile validation remains open.
+- Claim roadmap: free-first issuer/RTA, DP, IEPF, transmission and related routes with explicit missing-evidence states. End-to-end mobile/accessibility validation remains open.
+- MVP remains a repository-ready preview, not an accepted release: same-head five-journey functional/privacy tests, mobile checks and verified deployment are still missing.
+
+### CI/deployment/mirror
+- Site-check run 49469624766: cancelled; its HTML/links/mobile job was cancelled, not passed.
+- Pages run 49469623118: build job succeeded; deploy and report-build-status jobs were cancelled. No live deployment is claimed.
+- GitLab mirror run 49469624816: pending/no jobs returned; no mirror sync is claimed.
+- New commits in this run: CSE search module `f7e1ef6ee8b808e9602717d65ccbed8b54db0e17`; tracker integration `76fe4bf275064a24d1794d6a66ed4636aba720df`; regression tests `455e37b212351b21aff7f018a025cdf4bffd4db1`; acceptance matrix `0f2c345da18417f4ba83529982784b1f2766649d`.
+- The latest changes will trigger new workflows. Do not claim those pass until their exact final-head run is complete.
+
+### Next
+1. Wait for one final-head CI + Pages + mirror cycle; avoid rapid extra commits that cancel deployment.
+2. Run browser tests for CSE name/code/serial/no-match/fetch failure and all five journeys on desktop and mobile.
+3. Research CSE issuers in small primary-source batches. CSE notice proves the listed name/scrip entry and notice context only; CIN, security class, admission date, successor, ISIN and RTA require separate source evidence.
