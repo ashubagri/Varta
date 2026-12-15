@@ -265,3 +265,15 @@ The public IEPF workqueue contains 140 issuer/form rows (70 issuers × IEPF-2 an
 3. Finish keyboard, labels, focus, table semantics and visible error-message review.
 4. Re-count the live issuer-year and IEPF CSV statuses before publishing updated research totals.
 5. Continue CSE issuer work in exact-name primary-source batches; do not merge candidate identities by name similarity.
+
+
+## 15 December 2026 — CI evidence refresh
+
+- Successful browser/site-check run: `49547457080`, commit `972f04b134559cb41510808a82ab8eee302bb1d9`.
+- Browser job: `Validate HTML, links and mobile rendering` — success.
+- Exact log result: 87 responsive page/viewport checks passed across 29 pages and 3 widths; nine functional smoke journeys completed.
+- HTML/local-link step: 169 HTML files parsed; all local href/src targets and sitemap URLs existed.
+- OCR reset: actual worker terminated, session fields stayed cleared, and no stale OCR result was written.
+- The successful test revision includes the 360px tracker header wrapping correction. The later latest-head change `01e20196` records only the OGD sync outcome manifest; it did not have a site-check run in the fetched Actions list at the time of audit.
+- Latest-head Pages deployment `49547670158` on `01e20196` succeeded. GitLab mirror `49547457045` succeeded for parent `972f04b`; latest-head mirror was not yet confirmed at the time of the audit.
+- The full release rule remains unmet: manual end-to-end acceptance of all five journeys, full mobile workflows, manual accessibility review, exhaustive source-backed identity reconciliation and complete Stage 1 issuer-period/IEPF evidence work remain open. Do not promote this matrix to “MVP accepted” based on smoke tests alone.
