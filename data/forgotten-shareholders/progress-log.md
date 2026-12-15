@@ -1424,3 +1424,31 @@ The exchange database and detail page expose different status fields/snapshots. 
 - These three records are partially researched, not fully verified issuer lineages.
 - Continue CSE217-012 onward with official exchange and MCA identity evidence.
 - Stage 1 annual-report and IEPF queues remain open; this batch does not reduce their counts.
+
+
+## 15 December 2026 — Stage 1 validation repair and official-source boundary refresh
+
+### CI diagnosis
+- The latest site-check run on `f6e05d8e3546dffd7c175648a89c02975ec06e9e` stopped during the Python unit-test stage, before HTML/link checks or the 87 responsive browser checks could execute.
+- Failing test: `test_cse_issuer_research_queue_preserves_notice_only_evidence`.
+- Cause: three CSE status notes used the wording "do not establish", while the validator explicitly checks for "does not establish". This was a wording/schema-contract mismatch, not a new factual finding.
+- Corrected the three existing rows CSE217-009 through CSE217-011 in `cse-217-issuer-research-queue.csv`; preserved the conflicting source observations and all unresolved status fields.
+- Repair commit: `18bea2e0ed117a53096b6e6c305a53fb809e5c10`. Re-fetched the changed CSV after the commit. A fresh CI run is required; no test pass is claimed yet.
+
+### Official-source boundary refresh
+- MCA's IEPF services page lists IEPF-2 (unclaimed/unpaid amounts), IEPF-4 (shares and unclaimed/unpaid amounts), IEPF-5 (claim application) and the public search service. This supports the form-purpose labels only; it does not supply issuer-specific filings or prove any holder entitlement: https://www.mca.gov.in/content/mca/global/en/mca/iepf-related-services.html
+- MCA FAQ explains IEPF form purposes and V3 filing process: https://www.mca.gov.in/content/mca/global/en/help-faq/faqs/iepf-website.html
+- MCA's Data Framework dataset classification identifies IEPF-4 investor-wise records and IEPF-2 corporate entity/compliance master as restricted access (CAT-3). VARTA must not ingest or reproduce these personal/investor-wise records: https://mcacdm.nic.in/docs/Data_Framework_Datasets_ocr-20261120.pdf#page=1
+- CSE's live notices page currently lists notices dated 15-Dec-2026, including a delisting notice for Saumya Consultants Limited and a name-change notice from Ellora Trading Ltd to Vaxfab Enterprises Limited. These are new research leads outside the original 217-company 2023 cohort; they are not merged into that cohort and no legal lineage is inferred from the notice index alone: https://www.cse-india.com/Cse_notice/notice
+- MCA's current strike-off archive is a separate legal-status evidence source. A strike-off list observation must be matched by exact CIN and date; it must not be inferred from exchange delisting: https://www.mca.gov.in/content/mca/global/en/data-and-reports/rd-roc-info/companies-struck-roc.html
+
+### Stage 1 counters and limitations
+- The existing CSE notice cohort remains 217 rows; this run did not add new cohort rows.
+- The IEPF issuer/form workqueue remains a status queue, not a filing register. The 140 rows do not mean 140 filings.
+- Annual-report work remains 350 issuer-period rows. The previously documented 10 reviewed periods remain the only counted reviews; restricted/inaccessible periods must not be described as not filed.
+- No new issuer CIN, ISIN, security continuity, IEPF filing, transfer, shareholder or entitlement was verified in this run.
+
+### Next gate
+- Run all Python tests after the wording repair; then HTML/local-link checks and the full 87 viewport checks.
+- Re-check CSV schema, unique IDs, cohort joins and source URLs.
+- Continue Stage 1 only. Do not begin Stage 2 while Stage 1 identity, annual-report and issuer-level IEPF acceptance gates remain open.
