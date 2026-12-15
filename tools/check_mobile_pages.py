@@ -99,6 +99,21 @@ def main():
             page.wait_for_timeout(100)
             verified_cells = page.locator("#eventRows tr td:last-child").all_inner_texts()
             assert all("Verified" in value and "Provisional" not in value for value in verified_cells)
+            # Company-history IEPF panel: both public disclosures and issuer-level
+            # filing-status rows must load from their separate CSV sources.
+            page.wait_for_function("document.querySelector('#iepfCount').textContent.includes('3 public disclosures; 140 form-status rows')")
+            assert page.locator("#iepfRows tr").count() == 143
+            assert page.locator("#iepfRows a").count() >= 140
+            page.locator("#q").fill("VFS-0012")
+            page.wait_for_timeout(100)
+            assert page.locator("#iepfRows tr").count() == 3
+            page.locator("#iepfType").select_option("filing")
+            assert page.locator("#iepfRows tr").count() == 2
+            assert all("Not verified" in value for value in page.locator("#iepfRows").inner_text().splitlines() if "VFS-0012" in value)
+            page.locator("#q").fill("NO SUCH ISSUER 999999")
+            assert "No matching public IEPF record" in page.locator("#iepfRows").inner_text()
+            page.locator("#q").fill("")
+            page.locator("#iepfType").select_option("all")
             # CSE 217 notice search: name, scrip code, no-match and clear states.
             page.wait_for_function("document.querySelector('#cseStatus').textContent.includes('217 indexed in total')")
             page.locator("#cseQuery").fill("XEDD TELECOM")
