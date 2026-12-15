@@ -229,3 +229,39 @@ The public IEPF workqueue contains 140 issuer/form rows (70 issuers × IEPF-2 an
 - [x] Added a unit assertion that the mobile suite contains these CSE test cases.
 - Commits: browser suite `34d8efe0e9d0fda6e7b3e249923019b99ac76ce8`; unit assertion `063cbcee271bd0a68fa7f548cccbcc4dd0d2886c`.
 - [ ] CI/browser suite still pending for final head.
+
+
+## 15 December 2026 — Automation run 4: current-head CI and release-gate audit
+
+### Repository inspection
+- Re-fetched the root README, Forgotten Shareholders data README, progress log, Company History Tracker, Forgotten Shareholders platform, corporate-action calculator, Old Shares Problem Solver, CSE research queue and this acceptance matrix from the live `main` branch.
+- Current `main` head at this audit: `da8f71918f933f892e4463a54de2cf96c4adb9f5`.
+- The README describes VARTA as under active development and correctly warns that frontend publishable keys do not replace Supabase RLS. No claim of a completed production release is made.
+
+### Current-head workflow evidence
+- Site checks run [49486371090](https://github.com/ashubagri/Varta/actions/runs/49486371090) completed successfully on the exact head above. Job 152341967083 passed Python maintenance-tool compilation, HTML/local-link validation, installation of browser-test dependencies and real-browser mobile/tablet tests.
+- GitHub Pages deployment run [49486368513](https://github.com/ashubagri/Varta/actions/runs/49486368513) completed successfully; build, artifact upload and deploy jobs passed.
+- GitLab mirror run [49486371056](https://github.com/ashubagri/Varta/actions/runs/49486371056) completed successfully on the same head.
+- These are CI/deployment/mirror confirmations. They do not substitute for manual acceptance of all business branches, independent accessibility review, or a separate live-browser/network inspection.
+
+### Product acceptance decision
+- The five journeys remain implemented in their existing feature pages; no duplicate feature implementation was created in this audit.
+- The Company History Tracker includes the separate 217-row CSE notice index and 217-row lineage workqueue. Notice inclusion is not a verified issuer/security lineage.
+- The corporate-action calculator's result is an indicative scheme-term arithmetic worksheet; it does not establish current holdings, personal entitlement, dividend payment or legal claim.
+- The certificate scanner's previously recorded synthetic OCR sentinel/network test is scoped to the tested path. Manual supply-chain/network review and active-worker reset/pagehide testing remain release gates.
+- IEPF and company-history full filter/export/error-state matrix, complete claim-roadmap branch acceptance, keyboard/accessibility review and independent deployed-site inspection remain open.
+- **Decision: deployed MVP preview, not an accepted MVP release.** Coverage must continue to be labelled limited and expanding; the 70-company SEBI starter cohort is not national coverage.
+
+### Research boundary carried forward
+- CSE notice cohort: 217 entries; CSE217-001 has partial official CSE database evidence, while CSE217-002 through CSE217-217 remain pending in the lineage queue. Complete verified CSE issuer lineages added in this audit: 0.
+- SEBI starter cohort: 70 notice names; not a complete national issuer population.
+- Annual-report workqueue: 350 issuer-period rows, with the last audited baseline 10 reviewed, 5 access-restricted and 335 not yet checked. This audit did not inspect new annual reports.
+- IEPF workqueue: 140 issuer/form rows. This audit did not obtain new issuer-specific original filing evidence. Restricted investor-wise MCA/IEPFA datasets were not accessed.
+- These research counts are carried forward from the latest documented ledger snapshot, not re-certified as new research completions in this workflow-only run.
+
+### Next acceptance actions
+1. Execute the manual five-journey browser matrix against the deployed head, including mobile interaction and empty/error/loading branches.
+2. Perform independent network/privacy review of the scanner, including reset and pagehide while OCR is active; document the CDN code dependency.
+3. Finish keyboard, labels, focus, table semantics and visible error-message review.
+4. Re-count the live issuer-year and IEPF CSV statuses before publishing updated research totals.
+5. Continue CSE issuer work in exact-name primary-source batches; do not merge candidate identities by name similarity.
