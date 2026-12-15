@@ -25,9 +25,6 @@ class OGDResolverTests(unittest.TestCase):
     def test_uses_official_resource_api_endpoint(self):
         self.assertEqual(ENDPOINT, "https://api.data.gov.in/resource/4dbe5667-7b6b-41d7-82af-211562424d9a")
 
-    def test_uses_official_resource_api_endpoint(self):
-        self.assertEqual(ENDPOINT, "https://api.data.gov.in/resource/4dbe5667-7b6b-41d7-82af-211562424d9a")
-
     def test_map_record_keeps_company_identity_fields_and_not_personal_data(self):
         issuer = {"varta_id": "VFS-0001", "company_name_as_published": "EXAMPLE LTD."}
         record = {
