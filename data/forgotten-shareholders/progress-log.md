@@ -1891,3 +1891,14 @@ No national coverage or Stage 1 completion is claimed. Stage 2–5 remain frozen
 - CSE217-087 KEDIA DISTILLERIES LTD — scrip 021032; De-listed; paid-up capital Rs. 86,400,000; listing date 1994-06-16. Source https://www.cse-india.com/listi/database/1100.
 - Exact-name CSE database matches not confirmed for CSE217-131 OSWAL SPINNING And WEAVING MILLS LTD (scrip 025003) and CSE217-132 PARAKARAM TECHNOFAB LTD (scrip 026044). Both remain pending; 2023 notice alone is not enough to establish an issuer lineage or final status.
 - Queue commit: pending combined commit with this log update. Six of eight formerly pending rows now have exact-name CSE database evidence; two remain pending.
+
+
+## 15 December 2026 — Stage 1 evidence coverage snapshot (not a completion sign-off)
+
+- CSE 2023 Rule 21(2)(b) cohort: 217 rows; 215 partially verified from exact-name official CSE database/detail evidence; 2 remain pending exact CSE issuer records (OSWAL SPINNING And WEAVING MILLS LTD and PARAKARAM TECHNOFAB LTD). Partial means exchange-level evidence only, not completed CIN/legal/security lineage.
+- Annual-report coverage: 349 issuer-year rows; 10 reviewed; 5 marked restricted/login or paid access; 335 not yet checked. Within annual-report IEPF-2/IEPF-4 status fields, 340 rows remain not checked; 5 say no filing verified from annual-report review only; 5 say IEPF provisions not applicable in the report but MCA filing-history verification is still pending.
+- IEPF issuer/form index: 139 data rows; all 139 currently state that no issuer-specific original filing has been captured and issuer filing status is not verified. This is a research workqueue, not a list of verified IEPF filings.
+- Public issuer disclosure evidence register: 2 data rows; both record annual-report disclosures, with MCA filing history unverified. Investor-wise MCA/IEPFA protected records have not been accessed or copied.
+- MCA OGD candidate import: 70-name starter cohort only; sync status remains failed, with no successful sync timestamp. It is not full historical BSE/NSE coverage and candidate matches do not prove CIN/security continuity or entitlement.
+- Therefore Stage 1 is not complete. Remaining blockers include the two CSE exact-match gaps; 335 annual-report rows not checked; 5 restricted annual-report rows; 139 unverified IEPF index rows; MCA source sync and identity reconciliation; source URL/content validation; and final responsive/accessibility, privacy and recovery-journey acceptance on the current revision.
+- Current queue/log revision before this snapshot: 7db43fadd46d970ca1bbe974bd10cb12d8d0d21a. New snapshot commit follows this entry.
