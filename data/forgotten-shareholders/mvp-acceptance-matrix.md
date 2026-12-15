@@ -202,3 +202,12 @@ The public IEPF workqueue contains 140 issuer/form rows (70 issuers × IEPF-2 an
 2. Run the browser suite against CSE name/code/serial/no-match/load-error, all five journeys, mobile widths and keyboard/accessibility paths.
 3. Fix any calculator evidence-gate or scanner network/privacy failures before MVP acceptance.
 4. Start CSE issuer batch 1 with primary MCA/CSE/BSE/NSE/issuer/court sources; record one evidence dimension per source and leave unresolved fields blank.
+
+
+### Follow-up validation and data repair — 15 December 2026
+- [x] Exposed the CSE 217 search in Company History Tracker and corrected the coverage statement to distinguish SEBI 70, CSE 217, linked historical evidence and optional OGD snapshot.
+- [x] CSV structural validation (quote-aware parser) on seven key registers: CSE 217 (217 × 12), IEPF workqueue (140 × 16), public issuer IEPF evidence (12 × 11), history events (31 × 20), security history (78 × 14), issuer verification (121 × 16), issuer-year coverage (350 × 12). All row widths now match their headers.
+- [x] Found and repaired two malformed CSV fields in `issuer-iepfevidence-register.csv` where an unquoted comma split the final verification-note column. Added a regression test for consistent row widths and unique record IDs.
+- [x] The IEPF filing index repeats each VARTA ID for IEPF-2 and IEPF-4 by design; VARTA ID is not a unique row key in that register. Annual-report issuer IDs repeat by financial year by design.
+- [ ] Full Python unit suite and real-browser site suite must pass on the same final commit before release acceptance.
+- **Additional commits:** `1ecd86ca431de5fa1824bff1ca391a9212e76c42` (IEPF CSV repair), `1c3ec73b352ad216451e93743ee64adc97241517` (CSV regression test), `018122329b2643fceec691694dadf8cd1dc9e99a` (coverage clarification).
