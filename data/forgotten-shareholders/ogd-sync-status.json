@@ -1,10 +1,10 @@
 {
   "workflow": "VARTA Government Company Data Sync",
-  "run_id": "49540135036",
+  "run_id": "49547457092",
   "run_attempt": "1",
   "trigger": "push",
   "status": "failed",
-  "last_attempt_utc": "2026-12-15T12:29:27+00:00",
+  "last_attempt_utc": "2026-12-15T13:10:00+00:00",
   "source": "MCA RoC-wise Company Master Data via data.gov.in",
   "source_resource_id": "4dbe5667-7b6b-41d7-82af-211562424d9a",
   "source_catalogue": "https://www.data.gov.in/catalog/company-master-data",
