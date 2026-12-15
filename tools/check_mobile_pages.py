@@ -98,6 +98,17 @@ def main():
             page.wait_for_timeout(100)
             verified_cells = page.locator("#eventRows tr td:last-child").all_inner_texts()
             assert all("Verified" in value and "Provisional" not in value for value in verified_cells)
+            # CSE 217 notice search: name, scrip code, no-match and clear states.
+            page.wait_for_function("document.querySelector('#cseStatus').textContent.includes('217 indexed in total')")
+            page.locator("#cseQuery").fill("XEDD TELECOM")
+            assert page.locator("#cseRows tr").count() == 1
+            assert "34001" in page.locator("#cseRows").inner_text()
+            page.locator("#cseQuery").fill("34001")
+            assert page.locator("#cseRows tr").count() == 1
+            page.locator("#cseQuery").fill("NO SUCH CSE ISSUER 999999")
+            assert "No match in the 217-entry" in page.locator("#cseRows").inner_text()
+            page.locator("#cseClear").click()
+            assert "217 matching CSE notice entries" in page.locator("#cseStatus").inner_text()
 
             page.goto(f"{base}/corporate-action-calculator.html", wait_until="domcontentloaded")
             page.locator("#startQty").fill("100")
