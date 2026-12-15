@@ -161,6 +161,34 @@ class ForgottenShareholdersEvidenceTests(unittest.TestCase):
         self.assertIn("company-history-events.csv", page)
         self.assertIn("No automatic identity merge", page)
 
+    def test_national_mca_search_uses_official_ogd_api_without_persisting_key(self):
+        client = (ROOT / "js" / "mca-company-master.js").read_text(encoding="utf-8")
+        self.assertIn("4dbe5667-7b6b-41d7-82af-211562424d9a", client)
+        self.assertIn("https://api.data.gov.in/resource/", client)
+        self.assertIn("filters[CIN]", client)
+        self.assertIn("filters[CompanyName]", client)
+        self.assertNotIn("localStorage", client)
+        self.assertNotIn("sessionStorage", client)
+        self.assertNotIn("sendBeacon", client)
+
+    def test_company_history_tracker_exposes_national_mca_search(self):
+        page = (ROOT / "company-history-tracker.html").read_text(encoding="utf-8")
+        self.assertIn('id="nationalMcaSearch"', page)
+        self.assertIn('id="ogdApiKey"', page)
+        self.assertIn('id="ogdCompanyName"', page)
+        self.assertIn('id="ogdCin"', page)
+        self.assertIn("VartaMcaMaster.search", page)
+        self.assertIn("No exact match in this MCA snapshot", page)
+        self.assertIn("An API failure is not a", page)
+
+    def test_problem_solver_offers_national_mca_identity_check(self):
+        page = (ROOT / "old-shares-problem-solver.html").read_text(encoding="utf-8")
+        self.assertIn('id="ogdApiKey"', page)
+        self.assertIn("showNationalMcaEvidence", page)
+        self.assertIn("VartaMcaMaster.search", page)
+        self.assertIn("company-history-tracker.html?company=", page)
+        self.assertIn("This is not a no-match result", page)
+
     def test_claim_roadmap_uses_official_iepF5_sequence_and_privacy_boundary(self):
         page = (ROOT / "recovery-pathway.html").read_text(encoding="utf-8")
         self.assertIn("IEPF-5 official claim sequence", page)
