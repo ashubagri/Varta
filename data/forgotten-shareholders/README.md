@@ -198,3 +198,8 @@ The identity evidence register currently contains 62 rows, including 13 new parl
 ## Issuer identity progress — 13 December 2026
 
 VFS-0001 ACME SPINNERS legal identity has been corroborated against an MCA-hosted CIN/name list (L01711KA1992PLC013218), the 2003 Lok Sabha committee report and the 1999 SEBI notice. This does not verify historical BSE admission, scrip code, ISIN or delisting. See the issuer verification register for evidence links and unresolved checks.
+
+
+## Special historical restructuring case dossiers
+
+- [Radico Khaitan / Rampur Fertilizers / Khaitan Soya — three-company restructuring case](radico-khaitan-three-company-restructuring-case.md). Documents the 1997 62:16:22 allocation, the residual Radico reverse merger, Maheshwari Drinks → Rampur Fertilizers, Khaitan Soya → KCFL merger ratio, later splits, current ISIN/RTA routes, aggregate IEPF disclosures and unresolved CIN/holder-level evidence. This is a special historical case dossier, not an addition to the SEBI 70-company cohort or the issuer-register row count.
