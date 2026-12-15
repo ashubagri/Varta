@@ -1252,3 +1252,31 @@ The issuer-verification file contained one quoted empty record. After removing i
 - Added a unit regression assertion for the CSE browser cases.
 - Commits: browser suite `34d8efe0e9d0fda6e7b3e249923019b99ac76ce8`; unit test `063cbcee271bd0a68fa7f548cccbcc4dd0d2886c`; matrix `282cde432470f6db1160c4431424bf6f9ecca38a`.
 - No browser pass is claimed; CI must execute the final head.
+
+
+## 15 December 2026 — Automation run 2: final-head QA and first CSE evidence batch
+
+### Repository and release checks
+- Re-inspected README, current progress log, MVP acceptance matrix, company tracker, mobile browser test, and current research registers on the default branch.
+- Fixed the OGD workflow's Linux validation failure in commit 87f20398e71302f9020b09f721a7bc1279501247: the Ubuntu runner no longer tries to execute the Windows-only PowerShell helper; it checks the helper's presence and secure-key handling using Python.
+- Site-check run 49474659413 completed successfully for commit 87f20398e71302f9020b09f721a7bc1279501247. Its browser job passed 87 responsive checks across 29 pages at 360, 390 and 768 px, nine functional recovery journeys, and an active-OCR reset test: the real worker was terminated and no stale OCR result repopulated cleared fields. Job log explicitly reported this PASS.
+- GitHub Pages deployment run 49474658166 completed successfully (build, deploy and report-build-status jobs all succeeded) for the same commit.
+- GitLab mirror run 49474659264 completed successfully; GitLab authentication and mirror-all-branches-and-tags steps succeeded for the same commit.
+- OGD run 49471188745 failed before reading the configured secret or contacting OGD: its Validate importer step invoked 'powershell' on Ubuntu, which returned command-not-found. The fix is now committed, but a new manual workflow_dispatch is still required. No conclusion about API-key validity or 70-issuer import is available.
+
+### CSE issuer research — batch 1
+- Reviewed the first CSE cohort entry, A C E LABORATORIES LTD, notice serial 1, CSE code 11064.
+- Primary CSE notice dated 23-Mar-2023 (CSE/LD/15801/2023) lists the company and code among the 217 Rule 21(2)(b) delisting entries: https://www.cse-india.com/upload/cse_notice/NOTICE_FOR_217_DELISTED_COMPANIES.pdf
+- CSE's official company database entry for code 011064 records A C E LABORATORIES LTD, initial listing date 1993-10-19, and status De-listed: https://www.cse-india.com/listi/database
+- Updated only the source-supported historical listing date and CSE exchange status in CSE217-001. CIN, security class, BSE/NSE code, ISIN, successor, RTA and legal entity continuity remain unresolved. Preserved source code formatting difference 11064/011064 rather than silently normalising it.
+- Commit: f7e8fb649b9c19460d9d1c24de47b094fd454a5f. This is partial exchange-history evidence for one issuer, not a completed issuer lineage or personal entitlement finding.
+
+### Counts and validation boundaries
+- CSE notice cohort remains 217 entries; first CSE research row now has partial official exchange evidence, 216 remain untouched/pending. Fully verified complete issuer lineages added this run: 0.
+- Annual-report workqueue remains 350 issuer-period rows; prior documented audit is 10 reviewed, 335 not checked, 5 access-restricted. This run did not inspect new annual reports.
+- IEPF workqueue remains 140 issuer/form rows; no new issuer-specific filing verification. CAT-3 restricted investor-wise datasets remain inaccessible and unqueried. Absence of public evidence is not recorded as not filed.
+- The current CSE queue re-fetch and structural validation is required after the row update; no private investor data was accessed or added.
+
+### MVP decision
+- Status: deployed MVP preview, not accepted. Current-head site-check, Pages deployment and GitLab mirror are confirmed. Automated responsive/functional smoke tests and active OCR reset test passed. Manual keyboard/accessibility and complete mobile interaction acceptance remain open; full five-journey search/filter/error/export branch matrix and independent live-site/network review remain open.
+- Next: re-fetch and validate the updated CSE CSV; trigger a new OGD workflow run after the Linux fix; continue CSE issuer research in small source-backed batches without promoting unresolved CIN/security links.
