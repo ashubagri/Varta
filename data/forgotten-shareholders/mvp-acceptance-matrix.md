@@ -1,6 +1,6 @@
 # VARTA Forgotten Shareholders — MVP acceptance matrix
 
-**Checkpoint:** 15 December 2026, after site-check run 49453872766 on commit `90bb5a99a190e5ecf2a110d97e9a85453c07f026`  
+**Checkpoint:** 15 December 2026, after synthetic OCR/browser run 49453872766; later issuer-data commits are queued for fresh validation  
 **Scope:** five priority investor journeys. This is a test plan and evidence ledger; passing smoke tests do not by themselves establish full production acceptance.
 
 ## Release rule
@@ -32,8 +32,8 @@ Do not call the product a completed MVP until every journey below has passed ful
 - [ ] Every material claim or corporate-action event links to source evidence and carries a verification state.
 - [ ] Coverage limits and restricted-data boundaries are visible to users.
 - [x] GitHub Actions site-check workflow 49453872766 completed successfully for commit `90bb5a99a190e5ecf2a110d97e9a85453c07f026`; 16 Python unit tests passed, 169 HTML files and local links validated, SEO audit reported zero warnings, 87 responsive checks and nine functional recovery journeys passed, including synthetic-image OCR privacy assertions.
-- [ ] GitHub Pages deployment workflow 49453871271 is still queued for commit `90bb5a99a190e5ecf2a110d97e9a85453c07f026`; live verification of this latest commit remains pending.
-- [x] GitLab mirror workflow 49453872668 completed successfully for commit `90bb5a99a190e5ecf2a110d97e9a85453c07f026`.
+- [ ] GitHub Pages deployment for the latest issuer-data and public-page commits is pending; the earlier preview remains live until the newest deployment succeeds.
+- [x] GitLab mirror workflow 49453872668 completed successfully for commit `90bb5a99a190e5ecf2a110d97e9a85453c07f026`; the later Epic Enzymes / G P Industries mirror is pending.
 - [ ] Re-run these release checks after any subsequent code change. The current site-check run for `ad6afb11e0ca8e6e61765805e313f46ebaa9ca7d` is in progress; Pages deployment is queued.
 
 ## Remaining release blockers
@@ -45,13 +45,13 @@ Do not call the product a completed MVP until every journey below has passed ful
 
 ## Current evidence snapshot
 
-The latest research checkpoint records 118 issuer-verification rows, 56 historical-listing evidence rows, 72 security-history rows, 88 identity observations, 29 company-history events and a 217-name CSE notice cohort. These are row counts, not counts of fully verified companies. The 70-company starter cohort and the CSE 217-name cohort are separate research populations.
+The latest research checkpoint records 119 issuer-verification rows, 57 historical-listing evidence rows, 74 security-history rows, 89 identity observations, 29 company-history events and a 217-name CSE notice cohort. These are row counts, not counts of fully verified companies. The 70-company starter cohort and the CSE 217-name cohort are separate research populations.
 
 The public IEPF workqueue contains 140 issuer/form rows (70 issuers × IEPF-2 and IEPF-4). The annual-report workqueue contains 350 issuer-period rows; the latest recorded audit counted 10 reviewed and 340 not reviewed. Restricted investor-wise IEPF records are not accessed or copied.
 
 ## Next execution order
 
-1. Verify the queued GitHub Pages deployment for commit `90bb5a99a190e5ecf2a110d97e9a85453c07f026` and re-fetch the live platform page.
+1. Verify the latest queued GitHub Pages deployment and re-fetch the live platform page.
 2. Complete independent manual network/privacy and reset/close cleanup review for the certificate scanner.
 3. Complete keyboard, accessibility and manual mobile workflow acceptance.
 4. Finish IEPF/company-history search, export and error-state checks plus broader corporate-action event cases.
