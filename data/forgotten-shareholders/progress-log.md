@@ -2084,3 +2084,12 @@ Five source records were appended to `official-data-access-register.csv` (23 to 
 
 ### Stage decision
 Stage 1 remains OPEN. The new work improves source coverage and procedure classification but does not satisfy national data ingestion, complete BSE/NSE issuer-level event extraction, 350 issuer-year review, or issuer-level IEPF filing evidence requirements. Stages 2–5 remain frozen.
+
+
+## 16 December 2026 — issuer-level NSE final notice extraction
+
+Reviewed the NSE-hosted corporate filing at https://nsearchives.nseindia.com/corporate/JMA_09122026144637_JMA_PostBuybackPublicAnnouncement.pdf (retrieved 2026-12-16), which embeds an NSE public notice published 09-Dec-2026. The notice states that SecUR Credentials Limited and Suumaya Industries Limited equity shares were compulsorily delisted with effect from 16-Oct-2026 under Regulation 32(5)(a); the fair value field is Nil. Added issuer-level events EVT-0014 and EVT-0015 to `delisting-evidence-register.csv` in commit 8961d139da1a09e61b0e78db4cf6ecf906f26b5c; re-fetched the file and confirmed 10 data rows and both new event IDs.
+
+Evidence is limited to the NSE-hosted notice for issuer name and effective delisting date. CIN, ISIN, former-name continuity, individual order attachment, current company legal status, dissolution and IEPF transfer remain not checked/unresolved. No promoter or other personal addresses from the notice were copied into VARTA. These issuers were not linked to the 70-company SEBI cohort because no identity link was established. No raw source binary was downloaded, so no raw-file hash is claimed. The source URL, retrieval date, notice publication date and operative date are preserved in each event row.
+
+Stage 1 remains open; Stages 2–5 remain frozen.
