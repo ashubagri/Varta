@@ -1702,3 +1702,30 @@ No national coverage or Stage 1 completion is claimed. Stage 2–5 remain frozen
 - Sources: CSE database pages https://www.cse-india.com/listi/database/1010 ; /listi/database/1020 ; /listi/database/1040 ; /listi/database/1050 ; /listi/database/1080 ; /listi/database/1090 ; detail pages /listi/company/1020 and /listi/company/1040.
 - These remain exchange-level observations only; CIN, security/ISIN continuity, successor, final legal status and holder entitlement not established. Seven entries advanced to partial review; two remain pending.
 - Queue commit: 2b7fe24b8f535ab8b82d1553ac75bd9e9ef8c8ac.
+
+
+## 15 December 2026 — CSE issuer records 101–120: official database batch
+
+- CSE217-101 M B INDUSTRIES LTD — scrip 023047; De-listed; paid-up capital Rs. 102,945,000; listing date 1994-12-08.
+- CSE217-102 M S SHOES EAST LTD — scrip 023033; De-listed; paid-up capital Rs. 221,189,470; listing date 1994-03-11.
+- CSE217-103 MAA LEAFIN And CAPITAL LTD — scrip 023476; De-listed; paid-up capital Rs. 51,814,000; listing date 1996-05-06.
+- CSE217-104 MAHADEV AGRO INDUSTRIES LTD — scrip 023430; De-listed; paid-up capital Rs. 80,019,000; listing date 1994-11-17.
+- CSE217-105 MAHADEV CORPORATION I LTD — scrip 023193; database De-listed; paid-up capital Rs. 136,910,000; database listing date 1995-10-11. Separate detail page reports 13-Oct-1995, CIN NA, trading SUSPENDED and non-compliant.
+- CSE217-106 MALVIKA STEEL LTD — scrip 023056; De-listed; paid-up capital Rs. 1,962,470,000; listing date 1995-07-06.
+- CSE217-107 MANGAL FINANCE LTD — scrip 023050; De-listed; paid-up capital Rs. 50,000,000; listing date 1997-02-26.
+- CSE217-108 MANMADE SPINNERS I LTD — scrip 023474; De-listed; paid-up capital Rs. 65,035,000; listing date 1996-05-09.
+- CSE217-109 MANSUKH INDUSTRIES LTD — scrip 023487; De-listed; paid-up capital Rs. 140,000,000; listing date 1997-02-26.
+- CSE217-110 MARDIA CHEMICALS LTD — scrip 023433; De-listed; paid-up capital Rs. 399,027,000; listing date 1993-05-28.
+- CSE217-111 MARDIA STEEL LTD — scrip 023051; De-listed; paid-up capital Rs. 334,226,030; listing date 1993-10-09.
+- CSE217-112 MARNITE POLYCAST LTD — scrip 023046; De-listed; paid-up capital Rs. 161,258,000; listing date 1994-12-08.
+- CSE217-113 MARUTI PLASTICS LTD — scrip 023913; database De-listed; paid-up capital Rs. 66,300,000; database listing date 1993-12-24. Separate detail page reports 26-Dec-1993, CIN NA, trading SUSPENDED and non-compliant.
+- CSE217-114 MECA QUILTS LTD — scrip 023471; De-listed; paid-up capital Rs. 59,164,000; listing date 1996-05-10.
+- CSE217-115 METAL BOX INDIA LTD — scrip 023007; De-listed; paid-up capital Rs. 196,599,660; listing date 1997-02-26.
+- CSE217-116 MEWAR MARBLE LTD — scrip 023141; De-listed; paid-up capital Rs. 14,400,000; listing date 1989-04-28.
+- CSE217-117 MIDLAND PLASTICS LTD — scrip 023442; De-listed; paid-up capital Rs. 39,446,000; listing date 1992-11-20.
+- CSE217-118 MITHILA STEEL INDUSTRIES LTD — scrip 023445; database De-listed; paid-up capital Rs. 42,046,000; database listing date 1994-06-16. Separate detail page reports 18-Jun-1994, CIN NA, trading SUSPENDED and non-compliant.
+- CSE217-119 MUKUND SYNTEX LTD — scrip 023451; De-listed; paid-up capital Rs. 43,087,000; listing date 1994-05-27.
+- CSE217-120 NAGARJUNA INSTITUTE OF SOFTWARE TECHNOLOGY LTD. — scrip 024035; De-listed; paid-up capital Rs. 96,800,000; listing date 1994-01-15.
+- Sources: https://www.cse-india.com/listi/database/1220 ; /listi/database/1240 ; /listi/database/1270 ; /listi/database/1280 ; /listi/database/1300 ; /listi/database/1320 ; /listi/database/1340 ; /listi/database/1360 ; /listi/database/1370 ; /listi/database/1410 ; /listi/database/1430 ; detail pages /listi/company/1260 ; /listi/company/1320 ; /listi/company/1380.
+- All are exchange-level observations only; no CIN, ISIN/security continuity, successor, current legal status or holder entitlement is inferred. Twenty entries advanced to partial review.
+- Queue commit: pending combined commit with this log update.
