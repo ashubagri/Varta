@@ -1144,3 +1144,37 @@ The issuer-verification file contained one quoted empty record. After removing i
 2. Test exact historical alias, VARTA ID, unmatched name and ambiguous candidate cases in a real browser.
 3. Confirm the tracker opens with the matching VARTA ID and renders associated aliases, events and security evidence.
 4. Continue primary-source issuer identity and event research; never infer entitlement from issuer-level evidence.
+
+
+## 15 December 2026 — National MCA company-master search expansion
+
+### Product implementation
+- Added `js/mca-company-master.js`, a reusable browser-side client for the official Ministry of Corporate Affairs RoC-wise Company Master Data resource on data.gov.in (resource ID `4dbe5667-7b6b-41d7-82af-211562424d9a`).
+- Added a national exact-name or CIN/LLPIN lookup panel to Company History Tracker. Results show company identity/master fields and explicitly distinguish them from historic listing, ISIN continuity, IEPF, RTA, ownership and entitlement evidence.
+- Added the same optional national exact-name check to Old Shares Problem Solver, so a company not found in the 70-name cohort can still be checked against the wider official company-master snapshot.
+- Added hand-off links between national results and the Old Shares Problem Solver / Company History Tracker.
+- API key is entered by the visitor, sent only to the official `api.data.gov.in` endpoint as required by the API, and is not written to localStorage/sessionStorage, sent to VARTA endpoints, or included in exports. No API key is embedded in source or repository.
+- Search uses exact `CompanyName` or `CIN` filtering; no fuzzy/prefix capability is claimed. An API error or zero exact matches is not proof that a historical company never existed.
+
+### Data vintage and limits
+- Official OGD catalogue metadata showed an update date of 13-Oct-2026; the RoC-wise resource page states its underlying company data are up to 03-Nov-2023. This material vintage limitation is displayed in the tracker.
+- The resource is a national legal-entity identity snapshot. It is not a complete historical company-name archive, share register, IEPF claimant database, security master, exchange listing history or corporate-action feed.
+- Former-name research beyond VARTA's current cohorts still requires primary MCA name-change records, exchange notices, issuer disclosures, court/insolvency records and reliable security identifiers. No similar-name auto-merging is permitted.
+
+### Files changed
+- `js/mca-company-master.js` (new)
+- `company-history-tracker.html`
+- `old-shares-problem-solver.html`
+- `tools/test_forgotten_shareholders_evidence.py`
+
+### Validation status
+- New static tests cover official resource ID/endpoint, exact CIN/name filters, absence of browser storage, national search UI on both pages, and safe no-match/API-error language.
+- All four files were re-fetched from the GitHub default branch after commits.
+- Site-check workflow for the current code/doc SHA is pending/queued at this checkpoint; no browser/API live test, Pages deployment, or national search success is claimed.
+- The API key was not available to this run and was not requested in chat. Use the key locally in the password field on either VARTA page; never paste it into chat or commit it.
+
+### Next
+1. Verify CI and live Pages deployment for the final commit.
+2. Run browser tests for exact CIN, exact legal name, no exact match, API error, key non-persistence and links between the two journeys.
+3. If the user wants broad fuzzy search without a visitor-supplied key, add a server-side scheduled national snapshot importer using a private GitHub Actions secret; do not put the key in static client code.
+4. Continue a separate historical issuer/security research pipeline; current national master data must not be described as full old-share coverage.
