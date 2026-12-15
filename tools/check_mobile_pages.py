@@ -150,6 +150,89 @@ def main():
             assert all(not body for _method, _url, body in observed_requests), "Unexpected request body during local OCR"
             assert all(sentinel not in url for _method, url, _body in observed_requests), "Synthetic OCR sentinel appeared in a request URL"
 
+            # Active OCR reset regression: a real Tesseract worker is created and
+            # recognize() is invoked on a synthetic image. Instrument only lifecycle
+            # signals; do not replace the worker or its recognition implementation.
+            page.goto(f"{base}/certificate-decoder.html", wait_until="domcontentloaded")
+            page.wait_for_function("!!window.Tesseract", timeout=30000)
+            page.evaluate("""() => {
+              const originalCreateWorker = window.Tesseract.createWorker.bind(window.Tesseract);
+              window.__ocrAudit = { workerCreated: false, recognizeStarted: false,
+                recognizeSettled: false, terminateCalled: false,
+                terminateSettled: false, terminateError: null, staleWriteCount: 0 };
+              const text = document.querySelector('#ocrText');
+              const originalValue = Object.getOwnPropertyDescriptor(HTMLTextAreaElement.prototype, 'value');
+              Object.defineProperty(text, 'value', {
+                configurable: true,
+                get() { return originalValue.get.call(this); },
+                set(value) {
+                  if (window.__ocrAudit && window.__ocrAudit.resetClicked && value) {
+                    window.__ocrAudit.staleWriteCount += 1;
+                  }
+                  originalValue.set.call(this, value);
+                }
+              });
+              window.Tesseract.createWorker = async (...args) => {
+                const worker = await originalCreateWorker(...args);
+                const audit = window.__ocrAudit;
+                audit.workerCreated = true;
+                const recognize = worker.recognize.bind(worker);
+                worker.recognize = (...recognizeArgs) => {
+                  audit.recognizeStarted = true;
+                  const pending = recognize(...recognizeArgs);
+                  pending.then(() => { audit.recognizeSettled = true; },
+                               () => { audit.recognizeSettled = true; });
+                  return pending;
+                };
+                const terminate = worker.terminate.bind(worker);
+                worker.terminate = (...terminateArgs) => {
+                  audit.terminateCalled = true;
+                  return terminate(...terminateArgs).then(value => {
+                    audit.terminateSettled = true;
+                    return value;
+                  }, error => {
+                    audit.terminateError = String(error);
+                    throw error;
+                  });
+                };
+                return worker;
+              };
+            }""")
+            large_image = page.evaluate("""() => {
+              const canvas = document.createElement('canvas');
+              canvas.width = 3200; canvas.height = 2200;
+              const ctx = canvas.getContext('2d');
+              ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, canvas.width, canvas.height);
+              ctx.fillStyle = '#000'; ctx.font = 'bold 88px Arial';
+              for (let i = 0; i < 12; i++) {
+                ctx.fillText('SYNTHETIC TEST COMPANY LIMITED 928314 SHARES 100 FACE VALUE 10', 45, 150 + i * 165);
+              }
+              return canvas.toDataURL('image/png');
+            }""")
+            active_bytes = base64.b64decode(large_image.split(",", 1)[1])
+            page.locator("#certPhoto").set_input_files({"name":"synthetic-active-ocr.png","mimeType":"image/png","buffer":active_bytes})
+            page.locator("#ocrBtn").click()
+            page.wait_for_function("window.__ocrAudit && window.__ocrAudit.workerCreated && window.__ocrAudit.recognizeStarted", timeout=30000)
+            page.evaluate("window.__ocrAudit.resetClicked = true")
+            page.locator("#resetBtn").click()
+            page.wait_for_function("window.__ocrAudit && window.__ocrAudit.terminateCalled && window.__ocrAudit.terminateSettled", timeout=30000)
+            # Allow any queued promise continuations to run; stale results must remain suppressed.
+            page.wait_for_timeout(1500)
+            audit = page.evaluate("window.__ocrAudit")
+            assert audit["workerCreated"], f"OCR worker was not created: {audit}"
+            assert audit["recognizeStarted"], f"worker recognition did not start: {audit}"
+            assert audit["terminateCalled"] and audit["terminateSettled"], f"worker termination did not settle: {audit}"
+            assert not audit["terminateError"], f"worker termination raised: {audit}"
+            assert page.locator("#certPhoto").evaluate("(el) => el.files.length") == 0
+            assert page.locator("#ocrBtn").is_disabled()
+            for field in ["#ocrText", "#issuer", "#year", "#face", "#qty", "#security", "#calcQty", "#price", "#priceDate", "#isinCheck"]:
+                assert page.locator(field).input_value() == "", f"Reset left stale value in {field}"
+            assert audit["staleWriteCount"] == 0, f"Stale OCR wrote into the cleared text area: {audit}"
+            assert page.locator("#ocrText").input_value() == ""
+            assert "OCR finished" not in page.locator("#ocrStatus").inner_text()
+            assert "Select an image" in page.locator("#ocrStatus").inner_text()
+            print("PASS: active OCR reset terminated the real worker; all session fields stayed cleared and no stale OCR result was written.")
+
             page.goto(f"{base}/recovery-pathway.html", wait_until="domcontentloaded")
             page.locator("#holding").select_option("iepf")
             page.locator("#person").select_option("nowill")
