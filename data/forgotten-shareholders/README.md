@@ -221,3 +221,14 @@ The 1997 BSE-hosted Radico annual report directly confirms the 62:16:22 sharehol
 - [Open the browser-local Investor Entitlement Reconstruction worksheet](../../investor-entitlement-checker.html) — enter an original holding, source-backed corporate-action branches and dated dividend evidence; calculate eligible successor quantities; export a case report.
 - [Read the end-to-end case-engine specification](forgotten-shareholders-product-blueprint.md#investor-entitlement-reconstruction--end-to-end-case-engine-specification).
 - This is an initial manual reconstruction worksheet, not a national auto-matching database or live RTA/depository/IEPF lookup. Current registered holdings, actual allotments and unpaid/IEPF status require official confirmation.
+
+## Issuer and RTA contact verification directory — 15-Dec-2026
+
+- Public workqueue: `issuer-rta-contact-directory.csv` — one row for each of the 70 issuer names in the 14-Sep-1999 SEBI public-notice cohort.
+- Current checkpoint: 1 issuer/RTA contact record is verified from the issuer's own website (Charms Industries Limited / Bigshare Services); 1 record is held as a conflict/contact lead (Frontline Financial Services / Linkintime) pending reconciliation of conflicting issuer security-code information; 68 rows remain pending.
+- A pending row means VARTA has not verified a current recipient. It does not mean no RTA exists, the company is dissolved, no shares remain or no claim is possible.
+- The CSV separates the historical notice name from current issuer name, CIN, RTA, contact details, source URLs, checked date, verification status and limitations. Empty contact fields are intentionally blank.
+- The interactive page `recipient-verification.html` loads and filters this public CSV. User-added records remain local to the browser and are not uploaded.
+- Methodology and evidence rules: `issuer-rta-contact-directory-methodology.md`.
+- Regulatory reference: SEBI's January 2026 Investor Service Requests FAQ says RTA addresses can be checked through SEBI's registered RTA list, BSE/NSE issuer pages and issuer websites. SEBI's 2025 Master Circular also requires RTAs to publish complete contact details on their websites and listed-company/exchange websites. Always re-check immediately before dispatch.
+- This is a first cohort workqueue, not a complete national RTA directory. Do not send original certificates to an address unless the exact issuer/security mandate, current address and document requirement have been re-verified.
