@@ -2027,3 +2027,23 @@ This entry records source verification and repository evidence only. It does not
 - No national MCA company file, complete BSE/NSE issuer event export, or new original issuer-specific IEPF filing set was obtained in this sprint.
 - Stage 1 remains OPEN. This sprint improved the source map and evidence discipline; it did not complete national ingestion or the 350 issuer-year review.
 - No investor-wise personal IEPF-4 data was accessed or published. No CAPTCHA or access-control bypass was attempted.
+
+## 15 December 2026 — official MCA access-path recheck
+
+A fresh official-source recheck was performed for Stage 1 using the OGD Company Master catalogue/resource, MCA Corporate Data Management Company Master Details portal, MCA Incorporated or Closed During the Month archive, and MCA Vanishing Companies register.
+
+- OGD Company Master catalogue displays **Updated On 13/10/2026**. Its RoC-wise resource states monthly granularity and explicitly limits the underlying company data to **3 November 2023**. The catalogue update timestamp is not the underlying record coverage date.
+- The OGD resource page exposes a preview/download interface and advertises an API, but the API host `api.data.gov.in` timed out from the GitHub Actions Windows runner on 15 December 2026. The existing API secret presence check passed; no successful API response or raw company-master file was received. Therefore no national candidate refresh, raw-file SHA-256, row count, duplicate analysis or CIN reconciliation is claimed from this attempt.
+- MCA CDM Company Master Details is publicly reachable and presents state/industry filters plus a CAPTCHA entry control before export. No CAPTCHA was solved or bypassed; no export was captured.
+- MCA Incorporated or Closed During the Month archive and Vanishing Companies register pages were reachable, but their live listings returned empty/error states at retrieval. These are access/listing limitations, not evidence that no company records exist.
+- The above five source observations were added to `official-data-access-register.csv`. The file was re-fetched after the commit; it contains 23 data rows and 8 columns, and a quote-aware CSV parse found no malformed rows or unclosed quoted fields.
+- The official source pages do not provide a raw downloadable file in this run, so raw-file hashes are correctly absent rather than fabricated. No source dataset was imported.
+
+Current repository research registers remain: 350 issuer-year coverage rows; 140 IEPF issuer/form index rows; 217 CSE notice research queue rows. These are work queues, not verified filing or entitlement records. Stage 1 remains open. Stages 2–5 remain frozen.
+
+Official source URLs:
+- https://data.gov.in/catalog/company-master-data
+- https://data.gov.in/resource/registrars-companies-roc-wise-company-master-data
+- https://www.mcacdm.nic.in/company-master-details
+- https://www.mca.gov.in/content/mca/global/en/data-and-reports/company-llp-info/incorporated-closed-month/archive.html
+- https://www.mca.gov.in/content/mca/global/en/data-and-reports/company-llp-info/under-alert/vanishing-companies.html
