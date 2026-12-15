@@ -73,7 +73,8 @@ def main():
                       viewport: document.documentElement.clientWidth,
                       document: document.documentElement.scrollWidth,
                       body: document.body.scrollWidth,
-                      viewportMeta: !!document.querySelector('meta[name="viewport"][content*="width=device-width"]')
+                      viewportMeta: !!document.querySelector('meta[name="viewport"][content*="width=device-width"]'),
+                      overflowers: [...document.querySelectorAll('body *')].map(el => ({tag:el.tagName, id:el.id, cls:typeof el.className==='string'?el.className:'', left:Math.round(el.getBoundingClientRect().left), right:Math.round(el.getBoundingClientRect().right), width:Math.round(el.getBoundingClientRect().width), scroll:el.scrollWidth})).filter(x => x.right > document.documentElement.clientWidth + 2 || x.left < -2).slice(0,12)
                     })""")
                     if not metrics["viewportMeta"]:
                         failures.append(f"{width}px {relative}: missing responsive viewport meta")
