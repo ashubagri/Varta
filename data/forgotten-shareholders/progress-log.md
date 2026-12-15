@@ -1686,3 +1686,19 @@ No national coverage or Stage 1 completion is claimed. Stage 2–5 remain frozen
 - Sources: CSE database pages https://www.cse-india.com/listi/database/890 ; /listi/database/900 ; /listi/database/980 ; /listi/database/1020 ; detail pages https://www.cse-india.com/listi/company/900 ; /listi/company/960 ; /listi/company/1000 ; 2023 delisting notice https://www.cse-india.com/upload/cse_notice/NOTICE_FOR_217_DELISTED_COMPANIES.pdf.
 - These are exchange observations only. CIN, ISIN/security continuity, successor, current legal status and holder entitlement remain unverified. Eleven records advanced to partial review, with status conflicts retained.
 - Queue commit: 3ccfabe1b2cb9972e49aea34e2ade696b520499a.
+
+
+## 15 December 2026 — CSE issuer records 81–89: official database batch
+
+- CSE217-081 JERSEY INDIA LTD — scrip 020058; database De-listed; paid-up capital Rs. 106,007,000; listing date 1997-02-26. Detail page separately reports 28-Feb-1997, CIN NA, SUSPENDED and non-compliant.
+- CSE217-082 JHUNJHUNWALA VANASPATI LTD — scrip 020059; De-listed; paid-up capital Rs. 70,969,000; listing date 1997-02-26. Detail page separately reports 28-Feb-1997, CIN NA, SUSPENDED and non-compliant.
+- CSE217-083 JIWAN FLORA LTD — scrip 020060; De-listed; paid-up capital Rs. 83,039,200; database listing date 1995-09-20. Detail page separately reports 22-Sep-1995, CIN NA, SUSPENDED and non-compliant.
+- CSE217-084 K M CAPITAL LTD — scrip 021042; De-listed; paid-up capital Rs. 37,089,000; database listing date 1995-05-23. Detail page separately reports 25-May-1995, CIN NA, SUSPENDED and non-compliant.
+- CSE217-085 KALINGA CEMENT LTD — no exact-name CSE database result confirmed in this batch; remains pending.
+- CSE217-086 KANHA VANASPATI LTD — scrip 021063; De-listed; paid-up capital Rs. 36,075,000; listing date 1991-01-11.
+- CSE217-087 KEDIA DISTILLERIES LTD — no exact-name CSE database result confirmed in this batch; remains pending.
+- CSE217-088 KHAITAN OVERSEAS And FINANCE LTD — scrip 021140; De-listed; paid-up capital Rs. 10,000,000; listing date 1997-02-26.
+- CSE217-089 KHAITAN PAPER MACHINES LTD — scrip 021026; De-listed; paid-up capital Rs. 37,950,000; listing date 1997-02-26.
+- Sources: CSE database pages https://www.cse-india.com/listi/database/1010 ; /listi/database/1020 ; /listi/database/1040 ; /listi/database/1050 ; /listi/database/1080 ; /listi/database/1090 ; detail pages /listi/company/1020 and /listi/company/1040.
+- These remain exchange-level observations only; CIN, security/ISIN continuity, successor, final legal status and holder entitlement not established. Seven entries advanced to partial review; two remain pending.
+- Queue commit: 2b7fe24b8f535ab8b82d1553ac75bd9e9ef8c8ac.
