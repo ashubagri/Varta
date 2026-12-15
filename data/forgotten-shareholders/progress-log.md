@@ -1728,7 +1728,7 @@ No national coverage or Stage 1 completion is claimed. Stage 2–5 remain frozen
 - CSE217-120 NAGARJUNA INSTITUTE OF SOFTWARE TECHNOLOGY LTD. — scrip 024035; De-listed; paid-up capital Rs. 96,800,000; listing date 1994-01-15.
 - Sources: https://www.cse-india.com/listi/database/1220 ; /listi/database/1240 ; /listi/database/1270 ; /listi/database/1280 ; /listi/database/1300 ; /listi/database/1320 ; /listi/database/1340 ; /listi/database/1360 ; /listi/database/1370 ; /listi/database/1410 ; /listi/database/1430 ; detail pages /listi/company/1260 ; /listi/company/1320 ; /listi/company/1380.
 - All are exchange-level observations only; no CIN, ISIN/security continuity, successor, current legal status or holder entitlement is inferred. Twenty entries advanced to partial review.
-- Queue commit: pending combined commit with this log update.
+- Queue commit: 7f2f724c6f39edfe69ee9c4a30f72e343c4a1758.
 
 
 ## 15 December 2026 — CSE issuer records 121–140: official database/detail batch
@@ -1755,7 +1755,7 @@ No national coverage or Stage 1 completion is claimed. Stage 2–5 remain frozen
 - CSE217-140 PRISM MILLS LTD — scrip 026156; De-listed; paid-up capital Rs. 50,000,000; listing date 1994-05-06.
 - Sources: https://www.cse-india.com/listi/database/1430 ; /listi/database/1440 ; /listi/database/1470 ; /listi/database/1480 ; /listi/database/1500 ; /listi/database/1530 ; /listi/database/1700 ; detail pages /listi/company/1520 ; /listi/company/1540 ; /listi/company/1560 ; /listi/company/1620 ; /listi/company/1660 ; /listi/company/1680.
 - Eighteen records advanced to partial review; OSWAL SPINNING and PARAKARAM remain pending. All exchange evidence remains distinct from legal identity, security continuity, final delisting outcome and holder entitlement.
-- Queue commit: pending combined commit with this log update.
+- Queue commit: 77b2c7481bfdff70350077361041f70258493eff.
 
 
 ## 15 December 2026 — CSE issuer records 90–100: official database/detail batch
@@ -1773,7 +1773,7 @@ No national coverage or Stage 1 completion is claimed. Stage 2–5 remain frozen
 - CSE217-100 LYONS INDUSTRIAL ENTERPRISES LTD — scrip 022039; De-listed; paid-up capital Rs. 106,100,000; listing date 1997-02-26.
 - Sources: CSE database pages https://www.cse-india.com/listi/database/1100 ; /listi/database/1120 ; /listi/database/1160 ; /listi/database/1170 ; /listi/database/1210 ; /listi/database/1220 ; /listi/database/1240 ; detail pages /listi/company/1120 ; /listi/company/1140 ; /listi/company/1160 ; /listi/company/1200.
 - Eleven entries advanced to partial review. All are exchange-level observations; the candidate CIN for KNITWORTH is CSE-reported and awaits MCA verification. No final legal status, security continuity or holder entitlement inferred.
-- Queue commit: pending combined commit with this log update.
+- Queue commit: f753522813194b7a21f8e88153162dc09b0e7f83.
 
 
 ## 15 December 2026 — CSE issuer records 141–160: official database/detail batch
@@ -1800,7 +1800,7 @@ No national coverage or Stage 1 completion is claimed. Stage 2–5 remain frozen
 - CSE217-160 RUSODAY And CO LTD — scrip 028039; De-listed; paid-up capital Rs. 69,442,000; listing date 1994-02-17.
 - Sources: CSE database pages https://www.cse-india.com/listi/database/1700 ; /listi/database/1750 ; /listi/database/1800 ; /listi/database/1850 ; /listi/database/1900 ; detail pages /listi/company/1720 ; /listi/company/1780 ; /listi/company/1820 ; /listi/company/1840.
 - Twenty entries advanced to partial review. CINs for the two Prudential issuers are only CSE-reported candidate values; MCA validation remains open. All conflicts retained; no holder entitlement inferred.
-- Queue commit: pending combined commit with this log update.
+- Queue commit: adf2a5d4af2285fd6e41695d03c116115c985314.
 
 
 ## 15 December 2026 — CSE issuer records 161–180: official database/detail batch
@@ -1827,7 +1827,7 @@ No national coverage or Stage 1 completion is claimed. Stage 2–5 remain frozen
 - CSE217-180 SHREE NEELACHAL LABORATORIES LTD — database scrip 029185; De-listed; paid-up capital Rs. 56,927,000; date 1996-02-20. Detail page separately reports 22-Feb-1996, CIN NA, SUSPENDED and non-compliant.
 - Sources: CSE database pages https://www.cse-india.com/listi/database/1900 ; /listi/database/1950 ; /listi/database/1971 ; /listi/database/2000 ; /listi/database/2050 ; detail pages /listi/company/1880 ; /listi/company/1900 ; /listi/company/1980 ; /listi/company/2040 ; /listi/company/2060.
 - Twenty entries advanced to partial review. Exchange database/detail discrepancies remain visible; no final legal status, security continuity or holder entitlement inferred.
-- Queue commit: pending combined commit with this log update.
+- Queue commit: adeb2456cba5d528551cd80d919da79b94dda91b.
 
 
 ## 15 December 2026 — CSE issuer records 181–200: official database/detail batch
@@ -1854,7 +1854,7 @@ No national coverage or Stage 1 completion is claimed. Stage 2–5 remain frozen
 - CSE217-200 SURYACHAKRA SEAFOODS LTD — scrip 029079; De-listed; paid-up capital Rs. 83,619,000; date 1997-02-26.
 - Sources: CSE database pages https://www.cse-india.com/listi/database/2050 ; /listi/database/2100 ; /listi/database/2150 ; /listi/database/2200 ; /listi/database/2250 ; detail pages /listi/company/2060 ; /listi/company/2080 ; /listi/company/2120 ; /listi/company/2140 ; /listi/company/2160.
 - Twenty entries advanced to partial review. The Somani Swiss CIN is a CSE-reported candidate only, pending MCA validation. All other legal identity, security continuity, final legal status and holder entitlement remain open.
-- Queue commit: pending combined commit with this log update.
+- Queue commit: d81a73e673c63217c57901a95bf1629016ef350d.
 
 
 ## 15 December 2026 — CSE issuer records 201–217: final notice-cohort batch
@@ -1878,7 +1878,7 @@ No national coverage or Stage 1 completion is claimed. Stage 2–5 remain frozen
 - CSE217-217 XEDD TELECOM LTD — database De-listed; paid-up capital Rs. 56,000,000; date 1997-02-26. Detail page separately reports 28-Feb-1997, CIN NA, SUSPENDED/non-compliant and DSE/HSE/ASE as other exchanges.
 - Sources: CSE database pages https://www.cse-india.com/listi/database/2250 ; /listi/database/2300 ; /listi/database/2400 ; /listi/database/2450 ; /listi/database/2500 ; /listi/database/2550 ; detail pages /listi/company/2300 ; /listi/company/2320 ; /listi/company/2400 ; /listi/company/2420 ; /listi/company/2520 ; /listi/company/2540.
 - All 217 entries now have at least an issuer-level review status in the queue, but the remaining 8 entries are still pending because exact-name primary CSE evidence was not located. No CIN, legal succession, security/ISIN continuity, final delisting outcome or investor entitlement has been inferred from notice inclusion or similar names.
-- Queue commit: pending combined commit with this log update.
+- Queue commit: 7db43fadd46d970ca1bbe974bd10cb12d8d0d21a.
 
 
 ## 15 December 2026 — six additional exact CSE database matches; two unresolved
