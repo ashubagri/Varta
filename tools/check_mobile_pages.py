@@ -244,7 +244,6 @@ def main():
             with page.expect_download() as download_info:
                 page.locator("#export").click()
             assert download_info.value.suggested_filename.endswith(".csv")
-            checks += 4
             page.close()
             browser.close()
     finally:
@@ -253,7 +252,7 @@ def main():
         print("\n".join(failures))
         print(f"FAILED: {len(failures)} issue(s) across {checks} page/viewport checks.")
         return 1
-    print(f"Passed {checks} real Chromium page/viewport checks across {len(PAGES)} pages and {len(VIEWPORTS)} widths.")
+    print(f"Passed {checks} responsive page/viewport checks across {len(PAGES)} pages and {len(VIEWPORTS)} widths; functional smoke checks completed for nine recovery journeys.")
     return 0
 
 if __name__ == "__main__":
