@@ -1980,3 +1980,50 @@ Stage 1 is NOT complete. The mobile/IEPF loading and filter release checks passe
 6. Final public search/filter behavior must continue to be tested against real public pages and representative records; the passing CI smoke tests do not establish full historical-data completeness.
 
 Stage 2–5 remain frozen. No new feature work was started. No evidence status was upgraded merely because a source page or queue row exists.
+
+
+## 15 December 2026 — one-hour Stage 1 execution sprint: official-source verification
+
+### Work completed in this sprint
+This entry records source verification and repository evidence only. It does not claim that the six research workstreams are complete or that bulk datasets were imported.
+
+1. **MCA national company data — access and coverage validated**
+   - Official OGD RoC-wise Company Master resource: https://data.gov.in/resource/registrars-companies-roc-wise-company-master-data .
+   - The catalogue page reports an update date of 13-Oct-2026, monthly granularity, and an explicit underlying data cutoff of 3-Nov-2023. Treat this as a dated historical snapshot, not a live company register.
+   - Official MCA CDM company-master page: https://www.mcacdm.nic.in/company-master-details . It exposes State and Industrial Classification filters, CAPTCHA and Export Data controls. No CAPTCHA solving, protected export automation, or bypass was attempted.
+   - MCA searchable database terms state that the search databases are not intended for bulk downloads and that unusually high automated access may be denied: https://www.mca.gov.in/content/mca/global/en/foportal/fo-user-registration.html .
+   - Outcome: no national raw file acquired in this sprint; national import remains blocked pending a lawful bulk source/export and validated file. Existing 70-row candidate file is not national coverage.
+
+2. **BSE historical delisting/suspension — official archive context strengthened**
+   - BSE's FY2019-20 annual report states that 1,108 companies had been delisted up to 31-Mar-2020 after suspension exceeding six months for non-compliance: https://www.bseindia.com/downloads1/BSE_Annual_Report_2019_20.pdf#page=95 .
+   - BSE's FY2021-22 annual-report disclosure states 1,112 such companies were delisted from 1-Apr-2016 to 31-Mar-2022: https://www.bseindia.com/downloads1/d09bf381-c639-4aa3-9732-9d510ab8f355.pdf#page=83 .
+   - These are exchange-wide historical aggregate counts, not an issuer-level list and not a substitute for individual BSE orders. Existing BSE notice archive and annexure extraction remain partial.
+   - Outcome: no issuer status was upgraded from aggregate counts.
+
+3. **NSE delisting/security history — current official registers verified**
+   - NSE Delisting of Companies page provides proposed and completed delisted-company XLSX files, voluntary application processing status, and quarterly progress reports; page updated 17-Nov-2026: https://betanseapi.nseindia.com/static/list/list-of-companies-proposed-to-be-delisted .
+   - NSE compulsory-delisting notice archive includes the 45th Final Public Notice dated 07-Nov-2026 and historical initial/final notices: https://www.nseindia.in/static/list/public-notice-compulsory-delisting .
+   - NSE Delisting Committee order index includes entries through 09-Oct-2026: https://betanseapi.nseindia.com/static/list/orders-of-delisting .
+   - NSE company-status portal distinguishes Active, Suspended and Delisted statuses: https://data.nseindia.com/company-status .
+   - Outcome: official sources are confirmed, but the XLSX/PDF rows and issuer/security identifiers have not yet been bulk-ingested and reconciled in this sprint.
+
+4. **Issuer name/CIN/ISIN continuity — evidence rules reaffirmed**
+   - Existing identity/security registers contain partial evidence and known conflicts (including CIN-prefix and candidate-ISIN conflicts). A similar name or secondary ISIN page is not a continuity bridge.
+   - Required bridge remains: exact issuer name + CIN history/effective name-change evidence + exchange security code + primary depository ISIN allocation/cancellation or corporate-action evidence.
+   - Outcome: no unresolved identity or ISIN conflict was promoted to verified.
+
+5. **IEPF-2 / IEPF-4 — access classification confirmed**
+   - MCA's 2026 Data Framework identifies Corporate Entity and Compliance Master (IEPF-2) as Restricted Access CAT-3 and Share Transaction Details (IEPF-4) as Restricted Access CAT-3; IEPF-4 is described as investor-wise data containing personal identifiers and holding details: https://mcacdm.nic.in/docs/Data_Framework_Datasets_ocr-20261120.pdf#page=1 .
+   - Public issuer annual reports and issuer-level aggregate disclosures remain the permitted evidence route for VARTA's public index. No investor-wise IEPF-4 records are to be copied or published.
+   - Outcome: the 140-row issuer/form research queue remains unverified until original public issuer-specific filing evidence or aggregate issuer disclosures are captured and checked.
+
+6. **350 issuer-year checks — no false completion**
+   - Existing issuer-year workqueue has 350 rows. The latest audit recorded 10 reviewed, 5 restricted, and 335 not yet checked.
+   - A row is only reviewed when the actual issuer-period report or public disclosure has been opened and relevant IEPF/unclaimed/suspense/RTA statements checked. Search snippets, inaccessible documents, and missing links do not count as review.
+   - Outcome: no bulk status upgrade made in this sprint; unresolved/access-blocked cases remain explicit.
+
+### Sprint conclusion
+- Official source endpoints and lawful access boundaries were rechecked and documented.
+- No national MCA company file, complete BSE/NSE issuer event export, or new original issuer-specific IEPF filing set was obtained in this sprint.
+- Stage 1 remains OPEN. This sprint improved the source map and evidence discipline; it did not complete national ingestion or the 350 issuer-year review.
+- No investor-wise personal IEPF-4 data was accessed or published. No CAPTCHA or access-control bypass was attempted.
