@@ -131,12 +131,13 @@ def main():
             page.on("request", lambda req: observed_requests.append((req.method, req.url, req.post_data)))
             data_url = page.evaluate("""() => {
               const canvas = document.createElement('canvas');
-              canvas.width = 1800; canvas.height = 420;
+              canvas.width = 1800; canvas.height = 520;
               const ctx = canvas.getContext('2d');
               ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, canvas.width, canvas.height);
               ctx.fillStyle = '#000'; ctx.font = 'bold 78px Arial';
               ctx.fillText('Number of shares: 100', 45, 150);
               ctx.fillText('Face value Rs. 10', 45, 290);
+              ctx.fillText('VARTA PRIVACY TEST 928314', 45, 430);
               return canvas.toDataURL('image/png');
             }""")
             image_bytes = base64.b64decode(data_url.split(",", 1)[1])
@@ -144,7 +145,7 @@ def main():
             page.locator("#ocrBtn").click()
             page.wait_for_function("document.querySelector('#ocrStatus').textContent.includes('OCR finished')", timeout=120000)
             actual_ocr = page.locator("#ocrText").input_value()
-            assert "100" in actual_ocr and "10" in actual_ocr
+            assert "100" in actual_ocr and "10" in actual_ocr and "928314" in actual_ocr
             assert all(method in ("GET", "HEAD") for method, _url, _body in observed_requests), "Unexpected non-read network request during OCR"
             assert all(not body for _method, _url, body in observed_requests), "Unexpected request body during local OCR"
             assert all(sentinel not in url for _method, url, _body in observed_requests), "Synthetic OCR sentinel appeared in a request URL"
