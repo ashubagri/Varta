@@ -1828,3 +1828,30 @@ No national coverage or Stage 1 completion is claimed. Stage 2–5 remain frozen
 - Sources: CSE database pages https://www.cse-india.com/listi/database/1900 ; /listi/database/1950 ; /listi/database/1971 ; /listi/database/2000 ; /listi/database/2050 ; detail pages /listi/company/1880 ; /listi/company/1900 ; /listi/company/1980 ; /listi/company/2040 ; /listi/company/2060.
 - Twenty entries advanced to partial review. Exchange database/detail discrepancies remain visible; no final legal status, security continuity or holder entitlement inferred.
 - Queue commit: pending combined commit with this log update.
+
+
+## 15 December 2026 — CSE issuer records 181–200: official database/detail batch
+
+- CSE217-181 SHREE RUBBER INDUSTRIES LTD — scrip 029211; database De-listed; paid-up capital Rs. 63,423,000; date 1996-05-20. Detail page separately reports 22-May-1996, CIN NA, SUSPENDED and non-compliant.
+- CSE217-182 SHREE VINDHYA PAPER MILLS LTD — scrip 029797; database De-listed; paid-up capital Rs. 79,472,560; date 1986-04-25. Detail page separately reports CIN NA, SUSPENDED and non-compliant.
+- CSE217-183 SHREEJI INDUSTRIES LTD — scrip 029323; database De-listed; paid-up capital Rs. 54,100,000; date 1994-04-19. Detail page separately reports 21-Apr-1994, CIN NA, SUSPENDED and non-compliant.
+- CSE217-184 SHRI ISHAR ALLOY STEELS LTD — scrip 029008; database De-listed; paid-up capital Rs. 40,100,000; date 1988-07-11. Detail page separately reports 13-Jul-1988, CIN NA, SUSPENDED and non-compliant.
+- CSE217-185 SHRI VARDHMAN OVERSEAS LTD — scrip 029137; database De-listed; paid-up capital Rs. 59,810,000; date 1995-01-20. Detail page separately reports 22-Jan-1995, CIN NA, SUSPENDED and non-compliant.
+- CSE217-186 SHUBHAM INDUSTRIES LTD — scrip 029057; database De-listed; paid-up capital Rs. 39,445,000; date 1993-02-04. Detail page separately reports 06-Feb-1993, CIN NA, SUSPENDED and non-compliant.
+- CSE217-187 SIDDHARTHA PHARMACHEM LTD — scrip 029477; database De-listed; paid-up capital Rs. 129,271,010; date 1996-12-06. Detail page separately reports 08-Dec-1996, CIN NA, SUSPENDED and non-compliant.
+- CSE217-188 SILKON SILK EXPORTS LTD — scrip 029140; De-listed; paid-up capital Rs. 32,395,000; date 1997-02-26.
+- CSE217-189 SINGHAL CEMENT LTD — scrip 029141; De-listed; paid-up capital Rs. 31,749,000; date 1993-08-03.
+- CSE217-190 SKYLINE NEPC LTD — database De-listed; paid-up capital Rs. 32,342,000; date 1994-11-11. Detail page separately reports 13-Nov-1994, CIN NA, SUSPENDED and non-compliant.
+- CSE217-191 SOFTRACK TECHNOLOGY EXPORTS LTD — database De-listed; paid-up capital Rs. 36,000,000; date 1997-02-26. Detail page separately reports 28-Feb-1997, CIN NA, SUSPENDED and non-compliant.
+- CSE217-192 SOL PHARMACEUTICALS LTD — scrip 029196; De-listed; paid-up capital Rs. 515,905,960; date 1995-12-07.
+- CSE217-193 SOLARSON INDUSTRIES LTD — scrip 029144; De-listed; paid-up capital Rs. 227,400,070; date 1993-11-12.
+- CSE217-194 SOMANI SWISS INDUSTRIES LTD — scrip 029077; De-listed; paid-up capital Rs. 688,426,000; date 1993-05-03. CSE detail page reports candidate CIN L65929WB1974PLC029262; independent MCA verification remains outstanding.
+- CSE217-195 SRI VASAVI INDUSTRIES LTD. — database De-listed; paid-up capital Rs. 63,080,000; date 1994-08-05. Detail page separately reports 07-Aug-1994, CIN NA, SUSPENDED and non-compliant.
+- CSE217-196 STILBENE CHEMICALS LTD — scrip 029575; De-listed; paid-up capital Rs. 220,000,000; date 1994-03-30.
+- CSE217-197 SUPPLEMENTARY FOODS INDIA LTD — scrip 029161; De-listed; paid-up capital Rs. 21,390,000; date 1997-02-26.
+- CSE217-198 SURAJ SECURITIES And FINANCE LTD — scrip 029076; De-listed; paid-up capital Rs. 30,003,000; date 1994-08-05.
+- CSE217-199 SURAJ STONE CORPORATION LTD — scrip 029184; De-listed; paid-up capital Rs. 71,772,000; date 1996-02-23.
+- CSE217-200 SURYACHAKRA SEAFOODS LTD — scrip 029079; De-listed; paid-up capital Rs. 83,619,000; date 1997-02-26.
+- Sources: CSE database pages https://www.cse-india.com/listi/database/2050 ; /listi/database/2100 ; /listi/database/2150 ; /listi/database/2200 ; /listi/database/2250 ; detail pages /listi/company/2060 ; /listi/company/2080 ; /listi/company/2120 ; /listi/company/2140 ; /listi/company/2160.
+- Twenty entries advanced to partial review. The Somani Swiss CIN is a CSE-reported candidate only, pending MCA validation. All other legal identity, security continuity, final legal status and holder entitlement remain open.
+- Queue commit: pending combined commit with this log update.
