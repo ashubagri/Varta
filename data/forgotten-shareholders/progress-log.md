@@ -1333,3 +1333,13 @@ The issuer-verification file contained one quoted empty record. After removing i
 - Annual-report queue: 350 rows; latest audited baseline 10 reviewed, 5 access-restricted and 335 not yet checked; no new annual reports reviewed in this run.
 - IEPF queue: 140 issuer/form rows; no new issuer-specific original filing evidence captured in this run. Restricted investor-wise MCA/IEPFA datasets were not accessed.
 - These counts are evidence-ledger statuses, not counts of investors or entitlements.
+
+
+## 15 December 2026 — CSE primary database batch and CI repair
+
+- Reviewed official CSE company database entries for CSE217-003 ABNER PHARMACEUTICALS LTD (scrip 011160; listing 1987-05-02; database status De-listed), CSE217-004 AIRCOMMAND AIRTECHNICS LTD (011086; listing 1993-08-13; De-listed), and CSE217-005 ALEXCON EXTRUSIONS LTD (011186; listing 1991-12-27; De-listed). The CSE 2023 notice uses unpadded codes 11160, 11086 and 11186. Source: https://www.cse-india.com/listi/database and https://www.cse-india.com/upload/cse_notice/NOTICE_FOR_217_DELISTED_COMPANIES.pdf.
+- Recorded only exchange-database observations. CIN, security class, successor, BSE/NSE code, ISIN and RTA remain unresolved for all three. No complete verified issuer lineage added.
+- Current CSE queue now has five partial official CSE database observations (serials 1–5); 212 entries remain without this additional database review. This is not a count of fully verified issuer lineages.
+- CI run 49496416555 failed because CSE217-002's conflict note used “neither establishes” while a test required the literal “does not establish”. Corrected the wording in commit 754baa4d4c704ebd25c94c08abd28000bcbd5106 and re-fetched the file. No evidence fields were changed.
+- Added CSE database observations for serials 3–5 in commit e715acac456afc19924630bdba1e5a333c0d54cb; re-fetched the CSV and confirmed the updated blob SHA. New site-check, Pages and mirror results must be checked against the latest main head before any release claim.
+- Public CSE database labels are exchange-reported current database status; they do not establish company dissolution, shareholder entitlement or security continuity. Restricted investor-wise data remains inaccessible.
