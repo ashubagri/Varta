@@ -947,3 +947,14 @@ The issuer-verification file contained one quoted empty record. After removing i
 - Next verification: current MCA status and any strike-off order; original CSE admission/delisting record; primary BSE/depository verification or rejection of BSE code 530717 and ISIN INE093F01016; security class/face value; RTA and lawful investor route.
 - Baseline live row counts inspected before addition: issuer verification 113; historical listing evidence 51; security history 67; identity observations 83; company-history events 29; CSE notice cohort 217. Expected after addition: 114, 52, 68, 84, 29 and 217 respectively. These are data-entry counts, not fully verified issuer-history counts.
 - Product acceptance, privacy-first OCR, mobile testing and deployment verification remain open; no release milestone is claimed complete.
+
+## Automation research update — 2026-12-15 (CSE notice serial 45: EIDER INFOTECH LTD)
+
+- Re-inspected live default-branch progress log and registers before edits. Official CSE notice confirms Eider Infotech is serial 45, scrip 15205; next entry is Elegant Pharmaceuticals, serial 46, scrip 15210.
+- CSE Company Database page 590 records EIDER INFOTECH LTD, scrip 015205, listing 1997-02-26, paid-up capital Rs.199,900,000 and De-listed status. The 23-Mar-2023 notice confirms serial 45/scrip 15205.
+- MSEI Circular 3605/2015 dated 02-Dec-2015 refers to SEBI order WTM/PS/96/CFD/DEC/2015 dated 01-Dec-2015, confirms MPS directions against Eider Infotech and describes it as earlier known as Eider Telecom. This does not prove security equivalence with CSE scrip 15205.
+- MCA-hosted Chandigarh list dated 18-Sep-2017 records CIN L72200CH1990PLC010436; secondary profiles report U72200CH1990PLC010436. Preserve L/U conflict; current MCA master/certified history not retrieved. No CAPTCHA bypass attempted.
+- Added VFS-0115, HLE-0053, SEC-0069 and one identity observation. No history event added because original name-change filing and security continuity remain unverified. No investor-wise data accessed.
+- Sources: https://www.cse-india.com/listi/database/590 ; https://www.cse-india.com/upload/cse_notice/NOTICE_FOR_217_DELISTED_COMPANIES.pdf#page=2 ; https://www.msei.in/SX-Content/Circulars/2015/December/Circular-3605.pdf#page=1 ; https://www.mca.gov.in/Ministry/pdf/DisqualifiedDirectorsChandigarhSearchable18092017.pdf#page=1 . Secondary CIN leads: https://www.tofler.in/eider-infotech-limited/company/U72200CH1990PLC010436 and https://www.zaubacorp.com/EIDER-INFOTECH-LIMITED-U72200CH1990PLC010436.
+- Next verification: current MCA master/name history; original SEBI order; primary depository ISIN/security bridge; current RTA/investor route. Next issuer: ELEGANT PHARMACEUTICALS LTD, serial 46, scrip 15210.
+- Product acceptance, local OCR/privacy, mobile QA and release deployment remain open. This issuer is not marked fully verified.
