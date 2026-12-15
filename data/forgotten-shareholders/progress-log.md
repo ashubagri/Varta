@@ -1234,3 +1234,13 @@ The issuer-verification file contained one quoted empty record. After removing i
 - Commits: CSE module `f7e1ef6ee8b808e9602717d65ccbed8b54db0e17`; tracker integration `76fe4bf275064a24d1794d6a66ed4636aba720df`; CSE tests `455e37b212351b21aff7f018a025cdf4bffd4db1`; IEPF CSV repair `1ecd86ca431de5fa1824bff1ca391a9212e76c42`; CSV test `1c3ec73b352ad216451e93743ee64adc97241517`; coverage clarification `018122329b2643fceec691694dadf8cd1dc9e99a`; acceptance matrix `bdaaf21259a47993092f60f4e2296cc430288b7e`.
 - No new issuer-level legal/security lineage was verified. CSE 217 notice rows remain exchange notice entries only.
 - CI/Pages/mirror for the current head are queued/pending at this checkpoint; no browser pass, deployed release or mirror sync is claimed.
+
+
+### CSE issuer-level lineage queue created — 15 December 2026
+- Created `cse-217-issuer-research-queue.csv` with all 217 official CSE notice entries and unique internal research IDs (CSE217-001 through CSE217-217).
+- Each row carries the notice serial, CSE scrip, exact name, 23-Mar-2023 date/reference, official CSE notice URL/page, and separate empty fields for candidate CIN, listing admission date, security class, successor, BSE/NSE code, ISIN, RTA and legal status.
+- All rows are explicitly marked pending/no issuer-lineage review. No missing identifiers or successors were filled from name similarity or inferred.
+- Added a download link in Company History Tracker and tests for 217 rows, unique IDs, official source URLs, pending status and empty unverified identifiers.
+- Re-fetched queue, tracker, module and tests. Queue is 217 rows × 27 columns, zero row-width errors, 217 unique internal IDs.
+- Commits: queue `d320ce10767d21f79fe6e9866de787c26f36b524`; tracker link `2c5383fa0ac3f7511253dec471eb8e7206a4f992`; tests `c221ded656cb470dc7f104290ceb73f87625f614`; matrix `b410c594d4a9fad38ad743442f686d8504f14ed0`.
+- No CSE issuer-lineage status was upgraded to verified in this unit. This creates a parallel review workqueue; it does not complete the 217 issuer histories.
