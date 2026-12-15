@@ -211,3 +211,13 @@ The public IEPF workqueue contains 140 issuer/form rows (70 issuers × IEPF-2 an
 - [x] The IEPF filing index repeats each VARTA ID for IEPF-2 and IEPF-4 by design; VARTA ID is not a unique row key in that register. Annual-report issuer IDs repeat by financial year by design.
 - [ ] Full Python unit suite and real-browser site suite must pass on the same final commit before release acceptance.
 - **Additional commits:** `1ecd86ca431de5fa1824bff1ca391a9212e76c42` (IEPF CSV repair), `1c3ec73b352ad216451e93743ee64adc97241517` (CSV regression test), `018122329b2643fceec691694dadf8cd1dc9e99a` (coverage clarification).
+
+
+### CSE 217 issuer-level research queue added — 15 December 2026
+- [x] Generated `cse-217-issuer-research-queue.csv` with 217 unique internal research IDs, preserving each CSE notice serial, scrip code, exact published company name, notice reference/date, source URL and source page.
+- [x] Added separate blank fields for candidate legal entity/CIN, historical listing date, class, successor, BSE/NSE code, ISIN, RTA, legal status, conflict and next research step.
+- [x] All 217 rows remain explicitly `Pending — no issuer-lineage review yet`; no CIN, ISIN, successor or RTA values were invented.
+- [x] Linked the queue for download from Company History Tracker.
+- [x] Re-fetched queue, tracker, search module and tests. Queue validation: 217 rows × 27 columns; zero row-width errors; 217 unique research IDs.
+- [ ] Start batch research using primary sources only; do not promote rows until each dimension has evidence.
+- Commits: queue `d320ce10767d21f79fe6e9866de787c26f36b524`; tracker link `2c5383fa0ac3f7511253dec471eb8e7206a4f992`; regression tests `c221ded656cb470dc7f104290ceb73f87625f614`.
