@@ -1895,9 +1895,9 @@ No national coverage or Stage 1 completion is claimed. Stage 2–5 remain frozen
 
 ## 15 December 2026 — Stage 1 evidence coverage snapshot (not a completion sign-off)
 
-- CSE 2023 Rule 21(2)(b) cohort: 217 rows; 215 partially verified from exact-name official CSE database/detail evidence; 2 remain pending exact CSE issuer records (OSWAL SPINNING And WEAVING MILLS LTD and PARAKARAM TECHNOFAB LTD). Partial means exchange-level evidence only, not completed CIN/legal/security lineage.
-- Annual-report coverage: 349 issuer-year rows; 10 reviewed; 5 marked restricted/login or paid access; 335 not yet checked. Within annual-report IEPF-2/IEPF-4 status fields, 340 rows remain not checked; 5 say no filing verified from annual-report review only; 5 say IEPF provisions not applicable in the report but MCA filing-history verification is still pending.
-- IEPF issuer/form index: 139 data rows; all 139 currently state that no issuer-specific original filing has been captured and issuer filing status is not verified. This is a research workqueue, not a list of verified IEPF filings.
+- CSE 2023 Rule 21(2)(b) cohort: 217 rows; 216 partially verified from exact-name official CSE database/detail evidence; 1 remains pending exact CSE issuer evidence (PARAKARAM TECHNOFAB LTD). Partial means exchange-level evidence only, not completed CIN/legal/security lineage. Partial means exchange-level evidence only, not completed CIN/legal/security lineage.
+- Annual-report coverage: 350 issuer-year rows; 10 reviewed; 5 marked restricted/login or paid access; 335 not yet checked. Within annual-report IEPF-2/IEPF-4 status fields, 340 rows remain not checked; 5 say no filing verified from annual-report review only; 5 say IEPF provisions not applicable in the report but MCA filing-history verification is still pending.
+- IEPF issuer/form index: 140 data rows; all 140 currently state that no issuer-specific original filing has been captured and issuer filing status is not verified. This is a research workqueue, not a list of verified IEPF filings.
 - Public issuer disclosure evidence register: 2 data rows; both record annual-report disclosures, with MCA filing history unverified. Investor-wise MCA/IEPFA protected records have not been accessed or copied.
 - MCA OGD candidate import: 70-name starter cohort only; sync status remains failed, with no successful sync timestamp. It is not full historical BSE/NSE coverage and candidate matches do not prove CIN/security continuity or entitlement.
 - Therefore Stage 1 is not complete. Remaining blockers include the two CSE exact-match gaps; 335 annual-report rows not checked; 5 restricted annual-report rows; 139 unverified IEPF index rows; MCA source sync and identity reconciliation; source URL/content validation; and final responsive/accessibility, privacy and recovery-journey acceptance on the current revision.
@@ -1918,3 +1918,13 @@ No national coverage or Stage 1 completion is claimed. Stage 2–5 remain frozen
 - The detail page is a historical exchange disclosure based on information available to CSE; the notice establishes inclusion in a delisting cohort, not final individual delisting implementation. No CIN, security continuity, successor, ISIN or investor entitlement is inferred.
 - Source: https://www.cse-india.com/listi/company/1580 and https://www.cse-india.com/upload/cse_notice/NOTICE_FOR_217_DELISTED_COMPANIES.pdf#page=4.
 - One CSE queue entry remains pending exact issuer-level CSE evidence: PARAKARAM TECHNOFAB LTD (scrip 26044). This is not a completed 217/217 legal lineage exercise.
+
+
+## 15 December 2026 — latest repository validation and coverage correction
+
+- Latest reviewed repository commit: 638c381816fc8c2927084470fc1310e28ab5dcf7.
+- Re-counted the current CSV files directly: CSE issuer research queue 217 data rows / 217 unique IDs; annual-report coverage 350 issuer-year rows; IEPF issuer/form index 140 rows.
+- Current CSE queue state: 216 partially verified at exchange-evidence level; 1 pending exact issuer record (PARAKARAM TECHNOFAB LTD). A secondary-source current/previous CIN lead was recorded in the pending row's research notes only; candidate_CIN remains blank and no issuer identity was promoted.
+- On this exact commit, GitHub site checks completed successfully: 31 Python unit tests passed; HTML/local-link validation passed; 87 responsive page/viewport checks passed across 29 pages at 360px, 390px and 768px; nine recovery-journey functional smoke checks passed; active OCR reset/privacy regression passed.
+- GitHub Pages deployment completed successfully and GitLab mirror completed successfully for the same commit.
+- These software and deployment checks do not complete the issuer research: 335 annual-report rows remain unchecked, 5 reports are restricted, 140 issuer/form rows remain without verified issuer-specific original filings, MCA sync remains failed/no successful sync timestamp, and legal/security lineage and national coverage remain incomplete.
