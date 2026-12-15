@@ -144,3 +144,11 @@ The public IEPF workqueue contains 140 issuer/form rows (70 issuers × IEPF-2 an
 - [ ] Add a secure server-side scheduled national snapshot importer for fuzzy local search only after a private GitHub Actions secret is configured. Do not expose the key in static HTML/JS or commit history.
 - [ ] Expand historical company-name, exchange/scrip, ISIN, corporate-action and successor evidence independently of the national company master; a national company identity row is not old-share entitlement evidence.
 - **Implementation commits:** `f9529cb456575f1bea4733fad96910b0b0147a22` (API client), `a8dd2e481e49c7e14683ff44a720e3add99b6ca7` (tracker), `6cd7ea5371838c914a0adc3588f20c065a261df2` (solver), `71a22990d543cb87504c3fdc35563805d786f5bf` (static tests), `fc18fa9f1449e2a444e60431c1c9977154c366b6` (data-vintage disclosure), `bc6a26ed1cf9e07d4919480251959094628c6566` (progress log).
+
+
+### Tracker rendering regression fix — 15 December 2026
+- [x] Security-history table now renders after the asynchronous CSV load completes.
+- [x] VARTA-ID deep links now dispatch the search update after pre-filling the company search.
+- [x] Static regression coverage added for both behaviours.
+- [ ] Confirm both behaviours in the real browser suite and on deployed Pages.
+- Commits: `1d809eea03ba51379aff94ebf356fe895564e76e`, `a2acb54ef52fea17cc6d8747546a9e4ac38333eb`, documentation `a33e7d6ebafd1d347f63912c1eaa6dc6932165e0`.
