@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Official Claim Recipient Directory | VARTA</title>
+<meta name="description" content="A verification-first register for issuer, RTA, IEPF and investor-service claim recipients. Never rely on guessed contact details.">
+<link rel="canonical" href="https://ashubagri.github.io/Varta/recipient-verification.html"><link rel="stylesheet" href="css/style.css">
+<style>
+.rv{max-width:1080px;margin:auto;padding:26px 18px}.rv .panel{background:#fff;border:1px solid #dbe3ec;border-radius:13px;padding:18px;margin:16px 0}.rv .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.rv label{display:block;font-weight:650;margin:10px 0 4px}.rv input,.rv select,.rv textarea{width:100%;padding:10px;border:1px solid #94a3b8;border-radius:7px}.rv textarea{min-height:85px}.rv button{padding:10px 14px;border:0;border-radius:8px;background:#174b8c;color:white;cursor:pointer;margin:6px 6px 6px 0}.rv .secondary{background:#475569}.rv .safe{padding:14px;background:#f0fdfa;border-left:4px solid #0f766e;border-radius:8px;line-height:1.6}.rv .warn{padding:14px;background:#fff7ed;border-left:4px solid #b45309;border-radius:8px;line-height:1.6}.rv .muted{color:#64748b}.rv table{width:100%;border-collapse:collapse}.rv th,.rv td{padding:9px;border-bottom:1px solid #e2e8f0;text-align:left;vertical-align:top;overflow-wrap:anywhere}.rv .status{font-weight:700}.rv .record{border:1px solid #dbe3ec;border-radius:9px;padding:12px;margin:10px 0}.rv .record h3{margin:0 0 6px}.rv a{overflow-wrap:anywhere}@media(max-width:720px){.rv .grid{grid-template-columns:1fr}.rv{padding:20px 13px}.rv button{width:100%}.rv table{font-size:13px}}
+</style></head><body><header class="site-header"><div class="container header-wrap"><a href="index.html" class="brand">VARTA</a><nav class="main-nav"><a href="forgotten-shareholders-platform.html">Forgotten Shareholders</a><a href="investor-entitlement-checker.html">Entitlement checker</a><a href="claim-assistance.html">Claim assistance</a></nav></div></header>
+<main class="rv"><p><a href="forgotten-shareholders-platform.html">← Forgotten Shareholders</a></p><h1>Official Claim Recipient Directory</h1>
+<p>A verification-first workspace for recording where a claim should go. It is designed for issuer/RTA correspondence, IEPF matters, suspense-account claims and investor-service requests.</p>
+<div class="safe"><strong>Core rule:</strong> only details checked against a current official source may be marked verified. A company name, old annual report, third-party directory or search result alone is not enough to establish a current dispatch destination.</div>
+<div class="warn"><strong>No verified issuer records are preloaded in this initial release.</strong> This avoids misleading investors with stale or invented contact details. Add a record only after checking the issuer/RTA/IEPFA source, and re-check it immediately before sending originals.</div>
+<section class="panel"><h2>1. Add a verified recipient record</h2><div class="grid">
+<div><label for="issuer">Issuer / company legal name</label><input id="issuer" placeholder="Exact current legal name"></div>
+<div><label for="former">Former names / aliases</label><input id="former" placeholder="Separate multiple names with semicolons"></div>
+<div><label for="cin">CIN (if verified)</label><input id="cin" placeholder="Do not infer or merge conflicting CINs"></div>
+<div><label for="route">Recipient type</label><select id="route"><option>Issuer / Investor Relations</option><option>Registrar & Transfer Agent (RTA)</option><option>IEPF Nodal Officer</option><option>Suspense / Escrow Account</option><option>Depository Participant</option><option>Other official authority</option></select></div>
+<div><label for="recipient">Department / officer designation</label><input id="recipient" placeholder="e.g. Investor Services Department"></div>
+<div><label for="rta">Current RTA legal name</label><input id="rta" placeholder="Only if confirmed by issuer / official record"></div>
+<div><label for="email">Official email</label><input id="email" type="email" placeholder="Verify exact spelling and domain"></div>
+<div><label for="phone">Official phone (optional)</label><input id="phone" placeholder="Only from official source"></div>
+<div><label for="postal">Full postal address</label><textarea id="postal" placeholder="Department, building, street, city, state, PIN, country"></textarea></div>
+<div><label for="scope">Applicable claim routes / securities</label><textarea id="scope" placeholder="Explain which issuer, security, period or request this contact covers"></textarea></div>
+<div><label for="url1">Primary official source URL</label><input id="url1" type="url" placeholder="Issuer / RTA / IEPFA official website"></div>
+<div><label for="url2">Secondary official source URL (optional)</label><input id="url2" type="url" placeholder="Latest annual report, exchange filing or official notice"></div>
+<div><label for="checked">Date checked</label><input id="checked" type="date"></div>
+<div><label for="status">Verification status</label><select id="status"><option value="unverified">Unverified — do not use for dispatch</option><option value="verified">Verified against current official source</option><option value="conflict">Conflicting sources — hold for review</option><option value="stale">Stale — re-verification required</option></select></div>
+<div><label for="evidence">Verification notes</label><textarea id="evidence" placeholder="Record source title, publication date, relevant page/section, and what was confirmed."></textarea></div>
+</div><button id="save">Save record on this device</button><button class="secondary" id="clear">Clear form</button></section>
+<section class="panel"><h2>2. Saved directory records</h2><p class="muted">Records are stored only in this browser on this device. They are not uploaded to VARTA or shared with anyone. Do not enter investor or shareholder personal data here.</p><div id="records"><p class="muted">No records saved yet.</p></div><button id="export">Export directory (.json)</button><button class="secondary" id="csv">Export directory (.csv)</button><button class="secondary" id="erase">Delete all local records</button></section>
+<section class="panel"><h2>3. Verification checklist</h2><ol>
+<li>Confirm the exact current issuer legal name and CIN from MCA/company filings. Keep former names and successor entities as separate identity links until documentary evidence supports the bridge.</li>
+<li>Confirm the current RTA from the issuer’s current official investor-services page or latest official exchange filing. An old RTA appointment may have changed.</li>
+<li>For IEPF matters, verify the current nodal officer and instructions through the issuer’s official IEPF page and the official IEPFA/MCA process.</li>
+<li>Cross-check email, phone and postal address against a second current official source where possible. Record the exact source URL and date checked.</li>
+<li>Check whether the contact is relevant to this particular security, period and claim type. A generic corporate address is not automatically a valid destination for original certificates.</li>
+<li>Before dispatch, re-open the official source, confirm whether originals are required, call the official published number if appropriate, and use trackable post/courier. Keep copies and proof of delivery.</li>
+</ol></section>
+<section class="panel"><h2>4. Official starting points</h2><ul>
+<li><a href="https://www.mca.gov.in/content/mca/global/en/home.html" target="_blank" rel="noopener">Ministry of Corporate Affairs (MCA)</a> — company identity and filings.</li>
+<li><a href="https://www.iepf.gov.in/" target="_blank" rel="noopener">Investor Education and Protection Fund Authority (IEPFA)</a> — IEPF claim guidance.</li>
+<li><a href="https://www.sebi.gov.in/" target="_blank" rel="noopener">SEBI</a> — investor-service regulations and circulars.</li>
+<li><a href="https://www.bseindia.com/" target="_blank" rel="noopener">BSE</a> and <a href="https://www.nseindia.com/" target="_blank" rel="noopener">NSE</a> — issuer disclosures and investor services.</li>
+</ul><p class="muted">This directory is a research and preparation aid, not legal advice and not proof of entitlement. Always follow the latest issuer/RTA and regulator instructions.</p></section>
+</main><script>
+(function(){
+const $=id=>document.getElementById(id), keys=['issuer','former','cin','route','recipient','rta','email','phone','postal','scope','url1','url2','checked','status','evidence'];
+const storageKey='varta_claim_recipient_directory_v1';
+function load(){try{return JSON.parse(localStorage.getItem(storageKey)||'[]')}catch(e){return []}}
+function saveAll(rows){localStorage.setItem(storageKey,JSON.stringify(rows));render()}
+function formData(){const o={};keys.forEach(k=>o[k]=$(k).value.trim());return o}
+function clear(){keys.forEach(k=>$(k).value='')}
+function esc(s){return String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function render(){const rows=load();$('records').innerHTML=rows.length?rows.map((r,i)=>'<article class="record"><h3>'+esc(r.issuer)+'</h3><p><span class="status">'+esc(r.status.toUpperCase())+'</span> · '+esc(r.route)+' · checked '+esc(r.checked||'date not entered')+'</p><p>'+esc(r.recipient)+' '+(r.rta?'· RTA: '+esc(r.rta):'')+'</p><p>Email: '+esc(r.email||'not recorded')+'<br>Address: '+esc(r.postal||'not recorded')+'</p><p>Source: '+(r.url1?'<a href="'+esc(r.url1)+'" target="_blank" rel="noopener">'+esc(r.url1)+'</a>':'not recorded')+'</p><p>'+esc(r.evidence)+'</p><button class="secondary" data-delete="'+i+'">Delete record</button></article>').join(''):'<p class="muted">No records saved yet.</p>'}
+$('save').addEventListener('click',()=>{const r=formData();if(!r.issuer||!r.url1||!r.checked){alert('Issuer name, primary official source URL and date checked are required.');return}if(r.status==='verified'&&!r.evidence){alert('Add verification notes before marking a record verified.');return}const rows=load();rows.push({...r,createdAt:new Date().toISOString()});saveAll(rows);clear()});
+$('clear').addEventListener('click',clear);
+$('records').addEventListener('click',e=>{const i=e.target.getAttribute('data-delete');if(i!==null){const rows=load();rows.splice(Number(i),1);saveAll(rows)}});
+function download(name,type,data){const a=document.createElement('a'),u=URL.createObjectURL(new Blob([data],{type}));a.href=u;a.download=name;a.click();URL.revokeObjectURL(u)}
+$('export').addEventListener('click',()=>download('varta-recipient-directory.json','application/json',JSON.stringify(load(),null,2)));
+$('csv').addEventListener('click',()=>{const rows=load(),cols=keys,cell=v=>'"'+String(v||'').replace(/"/g,'""')+'"';download('varta-recipient-directory.csv','text/csv',[cols.join(','),...rows.map(r=>cols.map(k=>cell(r[k])).join(','))].join('\n'))});
+$('erase').addEventListener('click',()=>{if(confirm('Delete every VARTA recipient record stored in this browser?')){localStorage.removeItem(storageKey);render()}});
+render();
+})();
+</script></body></html>
