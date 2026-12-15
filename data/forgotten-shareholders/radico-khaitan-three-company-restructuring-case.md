@@ -245,3 +245,55 @@ The public corporate-action chain is now matched at issuer/name level, but these
 4. Holder-specific current balances and IEPF transfers, to be confirmed privately by each current RTA/IEPFA. VARTA must not collect or publish restricted holder-level data.
 
 No public evidence found here can confirm an individual shareholder's present entitlement or recovery outcome.
+
+
+---
+
+## 10. Documentary verification certificate — 15 December 2026
+
+**Certificate type:** Research-status certificate for VARTA's public-source issuer/corporate-action dossier. This is not a statutory audit certificate, legal opinion, ROC certification, court-certified copy, registrar confirmation, or proof of any individual's share entitlement.
+
+### 10.1 Matters verified from primary corporate / exchange records
+
+1. **Original Radico restructuring ratio — verified.** The BSE-hosted Radico Khaitan 55th Annual Report (1997), Directors' Report under Business Restructuring, expressly records the proposed allotment for every 100 shares in the original company: 62 shares in the residual company, 16 shares in the fertiliser company and 22 shares in the agro/soya company. It records shareholder approval dated 17 January 1998 and makes effectiveness subject to the required approvals and High Court sanction. The earlier interim withdrawal of this ratio in this research thread is superseded by that direct annual-report evidence.
+2. **Scheme chronology and successor pathway — verified at scheme level.** Radico's published BIFR scheme records the trifurcation into the residual Radico business, Rampur Fertilizers and the soya business, and records the Allahabad High Court sanction dated 27 November 1998. It also records the subsequent 1:1 merger of the residual Radico entity with Abhishek Cements. These records support the corporate-action chain, but do not replace holder-specific allotment records.
+3. **Rampur Fertilizers identity — verified.** Its FY2024–25 annual report and later public shareholding filing identify Rampur Fertilizers Limited by CIN **L15136UP1988PLC010084** and ISIN **INE671X01012**. The annual report identifies MAS Services as RTA. The company's own public material identifies it as formerly Maheshwari Drinks Limited.
+4. **Khaitan Chemicals & Fertilizers current identity — verified.** Its FY2025–26 annual report identifies the listed company as Khaitan Chemicals & Fertilizers Limited, CIN **L24219MP1982PLC004937**, BSE scrip **507794**, NSE symbol **KHAICHEM**, and ISIN **INE745B01028**. This resolves the current-CIN discrepancy in favour of **004937** for the present listed issuer. It does not establish the CIN of the historical Khaitan Soya transferor.
+5. **Khaitan Soya merger terms — verified from the company's contemporaneous annual-report evidence already reviewed for this dossier.** The FY2000–01 KCFL annual report records the issue of 1,835,756 KCFL shares at 4 KCFL shares for every 11 fully paid Khaitan Soya shares, pursuant to the Indore High Court order dated 8 February 2001; the merger was stated to take effect retrospectively from 1 April 1999. The FY2001–02 annual report includes a notice and exchange process for unexchanged Khaitan Soya certificates. These terms support the illustrative arithmetic in section 8, subject to actual registered holdings and fractional-entitlement treatment.
+
+### 10.2 Entity match deliberately not certified
+
+The exact CIN bridge between **Swaran Dhara Oil Mills Limited**, the historical soya undertaking, **Khaitan Soya Limited**, and the transferor company named in the 2001 KCFL merger remains **unresolved** on the primary records presently in this dossier.
+
+Two distinct secondary-data CIN records appear:
+- **U99999UP1991PLC013892** — secondary company-data records show the previous name Swarn Dhara Oil Mill Limited and a Ratlam address, but report inactive-for-e-filing status and zero paid-up capital.
+- **U15140MP1999PLC013839** — secondary company-data records show Khaitan Soya Limited, ROC Gwalior, Ratlam address and amalgamated status.
+
+Neither secondary record is sufficient to certify that it is the legal transferor named in the High Court-sanctioned merger. Similar names, addresses, dates, and arithmetic are not a substitute for the certified merger petition/order schedule, ROC-filed scheme documents, certified name-history records, or the transferor's register of members. **Do not merge these CIN identities in VARTA's issuer master pending primary proof.**
+
+### 10.3 Illustrative ratio arithmetic — not an individual entitlement certificate
+
+If, and only if, a holder's original register entry establishes 100 eligible original Radico shares and all scheme/allotment and subsequent corporate actions are applicable to that holding, the published ratios imply the following pathway arithmetic before any account-specific adjustments:
+
+| Pathway | Illustrative calculation |
+|---|---:|
+| Residual Radico | 62 residual shares × 1:1 merger × 5:1 subdivision = 310 Radico shares of ₹2 |
+| Fertiliser | 16 Rampur Fertilizers shares |
+| Soya | 22 Khaitan Soya shares × 4/11 = 8 KCFL shares of ₹10; subsequent 10:1 subdivision = 80 KCFL shares of ₹1 |
+
+These are **illustrative mathematical outcomes**, not a confirmation that any named person was allotted, continues to hold, or can recover these shares. Actual outcomes may depend on the original record date, allotment registers, fractional entitlements, certificate exchanges, transfers, transmission, IEPF/suspense movements, prior sales, and later corporate actions.
+
+### 10.4 Remaining evidence required before a fully closed identity / entitlement certification
+
+- Certified copy of the Indore High Court order dated 8 February 2001, including the merger petition and schedules identifying the transferor by exact legal name, registration number/CIN and registered office.
+- ROC Gwalior and/or ROC Kanpur certified company master/name-history and scheme filing records sufficient to reconcile the two Khaitan Soya CIN candidates.
+- Issuer/RTA confirmation of the original Radico allotment and each demerged-company allotment for the relevant holder/folio.
+- Current issuer/RTA/depository and IEPF/suspense confirmation for any specific claim.
+
+### 10.5 Conclusion
+
+**Certified research conclusion (qualified):** the 62:16:22 original Radico restructuring ratio, the scheme-level three-company pathway, the Rampur Fertilizers current issuer identity, the KCFL current listed-issuer identity, and the reported 2001 Khaitan Soya-to-KCFL exchange ratio are supported by the corporate records cited in this dossier. The exact Khaitan Soya transferor CIN bridge and every individual shareholder's entitlement remain unverified and must stay marked **OPEN / PRIMARY EVIDENCE REQUIRED** in VARTA.
+
+**Prepared for:** VARTA — India's Forgotten Shareholders  
+**Research cut-off:** 15 December 2026  
+**Limitation:** This certificate attests only to the scope and status of the documentary research described above; it does not authenticate originals, certify legal title, or guarantee recovery.
