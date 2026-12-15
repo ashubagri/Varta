@@ -117,3 +117,15 @@ The public IEPF workqueue contains 140 issuer/form rows (70 issuers × IEPF-2 an
 - It checks the file input, OCR text, issuer/year/face value/share quantity/security and valuation fields remain empty; OCR is disabled; the status remains reset; and no post-reset non-empty write reaches the OCR textarea.
 - Static regression assertions were added to the Python unit suite. The existing workflow installs Playwright and Chromium, so no paid browser service or additional hosted secret is required.
 - **Runtime status: pending CI execution.** Code and assertions are committed, but the test is not marked passed until a complete site-check run executes this exact revision and reports success. If the real OCR engine finishes before the reset interaction, or the worker cannot be terminated cleanly, the browser test will fail rather than record a false pass.
+
+
+## 15 December 2026 — Problem Solver / Company History integration
+
+- [x] The Old Shares Problem Solver loads the canonical/historical alias register and uses exact alias or issuer-name matches to resolve a VARTA issuer ID.
+- [x] A matched result provides a direct Company History Tracker link with the VARTA ID, so the same issuer's alias, event and security-history records can be reviewed together.
+- [x] Static regression coverage added for alias loading, tracker deep-linking, event/security evidence sources and the no-automatic-identity-merge safeguard.
+- [ ] Browser acceptance still required for exact alias, VARTA ID, ambiguous/partial name, no-match, failed-CSV-load and deep-link rendering cases.
+- [ ] Confirm the company-history tracker renders the intended issuer after following the deep link on desktop and mobile.
+- [ ] The source-backed issuer history remains cohort-limited; no national coverage or holder-level entitlement is implied.
+- **Implementation commits:** `ebf77aad51cf51f56ff9bb2e0030ce52fbc923e6` (solver), `01342ccff7ede8e7527e691e2b71ae9a171f9933` (regression test), `eece7d9529f1f1418de8c12080e1668aafcae87b` (progress log).
+- **Latest final-docs commit:** `eece7d9529f1f1418de8c12080e1668aafcae87b`. Re-run site checks and deployment for this SHA before claiming the integrated change is live.
