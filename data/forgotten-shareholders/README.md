@@ -210,6 +210,12 @@ VFS-0001 ACME SPINNERS legal identity has been corroborated against an MCA-hoste
 The 1997 BSE-hosted Radico annual report directly confirms the 62:16:22 shareholder allotment per 100 original shares. The KCFL 2000–01 and 2001–02 annual reports confirm the Khaitan Soya → KCFL 4:11 conversion, 1,835,756 KCFL shares issued, court order and subsequent certificate-exchange instructions. KCFL's official history and contemporaneous 2002 shareholder reporting corroborate the Swaran Dhara → Khaitan Soya company-name/business bridge. Two different secondary CIN records remain unresolved; neither is marked as the conclusively identified KCFL merger party. See the case dossier for the evidence hierarchy and exact outstanding primary documents.
 
 
+## Free-first claim assistance
+
+- [Open Claim Assistance & Correspondence Builder](../../claim-assistance.html) — draft issuer/RTA, IEPF, suspense, duplicate-certificate, transmission, DP and grievance correspondence; prepare a physical dispatch cover sheet and track follow-ups.
+- VARTA's core self-service workflow is intended to remain free and does not charge a percentage of recovered assets. Optional professional help is only for genuinely complex cases, with transparent written scope and fee terms; no guaranteed recovery or hidden referral commission.
+- [Read the free-first support and professional-assistance policy](forgotten-shareholders-product-blueprint.md#free-first-claim-support-and-optional-professional-assistance).
+
 ## Investor entitlement reconstruction
 
 - [Open the browser-local Investor Entitlement Reconstruction worksheet](../../investor-entitlement-checker.html) — enter an original holding, source-backed corporate-action branches and dated dividend evidence; calculate eligible successor quantities; export a case report.
