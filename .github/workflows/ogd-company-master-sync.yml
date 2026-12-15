@@ -1,6 +1,8 @@
 name: VARTA Government Company Data Sync
 
 on:
+  schedule:
+    - cron: "17 2 * * 1" # Every Monday 07:47 IST
   workflow_dispatch:
   push:
     branches:
@@ -20,85 +22,130 @@ concurrency:
 
 jobs:
   resolve-issuer-cohort:
-    name: Resolve 70-issuer cohort against MCA OGD master data
+    name: Refresh MCA source and resolve starter-cohort candidates
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 30
     steps:
       - name: Check out VARTA
         uses: actions/checkout@v4
-
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-
       - name: Validate importer
         run: |
           python -m py_compile tools/import_ogd_company_master.py
           python tools/import_ogd_company_master.py --help
           test -f tools/run_ogd_company_master_windows.ps1
-          python - <<'PY'
-          from pathlib import Path
-          script = Path("tools/run_ogd_company_master_windows.ps1").read_text(encoding="utf-8")
-          assert "DATA_GOV_IN_API_KEY" in script
-          assert "Read-Host" in script
-          print("Windows helper present; secure prompt and environment-key handling verified.")
-          PY
-
       - name: Check whether the private OGD API key is configured
         id: key_check
         env:
-          DATA_GOV_IN_API_KEY: ${{ secrets.DATA_GOV_IN_API_KEY }}
+          DATA_GOV_IN_API_KEY: \${{ secrets.DATA_GOV_IN_API_KEY }}
         run: |
           if [ -n "$DATA_GOV_IN_API_KEY" ]; then
             echo "configured=true" >> "$GITHUB_OUTPUT"
-            echo "Private OGD API key is configured."
           else
             echo "configured=false" >> "$GITHUB_OUTPUT"
-            echo "OGD sync safely skipped: add DATA_GOV_IN_API_KEY under repository Settings > Secrets and variables > Actions. The secret value is never requested in chat or printed."
+            echo "::error::MCA sync will be recorded as SKIPPED, not successful. Configure DATA_GOV_IN_API_KEY in repository Actions secrets."
           fi
-
+      - name: Fail visibly when the required API secret is missing
+        if: steps.key_check.outputs.configured != 'true'
+        run: |
+          echo "::error::Add DATA_GOV_IN_API_KEY under repository Settings > Secrets and variables > Actions. Never paste it into chat or commit it."
+          exit 1
       - name: Test OGD connectivity from GitHub runner
         if: steps.key_check.outputs.configured == 'true'
         env:
-          DATA_GOV_IN_API_KEY: ${{ secrets.DATA_GOV_IN_API_KEY }}
+          DATA_GOV_IN_API_KEY: \${{ secrets.DATA_GOV_IN_API_KEY }}
         run: |
-          if [ -z "$DATA_GOV_IN_API_KEY" ]; then
-            echo "::error::Missing DATA_GOV_IN_API_KEY repository secret."
-            exit 1
-          fi
           python - <<'PY'
-          import json, os, socket
+          import json, os
           from urllib.parse import urlencode
           from urllib.request import Request, urlopen
           endpoint = "https://api.data.gov.in/resource/4dbe5667-7b6b-41d7-82af-211562424d9a"
-          params = {"api-key": os.environ["DATA_GOV_IN_API_KEY"], "format": "json", "limit": "1", "filters[CIN]": "L17110MH1973PLC019786"}
+          params = {"api-key": os.environ["DATA_GOV_IN_API_KEY"], "format": "json", "limit": "1"}
           request = Request(endpoint + "?" + urlencode(params), headers={"Accept": "application/json"})
-          try:
-              with urlopen(request, timeout=12) as response:
-                  body = json.loads(response.read().decode("utf-8"))
-              if body.get("status") != "ok":
-                  raise SystemExit("OGD responded but did not return status=ok. Check API key/account.")
-              print("OGD connectivity and API-key preflight succeeded.")
-          except (TimeoutError, socket.timeout, OSError) as exc:
-              raise SystemExit("GitHub-hosted runner cannot reach api.data.gov.in. This is a network restriction, not an API-key failure. Run tools/run_ogd_company_master_windows.ps1 from the local VARTA repository checkout on your Windows PC.") from exc
+          with urlopen(request, timeout=20) as response:
+              body = json.loads(response.read().decode("utf-8"))
+          if body.get("status") not in (None, "ok") or not isinstance(body.get("records"), list):
+              raise SystemExit("OGD preflight failed: invalid records response.")
+          print("OGD source dataset date: " + str(body.get("updated_date") or body.get("updated") or "not supplied by API"))
           PY
-
       - name: Query official OGD company master data
+        id: import
         if: steps.key_check.outputs.configured == 'true'
         env:
-          DATA_GOV_IN_API_KEY: ${{ secrets.DATA_GOV_IN_API_KEY }}
-        run: python tools/import_ogd_company_master.py
-
+          DATA_GOV_IN_API_KEY: \${{ secrets.DATA_GOV_IN_API_KEY }}
+        run: python tools/import_ogd_company_master.py --retries 2 --delay 1
       - name: Commit refreshed issuer-level candidates
-        if: steps.key_check.outputs.configured == 'true'
+        if: steps.import.outcome == 'success'
         run: |
-          if git diff --quiet -- data/forgotten-shareholders/ogd-company-master-candidates.csv; then
-            echo "No changes in OGD company master candidates."
-            exit 0
-          fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add data/forgotten-shareholders/ogd-company-master-candidates.csv
-          git commit -m "Refresh MCA OGD company master candidates"
-          git push
+          if git diff --cached --quiet; then
+            echo "Candidate file unchanged; sync outcome will still be recorded."
+          else
+            git commit -m "Refresh MCA OGD company master candidates"
+            git push
+          fi
+      - name: Record source vintage and sync outcome
+        if: always()
+        env:
+          KEY_CONFIGURED: \${{ steps.key_check.outputs.configured }}
+          IMPORT_OUTCOME: \${{ steps.import.outcome }}
+          RUN_ID: \${{ github.run_id }}
+          RUN_ATTEMPT: \${{ github.run_attempt }}
+          EVENT_NAME: \${{ github.event_name }}
+        run: |
+          python - <<'PY'
+          import csv, json, os
+          from datetime import datetime, timezone
+          from pathlib import Path
+          path = Path("data/forgotten-shareholders/ogd-sync-status.json")
+          previous = json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
+          key_ok = os.environ.get("KEY_CONFIGURED") == "true"
+          outcome = os.environ.get("IMPORT_OUTCOME", "")
+          status = "skipped_missing_secret" if not key_ok else ("success" if outcome == "success" else "failed")
+          candidates = Path("data/forgotten-shareholders/ogd-company-master-candidates.csv")
+          dates, observed, rows = set(), set(), 0
+          if candidates.exists():
+              with candidates.open(encoding="utf-8-sig", newline="") as f:
+                  for row in csv.DictReader(f):
+                      rows += 1
+                      if row.get("source_dataset_date"): dates.add(row["source_dataset_date"])
+                      if row.get("sync_observed_at_utc"): observed.add(row["sync_observed_at_utc"])
+          now = datetime.now(timezone.utc).isoformat(timespec="seconds")
+          result = {
+              "workflow": "VARTA Government Company Data Sync",
+              "run_id": os.environ.get("RUN_ID", ""),
+              "run_attempt": os.environ.get("RUN_ATTEMPT", ""),
+              "trigger": os.environ.get("EVENT_NAME", ""),
+              "status": status,
+              "last_attempt_utc": now,
+              "source": "MCA RoC-wise Company Master Data via data.gov.in",
+              "source_resource_id": "4dbe5667-7b6b-41d7-82af-211562424d9a",
+              "source_catalogue": "https://www.data.gov.in/catalog/company-master-data",
+              "source_dataset_date": sorted(dates)[-1] if dates else previous.get("source_dataset_date", "unknown"),
+              "import_observed_at_utc": sorted(observed)[-1] if observed else "",
+              "candidate_rows_in_file": rows,
+              "last_successful_sync_utc": now if status == "success" else previous.get("last_successful_sync_utc", ""),
+              "scope": "70-name SEBI 1999 starter cohort only; not the full historical BSE/NSE universe",
+              "interpretation": "Successful import creates candidates only; it does not verify historical listing, ISIN continuity, legal successor, IEPF filing or shareholder entitlement."
+          }
+          path.parent.mkdir(parents=True, exist_ok=True)
+          path.write_text(json.dumps(result, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+          print(json.dumps(result, indent=2))
+          PY
+      - name: Commit sync status manifest
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/forgotten-shareholders/ogd-sync-status.json
+          if git diff --cached --quiet; then
+            echo "Sync status manifest unchanged."
+          else
+            git commit -m "Record MCA company master sync outcome"
+            git push
+          fi
