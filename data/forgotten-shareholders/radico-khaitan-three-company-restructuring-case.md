@@ -193,3 +193,55 @@ Also still required for full holder-level closure:
 Classify this as **three-company restructuring / corporate-action lineage with historical certificate-exchange risk**. Do not classify it as liquidation, company-wide entitlement failure, or a guaranteed recovery case.
 
 VARTA may publish issuer-level scheme ratios, public identifiers, current registrars, official claim routes and aggregate IEPF disclosures. VARTA must not publish folio numbers, shareholder names, PAN, Aadhaar, bank details, signatures, distinctive numbers or investor-wise restricted data. No recovery is guaranteed; the registrars/IEPFA and applicable law determine individual entitlement and processing.
+
+
+## 9. Entity-match audit — 15 December 2026
+
+### 9.1 The 62:16:22 shareholder ratio is directly confirmed
+
+The BSE-hosted 55th Annual Report (1997), Directors' Report, section “Business Restructuring”, states that the scheme was approved by shareholders of Radico and the two transferee companies on 17 January 1998, subject to financial-institution approvals and creditor/High Court process. It expressly says: “Every Shareholder holding 100 Shares in the Company will be allotted 62 Shares of this Residual Company, 16 Shares of Fertilizers Company and 22 Shares of Agro Company.” This is direct primary issuer disclosure of the shareholder allocation, not a calculation inferred from the balance-sheet table.
+
+The same report states the scheme effective date as 1 January 1997 and that it would take effect upon Allahabad High Court sanction. The BIFR-sanctioned scheme reproduced in Radico's official Memorandum and Articles records the restructuring, the two transferee company names, the 1 January 1997 effective date and High Court approval on 27 November 1998. A contemporaneous 28-Apr-2002 Economic Times shareholder letter separately reports a company notice dated 2-Feb-1999 about the Allahabad High Court permission and a final share-certificate exchange notice dated 5-Feb-2002. The latter is corroborative secondary evidence of the exchange process, not a substitute for the certified order or the issuer's allotment register.
+
+### 9.2 Soya name chain — corroborated at company-name level, CIN still not uniquely resolved
+
+The following independent records now align at the business/name level:
+
+1. Radico's 1997 annual report names **Swaran Dhara Oil Mills Limited** as the proposed agro transferee and specifies 22 shares for every 100 original Radico shares.
+2. KCFL's official “Products” page says its Ratlam solvent-extraction unit was spun off in the 1995 family reorganisation as a separate company named **Khaitan Soya Limited**, and says that company merged with KCFL in February 2001.
+3. KCFL's official 2000–01 annual report records the Madhya Pradesh High Court, Indore Bench order dated 8-Feb-2001; merger effective retrospectively from 1-Apr-1999; ROC filing on 14-Feb-2001; 4 KCFL shares of ₹10 each for every 11 fully paid Khaitan Soya shares of ₹10 each; and 1,835,756 KCFL shares issued to Khaitan Soya shareholders.
+4. KCFL's 2001–02 annual report again directs holders of erstwhile Khaitan Soya certificates to exchange them for KCFL shares. This corroborates a practical certificate-exchange process after the merger.
+5. A contemporaneous Economic Times report dated 28-Apr-2002 describes “Khaitan Soya” as formerly “Swaran Dhara OTI Mills” (the article appears to contain a typographical rendering of the former name).
+
+**CIN conflict retained — do not auto-merge:** secondary company-data aggregators surface (a) U99999UP1991PLC013892 with previous name “SWARN DHARA OIL MILL LIMITED” and current name “KHAITAN SOYA LIMITED”, ROC Kanpur; and (b) U15140MP1999PLC013839, a separately incorporated Khaitan Soya Limited at Dosigaon Industrial Area, Ratlam, ROC Gwalior, whose e-filing status is shown as “Amalgamated”. Both records share the Ratlam/Dosigaon location and name, but they have different CINs, incorporation dates and ROC jurisdictions. The KCFL annual report does not print the merger party's CIN. The 1991 record's reported zero paid-up capital/inactive status and the 1999 record's reported ₹70 lakh paid-up capital/amalgamated status are secondary data points, not primary proof of which legal entity held the shares exchanged in 2001.
+
+**Current match decision:** The 1997 Agro allotment → Swaran Dhara Oil Mills name → Khaitan Soya name → KCFL merger is a strong company-name/business-lineage match, corroborated by the contemporaneous shareholder report and KCFL's own business history. The exact CIN-to-merger-party bridge is **not fully certified**. Keep both CINs as separate candidate legal entities until certified ROC name-history, merger petition/order schedules or the original Khaitan Soya register identifies the merger party. Do not present either CIN as conclusively matched to the KCFL allotment register.
+
+### 9.3 Revised status of the three pathways
+
+| Pathway | Share ratio / corporate action | Match status |
+|---|---|---|
+| Residual Radico | 62/100 in 1997; 1:1 residual Radico/Abhishek Cements merger; later 5:1 split | Issuer-level lineage verified from primary issuer/BIFR records; holder allotment still requires folio evidence |
+| Maheshwari Drinks / Rampur Fertilizers | 16/100 in 1997; current issuer is Rampur Fertilizers | Name/successor and current issuer identity corroborated; holder allotment still requires folio evidence |
+| Swaran Dhara / Khaitan Soya / KCFL | 22/100 in 1997; 4 KCFL for 11 Khaitan Soya; later 10:1 split | Share ratio and company-name/business lineage corroborated; exact CIN-to-merger-party bridge remains unresolved |
+
+### 9.4 Sources added in this audit
+
+- BSE-hosted Radico 55th Annual Report 1997, Business Restructuring: https://www.bseindia.com/HIS_ANN_RPT/HISTANNR/1997/RADICO_KHAITAN_LTD-532497-MARCH-1997.PDF
+- Radico official Memorandum and Articles, reproduced BIFR sanctioned scheme: https://www.radicokhaitan.com/wp-content/uploads/2025/01/Memorandum-Articles-of-Association.pdf
+- KCFL official Soya Division history: https://kcfl.co.in/products/
+- KCFL official annual report archive: https://kcfl.co.in/annual-report/
+- KCFL 2000–01 annual report: https://pub-aac54ce9391341169a1ea76e125d3775.r2.dev/investors/annual-reports/19th-annual-report-2000-01-1hwvo0.pdf
+- KCFL 2001–02 annual report: https://pub-aac54ce9391341169a1ea76e125d3775.r2.dev/investors/annual-reports/20th-annual-report-2001-02-1g_xph.pdf
+- Contemporaneous shareholder correspondence report: https://economictimes.indiatimes.com/of-shares-and-their-vanishing-acts/articleshow/8144669.cms
+- Secondary CIN leads only: https://www.zaubacorp.com/KHAITAN-SOYA-LIMITED-U99999UP1991PLC013892 and https://www.zaubacorp.com/KHAITAN-SOYA-LIMITED-U15140MP1999PLC013839
+
+### 9.5 Remaining closure items
+
+The public corporate-action chain is now matched at issuer/name level, but these items require primary records unavailable in this review:
+1. Certified Allahabad High Court order and filed scheme with complete fractional-share and allotment clauses.
+2. Certified ROC name-history and merger-party CIN schedule for the exact Khaitan Soya entity absorbed by KCFL.
+3. The three companies' original allotment registers, folio mapping and certificate-exchange dispatch/allotment records.
+4. Holder-specific current balances and IEPF transfers, to be confirmed privately by each current RTA/IEPFA. VARTA must not collect or publish restricted holder-level data.
+
+No public evidence found here can confirm an individual shareholder's present entitlement or recovery outcome.
