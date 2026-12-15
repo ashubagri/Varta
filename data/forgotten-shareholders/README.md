@@ -203,3 +203,8 @@ VFS-0001 ACME SPINNERS legal identity has been corroborated against an MCA-hoste
 ## Special historical restructuring case dossiers
 
 - [Radico Khaitan / Rampur Fertilizers / Khaitan Soya — three-company restructuring case](radico-khaitan-three-company-restructuring-case.md). Documents the 1997 62:16:22 allocation, the residual Radico reverse merger, Maheshwari Drinks → Rampur Fertilizers, Khaitan Soya → KCFL merger ratio, later splits, current ISIN/RTA routes, aggregate IEPF disclosures and unresolved CIN/holder-level evidence. This is a special historical case dossier, not an addition to the SEBI 70-company cohort or the issuer-register row count.
+
+
+### Radico three-company case — entity-match audit (15 December 2026)
+
+The 1997 BSE-hosted Radico annual report directly confirms the 62:16:22 shareholder allotment per 100 original shares. The KCFL 2000–01 and 2001–02 annual reports confirm the Khaitan Soya → KCFL 4:11 conversion, 1,835,756 KCFL shares issued, court order and subsequent certificate-exchange instructions. KCFL's official history and contemporaneous 2002 shareholder reporting corroborate the Swaran Dhara → Khaitan Soya company-name/business bridge. Two different secondary CIN records remain unresolved; neither is marked as the conclusively identified KCFL merger party. See the case dossier for the evidence hierarchy and exact outstanding primary documents.
