@@ -12,6 +12,7 @@ import argparse
 import csv
 from email.utils import parsedate_to_datetime
 import json
+from datetime import datetime, timezone
 import os
 import sys
 import time
@@ -32,8 +33,9 @@ OUTPUT_FIELDS = (
     "company_subcategory", "authorised_capital_inr", "paid_up_capital_inr",
     "registration_date", "roc", "state", "nic_code",
     "industrial_classification", "match_status", "query_variant", "source_catalogue",
-    "source_resource_id",
+    "source_resource_id", "source_dataset_date", "sync_observed_at_utc",
 )
+SYNC_META = {"source_dataset_date": "", "sync_observed_at_utc": ""}
 
 
 class OGDRequestError(RuntimeError):
@@ -55,6 +57,9 @@ def request_records(params: dict[str, str], api_key: str, timeout: int,
                 if "key" in message.lower():
                     raise OGDRequestError("OGD rejected the API key; check the saved GitHub secret.")
                 raise OGDRequestError(f"OGD API returned status: {message}")
+            if payload.get("updated_date") or payload.get("updated"):
+                SYNC_META["source_dataset_date"] = str(payload.get("updated_date") or payload.get("updated"))
+            SYNC_META["sync_observed_at_utc"] = datetime.now(timezone.utc).isoformat(timespec="seconds")
             records = payload.get("records", [])
             if not isinstance(records, list):
                 raise OGDRequestError("OGD response did not contain a records array.")
@@ -137,6 +142,8 @@ def map_record(issuer: dict, record: dict, status: str) -> dict:
         "query_variant": issuer.get("_query_variant", ""),
         "source_catalogue": CATALOGUE,
         "source_resource_id": RESOURCE_ID,
+        "source_dataset_date": SYNC_META["source_dataset_date"],
+        "sync_observed_at_utc": SYNC_META["sync_observed_at_utc"],
     }
 
 
@@ -234,6 +241,8 @@ def main() -> int:
             time.sleep(args.delay)
 
     print(f"Checkpoint saved: {args.output} ({len(output)} rows; {errors} API failures)")
+    print("OGD source dataset date: " + (SYNC_META["source_dataset_date"] or "not supplied by API"))
+    print("Sync observed UTC: " + SYNC_META["sync_observed_at_utc"])
     print("Attribution: Contains Ministry of Corporate Affairs Company Master Data, published on OGD India under the Government Open Data License – India. MCA and OGD do not endorse VARTA.")
     print("No shareholder personal data is requested. Candidate matches require independent CIN and historical-security review.")
     return 1 if errors else 0
