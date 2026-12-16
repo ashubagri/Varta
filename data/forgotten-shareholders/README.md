@@ -9,6 +9,7 @@ Primary source:
 - https://www.sebi.gov.in/media/public-notices/sep-1999/vanishing-companies-public-notice_18732.html
 
 ## Platform roadmap
+- Shareholder wealth-history specification and authority routing: `shareholder-wealth-history-and-action-roadmap.md`. It covers rights/bonus/split/consolidation/merger/demerger, dated dividend states, successor securities and case-specific issuer/RTA/MCA/IEPFA/exchange/SEBI/depository/NCLT/IBBI/RBI routing.
 See:
 - Public roadmap: https://ashubagri.github.io/Varta/forgotten-shareholders-platform.html
 - Detailed implementation plan: `platform-roadmap.md`
