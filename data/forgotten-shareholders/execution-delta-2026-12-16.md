@@ -212,3 +212,17 @@ GitHub Actions site-check run `49746243306` and Pages deployment run `4974624107
 ### Validation
 - Changed Markdown/test content was checked for required source identifiers, access classifications and separate vintage/retrieval assertions before commit.
 - GitHub Actions test execution for the new regression tests has not yet been observed in this run; do not call the tests passed until CI reports success.
+
+
+### Additional MCA dataset mapping relevant to shareholder wealth reconstruction
+A closer review of the official framework table (page 3) identified:
+- Row 20 Name Reservation & Name Change — CAT-1 Open.
+- Row 23 Share Capital Alteration — CAT-1 Open; its published description includes share-count/class/face-value changes and increase, reduction, consolidation, subdivision, reclassification and issue/allotment information. This is a useful official issuer-level research source for rights/bonus/split leads, but it does not establish a particular shareholder's entitlement or allotment.
+- Row 22 Company Conversion / Status Change — CAT-1 Open.
+- Row 50 Strike-off / Restoration — CAT-1 Open.
+- Rows 28 Capital Reduction, 29 Buy-back and 52 Merger/Amalgamation/Arrangement — CAT-2 Registered Access.
+- Rows 24 Securities Allotment, 25 Shareholding & Members, 27 Share Transfer/Transmission and IEPF-2 / investor-wise IEPF-4 — CAT-3 Restricted Access. These are not to be copied into VARTA's public dataset.
+
+The runbook now explicitly maps these source classes to the shareholder-history workflow and prevents restricted allottee/holder-level information from entering the public archive. Official framework: https://mcacdm.nic.in/docs/Data_Framework_Datasets_ocr-20261120.pdf.
+
+Additional runbook commit: `6f1b0fbeb150d8bfd5105fc99902ae30bfa55269`.
