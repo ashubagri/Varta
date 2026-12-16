@@ -139,6 +139,7 @@ jobs:
             echo "Candidate file unchanged; sync outcome will still be recorded."
           else
             git commit -m "Refresh MCA OGD company master candidates"
+            git pull --rebase origin main
             git push
           fi
       - name: Record source vintage and sync outcome
@@ -199,5 +200,6 @@ jobs:
             echo "Sync status manifest unchanged."
           else
             git commit -m "Record MCA company master sync outcome"
+            git pull --rebase origin main
             git push
           fi
