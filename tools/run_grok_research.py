@@ -39,7 +39,7 @@ def collect_context() -> str:
     for folder in (ROOT / "data" / "forgotten-shareholders", ROOT / "tools", ROOT / ".github" / "workflows"):
         if folder.exists():
             for path in sorted(folder.rglob("*")):
-                if not path.is_file() or path.suffix.lower() not in {".md", ".py", ".yml", ".yaml"}:
+                if not path.is_file() or path.suffix.lower() not in {".md", ".yml", ".yaml"}:
                     continue
                 low = str(path).lower()
                 if any(term in low for term in ("secret", "token", "credential", "private", "personal", "shareholder-record")):
