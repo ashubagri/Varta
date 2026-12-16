@@ -71,13 +71,14 @@ The pilot is limited to public corporate/issuer-level research. Do not request o
 
 ## Commercial status
 
-- Sample report: prepared for ACME SPINNERS; it explicitly leaves exchange/security continuity unresolved.
-- Pilot service description: this document.
+- Sample report: prepared for ACME SPINNERS and now published as `sample-issuer-history-report.html`; it explicitly leaves exchange/security continuity unresolved.
+- Pilot service description: this document. Public service enquiries are now presented on `partner.html#issuer-research`.
 - Prospect list and outreach drafts: prepared, not sent.
 - Discovery interviews: 0 confirmed.
 - Paying customers: 0.
 - Validated pricing: none.
 - Revenue: ₹0.
-- No outreach may be sent without the user's explicit approval.
+- Public enquiry route: LinkedIn profile linked from `partner.html`; no email, payment gateway, bank/UPI details or online checkout is configured.
+- No outreach may be sent without the user's explicit approval. The user must also configure a legitimate payment method before any customer payment is accepted.
 
 **Decision rule:** VARTA earns trust by keeping the official route free and charging, if at all, only for genuinely valuable independent research. If professionals will not pay for that research, change the business model rather than disguising a free government service as a paid one.
