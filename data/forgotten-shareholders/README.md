@@ -232,3 +232,19 @@ The 1997 BSE-hosted Radico annual report directly confirms the 62:16:22 sharehol
 - Methodology and evidence rules: `issuer-rta-contact-directory-methodology.md`.
 - Regulatory reference: SEBI's January 2026 Investor Service Requests FAQ says RTA addresses can be checked through SEBI's registered RTA list, BSE/NSE issuer pages and issuer websites. SEBI's 2025 Master Circular also requires RTAs to publish complete contact details on their websites and listed-company/exchange websites. Always re-check immediately before dispatch.
 - This is a first cohort workqueue, not a complete national RTA directory. Do not send original certificates to an address unless the exact issuer/security mandate, current address and document requirement have been re-verified.
+
+
+## Exchange delisting evidence register — 16 December 2026
+
+The issuer-level event register is available at:
+- `delisting-evidence-register.csv` — 153 notice-level event records across BSE, NSE, Calcutta Stock Exchange and Delhi Stock Exchange.
+- `nse-delisting-committee-order-index.csv` — 30 NSE issuer-order index entries, six of which now have operative issuer-specific order/circular/final-notice evidence linked.
+- `bse-2017-delisting-55.csv` — 55 BSE delisting events effective 23-Aug-2017.
+- `bse-2023-compulsory-delisting-73.csv` — 73 BSE compulsory delisting notice rows effective 23-Nov-2023.
+- `bse-delisting-status-corrections.csv` — later BSE status corrections, including five 2018 delisting rescissions and two 2026 compulsory delisting rows.
+
+The 153 event records include 55 BSE 2017 rows, 73 BSE 2023 rows (one Naisargik Agritech row is represented once in the main register), five BSE 2018 rescission/status corrections, two BSE 2026 delisting events and other issuer-specific BSE/NSE/CSE/DSE events. A record proves only the event and fields supported by its cited exchange notice. It does not establish CIN/ISIN continuity, current legal status, liquidation, exit-offer payment to an individual, shareholder ownership or IEPF transfer.
+
+Six issuer-specific NSE delistings are now shown as a sample on the public page: Poddar Housing, Varanium Cloud, Penta Gold, S.S. Infrastructure, Jindal Cotex and Soni Soya. Published fair values are exchange/valuer values only, not proof of payment. The direct NSE CML63287 PDF for Soni Soya's later Dissemination Board move was not independently retrieved; the public dataset explicitly labels that detail as a secondary lead.
+
+Current national coverage remains incomplete. The MCA OGD company-master import has not succeeded; the 70-name identity cohort is not fully reconciled; 335 annual-report issuer-periods remain unchecked; and all 140 issuer/form IEPF filing checks remain unverified. Do not describe the project as a complete national issuer database.
