@@ -2468,3 +2468,15 @@ GitHub Actions site-check run `49746243306` and Pages deployment run `4974624107
 - Validation: workflow structure and test assertions inspected against fetched files. Full Python suite, YAML validation and a new Actions run remain pending. The previous run 49885651019 completed green despite a failed preflight; the next run must show a failed conclusion when the authenticated request fails.
 - Official workflow semantics: GitHub documents that continue-on-error prevents a step failure from failing its job, and later steps can use steps.<id>.outcome to inspect the underlying result. Sources: https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax and https://docs.github.com/en/actions/reference/workflows-and-actions/expressions.
 - Privacy and source controls unchanged: API key and query string are not written to the manifest; no CAPTCHA bypass or investor-level data access.
+
+
+## 17 December 2026 — repair malformed MCA workflow shell blocks and gate ordering
+
+- Re-inspected live main at 3c46210506c90153535c5cd0ede00c8d743ac9d5, including the actual workflow, regression tests and progress log. The previous change was not syntactically valid: the candidate-commit shell conditional lacked its closing `fi`, while the final failure-gate block contained a stray `fi` after `exit 1`. In addition, the failure gate appeared before the always-run status-manifest writer, contradicting the test and risking loss of diagnostics.
+- Corrected `.github/workflows/ogd-company-master-sync.yml`: closed the candidate-commit conditional; removed the stray terminator from the failure gate; moved the failure gate after the status-manifest commit so preflight/import outcomes are recorded before the job fails.
+- Extended `tools/test_forgotten_shareholders_evidence.py` with a regression check for shell-block closure, absence of the stray terminator, and final failure-gate ordering. Existing test also checks preflight/import outcome conditions.
+- Files changed: workflow (one file), evidence tests (one test added), progress log (one entry). No issuer, security, annual-report or IEPF data rows changed.
+- Pre-commit validation: exact structural assertions against the complete proposed workflow passed in-memory; no credentials or query strings are included. GitHub Actions YAML/shell execution and full Python suite still require the new commit's CI run.
+- Current main before this repair: 3c46210506c90153535c5cd0ede00c8d743ac9d5; base tree: 73bf5b0c584dee35e89fce7fda4ea0cdf42b4900. Next verification must inspect Actions runs for the new SHA and the published Pages URLs.
+- Source/evidence: live workflow at https://github.com/ashubagri/Varta/blob/main/.github/workflows/ogd-company-master-sync.yml ; GitHub Actions workflow syntax and expressions documentation https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax and https://docs.github.com/en/actions/reference/workflows-and-actions/expressions .
+- Privacy: no shareholder-level records or personal data accessed. National MCA import remains blocked; 70 candidate names remain unverified.
