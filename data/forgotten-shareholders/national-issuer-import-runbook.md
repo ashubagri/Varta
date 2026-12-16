@@ -16,10 +16,12 @@ Last reviewed: 10 December 2026
 
 MCA's Corporate Data Management portal exposes a November 2026 Data Framework workbook/PDF. Its taxonomy identifies several relevant sources beyond the current OGD company-master snapshot:
 
-- **Name Reservation & Name Change Dataset** — MCA-21, **Open Access (CAT-1)** (row 20). High-priority official source to investigate for historical legal-name/CIN continuity across the 70-company cohort. The classification alone does not prove an unrestricted bulk-download endpoint is available; verify the portal's published download/metadata and licence before ingesting.
+- **Name Reservation & Name Change Dataset** — MCA-21, **Open Access (CAT-1)** (row 20). High-priority official source for historical legal-name/CIN continuity. Verify the actual download route, fields and licence before ingesting.
+- **Share Capital Alteration Dataset** — MCA-21, **Open Access (CAT-1)** (row 23). The framework describes changes to authorised/issued/subscribed/paid-up capital, share number/class, face value, increase/reduction/consolidation/subdivision/reclassification and issue/allotment information. This is directly relevant to reconstructing corporate capital events, but each rights/bonus/split event still needs its specific filed notice, effective date and shareholder eligibility evidence. The dataset's existence does not establish individual allotment.
+- **Company Conversion / Status Change Dataset** — MCA-21, **Open Access (CAT-1)** (row 22); potentially useful as a separate legal-form/status timeline.
 - **Strike-off / Restoration Dataset** — MCA-21, **Open Access (CAT-1)** (row 50). Use only as a separate legal-status event layer; strike-off/restoration is not exchange delisting.
-- **Merger / Amalgamation / Arrangement Dataset** — MCA-21, **Registered Access (CAT-2)** (row 52). Not an open anonymous bulk source. Use only through an authorised registered route; otherwise mark access-limited and rely on public NCLT/issuer/exchange orders.
-- The framework classifies IEPF-2 and investor-wise IEPF-4 datasets as Restricted Access (CAT-3); VARTA must not attempt to obtain or republish restricted holder-level records.
+- **Merger / Amalgamation / Arrangement Dataset** — MCA-21, **Registered Access (CAT-2)** (row 52); **Share Capital Reduction** (row 28) and **Buy-back of Securities** (row 29) are also CAT-2. These are not open anonymous bulk sources. Use only through an authorised registered route; otherwise mark access-limited and rely on public NCLT/issuer/exchange orders.
+- **Securities Allotment** (row 24), **Shareholding & Members** (row 25) and **Share Transfer / Transmission** (row 27) are Restricted Access (CAT-3). Do not seek, ingest or republish investor/allottee-level records. IEPF-2 and investor-wise IEPF-4 are also CAT-3.
 
 Official framework document: https://mcacdm.nic.in/docs/Data_Framework_Datasets_ocr-20261120.pdf
 Official MCA CDM portal: https://www.mcacdm.nic.in/company-master-details
