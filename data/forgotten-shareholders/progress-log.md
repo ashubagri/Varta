@@ -2256,3 +2256,12 @@ These are notice-level exchange events, not complete legal/security histories. C
 - `cafdbac721fef3556278602256de39d235f761ea` — research README updated.
 - `3af6e3154e1739cbae4d33bd07e12eb036fd6914` — public page links to complete event register and BSE batches.
 - `2af8a92be1244a7e7294eb7fa777a84bb9fb59f2` — BSE batch and status-reversal tests added.
+
+
+### Searchable public exchange-event tool
+- Added `exchange-event-search.html`, a browser-side search over the 153-row delisting/status-correction register.
+- Search supports issuer name, scrip code/evidence text, event date and exchange filter (BSE, NSE, Calcutta Stock Exchange, Delhi Stock Exchange).
+- The page loads the public CSV directly, checks the expected 153-row dataset, renders using DOM text nodes (no `innerHTML`), and fails closed with a data-load message rather than inventing no-match results.
+- Linked the search tool from the main Forgotten Shareholders page.
+- Added automated tests for dataset count, exchange filters, safe text rendering, and the main-page link.
+- Commits: `f2e7ac5ec9fbf30b7c8a833d2a8d71c972a835f6` (new search page), `8b9059cba05c36bace2fe029062b536c75697fbe` (main-page link), `8c56bd6a6fb5baca3e53a92120204dbd49082c2d` (tests).
