@@ -311,6 +311,8 @@ class ForgottenShareholdersEvidenceTests(unittest.TestCase):
             "VARANIUM CLOUD LIMITED": ("2026-04-22", "CLOUD"),
             "PENTA GOLD LIMITED": ("2025-07-25", "PENTAGOLD"),
             "S.S. INFRASTRUCTURE DEVELOPMENT CONSULTANTS LIMITED": ("2025-07-25", "SSINFRA"),
+            "JINDAL COTEX LIMITED": ("2024-11-11", "JINDCOT"),
+            "SONI SOYA PRODUCTS LIMITED": ("2024-07-05", "SONISOYA"),
         }
         found = {r["issuer_name"]: r for r in rows if r.get("issuer_name") in expected}
         self.assertEqual(set(found), set(expected))
