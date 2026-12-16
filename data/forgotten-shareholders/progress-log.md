@@ -2435,3 +2435,14 @@ GitHub Actions site-check run `49746243306` and Pages deployment run `4974624107
 - Pre-commit validation: source/test insertion anchors and all required assertions checked against fetched repository contents. Python test execution is delegated to the post-commit GitHub Actions run; not yet claimed passing.
 - Blocker remains: CDM's machine-readable export contract and a human-authorised export file are not available to this run. The OGD API endpoint remains separately unresolved. No national import claimed.
 - Sources: https://mcacdm.nic.in/docs/Data_Framework_Datasets_ocr-20261120.pdf (row 18); https://www.mcacdm.nic.in/company-master-details; https://data.gov.in/resource/registrars-companies-roc-wise-company-master-data
+
+
+## 16 December 2026 — authenticated OGD sync timeout isolated
+
+- Inspected live main at d41b0b62c48722a4fb21002e68f61e5b8b6e709b and failed scheduled sync run 49858374119. Its job log shows api.data.gov.in DNS resolution and TLS succeeded; the unauthenticated diagnostic returned HTTP 400, which confirms the host answered but does not validate the authenticated API request.
+- The configured-key request to resource 4dbe5667-7b6b-41d7-82af-211562424d9a timed out while reading the response on all three 45-second attempts. The API key was configured. There is no observed 401/403 rejection. The importer did not start and no rows were received.
+- The workflow wrote status=failed, but its public status JSON did not retain the failing stage or diagnostic. Existing candidate file remains 70 rows; these are unresolved name candidates, not verified identities. No issuer or event records changed.
+- A proposed workflow repair to retain preflight failure stage/detail and gate the importer on successful authenticated preflight passed in-memory string assertions, but the GitHub API write operation failed before any ref update. No code change or commit is claimed in this entry.
+- Next repair: add safe PRELIGHT_OUTCOME/PREFLIGHT_DETAIL outputs to the named preflight step, persist failure_stage/failure_detail in ogd-sync-status.json, and add a regression test. Keep the API key out of logs and manifest. OGD national import remains blocked.
+- Evidence: https://github.com/ashubagri/Varta/actions/runs/49858374119 ; official MCA CDM export page https://www.mcacdm.nic.in/company-master-details ; MCA searchable database acceptable-use notice https://www.mca.gov.in/content/mca/global/en/fo-user-registration.html .
+- Privacy: no investor-level or personal data accessed.
