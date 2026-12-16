@@ -489,5 +489,15 @@ class ForgottenShareholdersEvidenceTests(unittest.TestCase):
             self.assertIn(term, page)
 
 
+    def test_exchange_status_reversal_is_not_misclassified_as_suspension_or_relisting(self):
+        page = (ROOT / "company-history-tracker.html").read_text(encoding="utf-8")
+        self.assertIn('option value="status-reversal"', page)
+        self.assertIn("if(/status reversal|status changed from delisted|delisted to suspended/.test(t))return 'status-reversal'", page)
+        self.assertLess(page.index("return 'status-reversal'"), page.index("return 'delisting'"))
+        self.assertLess(page.index("return 'status-reversal'"), page.index("return 'suspension'"))
+        self.assertIn("does not establish that trading resumed", page.lower())
+
+
+
 if __name__ == "__main__":
     unittest.main()

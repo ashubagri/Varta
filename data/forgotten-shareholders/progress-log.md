@@ -2381,3 +2381,14 @@ GitHub Actions site-check run `49746243306` and Pages deployment run `4974624107
 - Sources: https://www.publicnow.com/view/5EADB52E358069261D932F804B2D5DE8B96D8DE8 ; https://www.bseindia.com/markets/MarketInfo/DispNewNoticesCirculars.aspx?page=20250411-77 ; https://nsearchives.nseindia.com/content/circulars/CML67608.pdf
 - This update does not establish that SecUR's SAT appeal was filed, stayed or decided. The 19-Oct-2026 board approval remains distinct from an actual SAT docket/order. BSE's 02-Dec-2026 compulsory-delisting notice is still not independently retrieved from the original PDF URL.
 - No shareholder personal data was accessed; no payment or entitlement is inferred.
+
+
+## 16 December 2026 — exchange status-reversal classification correction
+
+- Re-inspected live history tracker, unit tests, 32-row company-history event register and GitHub Actions for parent commit `0c6aa01168c25fac57ea87f3af409661727d20df`.
+- Found a classification defect: labels such as “status reversal from Delisted to Suspended” matched generic delisting/suspension patterns. The UI could therefore conflate a separate exchange status reversal with a delisting or a trading suspension.
+- Added a distinct “Exchange status reversal” filter and classifier precedence ahead of delisting/suspension in `company-history-tracker.html`. The explanatory note says Delisted → Suspended does not establish resumed trading.
+- Added regression test `test_exchange_status_reversal_is_not_misclassified_as_suspension_or_relisting` in `tools/test_forgotten_shareholders_evidence.py`. No source event was reclassified and no evidence status was promoted.
+- Pre-commit checks: all edit anchors present; expected classifier, filter and test strings verified; source data unchanged. CI must run the full Python, HTML/link and browser/mobile suite after push.
+- Parent validation: site checks run `49781757817` success; Pages run `49781756417` success (build and deploy); GitLab mirror `49781758063` success. Commit-check `49781757249` remained in progress. Live Pages URLs could not be fetched by the web reader (internal error); deployment success is not live-content verification.
+- Files changed: `company-history-tracker.html`, `tools/test_forgotten_shareholders_evidence.py`, this progress log. Company-history register remains 32 rows; no new issuer/security event. Project and national coverage remain incomplete.
