@@ -41,3 +41,24 @@ Retrieval date: 2026-12-16.
 
 ## Evidence discipline
 Statuses remain: verified, partial, unresolved, restricted/inaccessible, not checked. No absent listing or filing is treated as proof of non-existence. No investor-wise IEPF-4 data is collected or published. No raw hashes or issuer-level import totals are claimed without a downloaded source file.
+
+
+## BSE status-reversal lead — fresh public-source review
+
+Retrieval date: 2026-12-16.
+
+- A BSE-authored public notice, reproduced in an NSE-hosted corporate filing PDF dated 30-Aug-2026, states that BSE Trading Notice No. 20260723-2 changed the status of two companies from **Delisted** to **Suspended** pursuant to a Securities Appellate Tribunal decision.
+- Issuer rows shown in the notice: Trinity Tradelink Ltd (BSE scrip 512417) and Newever Trade Wings Ltd (BSE scrip 536644).
+- Reproduction URL: https://nsearchives.nseindia.com/corporate/ATAM_30082026115207_INTIMATIONTOEXCHANGEOCRSIGNED__1_.pdf
+- Source quality: partial. This is a reproduction of a BSE-authored notice hosted in an NSE issuer-filing archive, not the original BSE notice endpoint. The underlying SAT order and original BSE trading notice have not yet been retrieved.
+- Required follow-up before changing VARTA issuer status: obtain the original BSE Trading Notice No. 20260723-2, retrieve and read the SAT order, confirm exact issuer identifiers and historical scrip/security continuity, and preserve the notice/PDF raw bytes and SHA-256.
+- Do not interpret the status change as resumption of trading, restoration of listing, dissolution, or an IEPF transfer. It is specifically a reported change from Delisted to Suspended.
+
+## Current-run official-source access result
+
+- MCA STK-7 index currently exposes the 07-Dec-2026 ROC-C-PACE batch advertised as 1,210 companies across 31 states. This run did not retrieve the downloadable raw file; row count and hash remain unverified.
+- MCA monthly archive currently advertises October-2026 company registration and September-2026 section 248(2) strike-off files. Landing page also shows an intermittent "No results found / Something went wrong" state. No raw file downloaded.
+- NSE Delisting Committee index lists 09-Oct-2026 orders for SecUR Credentials, Suumaya Industries and Poddar Housing and Development. Index discovery is not a substitute for each operative order and final implementation notice.
+- NSE Company Status portal currently renders 10 of 44 ASM rows in its preview. ASM surveillance is not suspension or delisting; no CSV export was obtained.
+- NSE Security Information page reports 155 compulsory-delisted companies on its Dissemination Board. This remains an aggregate count only.
+- A targeted web search for a directly accessible BSE 2026 compulsory-delisting notice returned no results. This search failure is not evidence that BSE notices do not exist.
