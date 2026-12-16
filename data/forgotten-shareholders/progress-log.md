@@ -2516,3 +2516,12 @@ GitHub Actions site-check run `49746243306` and Pages deployment run `4974624107
 - Official design reference for status/outcome distinctions in GitHub automation is https://docs.github.com/en/actions/reference/workflows-and-actions/contexts (steps.outcome vs steps.conclusion); exchange-event facts continue to require exchange/issuer primary notices.
 - Commit adding schema: 840710b18a49c16bdb0f7c779b5979517ed80055. A schema-specific regression test and CI/Pages validation are still pending; do not claim the schema is integrated into the UI until that work is complete.
 - Privacy: schema contains corporate/security event fields only; no investor identifiers, shareholder names, folios, PAN/Aadhaar, addresses, DP/client IDs, signatures or certificate images.
+
+
+### Schema regression and publication check addendum — 17 December 2026
+
+- Added `test_exchange_lifecycle_schema_separates_relisting_and_successor_admission` to `tools/test_forgotten_shareholders_evidence.py`; it parses the schema with Python's standard `json` module and asserts distinct lifecycle types, continuity values, evidence status and mandatory provenance/interpretation fields.
+- Re-fetched the schema from GitHub after commit `840710b18a49c16bdb0f7c779b5979517ed80055`; the published repository file is valid JSON (4,296 bytes). Re-fetched the regression test and confirmed the test is present.
+- The progress-log and test updates are separate GitHub contents commits (`cdf73c21ccfdd85c13e10ed4a7836c598c00f609` and `08e49e9b769b3bfce6906228990d45f0b2402e6d` respectively). Commit-run lookup returned no workflow runs for the final SHA; do not infer that tests ran. A local full Python suite was not executed in this automation environment.
+- Live Pages checks for `company-history-tracker.html` and the new schema JSON returned internal errors in the web reader. Pages deployment/live HTTP publication for the new commits is not verified.
+- Next implementation step is to wire the normalized schema into lifecycle rendering and migrate only records with sufficient source data; current 31 free-text events and 155 notice rows remain unchanged and must not be treated as fully normalized.
