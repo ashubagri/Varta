@@ -71,6 +71,17 @@ class ForgottenShareholdersEvidenceTests(unittest.TestCase):
                 self.assertTrue((row.get("source_page_or_clause") or "").strip(), row)
                 self.assertTrue((row.get("evidence_class") or "").strip(), row)
 
+    def test_company_history_tracker_separates_exchange_lifecycle_events(self):
+        page = (ROOT / "company-history-tracker.html").read_text(encoding="utf-8")
+        self.assertIn('id="exchangeLifecycle"', page)
+        self.assertIn('id="lifecycleRows"', page)
+        self.assertIn("listing|suspension|delist|relist", page)
+        self.assertIn("No relisting or re-admission event is currently recorded", page)
+        self.assertIn("This is not evidence that no relisting occurred", page)
+        self.assertIn("does not by itself prove that an old holder received successor shares", page)
+        self.assertIn("exchange_before:r[ei.exchange_before]", page)
+        self.assertIn("exchange_after:r[ei.exchange_after]", page)
+
     def test_alias_register_is_source_backed_and_cautious(self):
         rows = read_rows(DATA / "issuer-alias-evidence-register.csv")
         self.assertTrue(rows)
