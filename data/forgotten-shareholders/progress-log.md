@@ -2312,3 +2312,26 @@ These are notice-level exchange events, not complete legal/security histories. C
 
 ### Validation state
 GitHub Actions site-check run `49746243306` and Pages deployment run `49746241074` were queued when this note was written. The latest changes must not be called deployed or test-passed until those runs complete successfully.
+
+## 16 December 2026 — primary NSE delisting chronology verified for Suumaya Industries and SecUR Credentials
+
+### Research completed
+- Retrieved and reviewed the primary NSE Delisting Committee orders for Suumaya Industries Limited (symbol SUULD) and SecUR Credentials Limited (symbol SECURCRED), both dated 09-Oct-2026.
+- Suumaya: NSE order records SME listing effective 04-Jun-2018, Main Board migration effective 19-Oct-2020, trading suspension effective 09-Jun-2025, and committee direction for compulsory delisting. NSE circular CML76832 sets delisting effective 16-Oct-2026.
+- SecUR Credentials: NSE order records SME listing effective 13-Nov-2017, Main Board migration effective 17-Oct-2022, trading suspension effective 13-Dec-2024, and committee direction for compulsory delisting. NSE circular CML76832 sets delisting effective 16-Oct-2026.
+- NSE final public notice dated 09-Dec-2026 lists fair value as Nil for both issuers. This is recorded as the published valuation field only; it is not evidence of payment, zero shareholder rights, or no entitlement.
+- Added two issuer-level records (VFS-0122 and VFS-0123), two delisting events (EVT-0158 and EVT-0159), and two NSE-symbol security-history records (SEC-0080 and SEC-0081). Primary NSE order, circular and final-public-notice URLs are preserved.
+- CIN, BSE cross-listing, ISIN, depository lifecycle, current RTA, exit-offer/payment and IEPF status remain unresolved. No personal shareholder or promoter data was copied.
+
+### Files changed
+- `delisting-evidence-register.csv` — EVT-0158 and EVT-0159.
+- `issuer-verification-register.csv` — VFS-0122 and VFS-0123; no CIN guessed.
+- `issuer-identity-evidence.csv` — two primary NSE evidence rows.
+- `issuer-security-history.csv` — SEC-0080 and SEC-0081.
+- `nse-delisting-committee-order-index.csv` — two 09-Oct-2026 committee-order index leads added in the preceding commit.
+
+### Source limitations and next checks
+- NSE records prove the NSE issuer/symbol chronology and delisting date, not a full legal-entity or cross-exchange identity graph.
+- Retrieve original MCA CIN/name history, BSE security-master/cross-listing evidence, NSDL/CDSL ISIN history and the current issuer/RTA service route for both issuers.
+- Verify the exit-offer process and actual payment status from primary evidence; do not infer individual payment or IEPF transfer from the NSE Nil fair-value field.
+- The national issuer dataset, 350 annual-report checks and 140 IEPF issuer/form checks remain incomplete; this two-issuer batch does not change those completion totals.
