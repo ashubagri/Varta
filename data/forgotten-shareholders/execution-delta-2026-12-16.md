@@ -41,3 +41,39 @@
 - Updated `.github/workflows/ogd-company-master-sync.yml` so both the candidate-file commit and the status-manifest commit run `git pull --rebase origin main` before pushing. This addresses the observed non-fast-forward rejection when another commit lands during the scheduled job.
 - Commit: `7b4a83576ac43bfd822df14a7fd9e7c88679bd0c`.
 - This does not solve the independent OGD API network block. The push-triggered retest must confirm that the status manifest is committed even when the OGD preflight fails.
+
+
+## Exchange evidence batch — 16 December 2026
+
+### Four issuer-specific NSE compulsory delistings upgraded
+The following rows were added to `delisting-evidence-register.csv` and their corresponding rows in `nse-delisting-committee-order-index.csv` were upgraded from index-only leads to primary issuer-specific exchange evidence:
+
+| Issuer | NSE symbol | ISIN | Operative delisting date | Primary exchange evidence |
+|---|---|---|---|---|
+| Poddar Housing and Development Limited | PODDARHOUS | INE888B01018 | 16-Oct-2026 | NSE committee order, NSE CML76832 circular and NSE CML77524 dissemination-board circular |
+| Varanium Cloud Limited | CLOUD | Not confirmed from the retrieved official page | 22-Apr-2026 | NSE CML73740 delisting circular and CML74330 dissemination-board circular |
+| Penta Gold Limited | PENTAGOLD | INE175Y01012 | 25-Jul-2025 | NSE committee order, CML69182 delisting circular and 02-Sep-2025 final public notice |
+| S.S. Infrastructure Development Consultants Limited | SSINFRA | INE182Z01015 | 25-Jul-2025 | NSE committee order, CML69182 delisting circular and 02-Sep-2025 final public notice |
+
+The two 2025 final public notices publish fair values of ₹18.19/share (Penta Gold) and ₹33.50/share (S.S. Infrastructure). Those are published exit valuations only; they do not prove that any particular shareholder was paid. No promoter names, addresses or other personal data were copied. The Varanium order-index date is recorded as 23-Mar-2026 while the PDF filename indicates 16-Apr-2026; that document-date discrepancy remains flagged rather than silently harmonised.
+
+### New official source coverage
+- NSE Delisting Committee index currently yields 30 issuer-order index entries in the repository; index presence is only an order retrieval lead unless the operative order and final notice are checked.
+- MSEI official page exposes a dated 30-Sep-2026 delisted-companies XLSX. The official download URL was captured, but the workbook binary could not be downloaded in this run; raw-file hash and row counts are therefore not claimed.
+- SEBI Annual Report 2025-26 Table 4.8 was added as an aggregate benchmark: FY2025-26 delisted scrips — BSE 60, NSE 13, MSEI 8. These are aggregate counts, not issuer-level records.
+
+### Queue accounting after this batch
+- Delisting evidence register: 17 event records total, including four new primary NSE issuer events; several older records remain provisional, partial or index-only.
+- NSE Delisting Committee order index: 30 issuer rows; four now have issuer-specific operative evidence linked.
+- Annual-report issuer-period queue: 350 rows — 10 reviewed, 5 restricted, 335 not yet checked.
+- IEPF issuer/form queue: 140 rows — all 140 remain “Not verified; no issuer-specific original filing captured” in the current index snapshot.
+- MCA OGD company-master import: still failed. The API key presence check passes, but GitHub Ubuntu runner reports connection refused / no route to host to `api.data.gov.in:443`; import skipped and no new raw rows obtained. See [run 49742739801](https://github.com/ashubagri/Varta/actions/runs/49742739801). The status-manifest commit step succeeded after `git pull --rebase`, confirming the non-fast-forward push-race repair worked in this retest.
+
+### New commits in this research batch
+- `836fa77cde7e63bd260d31e01fb2374d04afa41d` — four NSE delisting events added.
+- `1dbeb1515f684c775aeba319543d6424ff412d15` — corrected S.S. Infrastructure order PDF reference.
+- `1f5160797cf966e789c3da4c0033d21973417528` — NSE, MSEI and SEBI aggregate sources added.
+- `e4e985638bebeb1fdb1664a7aadeb94d0560aed3` — four NSE order-index rows upgraded.
+
+## Completion assessment
+This is measurable progress, not project completion. The national MCA dataset is not imported; the 70-company identity cohort remains partially unresolved; the BSE/NSE/CSE historical universe is not fully reconciled; 335 annual-report periods remain unchecked; and all 140 IEPF issuer/form checks remain unverified. The four newly documented NSE delistings must not be used to infer individual investor entitlement, IEPF transfer or payment.
