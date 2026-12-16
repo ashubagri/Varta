@@ -79,3 +79,15 @@ The 1999 SEBI notice is a public notice describing allegations and show-cause pr
 ## Attribution
 
 Contains Ministry of Corporate Affairs Company Master Data, published on the Open Government Data Platform India under the Government Open Data License – India. MCA and OGD do not endorse VARTA. The lookup did not request or process shareholder personal data.
+
+
+## 16 December 2026 — Ubuntu runner retest
+
+The runner change from Windows to Ubuntu did not restore access to the OGD API. Push-triggered retest run [49742039127](https://github.com/ashubagri/Varta/actions/runs/49742039127) completed with failure. Its job logs show:
+- API-key presence check passed (the key itself was not printed).
+- DNS resolved `api.data.gov.in` and `data.gov.in`.
+- TCP/TLS to `api.data.gov.in:443` was refused or timed out from the Ubuntu runner; `www.data.gov.in:443` was reachable.
+- The authenticated preflight failed after retries, so the importer was skipped.
+- The final status-manifest push was rejected because `main` advanced during the run. This is a separate Git push race and does not change the network diagnosis.
+
+Therefore, no fresh OGD records were imported. The 70-row cohort remains unchanged and is not a national company-master import. Next acquisition path: retrieve the official catalogue resource ZIP through its public download route or use a human-completed CAPTCHA export; preserve raw bytes and SHA-256 before parsing. The official resource page states monthly granularity but underlying data only up to 03-Nov-2023; the 13-Oct-2026 catalogue update date is not the underlying data vintage: https://data.gov.in/resource/registrars-companies-roc-wise-company-master-data.
