@@ -2275,3 +2275,40 @@ These are notice-level exchange events, not complete legal/security histories. C
 - Updated the public Naisargik issuer page with the primary BSE notice and retained the ISIN caveat.
 - Added an automated regression test that prevents the unresolved ISIN from being promoted while the BSE event is verified.
 - Commits: `0c618c24b5789f5842718accdec6d3cc157ce0cb` (event), `b1326b1f8562ad4dc95e2d4388dbe82f2e6411f6` (security), `ae5d229d00aaba6a5d4c725ec9a8eb5fd73f1e42` (issuer verification), `8eb174e30d241e5a72f1dd6a4240bdafb84f90ad` (public profile), `835f65d96104891da45b5d21b06268916f5ce890` (regression test).
+
+
+## VARTA monetisation launch preparation — 16 December 2026
+
+### Public commercial pages and lead path updated
+- Updated `partner.html` with three scoped earning paths: the proposed ₹7,500 Knowledge Brief pilot; quote-after-feasibility historical Issuer History Dossier; and quote-after-scope Corporate-action Reconstruction. Added VARTA Awakening video-script, series and clearly disclosed sponsorship enquiry options.
+- Published `sample-issuer-history-report.html` based on the ACME Spinners sample. It shows primary-source evidence and clearly leaves BSE/NSE security continuity, ISIN, delisting, RTA, IEPF and individual entitlement unresolved where not established.
+- Added a professional research enquiry path from the homepage and Forgotten Shareholders page. Basic public investor education and official IEPFA/MCA routes remain free.
+- Published `commercial-disclosure.html` covering paid research, sponsorship, future advertising/affiliate links, editorial independence and privacy.
+- Added links to commercial services and disclosure from homepage, About, Privacy and Forgotten Shareholders pages; added the sample and disclosure URLs to `sitemap.xml`.
+- Updated `GROWTH_PLAN.md`, the commercial pilot description and outreach drafts. No prospect outreach has been sent.
+
+### Analytics and privacy change
+- Reworked `analytics.js`: optional Google Analytics 4 and the first-party page counter are now denied by default on pages loading this script; they start only after an explicit visitor acceptance. Visitors can reject optional analytics or reopen the choice from the Privacy page. Advertising storage and personalisation signals remain denied.
+- Updated `privacy.html` to describe the GA4 measurement, first-party page/referrer counter, consent choice and current absence of AdSense/affiliate code in the repository.
+- This is a basic site-level consent control, not a certification of legal compliance in every jurisdiction. Pages that do not load `analytics.js` are not covered by this specific control; other third-party widgets such as Google Translate have separate provider requests.
+
+### Commercial status — honest baseline
+- The ₹7,500 Knowledge Brief is a proposed introductory pilot price already shown on the site; it is not evidence of a paying customer or validated recurring demand.
+- Historical issuer dossiers and corporate-action research are quote-after-scope only. No standard fee is advertised before source feasibility and effort are checked.
+- Current public enquiry route is the LinkedIn profile linked from the Work with VARTA page.
+- No email address, merchant/payment-provider account, payment link, UPI/bank details, online checkout, AdSense publisher code or affiliate integration is configured in the repository. No such credentials or payment details have been invented or published.
+- Discovery interviews: 0 confirmed; paying customers: 0; revenue recorded: ₹0; prospect outreach: not sent.
+- The site cannot automatically collect payment until the owner configures a legitimate payment provider/account and supplies the provider's approved payment link or integration. This is not something a static GitHub Pages code change can create.
+- AdSense status is unknown and cannot be read from the repository. Google requires original/high-quality content, clear navigation, site access and policy compliance; approval is Google's decision.
+- YouTube Partner Program status is unknown because YouTube Studio > Earn is not accessible from this repository. The internal monetisation checklist records the official current eligibility routes and thresholds.
+
+### Files added or updated
+- Added `sample-issuer-history-report.html`.
+- Added `commercial-disclosure.html`.
+- Added `data/monetization-launch-checklist.md`.
+- Added `tools/test_monetisation_launch.py`.
+- Updated `partner.html`, `index.html`, `forgotten-shareholders.html`, `about.html`, `privacy.html`, `analytics.js`, `sitemap.xml`, `GROWTH_PLAN.md`, commercial pilot description and outreach drafts.
+- Latest code commit at time of this entry: `bc5c16434e396d1b55a355231fb1a30068722480` (monetisation regression tests).
+
+### Validation state
+GitHub Actions site-check run `49746243306` and Pages deployment run `49746241074` were queued when this note was written. The latest changes must not be called deployed or test-passed until those runs complete successfully.
