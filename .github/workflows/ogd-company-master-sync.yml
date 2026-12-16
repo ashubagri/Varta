@@ -23,7 +23,7 @@ concurrency:
 jobs:
   resolve-issuer-cohort:
     name: Refresh MCA source and resolve starter-cohort candidates
-    runs-on: windows-latest
+    runs-on: ubuntu-latest
     timeout-minutes: 30
     defaults:
       run:
