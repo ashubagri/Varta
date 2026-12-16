@@ -2176,3 +2176,41 @@ Delivery verification for the preceding HEAD e11afd23bab6c14a0514d437ce958d33397
 - Enabled the hourly VARTA Project Sprint automation to perform substantive research batches, commit verified changes and provide hourly deltas plus a rolling 24-hour consolidated report. This schedule does not guarantee external source access.
 - Candidate inventory remains 70 rows (1 exact-name, 34 alias, 35 no-match). Annual-report queue remains 350 periods (10 reviewed, 5 access-restricted, 335 not yet checked); IEPF issuer/form index remains 140 rows. These are not completion counts.
 - Next action: inspect run 49742039127; if Ubuntu connectivity also fails, use the lawful OGD catalogue download/manual import route and preserve provenance. Continue issuer identity and exchange evidence research in parallel.
+
+
+## 16 December 2026 — substantive execution and exchange evidence batch
+
+### MCA company-master pipeline
+- Retested the Ubuntu runner change. The GitHub Actions run [49742739801](https://github.com/ashubagri/Varta/actions/runs/49742739801) failed at the OGD connectivity preflight: DNS resolution succeeded, but the API host connection was refused / no route to host. The configured API secret presence check passed; the importer was skipped. No fresh company-master rows, dataset vintage or raw file hash were obtained.
+- Repaired the workflow's non-fast-forward status-write race by adding `git pull --rebase origin main` before both candidate and status pushes. In the retest, the sync correctly recorded failure and the status-manifest push succeeded after rebase. This fixes the observed commit race, not the independent OGD network block.
+- The official OGD resource says underlying company data is only through 03-Nov-2023; catalogue update date is not data vintage. Do not call it a current national snapshot.
+
+### Primary NSE issuer events added
+Four NSE compulsory delisting events were added to `delisting-evidence-register.csv`, and the matching rows in `nse-delisting-committee-order-index.csv` were upgraded with issuer-specific circular/order references:
+1. Poddar Housing and Development Limited — NSE symbol PODDARHOUS, ISIN INE888B01018, operative date 16-Oct-2026; later moved to NSE Dissemination Board effective 20-Nov-2026.
+2. Varanium Cloud Limited — NSE symbol CLOUD, operative date 22-Apr-2026; moved to NSE Dissemination Board effective 22-May-2026. CIN/ISIN linkage remains unresolved in this evidence batch.
+3. Penta Gold Limited — NSE symbol PENTAGOLD, ISIN INE175Y01012, operative date 25-Jul-2025; NSE final public notice publishes fair value ₹18.19/share.
+4. S.S. Infrastructure Development Consultants Limited — NSE symbol SSINFRA, ISIN INE182Z01015, operative date 25-Jul-2025; NSE final public notice publishes fair value ₹33.50/share.
+Fair values are exchange-published exit valuations, not evidence of payment to any particular holder. No investor personal data was copied. The Varanium order index date (23-Mar-2026) versus PDF filename date (16-Apr-2026) remains explicitly flagged.
+
+### Additional official sources
+- Added NSE's Delisting Committee orders index, MSEI's official 30-Sep-2026 delisted-companies XLSX download URL, and SEBI Annual Report 2025-26 Table 4.8 to the official data access register.
+- SEBI aggregate FY2025-26 delisting totals: BSE 60, NSE 13, MSEI 8. These are aggregate benchmark counts, not issuer rows.
+- MSEI workbook URL is captured, but binary download failed in this run; no raw file, hash or row count is claimed.
+
+### Current measurable queues
+- Delisting evidence register: 17 event rows total, four newly added primary NSE issuer events; older rows include provisional, partial and index-only records.
+- NSE Delisting Committee order index: 30 issuer rows, four upgraded with operative issuer-level evidence.
+- Annual-report queue: 350 periods — 10 reviewed, 5 restricted, 335 not yet checked.
+- IEPF issuer/form index: 140 rows — all remain unverified for original issuer-specific filing evidence.
+- Starter cohort: 70 names; previous matching review remains 1 exact-name candidate, 34 alias candidates, 35 unresolved no-match candidates. No cohort identity is fully verified merely by a candidate match.
+
+### Commits
+- `836fa77cde7e63bd260d31e01fb2374d04afa41d` — four NSE delisting events.
+- `1dbeb1515f684c775aeba319543d6424ff412d15` — corrected S.S. Infrastructure order reference.
+- `1f5160797cf966e789c3da4c0033d21973417528` — official source register additions.
+- `e4e985638bebeb1fdb1664a7aadeb94d0560aed3` — NSE order-index upgrades.
+- `8b014505cbc7e6c627b1cf5aefce9b4f79678fe0` — execution delta.
+
+### Remaining blockers
+National MCA company-master acquisition, complete historical BSE/NSE/CSE security universe, CIN/name/ISIN continuity for the 70-company cohort, 335 annual-report periods, 140 IEPF issuer/form checks, and end-to-end product acceptance testing remain incomplete. No claim of project completion is made.
