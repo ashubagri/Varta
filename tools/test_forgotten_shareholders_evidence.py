@@ -289,5 +289,45 @@ class ForgottenShareholdersEvidenceTests(unittest.TestCase):
                 self.assertNotIn("provisional", evidence, row)
 
 
+    def test_delisting_evidence_register_has_unique_ids_and_source_backed_limits(self):
+        path = DATA / "delisting-evidence-register.csv"
+        rows = read_rows(path)
+        self.assertTrue(rows)
+        ids = [r.get("event_id", "") for r in rows]
+        self.assertTrue(all(ids))
+        self.assertEqual(len(ids), len(set(ids)), "delisting event IDs must be unique")
+        headers = {normalized_header(k) for k in rows[0]}
+        self.assertFalse(headers & FORBIDDEN_COLUMNS)
+        for row in rows:
+            self.assertTrue((row.get("source_url") or "").startswith("https://"), row)
+            self.assertTrue((row.get("what_is_known") or "").strip(), row)
+            self.assertTrue((row.get("what_remains_unverified") or "").strip(), row)
+            self.assertTrue((row.get("evidence_status") or "").strip(), row)
+
+    def test_four_new_nse_delistings_have_operative_dates_and_identity_limits(self):
+        rows = read_rows(DATA / "delisting-evidence-register.csv")
+        expected = {
+            "PODDAR HOUSING AND DEVELOPMENT LIMITED": ("2026-10-16", "PODDARHOUS"),
+            "VARANIUM CLOUD LIMITED": ("2026-04-22", "CLOUD"),
+            "PENTA GOLD LIMITED": ("2025-07-25", "PENTAGOLD"),
+            "S.S. INFRASTRUCTURE DEVELOPMENT CONSULTANTS LIMITED": ("2025-07-25", "SSINFRA"),
+        }
+        found = {r["issuer_name"]: r for r in rows if r.get("issuer_name") in expected}
+        self.assertEqual(set(found), set(expected))
+        for issuer, (effective_date, symbol) in expected.items():
+            row = found[issuer]
+            self.assertEqual(row["reported_effective_date"], effective_date)
+            self.assertIn(symbol, row["what_is_known"])
+            self.assertIn("not", row["what_remains_unverified"].lower())
+
+    def test_public_forgotten_shareholders_page_links_exchange_evidence_with_caveat(self):
+        page = (ROOT / "forgotten-shareholders.html").read_text(encoding="utf-8")
+        self.assertIn('id="exchange-evidence"', page)
+        self.assertIn("delisting-evidence-register.csv", page)
+        self.assertIn("nse-delisting-committee-order-index.csv", page)
+        self.assertIn("Published fair value is an exchange/valuer exit valuation", page)
+        self.assertIn("does not prove a particular holder", page)
+
+
 if __name__ == "__main__":
     unittest.main()
