@@ -48,7 +48,7 @@
     <lastmod>2026-12-05</lastmod>
   </url>
   <url>
-    <loc>https://ashubagri.github.io/Varta/partner.html</loc>
+    <loc>https://ashubagri.github.io/Varta/partner.html</loc><lastmod>2026-12-16</lastmod>
   </url>
   <url>
     <loc>https://ashubagri.github.io/Varta/posts.html</loc>
@@ -515,4 +515,6 @@
     <loc>https://ashubagri.github.io/Varta/unclaimed-dividend-delisting.html</loc>
     <lastmod>2026-12-15</lastmod>
   </url>
+  <url><loc>https://ashubagri.github.io/Varta/commercial-disclosure.html</loc><lastmod>2026-12-16</lastmod></url>
+  <url><loc>https://ashubagri.github.io/Varta/sample-issuer-history-report.html</loc><lastmod>2026-12-16</lastmod></url>
 </urlset>
