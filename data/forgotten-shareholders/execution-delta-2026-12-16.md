@@ -35,3 +35,9 @@
 - A procedural suspension circular is not an issuer-specific suspension order.
 - A missing search result is not proof of non-existence or no filing.
 - No investor names, folios, PAN/Aadhaar, bank details, addresses, DP IDs or certificate images are included.
+
+
+## Workflow reliability repair
+- Updated `.github/workflows/ogd-company-master-sync.yml` so both the candidate-file commit and the status-manifest commit run `git pull --rebase origin main` before pushing. This addresses the observed non-fast-forward rejection when another commit lands during the scheduled job.
+- Commit: `7b4a83576ac43bfd822df14a7fd9e7c88679bd0c`.
+- This does not solve the independent OGD API network block. The push-triggered retest must confirm that the status manifest is committed even when the OGD preflight fails.
