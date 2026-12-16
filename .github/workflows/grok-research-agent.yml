@@ -1,0 +1,48 @@
+name: VARTA Grok Research Agent
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "17 */6 * * *" # Every six hours (UTC)
+
+permissions:
+  contents: read
+
+concurrency:
+  group: varta-grok-research
+  cancel-in-progress: true
+
+jobs:
+  grok-research:
+    name: Generate evidence-led project work brief
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out VARTA
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Verify xAI secret is configured
+        env:
+          XAI_API_KEY: ${{ secrets.XAI_API_KEY }}
+        run: |
+          if [ -z "$XAI_API_KEY" ]; then
+            echo "::error::Missing XAI_API_KEY. Add it under Settings > Secrets and variables > Actions."
+            exit 1
+          fi
+      - name: Ask Grok to prepare the next VARTA work brief
+        env:
+          XAI_API_KEY: ${{ secrets.XAI_API_KEY }}
+          XAI_MODEL: ${{ vars.XAI_MODEL }}
+        run: python tools/run_grok_research.py
+      - name: Upload research brief
+        uses: actions/upload-artifact@v4
+        with:
+          name: varta-grok-research-${{ github.run_id }}
+          path: grok-output/research-brief.md
+          if-no-files-found: error
+          retention-days: 14
