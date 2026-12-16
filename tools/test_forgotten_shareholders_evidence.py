@@ -381,5 +381,47 @@ class ForgottenShareholdersEvidenceTests(unittest.TestCase):
         self.assertIn("ISIN conflict", profile)
 
 
+    def test_entitlement_reconstruction_models_rights_issue_lifecycle(self):
+        page = (ROOT / "investor-entitlement-checker.html").read_text(encoding="utf-8")
+        self.assertIn('value="rights"', page)
+        self.assertIn('id="rightsOutcome"', page)
+        self.assertIn('value="subscribed-allotted"', page)
+        self.assertIn('value="renounced"', page)
+        self.assertIn('value="lapsed"', page)
+        self.assertIn("Rights entitlement is not automatically an allotted share", page)
+        self.assertIn("e.rightsOutcome==='subscribed-allotted'", page)
+        self.assertIn("rightsEntitlement", page)
+        self.assertIn("rightsAdded", page)
+
+    def test_entitlement_reconstruction_separates_dividend_states_and_dates(self):
+        page = (ROOT / "investor-entitlement-checker.html").read_text(encoding="utf-8")
+        self.assertIn('id="divDeclarationDate"', page)
+        self.assertIn('value="unclaimed"', page)
+        self.assertIn("unclaimedTotal", page)
+        self.assertIn("Transferred to IEPF", page)
+        self.assertIn("eligible shares on that date", page.lower())
+
+    def test_entitlement_reconstruction_routes_to_relevant_authorities(self):
+        page = (ROOT / "investor-entitlement-checker.html").read_text(encoding="utf-8")
+        for term in [
+            "Issuer company / Investor Relations / appointed RTA",
+            "Depository Participant (DP)",
+            "MCA / IEPF Authority",
+            "MCA / ROC and NCLT",
+            "SEBI SCORES — conditional escalation only",
+            "RBI UDGAM — separate bank-deposit issue only",
+            "RBI is not the authority for listed-company shares",
+            "routeRoadmap",
+        ]:
+            self.assertIn(term, page)
+
+    def test_unresolved_corporate_action_blocks_later_chain_calculations(self):
+        page = (ROOT / "investor-entitlement-checker.html").read_text(encoding="utf-8")
+        self.assertIn("blocked=true", page)
+        self.assertIn("Partial — stops at", page)
+        self.assertIn("calculated_through", page)
+        self.assertIn("chain_blocked", page)
+
+
 if __name__ == "__main__":
     unittest.main()
