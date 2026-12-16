@@ -547,7 +547,7 @@ class ForgottenShareholdersEvidenceTests(unittest.TestCase):
         workflow = (ROOT / ".github" / "workflows" / "ogd-company-master-sync.yml").read_text(encoding="utf-8")
         manifest_step = workflow.index("name: Commit sync status manifest")
         failure_step = workflow.index("name: Fail the run when the sync did not complete")
-        self.assertLess(failure_step, manifest_step)
+        self.assertGreater(failure_step, manifest_step)
         self.assertIn("steps.preflight.outcome != 'success'", workflow)
         self.assertIn("steps.import.outcome != 'success'", workflow)
         self.assertIn("redacted status manifest has been committed", workflow)
