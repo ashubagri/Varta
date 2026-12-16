@@ -6,16 +6,26 @@
 **Catalogue:** https://www.data.gov.in/catalog/company-master-data  
 **Resource ID:** 4dbe5667-7b6b-41d7-82af-211562424d9a
 
-## Results
+## Results — candidate-file reconciliation (checked 2026-12-16)
+
+The current 70-row candidate file was re-fetched from the repository and counted by its `match_status` field:
 
 | Result | Count |
 |---|---:|
-| Exact-name candidate returned | 1 |
-| No exact-name result returned | 69 |
-| API failures during completed local run | 0 |
-| Total issuer names processed | 70 |
+| Exact-name candidate — verify CIN and issuer identity | 1 |
+| Alias-variant candidate — manual legal-identity review required | 34 |
+| No match across conservative name variants — manual review required | 35 |
+| Total issuer names represented | 70 |
 
-A zero exact-name result is **not** evidence that a company does not exist. It means only that the exact-name filter did not return a record. Name variants, historical legal names, punctuation, abbreviations, spelling differences, converted company names, and historical CIN changes require separate matching research.
+These are **candidate classifications**, not 70 verified legal identities. The 34 alias candidates require primary-source CIN/name-history checks. A no-match result is not evidence that a company does not exist, was struck off, was delisted, or made no IEPF filing.
+
+### Latest scheduled sync status
+
+The repository's hourly MCA OGD sync last ran at 2026-12-16 06:01:05 UTC (run `49730922932`) and failed during the official OGD connectivity/preflight step. The API-key-presence check passed; the importer step was skipped. The workflow then committed `ogd-sync-status.json` with status `failed`, source dataset date `unknown`, and 70 existing candidate rows. This is **not a successful refresh**.
+
+The candidate CSV currently contains 70 cohort rows but does not provide a raw source-response hash, confirmed source dataset vintage, or import-observation timestamp. Those provenance fields remain unavailable; do not treat the file's existing 70 rows as a newly imported national company-master batch. See `ogd-sync-status.json` and workflow run https://github.com/ashubagri/Varta/actions/runs/49730922932.
+
+A zero exact-name result is **not** evidence that a company does not exist. Name variants, historical legal names, punctuation, abbreviations, spelling differences, converted company names, and historical CIN changes require separate matching research.
 
 ## Exact-name candidate
 
@@ -61,7 +71,7 @@ The 1999 SEBI notice is a public notice describing allegations and show-cause pr
 
 1. Preserve the original 70-company cohort unchanged.
 2. Keep VFS-0045 as an official MCA OGD exact-name candidate, pending historical security/notice continuity checks.
-3. Keep the other 69 issuers unresolved by the exact-name query; do not mark them non-existent or dissolved.
+3. Keep the 34 alias candidates and 35 no-match candidates unresolved pending primary-source identity checks; do not mark them non-existent or dissolved.
 4. Maintain the alias and security-history registers as separate evidence layers; do not overwrite the exact-name OGD result with an alias lead.
 5. Continue CIN and historical-name matching, then retrieve original exchange notices, historic security masters, ISIN evidence and issuer/RTA records.
 6. Do not infer shareholder ownership or recovery entitlement from company-master data.
