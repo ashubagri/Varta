@@ -434,5 +434,15 @@ class ForgottenShareholdersEvidenceTests(unittest.TestCase):
         self.assertIn("rights shares added only on evidenced allotment", page)
 
 
+    def test_main_forgotten_shareholders_page_links_complete_wealth_history_journey(self):
+        page = (ROOT / "forgotten-shareholders.html").read_text(encoding="utf-8")
+        self.assertIn("Shareholder Wealth History", page)
+        self.assertIn("investor-entitlement-checker.html", page)
+        self.assertIn("corporate-action-history.csv", page)
+        self.assertIn("issuer-dividend-disclosures.csv", page)
+        self.assertIn("company-name-successor-events.csv", page)
+        self.assertIn("not complete national coverage", page.lower())
+
+
 if __name__ == "__main__":
     unittest.main()
