@@ -2214,3 +2214,12 @@ Fair values are exchange-published exit valuations, not evidence of payment to a
 
 ### Remaining blockers
 National MCA company-master acquisition, complete historical BSE/NSE/CSE security universe, CIN/name/ISIN continuity for the 70-company cohort, 335 annual-report periods, 140 IEPF issuer/form checks, and end-to-end product acceptance testing remain incomplete. No claim of project completion is made.
+
+
+### Further NSE issuer events and public release — 16 December 2026
+- Added Jindal Cotex Limited: NSE compulsory delisting effective 11-Nov-2024 (symbol JINDCOT), supported by NSE Delisting Committee order, NSE CML64876 and MSEI suspension circular; NSE CML67280 records later movement to the NSE Dissemination Board effective 03-Apr-2025.
+- Added Soni Soya Products Limited: NSE compulsory delisting effective 05-Jul-2024 (symbol SONISOYA), supported by NSE Delisting Committee order and NSE 34th Final Public Notice; published fair value ₹24.91/share. NSE CML63287 is the dissemination-board circular reference; direct archive retrieval was not independently completed in this run.
+- The six issuer events now covered in this session are Poddar Housing, Varanium Cloud, Penta Gold, S.S. Infrastructure, Jindal Cotex and Soni Soya. These are NSE-specific events; parallel BSE listings, where any, must be separately reconciled.
+- Published the six-event sample and links to the issuer-level event register, NSE order index and official-source register on `forgotten-shareholders.html`.
+- Added automated tests for delisting event IDs, source links, caveats, six operative dates/symbols and public-page caveats. Final site-check result is pending at the time of this log addition.
+- Current counts: delisting evidence register 19 rows; NSE committee index 30 rows, six upgraded; annual-report queue 350 (10 reviewed, 5 restricted, 335 not checked); IEPF index 140 (all issuer-specific filing checks unverified).
