@@ -40,7 +40,7 @@ If this is useful, I can share a sample report and a one-page outline.
 
 Regards,  
 VARTA — India's Historical Shareholder Intelligence Platform  
-https://ashubagri.github.io/Varta
+https://ashubagri.github.io/Varta/partner.html
 
 ## C. RTA / industry participant — research feedback only
 
