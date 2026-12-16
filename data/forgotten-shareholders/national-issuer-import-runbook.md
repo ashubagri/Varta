@@ -12,6 +12,22 @@ Last reviewed: 10 December 2026
 - Published resource fields include CIN, company name/status, listing status, registration date, registered state, ROC, company category/sub-category/class, authorised and paid-up capital, NIC code and industrial classification.
 - Catalogue page reports the resource as updated 13-Oct-2026 when checked for this release. Re-check catalogue metadata on every import.
 
+## Additional official MCA dataset framework leads — checked 16 December 2026
+
+MCA's Corporate Data Management portal exposes a November 2026 Data Framework workbook/PDF. Its taxonomy identifies several relevant sources beyond the current OGD company-master snapshot:
+
+- **Name Reservation & Name Change Dataset** — MCA-21, **Open Access (CAT-1)** (row 20). High-priority official source to investigate for historical legal-name/CIN continuity across the 70-company cohort. The classification alone does not prove an unrestricted bulk-download endpoint is available; verify the portal's published download/metadata and licence before ingesting.
+- **Strike-off / Restoration Dataset** — MCA-21, **Open Access (CAT-1)** (row 50). Use only as a separate legal-status event layer; strike-off/restoration is not exchange delisting.
+- **Merger / Amalgamation / Arrangement Dataset** — MCA-21, **Registered Access (CAT-2)** (row 52). Not an open anonymous bulk source. Use only through an authorised registered route; otherwise mark access-limited and rely on public NCLT/issuer/exchange orders.
+- The framework classifies IEPF-2 and investor-wise IEPF-4 datasets as Restricted Access (CAT-3); VARTA must not attempt to obtain or republish restricted holder-level records.
+
+Official framework document: https://mcacdm.nic.in/docs/Data_Framework_Datasets_ocr-20261120.pdf
+Official MCA CDM portal: https://www.mcacdm.nic.in/company-master-details
+
+The OGD RoC-wise company-master resource page advertises a catalogue update date of 13-Oct-2026, but the resource page itself states the underlying data are up to **03-Nov-2023**. These dates are different. Do not use the catalogue update timestamp as the data vintage or describe this snapshot as current live MCA master data. Store the API response's own `updated_date` (when supplied), retrieval timestamp, resource ID, request window, response total/count and raw-file hash independently.
+
+The OGD API host remains unreachable from recent GitHub Actions runner tests. The CDM portal presents a CAPTCHA-protected export interface; no CAPTCHA bypass is permitted. The practical next route is a human-authorised official export through published CDM/OGD controls, followed by local validation. Until that file is actually obtained and validated, the national import remains blocked and no new rows may be claimed.
+
 ## Browser importer
 
 Use `company-data-import.html`. The OGD panel requests a bounded page (1,000 / 2,000 / 5,000 rows) and downloads a CSV batch. It advances the offset after a successful response. The key is held only in the page's input and is not saved to local storage, transmitted to VARTA, or written to GitHub.
