@@ -2335,3 +2335,12 @@ GitHub Actions site-check run `49746243306` and Pages deployment run `4974624107
 - Retrieve original MCA CIN/name history, BSE security-master/cross-listing evidence, NSDL/CDSL ISIN history and the current issuer/RTA service route for both issuers.
 - Verify the exit-offer process and actual payment status from primary evidence; do not infer individual payment or IEPF transfer from the NSE Nil fair-value field.
 - The national issuer dataset, 350 annual-report checks and 140 IEPF issuer/form checks remain incomplete; this two-issuer batch does not change those completion totals.
+
+
+## CI repair — exchange evidence register count synchronisation — 16 December 2026
+- Inspected failed VARTA site-check run [49759012026](https://github.com/ashubagri/Varta/actions/runs/49759012026) for commit 59885a8898c49b3f023ad01322e61cc7be8218d3.
+- Exact failure: `test_bse_delisting_batches_and_status_reversals_have_expected_counts` expected 153 rows but the unified CSV now contains 155 rows. The two additional rows are EVT-0158 Suumaya Industries Limited and EVT-0159 SecUR Credentials Limited, supported by primary NSE orders, circular CML76832 and final public notice dated 09-Dec-2026.
+- The public search page also hard-coded 153, so it would reject the now-valid 155-row register. Updated the test and browser-side record-count guard and page description together; BSE batch expectations (55 and 73) and five rescissions remain unchanged.
+- Current CSV count checked from the live file: 155 data records; the two latest IDs are EVT-0158 and EVT-0159. No event was added or removed in this repair.
+- Relevant validation: GitHub Actions site checks failed before HTML/mobile tests, at the Python unit-test step. The repaired commit must pass the same CI workflow before this is considered resolved. Pages deployment is only accepted after its workflow succeeds and live URLs are checked.
+- The latest prior Pages deployment for commit 59885a8898c49b3f023ad01322e61cc7be8218d3 succeeded (run 49759010268); GitLab mirror also succeeded (run 49759012046). The site-check failure is specifically the stale 153-row assertion, not a deployment failure.

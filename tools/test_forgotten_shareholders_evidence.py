@@ -364,7 +364,7 @@ class ForgottenShareholdersEvidenceTests(unittest.TestCase):
 
     def test_bse_delisting_batches_and_status_reversals_have_expected_counts(self):
         rows = read_rows(DATA / "delisting-evidence-register.csv")
-        self.assertEqual(len(rows), 153)
+        self.assertEqual(len(rows), 155)
         bse_2017 = [r for r in rows if "20170821-27" in (r.get("source_title") or "")]
         bse_2023 = [r for r in rows if "20231121-33" in (r.get("source_title") or "")]
         rescissions = [r for r in rows if "Prior delisting rescinded" in (r.get("event_type") or "")]
@@ -380,10 +380,10 @@ class ForgottenShareholdersEvidenceTests(unittest.TestCase):
         self.assertEqual(len(naisargik), 1, "Naisargik 2023 notice event must not be duplicated")
 
 
-    def test_exchange_event_search_loads_153_notice_records_safely(self):
+    def test_exchange_event_search_loads_155_notice_records_safely(self):
         page = (ROOT / "exchange-event-search.html").read_text(encoding="utf-8")
         self.assertIn("delisting-evidence-register.csv", page)
-        self.assertIn("records.length!==153", page)
+        self.assertIn("records.length!==155", page)
         self.assertIn("textContent", page)
         self.assertNotIn("innerHTML", page)
         self.assertIn('id="eventQuery"', page)

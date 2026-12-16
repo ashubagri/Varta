@@ -33,7 +33,7 @@
 <main id="main-content" class="ee-wrap">
 <p class="eyebrow">Public issuer research · Exchange event archive</p>
 <h1>Exchange Delisting Evidence Search</h1>
-<p class="ee-intro">Search the current VARTA register of 153 exchange notice-level events across BSE, NSE, Calcutta Stock Exchange and Delhi Stock Exchange. Search by issuer name, exchange, date, scrip code or terms in the evidence note. Each result links to the source notice where available.</p>
+<p class="ee-intro">Search the current VARTA register of 155 exchange notice-level events across BSE, NSE, Calcutta Stock Exchange and Delhi Stock Exchange. Search by issuer name, exchange, date, scrip code or terms in the evidence note. Each result links to the source notice where available.</p>
 <div class="ee-note"><strong>Read the evidence carefully:</strong> a delisting notice is not proof of legal dissolution, IEPF transfer, ownership or payment to a particular shareholder. A status reversal or suspension is a separate event. CIN/ISIN continuity and later legal/exchange developments may remain unresolved. This is a research subset, not a complete national issuer database.</div>
 <div class="ee-controls">
 <input id="eventQuery" type="search" placeholder="Search company, scrip code or evidence text" aria-label="Search exchange events">
@@ -95,7 +95,7 @@ function render(){
 query.addEventListener("input",render);exchange.addEventListener("change",render);
 fetch("data/forgotten-shareholders/delisting-evidence-register.csv")
  .then(response=>{if(!response.ok)throw new Error("HTTP "+response.status);return response.text();})
- .then(text=>{records=parseCSV(text);if(records.length!==153)throw new Error("Expected 153 evidence records; received "+records.length);render();})
+ .then(text=>{records=parseCSV(text);if(records.length!==153)throw new Error("Expected 155 evidence records; received "+records.length);render();})
  .catch(error=>{count.textContent="The exchange evidence register could not be loaded. Use the CSV download link below. ("+error.message+")";body.replaceChildren();const tr=document.createElement("tr");const td=document.createElement("td");td.colSpan=5;td.textContent="Data-load failure — no search result is being inferred.";tr.appendChild(td);body.appendChild(tr);});
 })();
 </script>
