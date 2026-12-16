@@ -137,3 +137,13 @@ These are notice-level exchange events, not complete legal/security histories. C
 - Linked the search tool from the main Forgotten Shareholders page.
 - Added automated tests for dataset count, exchange filters, safe text rendering, and the main-page link.
 - Commits: `f2e7ac5ec9fbf30b7c8a833d2a8d71c972a835f6` (new search page), `8b9059cba05c36bace2fe029062b536c75697fbe` (main-page link), `8c56bd6a6fb5baca3e53a92120204dbd49082c2d` (tests).
+
+
+### SEBI 1999 cohort issuer upgrade — Naisargik Agritech (India) Limited
+- Matched VFS-0041 to BSE notice 20231121-33, row 44: Naisargik Agritech India Ltd., BSE scrip 531365, compulsory delisting effective 23-Nov-2023.
+- Upgraded `company-history-events.csv` event EVT-0008 from provisional secondary lead to Verified primary BSE notice evidence.
+- Updated `issuer-security-history.csv` SEC-0013 to store the verified BSE scrip code 531365 only. Removed the secondary ISIN value from the identifier field; the conflict between SEBI directory INE425001018 and secondary market data INE360M01015 remains explicitly unresolved.
+- Updated VFS-0041 in `issuer-verification-register.csv`: one verified history event; BSE delisting effective 23-Nov-2023; later BSE status and current legal status not established.
+- Updated the public Naisargik issuer page with the primary BSE notice and retained the ISIN caveat.
+- Added an automated regression test that prevents the unresolved ISIN from being promoted while the BSE event is verified.
+- Commits: `0c618c24b5789f5842718accdec6d3cc157ce0cb` (event), `b1326b1f8562ad4dc95e2d4388dbe82f2e6411f6` (security), `ae5d229d00aaba6a5d4c725ec9a8eb5fd73f1e42` (issuer verification), `8eb174e30d241e5a72f1dd6a4240bdafb84f90ad` (public profile), `835f65d96104891da45b5d21b06268916f5ce890` (regression test).
