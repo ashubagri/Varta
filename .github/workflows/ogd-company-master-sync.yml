@@ -143,6 +143,11 @@ jobs:
             git commit -m "Refresh MCA OGD company master candidates"
             git pull --rebase origin main
             git push
+      - name: Fail the run when the sync did not complete
+        if: ${{ !cancelled() && steps.key_check.outputs.configured == 'true' && (steps.preflight.outcome != 'success' || steps.import.outcome != 'success') }}
+        run: |
+          echo "::error::MCA sync did not complete. The redacted status manifest has been committed; inspect failure_stage and the authenticated preflight/import job logs."
+          exit 1
           fi
       - name: Record source vintage and sync outcome
         if: always()
@@ -205,11 +210,6 @@ jobs:
           path.write_text(json.dumps(result, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
           print(json.dumps(result, indent=2))
           PY
-      - name: Fail the run when the sync did not complete
-        if: ${{ !cancelled() && steps.key_check.outputs.configured == 'true' && (steps.preflight.outcome != 'success' || steps.import.outcome != 'success') }}
-        run: |
-          echo "::error::MCA sync did not complete. The redacted status manifest has been committed; inspect failure_stage and the authenticated preflight/import job logs."
-          exit 1
       - name: Commit sync status manifest
         if: always()
         run: |
