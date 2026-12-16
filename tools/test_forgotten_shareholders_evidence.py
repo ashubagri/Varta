@@ -542,5 +542,16 @@ class ForgottenShareholdersEvidenceTests(unittest.TestCase):
         self.assertIn("Do not automate around, solve, outsource or bypass the CAPTCHA", runbook)
         self.assertIn("SHA-256", runbook)
 
+
+    def test_mca_sync_run_fails_after_recording_preflight_or_import_failure(self):
+        workflow = (ROOT / ".github" / "workflows" / "ogd-company-master-sync.yml").read_text(encoding="utf-8")
+        manifest_step = workflow.index("name: Commit sync status manifest")
+        failure_step = workflow.index("name: Fail the run when the sync did not complete")
+        self.assertLess(failure_step, manifest_step)
+        self.assertIn("steps.preflight.outcome != 'success'", workflow)
+        self.assertIn("steps.import.outcome != 'success'", workflow)
+        self.assertIn("redacted status manifest has been committed", workflow)
+        self.assertIn("failure_stage", workflow)
+
 if __name__ == "__main__":
     unittest.main()
