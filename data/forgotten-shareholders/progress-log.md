@@ -2344,3 +2344,5 @@ GitHub Actions site-check run `49746243306` and Pages deployment run `4974624107
 - Current CSV count checked from the live file: 155 data records; the two latest IDs are EVT-0158 and EVT-0159. No event was added or removed in this repair.
 - Relevant validation: GitHub Actions site checks failed before HTML/mobile tests, at the Python unit-test step. The repaired commit must pass the same CI workflow before this is considered resolved. Pages deployment is only accepted after its workflow succeeds and live URLs are checked.
 - The latest prior Pages deployment for commit 59885a8898c49b3f023ad01322e61cc7be8218d3 succeeded (run 49759010268); GitLab mirror also succeeded (run 49759012046). The site-check failure is specifically the stale 153-row assertion, not a deployment failure.
+
+- Follow-up CI diagnosis for repair commit `e838dd963d870652d9123f6a3ee8613c0b49a9d4`: Python test expected the updated 155-row guard but the HTML runtime still contained `records.length!==153`. Corrected the remaining literal in the browser page. This is a second stale count reference, not a data defect. Re-run site checks before considering the repair complete.

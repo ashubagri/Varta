@@ -95,7 +95,7 @@ function render(){
 query.addEventListener("input",render);exchange.addEventListener("change",render);
 fetch("data/forgotten-shareholders/delisting-evidence-register.csv")
  .then(response=>{if(!response.ok)throw new Error("HTTP "+response.status);return response.text();})
- .then(text=>{records=parseCSV(text);if(records.length!==153)throw new Error("Expected 155 evidence records; received "+records.length);render();})
+ .then(text=>{records=parseCSV(text);if(records.length!==155)throw new Error("Expected 155 evidence records; received "+records.length);render();})
  .catch(error=>{count.textContent="The exchange evidence register could not be loaded. Use the CSV download link below. ("+error.message+")";body.replaceChildren();const tr=document.createElement("tr");const td=document.createElement("td");td.colSpan=5;td.textContent="Data-load failure — no search result is being inferred.";tr.appendChild(td);body.appendChild(tr);});
 })();
 </script>
