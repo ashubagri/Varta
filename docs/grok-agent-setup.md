@@ -29,8 +29,9 @@ model ID available to your key. Do not put the API key in a variable.
 3. Select **Run workflow** and confirm the `main` branch.
 4. Open the completed run and download the `varta-grok-research-<run-id>` artifact.
 
-The workflow also runs every six hours after the secret is configured. A missing
-secret causes a visible failure; it is never reported as a successful run.
+The workflow is manual-only. It will not make paid API calls on a schedule. Run it
+only when you have deliberately chosen to use xAI API credits and configured the
+`XAI_API_KEY` repository secret. A missing secret causes a visible failure.
 
 ## Security boundaries
 
