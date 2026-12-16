@@ -1,0 +1,119 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ashubagri.github.io/Varta/data/forgotten-shareholders/exchange-lifecycle-event.schema.json",
+  "title": "VARTA Exchange Lifecycle Event",
+  "description": "Normalized issuer/security exchange-lifecycle event. A notice-level event is not proof of holder entitlement, exit-offer payment, or successor conversion.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "event_id",
+    "issuer_id",
+    "event_type",
+    "exchange",
+    "evidence_status",
+    "source",
+    "interpretation_limits"
+  ],
+  "properties": {
+    "event_id": { "type": "string", "pattern": "^XLE-[0-9]{4,}$" },
+    "issuer_id": { "type": "string", "minLength": 1 },
+    "security_id": { "type": ["string", "null"] },
+    "event_type": {
+      "enum": [
+        "listing_admission",
+        "trading_suspension",
+        "suspension_revocation",
+        "trading_restoration",
+        "delisting_proposed",
+        "delisting_effective",
+        "delisting_rescinded",
+        "post_delisting_status",
+        "relisting_same_security",
+        "successor_security_admission",
+        "symbol_change"
+      ]
+    },
+    "exchange": { "enum": ["BSE", "NSE", "CSE", "Other", "Unknown"] },
+    "event_date": { "type": ["string", "null"], "format": "date" },
+    "announcement_date": { "type": ["string", "null"], "format": "date" },
+    "symbol_before": { "type": ["string", "null"] },
+    "symbol_after": { "type": ["string", "null"] },
+    "isin_before": { "type": ["string", "null"], "pattern": "^[A-Z]{2}[A-Z0-9]{9}[0-9]$" },
+    "isin_after": { "type": ["string", "null"], "pattern": "^[A-Z]{2}[A-Z0-9]{9}[0-9]$" },
+    "security_continuity": {
+      "enum": [
+        "same_security",
+        "successor_security",
+        "issuer_only",
+        "unresolved",
+        "not_applicable"
+      ]
+    },
+    "successor_security_id": { "type": ["string", "null"] },
+    "conversion_evidence_status": {
+      "enum": ["verified", "partial", "unresolved", "not_applicable"]
+    },
+    "order_or_notice_reference": { "type": ["string", "null"] },
+    "reason": { "type": ["string", "null"] },
+    "evidence_status": {
+      "enum": [
+        "verified_primary",
+        "partial_primary",
+        "secondary_lead",
+        "conflicting",
+        "restricted_inaccessible",
+        "unresolved"
+      ]
+    },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["authority", "title", "url", "retrieved_on"],
+      "properties": {
+        "authority": { "type": "string", "minLength": 1 },
+        "title": { "type": "string", "minLength": 1 },
+        "url": { "type": "string", "format": "uri" },
+        "document_date": { "type": ["string", "null"], "format": "date" },
+        "retrieved_on": { "type": "string", "format": "date" },
+        "page_or_clause": { "type": ["string", "null"] },
+        "sha256": { "type": ["string", "null"], "pattern": "^[a-fA-F0-9]{64}$" }
+      }
+    },
+    "interpretation_limits": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "type": "string", "minLength": 1 }
+    }
+  },
+  "allOf": [
+    {
+      "if": { "properties": { "event_type": { "const": "relisting_same_security" } }, "required": ["event_type"] },
+      "then": {
+        "properties": {
+          "security_continuity": { "const": "same_security" },
+          "isin_before": { "type": "string" },
+          "isin_after": { "type": "string" }
+        },
+        "required": ["security_continuity", "isin_before", "isin_after"]
+      }
+    },
+    {
+      "if": { "properties": { "event_type": { "const": "successor_security_admission" } }, "required": ["event_type"] },
+      "then": {
+        "properties": {
+          "security_continuity": { "const": "successor_security" },
+          "successor_security_id": { "type": "string", "minLength": 1 }
+        },
+        "required": ["security_continuity", "successor_security_id"]
+      }
+    },
+    {
+      "if": { "properties": { "event_type": { "const": "delisting_rescinded" } }, "required": ["event_type"] },
+      "then": {
+        "properties": {
+          "interpretation_limits": { "contains": { "pattern": "does not establish.*trading resumed|does not establish.*restoration" } }
+        }
+      }
+    }
+  ]
+}
