@@ -2126,3 +2126,25 @@ Delivery verification for the preceding HEAD e11afd23bab6c14a0514d437ce958d33397
 - Current official MCA OGD resource page still states data only through 03-Nov-2023 despite catalogue/resource page update 13-Oct-2026. MCA CDM export page exposes a CAPTCHA; no bypass attempted. Source references: https://data.gov.in/catalog/company-master-data ; https://data.gov.in/resource/registrars-companies-roc-wise-company-master-data ; https://www.mcacdm.nic.in/company-master-details .
 - The repair commit has triggered fresh site-check, Pages and GitLab workflows. At audit time all were queued; delivery for this commit is pending.
 - Stage 1 remains open. The 350 annual-report queue, 140 IEPF issuer/form checks, historical BSE/NSE issuer reconciliation and lawful national MCA issuer-level dataset ingestion remain incomplete or unresolved. Stages 2–5 remain frozen.
+
+
+## 16 December 2026 — live official source recheck: MCA monthly archive and NSE status/suspension controls
+
+### New source findings (web retrieval on 16-Dec-2026)
+- MCA's official “Incorporated Or Closed During The Month” page now exposes downloadable monthly files including Companies and LLPs registered in October 2026 (listed 05-Nov-2026; displayed size 1 MB) and Companies struck off/closed under section 248(2) for September 2026 (listed 05-Oct-2026; displayed size 268 KB). This is a useful lawful public route for bounded monthly incorporation/closure batches. The page's archive header also returned “No results found / Something went wrong” in the same retrieval, so the archive is only partially available. No file was downloaded in this run; no raw hash, imported row count, duplicate check or CIN reconciliation is claimed. Source: https://www.mca.gov.in/content/mca/global/en/data-and-reports/company-llp-info/incorporated-closed-month.html
+- MCA CDM company-master page still presents CAPTCHA before export. No bypass or automated solving attempted. Source: https://www.mcacdm.nic.in/company-master-details
+- NSE Company Status portal now renders a live public preview. The currently selected “Companies under ASM” view shows 44 records, 10 in the initial page and four pages in total. This is an ASM surveillance category, not a suspended/delisted company dataset; no inference about the other status tabs or national issuer coverage is made. Portal scope is NSE Limited only. No CSV export captured. Source: https://data.nseindia.com/company-status
+- NSE issued circular NSE/CML/2026/26 dated 14-Dec-2026 describing an SOP for suspension of trading in listed companies with fundamental issues relating to existence, financial position, performance, ownership and governance. It is procedural evidence only, not an issuer-specific suspension record. Source: https://nsearchives.nseindia.com/web/circular/2026-12/Suspension_of_trading_in_Listed_Companies_20261214185013.pdf
+- NSE Delisting Committee index currently lists 09-Oct-2026 orders for SecUR Credentials Limited, Suumaya Industries Limited and Poddar Housing and Development Limited. No new issuer event was added from the index alone; operative orders and final notices must be individually read and matched. Source: https://www.nseindia.in/static/list/orders-of-delisting
+
+### Repository change in this run
+- Added the 14-Dec-2026 NSE suspension SOP circular as a separately classified official source in data/forgotten-shareholders/official-data-access-register.csv.
+- Commit: df2046f382b54edd7100d7efe2f48fb6b2616714.
+- The changed CSV was re-fetched from the default branch; the new record was present. Its CSV record is properly quoted and contains eight fields. The source register now has 31 data rows (previous 30 plus this one).
+
+### Evidence boundaries and next action
+- MCA monthly archive discovery does not constitute an imported company-master batch. The next executable data step is to retrieve one listed monthly file from its official download link, preserve the original bytes and SHA-256, inspect headers/coverage/row count, validate CIN uniqueness and reconcile only supported status events. No file bytes were obtained in this run.
+- NSE's 44 ASM preview rows are not to be imported as suspended or delisted issuers. Use the relevant explicit status tab and export only after capturing the actual CSV and its source date.
+- No changes to the 350 annual-report queue or 140 IEPF issuer/form checks were made; no annual report or issuer-specific IEPF filing evidence was newly reviewed in this run.
+- No investor-wise IEPF-4 data accessed or published. No absence-of-record inference made.
+- Stage 1 remains open; Stages 2–5 remain frozen.
