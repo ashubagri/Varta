@@ -99,3 +99,32 @@ The Soni Soya final public notice includes personal promoter details; VARTA capt
 
 ### Provenance correction
 The Soni Soya event is supported for the 05-Jul-2024 delisting date and ₹24.91/share fair value by the primary NSE Delisting Committee order and NSE 34th Final Public Notice. The CML63287 Dissemination Board reference (reported move date 12-Aug-2024) was found through a secondary reproduction; the direct NSE archive PDF was not independently retrieved. The issuer register and NSE order-index row now explicitly distinguish this secondary lead from the primary delisting evidence. The public page links only the primary order/final notice for Soni Soya.
+
+
+## Major BSE evidence batch ingested — 16 December 2026
+
+### 134 new BSE issuer events added
+Imported primary-notice rows from existing BSE source batches into the unified `delisting-evidence-register.csv`:
+- 55 BSE events from notice 20170821-27, effective 23-Aug-2017. The notice states these issuers had previously been compulsorily delisted by NSE and were then delisted from BSE.
+- 72 additional BSE events from notice 20231121-33, effective 23-Nov-2023. The source batch contains 73 issuers; Naisargik Agritech (scrip 531365) was already represented in the main register and was not duplicated.
+- Five BSE 2018 status reversals: prior delisting rescinded and status changed to suspended effective 12-Oct-2018.
+- Two BSE 2026 compulsory delistings effective 09-Sep-2026: Niwas Spinning Mills (521009) and White Organic Retail (542667).
+
+### Validated register counts
+- Unified delisting evidence register: **153 event records**, all with 11 columns, 153 unique event IDs, and HTTPS source URLs.
+- Exchange split: BSE 140, NSE 10, Calcutta Stock Exchange 2, Delhi Stock Exchange 1.
+- The 2017 BSE batch contains 55 notice-level issuer events; the 2023 BSE batch contains 73 including the one pre-existing Naisargik record; five 2018 BSE rescissions are retained as status corrections, not final delistings.
+- Naisargik's 2023 BSE event appears once in the unified register. A row-presence test guards against duplication.
+- Added the BSE 2017, BSE 2023, BSE 2018 status-correction and BSE 2026 notice sources to the official source register.
+- Updated the public Forgotten Shareholders page to link the 153-record unified register and the 55/73 issuer batch files.
+- Added automated tests for 153-row count, unique IDs, 55/73 BSE batch totals, five status reversals and the no-duplicate Naisargik event.
+
+### Remaining limitations
+These are notice-level exchange events, not complete legal/security histories. CIN and ISIN continuity, current MCA status, later restoration, exit-offer value/payment, liquidation and IEPF transfer must be checked separately. A 2018 rescission means the earlier delisting cannot be treated as final without checking later events. The 2017 batch source notes starred companies under liquidation, but the VARTA source CSV does not individually encode those flags; no issuer-specific liquidation status is inferred.
+
+### New commits
+- `6b3b455910bfb75d739af657e1443c8b54e0f322` — 134 BSE event records imported.
+- `ef4ca4dd01f39615941589eb0027fadd21054dbb` — four BSE official source records added.
+- `cafdbac721fef3556278602256de39d235f761ea` — research README updated.
+- `3af6e3154e1739cbae4d33bd07e12eb036fd6914` — public page links to complete event register and BSE batches.
+- `2af8a92be1244a7e7294eb7fa777a84bb9fb59f2` — BSE batch and status-reversal tests added.
