@@ -112,3 +112,10 @@ The framework's dataset counts are catalogue metadata, not records imported by V
 **Importer implementation gate:** capture (1) exact official resource URL/endpoint, (2) access classification and licence, (3) machine-readable schema/sample, (4) pagination and total semantics, (5) retrieval timestamp and raw-file hash, and (6) a privacy-safe test fixture before coding an importer. If any item is missing, retain a source lead only; do not mark the pipeline restored.
 
 Sources checked 16-Dec-2026: https://mcacdm.nic.in/docs/Data_Framework_Datasets_ocr-20261120.pdf ; https://www.mcacdm.nic.in/company-master-details ; https://data.gov.in/resource/registrars-companies-roc-wise-company-master-data ; https://data.gov.in/catalog/company-master-data
+
+
+### MCA CDM Company Master (framework row 18) — distinct from the OGD snapshot
+
+The 20-Nov-2026 MCA CDM framework separately lists **Company Master Dataset** (row 18) under MCA-21/e-Governance as **Open Access (CAT-1)**, with a catalogue volume of 5,825,126 records. This is framework metadata, not an export retrieved by VARTA and not a verified live record count. The official CDM Company Master Details page currently presents filters and an image CAPTCHA before its Export Data control. No machine-readable endpoint, public schema, pagination contract or downloadable response was verified in this run. Do not automate around, solve, outsource or bypass the CAPTCHA. A human-authorised export may be evaluated only through the portal's ordinary controls and applicable terms; preserve the untouched file, retrieval time and SHA-256 before any transformation. The export may contain corporate registered-office fields; publish only fields necessary for issuer identity and keep personal fields out of the project. This CDM row is a separate source lead and does not replace the older OGD RoC-wise resource or establish that its 03-Nov-2023 data vintage has been refreshed.
+
+Official source checked 16-Dec-2026: https://mcacdm.nic.in/docs/Data_Framework_Datasets_ocr-20261120.pdf (row 18); https://www.mcacdm.nic.in/company-master-details

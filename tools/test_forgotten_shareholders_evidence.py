@@ -533,5 +533,14 @@ class ForgottenShareholdersEvidenceTests(unittest.TestCase):
         self.assertIn("Exclude investor/allottee-level data", runbook)
         self.assertIn("03-Nov-2023", runbook)
 
+
+    def test_mca_cdm_company_master_catalogue_volume_is_not_an_imported_row_count(self):
+        runbook = (DATA / "national-issuer-import-runbook.md").read_text(encoding="utf-8")
+        self.assertIn("Company Master Dataset** (row 18)", runbook)
+        self.assertIn("5,825,126 records", runbook)
+        self.assertIn("not an export retrieved by VARTA", runbook)
+        self.assertIn("Do not automate around, solve, outsource or bypass the CAPTCHA", runbook)
+        self.assertIn("SHA-256", runbook)
+
 if __name__ == "__main__":
     unittest.main()

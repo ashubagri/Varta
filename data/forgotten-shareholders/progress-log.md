@@ -2424,3 +2424,14 @@ GitHub Actions site-check run `49746243306` and Pages deployment run `4974624107
 - Pre-commit text assertions passed. Full Python/browser test suite remains to be confirmed by Actions after commit.
 - Blocker: no public machine-readable resource/schema/sample for the additional MCA CAT-1 datasets established. CAPTCHA not bypassed. OGD RoC-wise resource still states data through 03-Nov-2023 despite catalogue update 13-Oct-2026. National import remains blocked.
 - Sources: https://mcacdm.nic.in/docs/Data_Framework_Datasets_ocr-20261120.pdf ; https://www.mcacdm.nic.in/company-master-details ; https://data.gov.in/resource/registrars-companies-roc-wise-company-master-data ; https://data.gov.in/catalog/company-master-data
+
+
+## 16 December 2026 — MCA CDM Company Master row 18 distinguished from OGD snapshot
+
+- Inspected current main commit 330eab05dcdbe43982d22e7cd4e10af00be0f745, import runbook, importer, offline tests, sync-status JSON and latest Actions runs. Site checks 49833968719, Pages 49833964370, GitLab mirror 49833968657 and commit check 49833966247 all completed successfully for that commit.
+- Reviewed official MCA CDM framework row 18: Company Master Dataset, MCA-21/e-Governance, Open Access (CAT-1), catalogue volume 5,825,126. The official Company Master Details page presents a CAPTCHA-protected export UI. No public machine-readable endpoint/schema/pagination response was verified; catalogue volume is not an imported or independently counted dataset.
+- Updated `data/forgotten-shareholders/national-issuer-import-runbook.md` to distinguish CDM row 18 from the older OGD RoC-wise snapshot (whose resource page says data through 03-Nov-2023). Added a regression test in `tools/test_forgotten_shareholders_evidence.py` to prevent catalogue volume being represented as imported rows and prohibit CAPTCHA bypass.
+- Changed files: runbook, test file and this progress log. No issuer, event, annual-report or IEPF rows changed. No investor or personal data accessed.
+- Pre-commit validation: source/test insertion anchors and all required assertions checked against fetched repository contents. Python test execution is delegated to the post-commit GitHub Actions run; not yet claimed passing.
+- Blocker remains: CDM's machine-readable export contract and a human-authorised export file are not available to this run. The OGD API endpoint remains separately unresolved. No national import claimed.
+- Sources: https://mcacdm.nic.in/docs/Data_Framework_Datasets_ocr-20261120.pdf (row 18); https://www.mcacdm.nic.in/company-master-details; https://data.gov.in/resource/registrars-companies-roc-wise-company-master-data
