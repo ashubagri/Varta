@@ -349,5 +349,18 @@ class ForgottenShareholdersEvidenceTests(unittest.TestCase):
         self.assertEqual(len(naisargik), 1, "Naisargik 2023 notice event must not be duplicated")
 
 
+    def test_exchange_event_search_loads_153_notice_records_safely(self):
+        page = (ROOT / "exchange-event-search.html").read_text(encoding="utf-8")
+        self.assertIn("delisting-evidence-register.csv", page)
+        self.assertIn("records.length!==153", page)
+        self.assertIn("textContent", page)
+        self.assertNotIn("innerHTML", page)
+        self.assertIn('id="eventQuery"', page)
+        self.assertIn('id="exchangeFilter"', page)
+        self.assertIn("Data-load failure", page)
+        main_page = (ROOT / "forgotten-shareholders.html").read_text(encoding="utf-8")
+        self.assertIn("exchange-event-search.html", main_page)
+
+
 if __name__ == "__main__":
     unittest.main()
