@@ -2456,3 +2456,15 @@ GitHub Actions site-check run `49746243306` and Pages deployment run `4974624107
 - Validation limitation: the GitHub connector returned no workflow runs for the new commit at the time of inspection. YAML parsing, the Python regression suite and post-change scheduled/manual sync result have not yet been confirmed. Do not treat this commit as CI-validated or the import as restored.
 - Source evidence: failed run diagnostic https://github.com/ashubagri/Varta/actions/runs/49858374119 ; official OGD catalogue https://data.gov.in/catalog/company-master-data ; official RoC-wise resource https://data.gov.in/resource/registrars-companies-roc-wise-company-master-data ; official MCA CDM export UI https://www.mcacdm.nic.in/company-master-details . The OGD resource page reports data only through 03-Nov-2023, despite catalogue update 13-Oct-2026.
 - Remaining blocker: authenticated OGD response timeout and no current successful import. Existing 70 rows remain unresolved candidates, not verified issuer identities. No CAPTCHA bypass, restricted dataset, shareholder/allottee data or investor personal data was accessed.
+
+
+## 17 December 2026 — MCA sync conclusion now reflects failed preflight
+
+- Re-inspected live main, the OGD sync workflow, public status manifest and Actions run 49885651019.
+- Found that the authenticated preflight was correctly recorded as failure and the importer skipped, but continue-on-error: true caused the overall sync job to conclude success. The manifest said preflight_failed while the Actions check was green: a misleading health signal.
+- Added a final failure gate after the always-run status-manifest commit. When the API key is configured but preflight or import did not succeed, the workflow exits non-zero only after publishing the redacted diagnostic manifest. Missing-secret handling remains a separate explicit failure.
+- Added regression test test_mca_sync_run_fails_after_recording_preflight_or_import_failure to verify the final gate follows the manifest commit and checks both preflight and import outcomes.
+- Files changed: .github/workflows/ogd-company-master-sync.yml, tools/test_forgotten_shareholders_evidence.py, and this progress log. No issuer candidate, event, IEPF or annual-report data rows changed. Existing candidate file remains 70 unresolved names.
+- Validation: workflow structure and test assertions inspected against fetched files. Full Python suite, YAML validation and a new Actions run remain pending. The previous run 49885651019 completed green despite a failed preflight; the next run must show a failed conclusion when the authenticated request fails.
+- Official workflow semantics: GitHub documents that continue-on-error prevents a step failure from failing its job, and later steps can use steps.<id>.outcome to inspect the underlying result. Sources: https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax and https://docs.github.com/en/actions/reference/workflows-and-actions/expressions.
+- Privacy and source controls unchanged: API key and query string are not written to the manifest; no CAPTCHA bypass or investor-level data access.
