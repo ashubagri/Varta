@@ -184,3 +184,31 @@ These are notice-level exchange events, not complete legal/security histories. C
 
 ### Validation state
 GitHub Actions site-check run `49746243306` and Pages deployment run `49746241074` were queued when this note was written. The latest changes must not be called deployed or test-passed until those runs complete successfully.
+
+
+## Automation sprint delta — 16 December 2026, 13:46 IST
+
+### Highest-priority MCA source/import work
+- Rechecked the official OGD catalogue and resource page. The Company Master catalogue shows an update timestamp of 13-Oct-2026, while the resource page states the underlying records are only up to 03-Nov-2023. The two dates are not interchangeable. Sources: https://data.gov.in/catalog/company-master-data and https://data.gov.in/resource/registrars-companies-roc-wise-company-master-data.
+- The official OGD resource endpoint is `https://api.data.gov.in/resource/4dbe5667-7b6b-41d7-82af-211562424d9a`. The resource page could not be opened by the current web reader; the earlier GitHub Actions diagnostic already records the separate TCP/TLS failure from the runner. No authenticated API call, raw download, hash or new import rows were obtained in this run.
+- Reviewed the official MCA CDM data framework dated November 2026. It identifies Name Reservation & Name Change as CAT-1 Open Access (row 20), Strike-off / Restoration as CAT-1 Open Access (row 50), Merger / Amalgamation / Arrangement as CAT-2 Registered Access (row 52), and IEPF-2 / investor-wise IEPF-4 as CAT-3 Restricted Access. These classifications guide lawful source selection; they do not by themselves prove that a particular public bulk export endpoint is available. Source: https://mcacdm.nic.in/docs/Data_Framework_Datasets_ocr-20261120.pdf.
+- Updated `national-issuer-import-runbook.md` with those dataset routes, the access boundaries and the critical 2023-vintage vs 2026-catalogue-date distinction.
+- Added two offline regression tests to `tools/test_import_ogd_company_master.py`: preserve the API's own dataset vintage separately from retrieval time; do not fill a missing API vintage from the catalogue timestamp.
+- Commits: `1f68e498917e0fc58dff49cb2aa2e1de33bed114` (provenance tests); `98be78c58a8786564c1ff6ec505c420c9b542397` (runbook update).
+
+### Counts and status
+- National MCA company-master import: still 0 newly imported rows in this run; no national row-count claim.
+- 70-company starter cohort: unchanged; prior reviewed state remains 1 exact-name candidate, 34 alias candidates and 35 unresolved no-exact-name results. These are not verified legal identities.
+- Annual-report issuer-year queue: 350 rows; prior state 10 reviewed, 5 access-restricted, 335 not yet checked.
+- IEPF issuer/form queue: 140 rows; no new issuer-specific original IEPF-2/IEPF-4 evidence captured.
+- Delisting evidence register and exchange evidence: no new issuer events in this run.
+
+### Blockers and next actions
+1. **MCA OGD API network:** recent GitHub-hosted runner cannot establish TCP/TLS to `api.data.gov.in:443`; this does not prove the API key is invalid. Re-test from a permitted network or use a human-completed official CDM/OGD export; never bypass CAPTCHA.
+2. **Official name-change dataset:** determine whether the CDM CAT-1 dataset has a published downloadable resource and licence; if a file is available, preserve raw bytes, metadata and SHA-256 before parsing.
+3. **Company cohort:** use the name-change source to work through the unresolved/alias cases without merging on name similarity alone.
+4. **Annual reports and IEPF:** continue independent issuer/year checks using public issuer/exchange disclosures; restricted investor-wise data remain out of scope.
+
+### Validation
+- Changed Markdown/test content was checked for required source identifiers, access classifications and separate vintage/retrieval assertions before commit.
+- GitHub Actions test execution for the new regression tests has not yet been observed in this run; do not call the tests passed until CI reports success.
