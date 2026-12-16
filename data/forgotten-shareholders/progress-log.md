@@ -2148,3 +2148,12 @@ Delivery verification for the preceding HEAD e11afd23bab6c14a0514d437ce958d33397
 - No changes to the 350 annual-report queue or 140 IEPF issuer/form checks were made; no annual report or issuer-specific IEPF filing evidence was newly reviewed in this run.
 - No investor-wise IEPF-4 data accessed or published. No absence-of-record inference made.
 - Stage 1 remains open; Stages 2–5 remain frozen.
+
+
+## 16 December 2026 — MCA STK-7 archive lead added
+
+- Fresh official-source search identified the MCA “List of Companies Struck-Off By RoCs (STK-7) U/S 248(5)” archive. The latest indexed entry is a ROC-C-PACE list for 1,210 companies across 31 states dated 07-Dec-2026; earlier batches are also listed for 30-Nov, 23-Nov, 10-Nov and 03-Nov-2026. Source: https://www.mca.gov.in/content/mca/global/en/data-and-reports/rd-roc-info/companies-struck-roc.html (retrieved 2026-12-16; indexed result).
+- The MCA page itself could not be opened by the retrieval service in this run (access error). Therefore no STK-7 file bytes were obtained: raw SHA-256, file row count, CIN uniqueness, duplicate rate and reconciliation count are not available. The 1,210 figure is the archive entry's stated scope, not a verified parsed row count.
+- Added the source as a distinct entry in official-data-access-register.csv. Commit: 5ae045600f3bcebf8b4739b5e0c887990b7e794c. Re-fetched the changed CSV; the new final record is present. Register now contains 31 data rows and 8 fields per record (header excluded from row count).
+- Evidence boundary: STK-7 under Companies Act section 248(5) is a company strike-off source, not an exchange delisting record. It must not be merged into BSE/NSE delisting status or treated as proof of dissolution appeal outcome, investor entitlement or IEPF transfer. CIN must be matched against authoritative issuer identity evidence before joining.
+- No annual-report or issuer-specific IEPF filing review was newly completed in this run. No investor-wise IEPF-4 data accessed. Stage 1 remains OPEN; Stages 2–5 remain frozen.
