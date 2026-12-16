@@ -53,9 +53,13 @@ Keep what drives meaningful repeat participation. Improve the biggest barrier be
 - A simple spreadsheet for weekly growth metrics.
 - Existing VARTA pages and existing social/video channels for relevant sharing.
 
-## Monetization gate
+## Monetization plan — commissioned services now; audience products later
 
-Do not add intrusive ads or paid features before there is consistent genuine participation. Once a real audience exists, test transparent sponsorships, optional supporter contributions, educational events, or other relevant offers. Never sell member data or make moderation dependent on payment.
+VARTA can accept carefully scoped commissioned research and knowledge-brief enquiries now; this is a professional service, not a paywall on public-interest information. The public Work with VARTA page lists a proposed ₹7,500 introductory Knowledge Brief and quote-after-scope historical issuer/corporate-action research. A public sample report and commercial disclosure are linked from the site. This is a pilot offer, not validated recurring demand or guaranteed revenue.
+
+Keep basic shareholder education, official IEPFA/MCA routes and general self-help free. Never sell access to government services, personal investor data, claim approval or recovery promises. Do not introduce intrusive ads, paid memberships or subscriptions before audience and product demand are demonstrated. If ads or affiliate links are introduced, label them clearly and meet privacy, consent and publisher requirements. Never sell member data or make moderation dependent on payment.
+
+The current site has no configured online checkout, AdSense publisher code or affiliate integration. The owner must configure a legitimate payment provider and complete the relevant account/application steps before those streams can be activated.
 
 ## Limits and dependencies
 
