@@ -1,10 +1,10 @@
 {
   "workflow": "VARTA Government Company Data Sync",
-  "run_id": "49730922932",
+  "run_id": "49742039127",
   "run_attempt": "1",
-  "trigger": "schedule",
+  "trigger": "push",
   "status": "failed",
-  "last_attempt_utc": "2026-12-16T06:01:05+00:00",
+  "last_attempt_utc": "2026-12-16T07:17:11+00:00",
   "source": "MCA RoC-wise Company Master Data via data.gov.in",
   "source_resource_id": "4dbe5667-7b6b-41d7-82af-211562424d9a",
   "source_catalogue": "https://www.data.gov.in/catalog/company-master-data",
@@ -12,6 +12,7 @@
   "import_observed_at_utc": "",
   "candidate_rows_in_file": 70,
   "last_successful_sync_utc": "",
+  "failure_reason": "Ubuntu runner resolves api.data.gov.in but TCP/TLS connection is refused or times out; authenticated OGD preflight failed after retries; importer skipped. Status-manifest push also rejected because remote main advanced during the run.",
   "scope": "70-name SEBI 1999 starter cohort only; not the full historical BSE/NSE universe",
-  "interpretation": "Successful import creates candidates only; it does not verify historical listing, ISIN continuity, legal successor, IEPF filing or shareholder entitlement."
+  "interpretation": "No fresh OGD data imported. Existing candidate rows are not a national company-master batch and do not verify historical listing, ISIN continuity, legal successor, IEPF filing or shareholder entitlement."
 }
