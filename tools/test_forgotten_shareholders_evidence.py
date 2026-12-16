@@ -88,6 +88,22 @@ class ForgottenShareholdersEvidenceTests(unittest.TestCase):
         self.assertIn("exchange_before:r[ei.exchange_before]", page)
         self.assertIn("exchange_after:r[ei.exchange_after]", page)
 
+    def test_lifecycle_continuity_is_explicit_and_never_infers_successor_entitlement(self):
+        page = (ROOT / "company-history-tracker.html").read_text(encoding="utf-8")
+        events = read_rows(DATA / "company-history-events.csv")
+        self.assertIn("function lifecycleContinuity(e)", page)
+        self.assertIn("Same issuer + same ISIN", page)
+        self.assertIn("Same issuer; different ISIN", page)
+        self.assertIn("Different CIN — successor/new issuer candidate", page)
+        self.assertIn("Unresolved — CIN/ISIN evidence incomplete", page)
+        self.assertIn("lifecycleContinuity(e)", page)
+        self.assertIn("legal mapping required", page)
+        self.assertIn("does not by itself prove that an old holder received successor shares", page)
+        for row in events:
+            if row.get("event_type", "").lower().find("relist") >= 0:
+                self.assertTrue("cin_before" in row and "cin_after" in row)
+                self.assertTrue("isin_before" in row and "isin_after" in row)
+
     def test_lifecycle_filter_separates_listing_suspension_delisting_and_relisting(self):
         page = (ROOT / "company-history-tracker.html").read_text(encoding="utf-8")
         self.assertIn('id="lifecycleType"', page)
