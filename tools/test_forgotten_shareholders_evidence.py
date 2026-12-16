@@ -423,5 +423,16 @@ class ForgottenShareholdersEvidenceTests(unittest.TestCase):
         self.assertIn("chain_blocked", page)
 
 
+    def test_corporate_action_calculator_distinguishes_rights_entitlement_from_allotment(self):
+        page = (ROOT / "corporate-action-calculator.html").read_text(encoding="utf-8")
+        self.assertIn('id="rightsOutcomeCalc"', page)
+        self.assertIn('value="subscribed-allotted"', page)
+        self.assertIn("rightsEntitlement", page)
+        self.assertIn("rightsAdded", page)
+        self.assertIn("rightsUnresolved", page)
+        self.assertIn("rights_outcome", page)
+        self.assertIn("rights shares added only on evidenced allotment", page)
+
+
 if __name__ == "__main__":
     unittest.main()
