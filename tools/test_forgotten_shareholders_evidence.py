@@ -573,5 +573,24 @@ class ForgottenShareholdersEvidenceTests(unittest.TestCase):
         self.assertIn("not “not filed”", runbook)
         self.assertIn("70 IEPF-2 plus 70 IEPF-4", runbook)
 
+
+    def test_exchange_lifecycle_schema_separates_relisting_and_successor_admission(self):
+        import json
+        schema = json.loads((DATA / "exchange-lifecycle-event.schema.json").read_text(encoding="utf-8"))
+        self.assertIn("trading_suspension", schema["properties"]["event_type"]["enum"])
+        self.assertIn("delisting_effective", schema["properties"]["event_type"]["enum"])
+        self.assertIn("delisting_rescinded", schema["properties"]["event_type"]["enum"])
+        self.assertIn("relisting_same_security", schema["properties"]["event_type"]["enum"])
+        self.assertIn("successor_security_admission", schema["properties"]["event_type"]["enum"])
+        self.assertIn("security_continuity", schema["required"])
+        self.assertIn("conversion_evidence_status", schema["required"])
+        same = next(x for x in schema["allOf"] if x["if"]["properties"]["event_type"]["const"] == "relisting_same_security")
+        successor = next(x for x in schema["allOf"] if x["if"]["properties"]["event_type"]["const"] == "successor_security_admission")
+        self.assertEqual(same["then"]["properties"]["security_continuity"]["const"], "same_security")
+        self.assertEqual(successor["then"]["properties"]["security_continuity"]["const"], "successor_security")
+        self.assertIn("interpretation_limits", schema["required"])
+        self.assertIn("source", schema["required"])
+
+
 if __name__ == "__main__":
     unittest.main()
