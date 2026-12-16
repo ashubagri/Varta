@@ -331,5 +331,23 @@ class ForgottenShareholdersEvidenceTests(unittest.TestCase):
         self.assertIn("does not prove a particular holder", page)
 
 
+    def test_bse_delisting_batches_and_status_reversals_have_expected_counts(self):
+        rows = read_rows(DATA / "delisting-evidence-register.csv")
+        self.assertEqual(len(rows), 153)
+        bse_2017 = [r for r in rows if "20170821-27" in (r.get("source_title") or "")]
+        bse_2023 = [r for r in rows if "20231121-33" in (r.get("source_title") or "")]
+        rescissions = [r for r in rows if "Prior delisting rescinded" in (r.get("event_type") or "")]
+        self.assertEqual(len(bse_2017), 55)
+        self.assertEqual(len(bse_2023), 73)
+        self.assertEqual(len(rescissions), 5)
+        for row in bse_2017 + bse_2023 + rescissions:
+            self.assertEqual(row.get("exchange"), "BSE")
+            self.assertTrue((row.get("source_url") or "").startswith("https://"))
+            self.assertTrue(row.get("what_is_known"))
+            self.assertTrue(row.get("what_remains_unverified"))
+        naisargik = [r for r in bse_2023 if r.get("issuer_name", "").startswith("NAISARGIK")]
+        self.assertEqual(len(naisargik), 1, "Naisargik 2023 notice event must not be duplicated")
+
+
 if __name__ == "__main__":
     unittest.main()
