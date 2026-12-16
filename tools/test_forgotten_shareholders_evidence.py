@@ -562,5 +562,16 @@ class ForgottenShareholdersEvidenceTests(unittest.TestCase):
                            workflow.index("name: Commit sync status manifest"))
         self.assertTrue(workflow.rstrip().endswith("exit 1"))
 
+
+    def test_iepf_cat3_framework_records_are_not_ingested_and_public_checks_remain_evidence_gated(self):
+        runbook = (DATA / "national-issuer-import-runbook.md").read_text(encoding="utf-8")
+        self.assertIn("Corporate Entity and Compliance Master (IEPF-2)", runbook)
+        self.assertIn("Share Transaction Details (IEPF-4)", runbook)
+        self.assertIn("Restricted Access (CAT-3)", runbook)
+        self.assertIn("Neither raw CAT-3 dataset is an authorised VARTA ingestion source", runbook)
+        self.assertIn("restricted/inaccessible", runbook)
+        self.assertIn("not “not filed”", runbook)
+        self.assertIn("70 IEPF-2 plus 70 IEPF-4", runbook)
+
 if __name__ == "__main__":
     unittest.main()
