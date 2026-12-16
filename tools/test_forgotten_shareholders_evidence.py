@@ -82,6 +82,20 @@ class ForgottenShareholdersEvidenceTests(unittest.TestCase):
         self.assertIn("exchange_before:r[ei.exchange_before]", page)
         self.assertIn("exchange_after:r[ei.exchange_after]", page)
 
+    def test_lifecycle_filter_separates_listing_suspension_delisting_and_relisting(self):
+        page = (ROOT / "company-history-tracker.html").read_text(encoding="utf-8")
+        self.assertIn('id="lifecycleType"', page)
+        self.assertIn('option value="listing"', page)
+        self.assertIn('option value="suspension"', page)
+        self.assertIn('option value="delisting"', page)
+        self.assertIn('option value="relisting"', page)
+        self.assertIn('option value="restoration"', page)
+        self.assertIn("function lifecycleCategory(type)", page)
+        self.assertIn("if(/relist|re admission|readmission/.test(t))return 'relisting'", page)
+        self.assertIn("if(/delist/.test(t))return 'delisting'", page)
+        self.assertIn("lifecycleCategory(e.event_type)===typeFilter", page)
+        self.assertIn("relisting / re-admission records", page)
+
     def test_alias_register_is_source_backed_and_cautious(self):
         rows = read_rows(DATA / "issuer-alias-evidence-register.csv")
         self.assertTrue(rows)
