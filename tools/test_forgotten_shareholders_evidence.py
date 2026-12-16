@@ -556,8 +556,8 @@ class ForgottenShareholdersEvidenceTests(unittest.TestCase):
     def test_mca_sync_shell_blocks_are_closed_and_failure_gate_is_last(self):
         workflow = (ROOT / ".github" / "workflows" / "ogd-company-master-sync.yml").read_text(encoding="utf-8")
         candidate = workflow.split("name: Commit refreshed issuer-level candidates", 1)[1].split("name: Record source vintage", 1)[0]
-        self.assertIn("git push\\n          fi\\n", candidate)
-        self.assertNotIn("exit 1\\n          fi", workflow)
+        self.assertIn("git push\n          fi\n", candidate)
+        self.assertNotIn("exit 1\n          fi", workflow)
         self.assertGreater(workflow.index("name: Fail the run when the sync did not complete"),
                            workflow.index("name: Commit sync status manifest"))
         self.assertTrue(workflow.rstrip().endswith("exit 1"))

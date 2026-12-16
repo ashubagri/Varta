@@ -2480,3 +2480,15 @@ GitHub Actions site-check run `49746243306` and Pages deployment run `4974624107
 - Current main before this repair: 3c46210506c90153535c5cd0ede00c8d743ac9d5; base tree: 73bf5b0c584dee35e89fce7fda4ea0cdf42b4900. Next verification must inspect Actions runs for the new SHA and the published Pages URLs.
 - Source/evidence: live workflow at https://github.com/ashubagri/Varta/blob/main/.github/workflows/ogd-company-master-sync.yml ; GitHub Actions workflow syntax and expressions documentation https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax and https://docs.github.com/en/actions/reference/workflows-and-actions/expressions .
 - Privacy: no shareholder-level records or personal data accessed. National MCA import remains blocked; 70 candidate names remain unverified.
+
+
+## 17 December 2026 — regression-test correction from live CI failure
+
+- GitHub Actions site-check run 49911314363 executed 61 Python tests and exposed one defect in the new regression test, not in the repaired workflow: the assertion searched for literal backslash-n characters rather than actual line breaks.
+- Corrected the test literals so they assert the real shell block boundary (the candidate commit's closing `fi`) and the absence of the stray terminator after `exit 1`.
+- Workflow repair itself is present on main at 03bd76217f3163a652d2a472e14423cb04e7634b. The failure-gate is now after the always-run manifest writer; the candidate commit shell conditional is closed.
+- Files changed in this follow-up: `tools/test_forgotten_shareholders_evidence.py` (two assertion literals) and this progress log. No data records changed.
+- Evidence: site-check run https://github.com/ashubagri/Varta/actions/runs/49911314363 ; failing test was `test_mca_sync_shell_blocks_are_closed_and_failure_gate_is_last`, with assertion at line 559. The run reported 61 tests, 1 failure.
+- Validation: failure diagnosis is from the actual job log. Corrected assertions are checked against the exact source strings in memory; the full suite must be rerun on the resulting commit. Pages build stage passed on 03bd762, but deployment had not completed when recorded; live Pages URLs remain inaccessible to the current fetcher.
+- MCA sync run 49911314305 was still in progress at inspection; do not claim an API import or workflow pass until its final conclusion and manifest are checked.
+- Privacy: no investor-level information accessed; no credentials or authenticated URL values recorded.
