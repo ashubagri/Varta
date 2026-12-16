@@ -95,3 +95,7 @@ The Soni Soya final public notice includes personal promoter details; VARTA capt
 - NSE committee-order index: 30 issuer rows; six have been upgraded with operative issuer-level evidence.
 - Public page now displays the six-event sample and links to the downloadable issuer event register, NSE order index and official-source register.
 - Automated evidence tests now cover unique event IDs, HTTPS source links, evidence limitations and the six issuer dates/symbols.
+
+
+### Provenance correction
+The Soni Soya event is supported for the 05-Jul-2024 delisting date and ₹24.91/share fair value by the primary NSE Delisting Committee order and NSE 34th Final Public Notice. The CML63287 Dissemination Board reference (reported move date 12-Aug-2024) was found through a secondary reproduction; the direct NSE archive PDF was not independently retrieved. The issuer register and NSE order-index row now explicitly distinguish this secondary lead from the primary delisting evidence. The public page links only the primary order/final notice for Soni Soya.
