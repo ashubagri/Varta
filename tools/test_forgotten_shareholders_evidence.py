@@ -444,5 +444,19 @@ class ForgottenShareholdersEvidenceTests(unittest.TestCase):
         self.assertIn("not complete national coverage", page.lower())
 
 
+    def test_entitlement_checker_searches_public_issuer_event_and_dividend_registers(self):
+        page = (ROOT / "investor-entitlement-checker.html").read_text(encoding="utf-8")
+        for term in [
+            "corporate-action-history.csv",
+            "issuer-dividend-disclosures.csv",
+            "company-name-successor-events.csv",
+            "function parseCsv",
+            "function searchPublicEvidence",
+            "No match in the current public starter registers",
+            "This is not proof",
+        ]:
+            self.assertIn(term, page)
+
+
 if __name__ == "__main__":
     unittest.main()
