@@ -2403,3 +2403,13 @@ GitHub Actions site-check run `49746243306` and Pages deployment run `4974624107
 - Pre-commit validation: verified exact source anchors, required continuity branches, the event CSV CIN/ISIN headers and test insertion. Full repository test suite and live browser execution are delegated to the triggered Actions run; not represented as locally executed.
 - Sources/schema inputs: current issuer-level event register `data/forgotten-shareholders/company-history-events.csv` (31 rows); current event columns `cin_before, cin_after, isin_before, isin_after`. This is a data-display improvement, not primary evidence for any particular issuer.
 - Privacy: no investor-level records or personal data accessed. No successor entitlement, legal succession or national completeness inferred.
+
+
+## 16 December 2026 — exchange lifecycle source-provenance display
+
+- Re-inspected live main at 78dc45bda8b52c66d1743eb5cee0c3edcbcbe6ea, the progress log, exchange lifecycle renderer, company-history event CSV and test suite. Site checks, Pages deployment, GitLab mirror and commit check for that parent all completed successfully (site checks 49798327548; Pages 49798325731; mirror 49798327532; commit check 49798326172).
+- Improved lifecycle history rows so the evidence cell displays source authority, source title and page/clause locator alongside verification/evidence class and the source link. Previously the lifecycle view showed the link and evidence class but omitted these provenance fields already present in the event CSV.
+- Corrected the initial loading-row colspan from five to seven to match the lifecycle table's seven columns.
+- Added regression test test_exchange_lifecycle_history_displays_source_provenance_fields. Event CSV was read-only and remains 31 data rows; no event or evidence status was changed.
+- Changed files: company-history-tracker.html; tools/test_forgotten_shareholders_evidence.py; data/forgotten-shareholders/progress-log.md. Pre-commit validation: exact renderer/test anchors found; source CSV header includes source_authority, source_title, source_page_or_clause and source_url; data row count checked at 31.
+- The full test suite and live browser rendering must be confirmed by the new Actions run. No investor personal data was accessed. National issuer coverage and all project acceptance criteria remain incomplete.

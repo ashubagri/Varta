@@ -514,6 +514,15 @@ class ForgottenShareholdersEvidenceTests(unittest.TestCase):
         self.assertIn("does not establish that trading resumed", page.lower())
 
 
+    def test_exchange_lifecycle_history_displays_source_provenance_fields(self):
+        page = (ROOT / "company-history-tracker.html").read_text(encoding="utf-8")
+        self.assertIn("Authority not captured", page)
+        self.assertIn("Source title not captured", page)
+        self.assertIn("e.source_page_or_clause", page)
+        self.assertIn("Open source", page)
+        self.assertIn('colspan="7">Loading exchange lifecycle evidence', page)
+
+
 
 if __name__ == "__main__":
     unittest.main()
