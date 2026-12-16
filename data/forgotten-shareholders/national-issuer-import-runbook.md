@@ -91,3 +91,24 @@ The repository contains a manual GitHub Actions workflow, `.github/workflows/ogd
 If the secret is absent, the workflow reports a safe skip and does not start a partial import. The importer uses the official `https://api.data.gov.in/resource/{resource_id}` endpoint; the key is read only from the process environment and is never written to output CSVs.
 
 **Scope warning:** this workflow resolves the existing SEBI 70-issuer starter cohort. It is not the full national company-master import. A national fuzzy-search index still requires a separate bulk-data ingestion/storage design and validation of the source's current pagination and licensing limits.
+
+
+## 16 December 2026 — verified access boundary for additional MCA datasets
+
+The MCA CDM Data Framework PDF dated 20-Nov-2026 classifies datasets; it does not itself establish that each CAT-1 dataset has a downloadable public bulk file, stable API, published schema, pagination contract or licence suitable for automated ingestion. CAT-1 is an access classification, not proof of a working API. Do not scrape or bypass the CAPTCHA-protected CDM export interface.
+
+| Dataset | Framework row | Class | Safe VARTA use |
+|---|---:|---|---|
+| Name Reservation & Name Change | 20 | CAT-1 | Identity-history lead only until the actual public resource, schema and licence are obtained. |
+| Company Conversion / Status Change | 22 | CAT-1 | Separate legal status timeline; not exchange lifecycle. |
+| Share Capital Alteration | 23 | CAT-1 | Aggregate capital-event lead; does not prove individual rights/bonus allotment or eligibility. |
+| Strike-off / Restoration | 50 | CAT-1 | Legal entity status only; not exchange delisting or share extinguishment. |
+| Merger / Amalgamation / Arrangement | 52 | CAT-2 | Registered access; otherwise rely on public NCLT/issuer/exchange orders. |
+| Capital Reduction / Buy-back | 28–29 | CAT-2 | Registered access; require operative public orders/notices for event records. |
+| Securities Allotment / Shareholding & Members / Share Transfer | 24–25, 27 | CAT-3 | Exclude investor/allottee-level data from VARTA ingestion. |
+
+The framework's dataset counts are catalogue metadata, not records imported by VARTA. The only documented public bulk/API route currently established in this runbook remains the OGD RoC-wise Company Master resource. Its resource page says the underlying data are up to 03-Nov-2023 although the catalogue update is 13-Oct-2026. Keep catalogue update and data vintage separate.
+
+**Importer implementation gate:** capture (1) exact official resource URL/endpoint, (2) access classification and licence, (3) machine-readable schema/sample, (4) pagination and total semantics, (5) retrieval timestamp and raw-file hash, and (6) a privacy-safe test fixture before coding an importer. If any item is missing, retain a source lead only; do not mark the pipeline restored.
+
+Sources checked 16-Dec-2026: https://mcacdm.nic.in/docs/Data_Framework_Datasets_ocr-20261120.pdf ; https://www.mcacdm.nic.in/company-master-details ; https://data.gov.in/resource/registrars-companies-roc-wise-company-master-data ; https://data.gov.in/catalog/company-master-data

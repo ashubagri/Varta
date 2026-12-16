@@ -524,5 +524,14 @@ class ForgottenShareholdersEvidenceTests(unittest.TestCase):
 
 
 
+    def test_mca_framework_access_classification_is_not_treated_as_downloadable_api(self):
+        runbook = (DATA / "national-issuer-import-runbook.md").read_text(encoding="utf-8")
+        self.assertIn("CAT-1 is an access classification", runbook)
+        self.assertIn("does not itself establish", runbook)
+        self.assertIn("Importer implementation gate", runbook)
+        self.assertIn("Shareholding & Members", runbook)
+        self.assertIn("Exclude investor/allottee-level data", runbook)
+        self.assertIn("03-Nov-2023", runbook)
+
 if __name__ == "__main__":
     unittest.main()

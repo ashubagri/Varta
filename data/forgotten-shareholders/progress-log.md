@@ -2413,3 +2413,14 @@ GitHub Actions site-check run `49746243306` and Pages deployment run `4974624107
 - Added regression test test_exchange_lifecycle_history_displays_source_provenance_fields. Event CSV was read-only and remains 31 data rows; no event or evidence status was changed.
 - Changed files: company-history-tracker.html; tools/test_forgotten_shareholders_evidence.py; data/forgotten-shareholders/progress-log.md. Pre-commit validation: exact renderer/test anchors found; source CSV header includes source_authority, source_title, source_page_or_clause and source_url; data row count checked at 31.
 - The full test suite and live browser rendering must be confirmed by the new Actions run. No investor personal data was accessed. National issuer coverage and all project acceptance criteria remain incomplete.
+
+
+## 16 December 2026 — MCA dataset access gate clarified
+
+- Re-inspected live main at `8f0349486eed1f973175ed72a28830cd284e400c`, progress log, MCA import runbook and evidence tests. Parent commit site checks, Pages deployment, GitLab mirror and commit check all passed (site checks 49810641917; Pages 49810639112; mirror 49810646651; commit check 49810639802).
+- Reviewed the official MCA CDM framework dated 20-Nov-2026: name change (row 20), company conversion/status (22), share-capital alteration (23), strike-off/restoration (50) are CAT-1; merger/arrangement (52), capital reduction (28), buy-back (29) are CAT-2; allotment/shareholding/transfer datasets (24–25, 27) are CAT-3. Framework classifications and catalogue counts do not establish a machine-readable public API or downloadable bulk resource.
+- Updated the national import runbook with an explicit resource/schema/licence/pagination/hash gate and privacy exclusions. Added regression test preventing CAT-1 classification being mistaken for a verified API and excluding investor/allottee-level datasets.
+- Changed files: `data/forgotten-shareholders/national-issuer-import-runbook.md`, `tools/test_forgotten_shareholders_evidence.py`, this log. No issuer records or coverage statuses changed; no personal data accessed.
+- Pre-commit text assertions passed. Full Python/browser test suite remains to be confirmed by Actions after commit.
+- Blocker: no public machine-readable resource/schema/sample for the additional MCA CAT-1 datasets established. CAPTCHA not bypassed. OGD RoC-wise resource still states data through 03-Nov-2023 despite catalogue update 13-Oct-2026. National import remains blocked.
+- Sources: https://mcacdm.nic.in/docs/Data_Framework_Datasets_ocr-20261120.pdf ; https://www.mcacdm.nic.in/company-master-details ; https://data.gov.in/resource/registrars-companies-roc-wise-company-master-data ; https://data.gov.in/catalog/company-master-data
