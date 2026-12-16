@@ -2223,3 +2223,7 @@ National MCA company-master acquisition, complete historical BSE/NSE/CSE securit
 - Published the six-event sample and links to the issuer-level event register, NSE order index and official-source register on `forgotten-shareholders.html`.
 - Added automated tests for delisting event IDs, source links, caveats, six operative dates/symbols and public-page caveats. Final site-check result is pending at the time of this log addition.
 - Current counts: delisting evidence register 19 rows; NSE committee index 30 rows, six upgraded; annual-report queue 350 (10 reviewed, 5 restricted, 335 not checked); IEPF index 140 (all issuer-specific filing checks unverified).
+
+
+### Provenance correction
+The Soni Soya event is supported for the 05-Jul-2024 delisting date and ₹24.91/share fair value by the primary NSE Delisting Committee order and NSE 34th Final Public Notice. The CML63287 Dissemination Board reference (reported move date 12-Aug-2024) was found through a secondary reproduction; the direct NSE archive PDF was not independently retrieved. The issuer register and NSE order-index row now explicitly distinguish this secondary lead from the primary delisting evidence. The public page links only the primary order/final notice for Soni Soya.
