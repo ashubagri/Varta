@@ -77,3 +77,21 @@ The two 2025 final public notices publish fair values of ₹18.19/share (Penta G
 
 ## Completion assessment
 This is measurable progress, not project completion. The national MCA dataset is not imported; the 70-company identity cohort remains partially unresolved; the BSE/NSE/CSE historical universe is not fully reconciled; 335 annual-report periods remain unchecked; and all 140 IEPF issuer/form checks remain unverified. The four newly documented NSE delistings must not be used to infer individual investor entitlement, IEPF transfer or payment.
+
+
+## Additional primary NSE evidence — two more issuers
+
+Two additional rows were added to the issuer event register and their order-index rows were upgraded:
+
+| Issuer | NSE symbol | Operative delisting date | Evidence |
+|---|---|---|---|
+| Jindal Cotex Limited | JINDCOT | 11-Nov-2024 | NSE Delisting Committee order (09-Oct-2024), NSE CML64876 delisting circular, NSE CML67280 dissemination-board circular, and MSEI circular MSE/LIST/16263/2024 confirming its platform suspension from the same effective date |
+| Soni Soya Products Limited | SONISOYA | 05-Jul-2024 | NSE Delisting Committee order, NSE 34th Final Public Notice (05-Aug-2024) and NSE CML63287 dissemination-board circular reference; published fair value ₹24.91/share |
+
+The Soni Soya final public notice includes personal promoter details; VARTA captured only the company, operative date and fair value, and excluded all names/addresses. The direct NSE archive copy of CML63287 could not be independently opened in this retrieval; the delisting date and fair value are supported by the NSE order and final public notice. Treat the Dissemination Board movement as a separately sourced status event, not a payment or entitlement finding.
+
+### Updated counts
+- Delisting evidence register: 19 issuer/event rows total; six issuer-specific primary NSE delisting events newly added in this session (Poddar Housing, Varanium Cloud, Penta Gold, S.S. Infrastructure, Jindal Cotex, Soni Soya).
+- NSE committee-order index: 30 issuer rows; six have been upgraded with operative issuer-level evidence.
+- Public page now displays the six-event sample and links to the downloadable issuer event register, NSE order index and official-source register.
+- Automated evidence tests now cover unique event IDs, HTTPS source links, evidence limitations and the six issuer dates/symbols.
