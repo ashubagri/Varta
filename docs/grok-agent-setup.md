@@ -38,7 +38,7 @@ secret causes a visible failure; it is never reported as a successful run.
 - Checkout does not persist Git credentials.
 - API key is passed only as an environment variable to the Python process.
 - The script never prints the key or HTTP response body on errors.
-- Only selected Markdown, Python, and workflow text is sent to xAI; CSVs, databases,
+- Only selected Markdown and workflow text is sent to xAI; Python source, CSVs, databases,
   and files that appear to contain personal/shareholder records are excluded.
 - Grok output is an artifact, not an automatically trusted source or a code change.
 - Verify every official-source citation and data claim before using it in VARTA.
