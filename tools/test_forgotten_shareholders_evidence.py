@@ -362,5 +362,24 @@ class ForgottenShareholdersEvidenceTests(unittest.TestCase):
         self.assertIn("exchange-event-search.html", main_page)
 
 
+    def test_naisargik_bse_event_is_primary_verified_without_inventing_isin(self):
+        events = read_rows(DATA / "company-history-events.csv")
+        event = next(r for r in events if r.get("event_id") == "EVT-0008")
+        self.assertEqual(event["verification_status"], "Verified")
+        self.assertEqual(event["effective_date"], "2023-11-23")
+        self.assertEqual(event["source_authority"], "BSE Limited")
+        self.assertEqual(event["source_url"], "https://www.bseindia.com/markets/MarketInfo/DispNewNoticesCirculars?page=20231121-33")
+        self.assertFalse(event.get("isin_before"))
+        self.assertFalse(event.get("isin_after"))
+        security = read_rows(DATA / "issuer-security-history.csv")
+        record = next(r for r in security if r.get("record_id") == "SEC-0013")
+        self.assertEqual(record["identifier_type"], "BSE scrip code")
+        self.assertEqual(record["identifier_value"], "531365")
+        self.assertIn("ISIN remains unresolved", record["record_status"])
+        profile = (ROOT / "forgotten-shareholders" / "naisargik-agritech-india.html").read_text(encoding="utf-8")
+        self.assertIn("Primary BSE notice 20231121-33", profile)
+        self.assertIn("ISIN conflict", profile)
+
+
 if __name__ == "__main__":
     unittest.main()
