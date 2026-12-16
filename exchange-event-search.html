@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0f172a">
+<title>Exchange Delisting Evidence Search | VARTA</title>
+<meta name="description" content="Search VARTA's public issuer-level BSE, NSE and regional exchange delisting and status-correction evidence register.">
+<link rel="canonical" href="https://ashubagri.github.io/Varta/exchange-event-search.html">
+<meta name="robots" content="index,follow">
+<link rel="stylesheet" href="css/style.css">
+<style>
+.ee-wrap{max-width:1120px;margin:auto;padding:34px 18px}
+.ee-intro{line-height:1.7;color:#475569;max-width:900px}
+.ee-controls{display:flex;gap:12px;flex-wrap:wrap;margin:20px 0}
+.ee-controls input,.ee-controls select{font:inherit;padding:12px;border:1px solid #94a3b8;border-radius:9px;background:#fff}
+.ee-controls input{flex:1;min-width:240px}
+.ee-table-wrap{max-height:68vh;overflow:auto;border:1px solid #dbe3ec;border-radius:12px;background:#fff}
+.ee-table{border-collapse:collapse;width:100%;min-width:780px}
+.ee-table th,.ee-table td{padding:10px 12px;border-bottom:1px solid #e2e8f0;text-align:left;vertical-align:top}
+.ee-table th{position:sticky;top:0;background:#f1f5f9;color:#172033}
+.ee-table td{color:#334155;line-height:1.5}
+.ee-small{font-size:.9rem;color:#64748b;line-height:1.6}
+.ee-note{padding:15px 18px;border-left:4px solid #d97706;background:#fff7ed;border-radius:8px;line-height:1.65;margin:18px 0}
+.ee-status{margin:10px 0;color:#475569}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main-content">Skip to main content</a>
+<header class="site-header"><div class="container header-wrap"><a href="index.html" class="brand">VARTA</a><nav class="main-nav" aria-label="Main navigation">
+<a href="index.html">Home</a><a href="forgotten-shareholders.html">Forgotten Shareholders</a><a href="forgotten-shareholders-platform.html">Platform Roadmap</a><a href="resources.html">Resources</a>
+</nav></div></header>
+<main id="main-content" class="ee-wrap">
+<p class="eyebrow">Public issuer research · Exchange event archive</p>
+<h1>Exchange Delisting Evidence Search</h1>
+<p class="ee-intro">Search the current VARTA register of 153 exchange notice-level events across BSE, NSE, Calcutta Stock Exchange and Delhi Stock Exchange. Search by issuer name, exchange, date, scrip code or terms in the evidence note. Each result links to the source notice where available.</p>
+<div class="ee-note"><strong>Read the evidence carefully:</strong> a delisting notice is not proof of legal dissolution, IEPF transfer, ownership or payment to a particular shareholder. A status reversal or suspension is a separate event. CIN/ISIN continuity and later legal/exchange developments may remain unresolved. This is a research subset, not a complete national issuer database.</div>
+<div class="ee-controls">
+<input id="eventQuery" type="search" placeholder="Search company, scrip code or evidence text" aria-label="Search exchange events">
+<select id="exchangeFilter" aria-label="Filter by exchange">
+<option value="">All exchanges</option><option>BSE</option><option>NSE</option><option>Calcutta Stock Exchange</option><option>Delhi Stock Exchange</option>
+</select>
+</div>
+<p id="eventCount" class="ee-status" aria-live="polite">Loading the exchange evidence register…</p>
+<div class="ee-table-wrap"><table class="ee-table"><thead><tr><th>Issuer</th><th>Exchange</th><th>Effective / event date</th><th>Event</th><th>Evidence status / source</th></tr></thead><tbody id="eventRows"><tr><td colspan="5">Loading…</td></tr></tbody></table></div>
+<p class="ee-small">Source data: <a href="data/forgotten-shareholders/delisting-evidence-register.csv">Download the full CSV register</a> · <a href="data/forgotten-shareholders/official-data-access-register.csv">Official data access register</a> · <a href="data/forgotten-shareholders/progress-log.md">Project progress log</a>.</p>
+<p><a href="forgotten-shareholders.html">← Back to India's Forgotten Shareholders</a></p>
+</main>
+<script>
+(function(){
+"use strict";
+const query=document.getElementById("eventQuery");
+const exchange=document.getElementById("exchangeFilter");
+const body=document.getElementById("eventRows");
+const count=document.getElementById("eventCount");
+let records=[];
+function parseCSV(text){
+ const rows=[];let row=[],field="",quoted=false;
+ for(let i=0;i<text.length;i++){
+  const c=text[i];
+  if(quoted){if(c==='"'&&text[i+1]==='"'){field+='"';i++;}else if(c==='"'){quoted=false;}else{field+=c;}}
+  else if(c==='"'){quoted=true;}
+  else if(c===","){row.push(field);field="";}
+  else if(c==="\n"){row.push(field);rows.push(row);row=[];field="";}
+  else if(c!=="\r"){field+=c;}
+ }
+ if(field.length||row.length){row.push(field);rows.push(row);}
+ if(!rows.length)return [];
+ const headers=rows.shift();
+ return rows.filter(r=>r.length===headers.length).map(r=>Object.fromEntries(headers.map((h,i)=>[h,r[i]])));
+}
+function cell(tr,value){const td=document.createElement("td");td.textContent=value||"—";tr.appendChild(td);return td;}
+function render(){
+ const q=query.value.trim().toLowerCase();
+ const ex=exchange.value;
+ const filtered=records.filter(r=>{
+  if(ex&&r.exchange!==ex)return false;
+  const hay=[r.issuer_name,r.exchange,r.reported_effective_date,r.event_type,r.what_is_known,r.evidence_status].join(" ").toLowerCase();
+  return !q||hay.includes(q);
+ }).sort((a,b)=>(b.reported_effective_date||"").localeCompare(a.reported_effective_date||""));
+ body.replaceChildren();
+ for(const r of filtered){
+  const tr=document.createElement("tr");
+  cell(tr,r.issuer_name);cell(tr,r.exchange);cell(tr,r.reported_effective_date);cell(tr,r.event_type);
+  const td=cell(tr,"");
+  const status=document.createElement("div");status.textContent=r.evidence_status||"Evidence status not supplied";td.appendChild(status);
+  const raw=(r.source_url||"").split(";")[0].trim();
+  if(raw.startsWith("https://")){
+   const a=document.createElement("a");a.href=raw;a.target="_blank";a.rel="noopener noreferrer";a.textContent="Open source notice";td.appendChild(document.createTextNode(" "));td.appendChild(a);
+  }
+  body.appendChild(tr);
+ }
+ count.textContent=filtered.length+" of "+records.length+" event records shown. A result is an exchange-event record, not an investor entitlement finding.";
+}
+query.addEventListener("input",render);exchange.addEventListener("change",render);
+fetch("data/forgotten-shareholders/delisting-evidence-register.csv")
+ .then(response=>{if(!response.ok)throw new Error("HTTP "+response.status);return response.text();})
+ .then(text=>{records=parseCSV(text);if(records.length!==153)throw new Error("Expected 153 evidence records; received "+records.length);render();})
+ .catch(error=>{count.textContent="The exchange evidence register could not be loaded. Use the CSV download link below. ("+error.message+")";body.replaceChildren();const tr=document.createElement("tr");const td=document.createElement("td");td.colSpan=5;td.textContent="Data-load failure — no search result is being inferred.";tr.appendChild(td);body.appendChild(tr);});
+})();
+</script>
+</body>
+</html>
