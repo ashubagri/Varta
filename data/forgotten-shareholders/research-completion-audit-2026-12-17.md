@@ -142,14 +142,14 @@ A direct parse of the current default-branch `issuer-year-coverage.csv` and `iep
 | Reviewed — official issuer annual report; IEPF, dividend, listing and RTA sections reviewed | 4 |
 | Reviewed — official annual report; IEPF disclosure extracted | 4 |
 | Restricted / login or paid access required | 5 |
-| Not yet checked | 332 |
+| Not yet checked | 331 |
 | **Total** | **350** |
 
-Thus **13/350 reports are marked reviewed**, **5/350 are access-restricted**, and **332/350 are not yet checked**. The 13 reviewed rows are Charms Industries Ltd. (five FYs, FY2021-22 to FY2025-26), Front Line Financial Services Ltd. (three FYs, FY2022-23 to FY2024-25), and Interactive Financial Services Ltd. (five FYs, FY2021-22 to FY2025-26). The five restricted rows are not reviews. Annual-report disclosures do not prove original MCA IEPF filings.
+Thus **14/350 reports are marked reviewed**, **5/350 are access-restricted**, and **331/350 are not yet checked**. The 14 reviewed rows are Charms Industries Ltd. (five FYs, FY2021-22 to FY2025-26), Front Line Financial Services Ltd. (three FYs, FY2022-23 to FY2024-25), Gujarat Winding Systems Ltd. (one FY, FY2024-25; formerly Hi-Tech Winding Systems Ltd.), and Interactive Financial Services Ltd. (five FYs, FY2021-22 to FY2025-26). The five restricted rows are not reviews. Annual-report disclosures do not prove original MCA IEPF filings.
 
-The live IEPF issuer/form register contains 140 rows: 70 IEPF-2 and 70 IEPF-4. All 140 currently have `issuer_filing_status` = “Not verified; no issuer-specific original filing captured”. No original issuer-specific MCA IEPF-2/IEPF-4 filing record is verified in this register. Public annual-report disclosures and issuer notices remain separate evidence classes.
+The live IEPF issuer/form register contains 140 rows: 70 IEPF-2 and 70 IEPF-4. All 140 currently have `issuer_filing_status` = “Not verified; no issuer-specific original filing captured”. No original issuer-specific MCA IEPF-2/IEPF-4 filing record is verified in this register. Public annual-report disclosures and issuer notices remain separate evidence classes. The official MCA public IEPF-2 nodal-officer search is a separate issuer-level research route; it must be queried and recorded individually, with identity gating and the portal's CAPTCHA/access controls respected. No IEPF-2 search result is inferred from this methodology note.
 
-**Correct arithmetic:** 13 reviewed + 5 restricted + 332 not yet checked = 350. The 140-row original-form queue is separate; the two queues represent 490 planned checks, not 490 completed reviews. This recount is a status audit, not a new review of the 337 non-reviewed annual-report rows and not a new capture of original IEPF filings. No missing report or filing is interpreted as “not filed”, zero unclaimed shares or no entitlement.
+**Correct arithmetic:** 14 reviewed + 5 restricted + 331 not yet checked = 350. The 140-row original-form queue is separate; the two queues represent 490 planned checks, not 490 completed reviews. This recount is a status audit, not a new review of the 336 non-reviewed annual-report rows and not a new capture of original IEPF filings. No missing report or filing is interpreted as “not filed”, zero unclaimed shares or no entitlement.
 
 
 ## 7. IEPF-2 public-search route clarification — 17 December 2026
