@@ -122,9 +122,9 @@ class ForgottenShareholdersEvidenceTests(unittest.TestCase):
     def test_normalized_lifecycle_feed_is_separate_and_rendered(self):
         feed = json.loads((DATA / "exchange-lifecycle-events.json").read_text(encoding="utf-8"))
         self.assertEqual(feed["dataset_status"], "partial_primary_evidence")
-        self.assertEqual(feed["coverage"]["normalized_event_records"], 3)
-        self.assertEqual(feed["coverage"]["normalized_issuers"], 1)
-        self.assertEqual(len(feed["events"]), 3)
+        self.assertEqual(feed["coverage"]["normalized_event_records"], 7)
+        self.assertEqual(feed["coverage"]["normalized_issuers"], 2)
+        self.assertEqual(len(feed["events"]), 7)
         ids = [event["event_id"] for event in feed["events"]]
         self.assertEqual(len(ids), len(set(ids)))
         for event in feed["events"]:
@@ -166,6 +166,29 @@ class ForgottenShareholdersEvidenceTests(unittest.TestCase):
             self.assertIn(heading, page)
         self.assertIn("td.colSpan=9;td.textContent='No normalized lifecycle events have passed the evidence gate yet.", page)
         self.assertIn("conversion_evidence_status", page)
+
+    def test_asha_agro_cse_history_keeps_suspension_snapshot_separate_from_delisting(self):
+        feed = json.loads((DATA / "exchange-lifecycle-events.json").read_text(encoding="utf-8"))
+        rows = [event for event in feed["events"] if event["issuer_id"] == "VFS-0080"]
+        self.assertEqual(len(rows), 4)
+        listing = next(event for event in rows if event["event_type"] == "listing_admission")
+        self.assertEqual(listing["event_date"], "1993-09-28")
+        suspension = next(event for event in rows if event["event_type"] == "trading_suspension")
+        self.assertIsNone(suspension["event_date"])
+        self.assertEqual(suspension["evidence_status"], "partial_primary")
+        self.assertIn("does not state the suspension effective date", suspension["reason"])
+        notice = next(event for event in rows if event["event_type"] == "delisting_proposed")
+        self.assertEqual(notice["announcement_date"], "2023-03-23")
+        self.assertIsNone(notice["event_date"])
+        self.assertEqual(notice["order_or_notice_reference"], "CSE/LD/15801/2023; notice serial 10; scrip 11107")
+        status = next(event for event in rows if event["event_type"] == "post_delisting_status")
+        self.assertIn("De-listed", status["reason"])
+        for event in rows:
+            self.assertEqual(event["security_continuity"], "issuer_only")
+            self.assertIsNone(event["isin_before"])
+            self.assertIsNone(event["isin_after"])
+            if event["event_type"] != "listing_admission":
+                self.assertEqual(event["conversion_evidence_status"], "unresolved")
 
     def test_alias_register_is_source_backed_and_cautious(self):
         rows = read_rows(DATA / "issuer-alias-evidence-register.csv")

@@ -2,10 +2,10 @@
   "schema": "./exchange-lifecycle-event.schema.json",
   "dataset_status": "partial_primary_evidence",
   "coverage": {
-    "normalized_event_records": 3,
-    "normalized_issuers": 1,
+    "normalized_event_records": 7,
+    "normalized_issuers": 2,
     "cse_notice_rows_total": 217,
-    "cse_notice_rows_normalized": 1,
+    "cse_notice_rows_normalized": 2,
     "legacy_company_history_events": "not_migrated"
   },
   "events": [
@@ -104,13 +104,142 @@
         "The database status snapshot does not disclose the operative effective delisting date or exit-offer outcome.",
         "This status does not establish company dissolution, a successor mapping, IEPF transfer or any holder's entitlement."
       ]
+    },
+    {
+      "event_id": "XLE-0004",
+      "issuer_id": "VFS-0080",
+      "security_id": "CSE-011107",
+      "event_type": "listing_admission",
+      "exchange": "CSE",
+      "event_date": "1993-09-28",
+      "announcement_date": null,
+      "symbol_before": null,
+      "symbol_after": null,
+      "isin_before": null,
+      "isin_after": null,
+      "security_continuity": "issuer_only",
+      "successor_security_id": null,
+      "conversion_evidence_status": "not_applicable",
+      "order_or_notice_reference": null,
+      "reason": "The CSE company database reports the Date of Listing as 1993-09-28 for scrip 011107.",
+      "evidence_status": "verified_primary",
+      "source": {
+        "authority": "The Calcutta Stock Exchange Ltd.",
+        "title": "CSE Company Database — ASHA AGRO INDUSTRIES LTD (scrip 011107)",
+        "url": "https://www.cse-india.com/listi/database/170",
+        "document_date": null,
+        "retrieved_on": "2026-12-17",
+        "page_or_clause": "Issuer record: CSE Scrip Code 011107; Company Status; Date of Listing",
+        "sha256": null
+      },
+      "interpretation_limits": [
+        "This is the CSE database listing date for the issuer/scrip only; it does not establish BSE or NSE admission, an ISIN, or continuous trading.",
+        "It does not establish current trading status or shareholder ownership."
+      ]
+    },
+    {
+      "event_id": "XLE-0005",
+      "issuer_id": "VFS-0080",
+      "security_id": "CSE-011107",
+      "event_type": "trading_suspension",
+      "exchange": "CSE",
+      "event_date": null,
+      "announcement_date": null,
+      "symbol_before": null,
+      "symbol_after": null,
+      "isin_before": null,
+      "isin_after": null,
+      "security_continuity": "issuer_only",
+      "successor_security_id": null,
+      "conversion_evidence_status": "unresolved",
+      "order_or_notice_reference": null,
+      "reason": "The CSE listed-company disclosure reports Status of Trading as SUSPENDED for scrip 11107 in its 2014-era disclosure dataset. The source does not state the suspension effective date or an operative suspension order.",
+      "evidence_status": "partial_primary",
+      "source": {
+        "authority": "The Calcutta Stock Exchange Ltd.",
+        "title": "CSE listed-company disclosure — ASHA AGRO INDUSTRIES LTD (scrip 11107)",
+        "url": "https://www.cse-india.com/listi/company/160",
+        "document_date": null,
+        "retrieved_on": "2026-12-17",
+        "page_or_clause": "Issuer record: scrip 11107; Date of Initial Listing; Status of Trading (Active/Suspended); CSE page describes 2014 SEBI disclosure exercise",
+        "sha256": null
+      },
+      "interpretation_limits": [
+        "This is a historical CSE trading-status snapshot, not an operative suspension order or a dated suspension event.",
+        "It does not establish whether or when trading was later restored; do not infer an uninterrupted suspension period."
+      ]
+    },
+    {
+      "event_id": "XLE-0006",
+      "issuer_id": "VFS-0080",
+      "security_id": "CSE-011107",
+      "event_type": "delisting_proposed",
+      "exchange": "CSE",
+      "event_date": null,
+      "announcement_date": "2023-03-23",
+      "symbol_before": null,
+      "symbol_after": null,
+      "isin_before": null,
+      "isin_after": null,
+      "security_continuity": "issuer_only",
+      "successor_security_id": null,
+      "conversion_evidence_status": "unresolved",
+      "order_or_notice_reference": "CSE/LD/15801/2023; notice serial 10; scrip 11107",
+      "reason": "The CSE notice states that 217 named companies are being delisted under Rule 21(2)(b) of the Securities Contracts (Regulation) Rules, 1957, and includes scrip 11107. The reviewed notice does not state an individual operative effective date for this scrip.",
+      "evidence_status": "verified_primary",
+      "source": {
+        "authority": "The Calcutta Stock Exchange Ltd.",
+        "title": "Notice CSE/LD/15801/2023 — 217 companies being delisted",
+        "url": "https://www.cse-india.com/upload/cse_notice/NOTICE_FOR_217_DELISTED_COMPANIES.pdf#page=1",
+        "document_date": "2023-03-23",
+        "retrieved_on": "2026-12-17",
+        "page_or_clause": "Page 1: Rule 21(2)(b) notice; serial 10, scrip 11107",
+        "sha256": null
+      },
+      "interpretation_limits": [
+        "The notice date is an announcement date, not an individual effective delisting date.",
+        "The notice does not establish completion or payment of an exit offer, IEPF transfer, legal dissolution, successor security or any holder's entitlement."
+      ]
+    },
+    {
+      "event_id": "XLE-0007",
+      "issuer_id": "VFS-0080",
+      "security_id": "CSE-011107",
+      "event_type": "post_delisting_status",
+      "exchange": "CSE",
+      "event_date": null,
+      "announcement_date": null,
+      "symbol_before": null,
+      "symbol_after": null,
+      "isin_before": null,
+      "isin_after": null,
+      "security_continuity": "issuer_only",
+      "successor_security_id": null,
+      "conversion_evidence_status": "unresolved",
+      "order_or_notice_reference": "CSE company database record for scrip 011107",
+      "reason": "The CSE company database currently labels ASHA AGRO INDUSTRIES LTD as De-listed; this is a status snapshot observed on 2026-12-17.",
+      "evidence_status": "verified_primary",
+      "source": {
+        "authority": "The Calcutta Stock Exchange Ltd.",
+        "title": "CSE Company Database — ASHA AGRO INDUSTRIES LTD (scrip 011107)",
+        "url": "https://www.cse-india.com/listi/database/170",
+        "document_date": null,
+        "retrieved_on": "2026-12-17",
+        "page_or_clause": "Issuer record: CSE Scrip Code 011107; Company Status; Date of Listing",
+        "sha256": null
+      },
+      "interpretation_limits": [
+        "The database status snapshot does not disclose the operative effective delisting date or exit-offer outcome.",
+        "This status does not establish company dissolution, a successor mapping, IEPF transfer or any holder's entitlement."
+      ]
     }
   ],
   "limitations": [
-    "The normalized feed currently covers one CSE issuer/scrip and three source-backed records: original listing date, the 2023 delisting notice, and the later CSE status snapshot.",
-    "The individual operative delisting effective date and exit-offer outcome for scrip 023476 remain unresolved.",
+    "The normalized feed currently covers two CSE issuers/scrips and seven source-backed records: original listing dates, a dated-source suspension-status snapshot, the 2023 delisting notices, and later CSE status snapshots.",
+    "The individual operative delisting effective dates and exit-offer outcomes for the two scrips remain unresolved.",
+    "Asha Agro's CSE disclosure shows a historical SUSPENDED trading-status snapshot, but the suspension date and any restoration date/order are not established.",
     "No CIN/ISIN continuity, successor-security mapping, shareholder conversion, IEPF transfer or individual entitlement is inferred.",
-    "Legacy free-text history and the 217-row CSE notice index remain separate; only this issuer's supported events are normalized.",
+    "Legacy free-text history and the 217-row CSE notice index remain separate; only two issuer records have been normalized from the notice.",
     "No match or empty subset is evidence that a security was never listed, suspended, delisted or relisted."
   ]
 }
