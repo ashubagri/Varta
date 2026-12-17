@@ -686,8 +686,8 @@ class ForgottenShareholdersEvidenceTests(unittest.TestCase):
         candidate = workflow.split("name: Detect candidate checkpoint changes", 1)[1].split("name: Record source vintage", 1)[0]
         self.assertIn("git diff --quiet -- data/forgotten-shareholders/ogd-company-master-candidates.csv", candidate)
         commit = workflow.split("name: Commit OGD checkpoint with race-safe row reconciliation", 1)[1].split("name: Fail the run", 1)[0]
-        self.assertIn("git add data/forgotten-shareholders/ogd-company-master-candidates.csv", commit)
-        self.assertIn("git add data/forgotten-shareholders/ogd-sync-status.json", commit)
+        self.assertIn('candidate="data/forgotten-shareholders/ogd-company-master-candidates.csv"', commit)
+        self.assertIn('status="data/forgotten-shareholders/ogd-sync-status.json"', commit)
         self.assertIn("git fetch origin main", commit)
         self.assertIn("git reset --hard origin/main", commit)
         self.assertIn("git push origin HEAD:main", commit)
@@ -779,7 +779,7 @@ class ForgottenShareholdersEvidenceTests(unittest.TestCase):
                 for date_field in ("event_date", "announcement_date"):
                     value = event.get(date_field)
                     if value is not None:
-                        self.assertRegex(value, r"^\\d{4}-\\d{2}-\\d{2}$")
+                        self.assertRegex(value, r"^\d{4}-\d{2}-\d{2}$")
                 for isin_field in ("isin_before", "isin_after"):
                     value = event.get(isin_field)
                     if value is not None:
