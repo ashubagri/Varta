@@ -2739,3 +2739,9 @@ GitHub Actions site-check run `49746243306` and Pages deployment run `4974624107
 - Added the FY2025-26 annual-report IEPF disclosure to `iepf-public-disclosures.csv`; refreshed the FY2025-26 issuer-year row; annotated the ISIN conflict in `issuer-security-history.csv` and `issuer-verification-register.csv`. IEPF-2/IEPF-4 filings remain unverified: an annual-report statement of non-applicability and a zero IEPF category at one year-end do not prove no historical filing or transfer.
 - Primary sources: issuer annual report https://www.ifinservices.in/wp-content/uploads/2026/09/annual-report-25-26.pdf#page=17 ; BSE-hosted Letter of Offer https://www.bseindia.com/corporates/download/11063/Rights/DLOF_IFSL_Final_20240926194646.pdf#page=33 ; SEBI ISIN directory https://www.sebi.gov.in/isin/isin_i.html.
 - Privacy boundary maintained: no shareholder names, folios, PAN/Aadhaar, bank details, addresses, DP/client IDs, signatures or certificate images copied.
+
+
+## 17 December 2026 — CSE217-132 evidence wording regression repaired
+
+- Site-check run 50031062757 executed 78 tests and failed one existing assertion because the newly expanded CSE217-132 lineage text did not contain the literal word `unresolved`; the evidence itself remained explicitly limited, but the test contract was not met.
+- Corrected the row wording to state explicitly that issuer identity and security continuity remain unresolved. No CIN, ISIN, successor or holder entitlement was added. The next site-check run on the corrected commit is the release gate.
