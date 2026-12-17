@@ -2750,3 +2750,8 @@ GitHub Actions site-check run `49746243306` and Pages deployment run `4974624107
 ## 17 December 2026 — CSE217-132 evidence test wording completed
 
 - The next site-check run (50031414273) confirmed the first wording assertion was fixed but exposed a second exact-phrase assertion requiring `does not establish` in the conflict/gap or next-step field. Added an explicit sentence that the CSE scrip, DSE file and Sumedha investee holding are not established as one legal issuer/security. No identifiers or continuity links were inferred. Re-run validation on the next commit.
+
+
+## 17 December 2026 — final literal evidence-test phrase correction
+
+- Site-check run 50031552140 showed the evidence row used “do not establish” while a regression assertion requires the exact phrase “does not establish”. Added a grammatically explicit sentence (“This evidence does not establish...”) without changing the unresolved status or adding any identity/security link. Validation is pending on the new commit.
