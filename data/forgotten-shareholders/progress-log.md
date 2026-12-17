@@ -2952,3 +2952,11 @@ GitHub Actions site-check run `49746243306` and Pages deployment run `4974624107
 - Updated issuer-verification-register.csv and appended a dated primary-source observation to historical-listing-evidence.csv. The 2018 status is explicitly historical. No current status, BSE scrip 531284, ISIN, successor security or holder entitlement is inferred.
 - Annual-report coverage is unchanged: 14/350 reviewed, 5 restricted and 331 not yet checked. All 140 original MCA IEPF-2/IEPF-4 issuer/form rows remain unverified. This update reviewed no annual report and captured no original IEPF form.
 - Next evidence gate: original BSE admission and compulsory-delisting notice/order, scrip 531284 validation, and official NSDL/CDSL ISIN lifecycle records.
+
+ 
+## 17 December 2026 — live annual-report arithmetic correction and IEPF-2 public search route
+
+- Recounted the live 350-row annual-report CSV directly: 14 reviewed, 5 restricted and 331 not yet checked. The 14 reviewed rows are five Charms Industries, three Front Line Financial Services, one Gujarat Winding Systems (formerly Hi-Tech Winding Systems), and five Interactive Financial Services. Corrected the conflicting 13/332 arithmetic in the research completion audit to 14/331.
+- Inspected the official MCA nodal-officer search interface that MCA and the Supreme Court judgment identify as based on the latest company-filed IEPF-2. The page displays company/CIN and nodal/deputy nodal details, includes a legal-use disclaimer and presents CAPTCHA. No issuer query was submitted in this inspection; no IEPF-2 filing result is marked verified.
+- The 70 IEPF-2 rows remain open for individually documented, identity-gated public searches. Respect CAPTCHA, the portal's acceptable-use limits and no-bulk-access boundary. The 70 IEPF-4 rows remain limited to public issuer aggregates or authorised access; do not ingest investor-wise data.
+- Sources: Supreme Court judgment 2026 INSC 1282, paragraph 14, https://api.sci.gov.in/supremecourt/2022/6954/6954_2022_2_1501_76485_Judgement_27-Nov-2026.pdf#page=12 ; official MCA search https://www.mca.gov.in/content/mca/global/en/mca/iepf-related-services/details-of-nodal-officer-and-deputy-nodal-officer.html .

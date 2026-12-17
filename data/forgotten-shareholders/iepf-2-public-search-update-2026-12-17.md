@@ -30,3 +30,13 @@ The 140-row workqueue remains open. Its 70 IEPF-2 rows should now be worked thro
 For each IEPF-2 public search check, record: VARTA ID; exact legal name; verified CIN; query string/identifier; service URL; date/time checked; result count; form/year/filing date/SRN only if displayed; aggregate amount/share fields only if explicitly displayed; screenshot or official export reference where lawful; reviewer; and outcome (verified public result / no result in documented query / access or service failure / identity unresolved).
 
 This update corrects the access interpretation and improves the next research step. It does **not** complete the 70 IEPF-2 searches, the 70 IEPF-4 checks, the 350 annual-report reviews or the national issuer import.
+
+ 
+## Official MCA IEPF-2 public-search interface inspection — 17 December 2026
+
+The official MCA IEPF-2-related public search page was opened and its rendered interface inspected:
+https://www.mca.gov.in/content/mca/global/en/mca/iepf-related-services/details-of-nodal-officer-and-deputy-nodal-officer.html
+
+The page labels its search as based on the latest IEPF-2 submitted by companies and displays company name/CIN plus nodal and deputy nodal officer details. Its own disclaimer says the search output cannot be used for legal purposes and should be verified through the concerned company's nodal officer. The rendered page includes a CAPTCHA. Accordingly, VARTA must use the page only for documented, individual issuer lookups; no CAPTCHA bypass, bulk scraping, or automated high-volume access is permitted. A result is a discovery/issuer-contact lead, not a substitute for an original filing receipt or legal confirmation. A no-result outcome must be recorded as a no-result from the dated query, not as “not filed”.
+
+The interface inspection did not submit a company query and therefore verifies no issuer-specific IEPF-2 result. The 70 IEPF-2 rows remain open pending identity-gated individual searches.
