@@ -2601,3 +2601,16 @@ GitHub Actions site-check run `49746243306` and Pages deployment run `4974624107
 - The same site-check log prints “OGD preflight passed: resource returned a valid records response”. This is a successful preflight response, not proof of a complete 70-company import or national import. The dedicated sync workflow outcome and imported-row manifest must be checked separately before claiming MCA import progress.
 - Files changed: `tools/test_forgotten_shareholders_evidence.py`; `data/forgotten-shareholders/progress-log.md`. No issuer records, normalized lifecycle events, annual-report reviews or IEPF filing statuses were added.
 - Privacy: no investor-level personal information accessed or published.
+
+
+## 17 December 2026 — post-fix CI validation confirmed
+
+- Inspected live default-branch head `e516fa4d952d3f1fd13a57a961b0f84d396930fc`. Site-check run `49983249089` (1779) completed successfully: Python **66/66 tests passed**; site checker parsed 172 HTML files and validated all local href/src targets and sitemap URLs; Playwright passed 87 page/viewport checks across 29 pages and three widths; nine functional recovery journeys and the active OCR reset test passed.
+- GitLab mirror run `49983249301` (1903) completed successfully for the same head.
+- One non-blocking SEO warning remains: `exchange-event-search.html` is indexable but absent from `sitemap.xml`. Not changed in this batch.
+- Lifecycle review: schema has distinct suspension, restoration, delisting, same-security relisting and successor-security admission types with continuity/evidence gates; normalized feed remains **0 events** pending primary issuer/security-level evidence. No legacy or queue row was promoted.
+- MCA sync manifest remains run `49939813666`: authenticated preflight failed, import skipped; 70-row file is only starter-cohort candidate scope. No successful import observed.
+- Pages deployment remains unconfirmed: live tracker and JSON endpoints could not be retrieved by public-page check. CI/mirror success is not a Pages deployment confirmation.
+- Fresh MCA claimant FAQ (retrieved 2026-12-17) confirms separate IEPF-5 claims for separate companies in amalgamation/demerger, a distinct “Shares” claim type, no filing fee, and no appointed/empanelled claims agent: https://www.mca.gov.in/content/mca/global/en/help-faq/faqs/iepf-website/iepf-5-Claimant.html . This is procedural guidance, not issuer-specific IEPF-2/4 evidence.
+- Files changed in this log-only commit: `data/forgotten-shareholders/progress-log.md`. No issuer/security rows, lifecycle events, filing statuses or personal data changed.
+- Privacy: no shareholder names, folios, PAN/Aadhaar, bank details, addresses, DP/client IDs, signatures, OTPs or certificate images accessed or published.
