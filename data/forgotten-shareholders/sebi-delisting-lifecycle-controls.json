@@ -1,0 +1,51 @@
+{
+  "dataset_id": "VARTA-SEBI-DELISTING-RULES-2025",
+  "dataset_status": "official_regulatory_reference_not_case_advice",
+  "retrieved_on": "2026-12-17",
+  "authority": "Securities and Exchange Board of India",
+  "regulation": "SEBI (Delisting of Equity Shares) Regulations, 2021",
+  "last_amended_on": "2025-09-03",
+  "amendment_source": "https://www.sebi.gov.in/legal/regulations/sep-2025/securities-and-exchange-board-of-india-delisting-of-equity-shares-amendment-regulations-2025_96441.html",
+  "consolidated_regulation_source": "https://www.sebi.gov.in/legal/regulations/sep-2025/securities-and-exchange-board-of-india-delisting-of-equity-shares-regulations-2021-last-amended-on-september-3-2025-_96540.html",
+  "gazette_pdf": "https://www.sebi.gov.in/sebi_data/attachdocs/sep-2025/1757504840794.pdf",
+  "rules": [
+    {
+      "rule_id": "SEBI-DEL-2021-SCH-III-5",
+      "provision": "Schedule III, paragraph 5",
+      "topic": "proposal versus completed compulsory delisting",
+      "operational_requirement": "The exchange must display proposed-delisting companies in a separate website section and, if delisted, move them to another separate section.",
+      "varta_control": "A proposal notice is recorded as delisting_proposed. It must not be promoted to delisting_effective without an operative exchange order or other primary evidence of completion.",
+      "source_page": "44",
+      "source_url": "https://www.sebi.gov.in/sebi_data/attachdocs/sep-2025/1757504840794.pdf#page=44"
+    },
+    {
+      "rule_id": "SEBI-DEL-2021-REG-33",
+      "provision": "Regulation 33",
+      "topic": "public shareholder fair value in compulsory delisting",
+      "operational_requirement": "The recognised exchange appoints an independent valuer; promoters are required to acquire public shares at the determined value within the prescribed three-month period, subject to shareholders' option to retain shares.",
+      "varta_control": "Record fair-value/exit-offer steps as separate evidence events. Do not infer payment, tender, extinguishment or a particular holder's entitlement from the delisting order alone.",
+      "source_page": "26",
+      "source_url": "https://www.sebi.gov.in/sebi_data/attachdocs/sep-2025/1757504840794.pdf#page=26"
+    },
+    {
+      "rule_id": "SEBI-DEL-2021-REG-34",
+      "provision": "Regulation 34",
+      "topic": "consequences of compulsory delisting",
+      "operational_requirement": "The regulation sets a ten-year securities-market access restriction for specified persons following compulsory delisting, with further provisions depending on the company's fair value.",
+      "varta_control": "Keep issuer/security post-delisting status distinct from legal dissolution and shareholder claim status. Do not infer company dissolution or share cancellation solely from compulsory delisting.",
+      "source_page": "26",
+      "source_url": "https://www.sebi.gov.in/sebi_data/attachdocs/sep-2025/1757504840794.pdf#page=26"
+    },
+    {
+      "rule_id": "SEBI-DEL-2021-REG-40",
+      "provision": "Regulation 40",
+      "topic": "subsequent listing of previously delisted equity shares",
+      "operational_requirement": "The regulation prescribes waiting periods for listing previously delisted equity shares: generally three years for specified voluntary/Chapter VI delistings and ten years for compulsory delisting under Chapter V, subject to stated exceptions. A later application is treated as a fresh listing application and is subject to applicable listing law.",
+      "varta_control": "A later admission must be recorded as relisting_same_security only when primary evidence establishes same issuer and same security. Otherwise record successor_security_admission or unresolved continuity. Never infer conversion of old holdings from a later listing.",
+      "source_page": "34",
+      "source_url": "https://www.sebi.gov.in/sebi_data/attachdocs/sep-2025/1757504840794.pdf#page=34"
+    }
+  ],
+  "temporal_caution": "Apply the version and transitional provisions in force for the specific delisting process. This 2025 consolidated text is not automatically applied retrospectively to older events. Check the operative order, event date and applicable regulations/amendments.",
+  "scope_limit": "This register summarizes selected provisions for evidence classification and research workflow. It is not a substitute for the complete regulations, legal advice, an exchange order or issuer-specific proof."
+}
