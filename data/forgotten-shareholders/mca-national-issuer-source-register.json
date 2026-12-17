@@ -1,0 +1,191 @@
+{
+  "register_id": "SRC-MCA-NATIONAL-UNIVERSE-001",
+  "retrieved_on": "2026-12-18",
+  "purpose": "Identify lawful official sources for expanding VARTA's historical issuer universe beyond the 70-name SEBI starter cohort without confusing current active-company statistics with the historical listed-issuer universe.",
+  "sources": [
+    {
+      "source_id": "MCA-COMPANY-MASTER-OGD",
+      "title": "Registrars of Companies (RoC)-wise Company Master Data",
+      "url": "https://data.gov.in/resource/registrars-companies-roc-wise-company-master-data",
+      "publisher": "Ministry of Corporate Affairs, Government of India",
+      "retrieved_on": "2026-12-18",
+      "catalogue_updated_on": "2026-10-13",
+      "underlying_data_cutoff": "2023-11-03",
+      "access_classification": "Open Access (CAT-1) as separately listed in the MCA CDM Data Framework for Company Master Dataset; OGD resource is separately exposed as an open data API/download resource.",
+      "retrieval_status": "catalogue_and_resource_metadata_verified; full national export not imported in this batch",
+      "safe_use": "CIN, company name, company status, category/class, incorporation date, ROC, listed/unlisted status and capital fields as present in the lawful resource. Preserve source vintage; candidate identity still requires reconciliation.",
+      "limitations": [
+        "The resource explicitly states its underlying company data are only up to 3 November 2023 despite the 13 October 2026 catalogue update.",
+        "Do not describe this snapshot as a live December 2026 register.",
+        "Do not equate current company listed/unlisted status with exchange admission, suspension or delisting history.",
+        "A returned name/CIN candidate is not proof of predecessor/successor security continuity or shareholder entitlement."
+      ],
+      "classification": "verified_source_metadata; national_historical_issuer_coverage_partial"
+    },
+    {
+      "source_id": "MCA-COMPANY-LIFECYCLE-ARCHIVE",
+      "title": "Incorporated Or Closed During The Month",
+      "url": "https://www.mca.gov.in/content/mca/global/en/data-and-reports/company-llp-info/incorporated-closed-month.html",
+      "publisher": "Ministry of Corporate Affairs, Government of India",
+      "retrieved_on": "2026-12-18",
+      "observed_archive_items": [
+        {
+          "title": "Companies and LLPs registered in October 2026",
+          "published_on": "2026-11-05",
+          "displayed_size": "1 MB",
+          "content_status": "not_retrieved"
+        },
+        {
+          "title": "Companies and LLPs registered in September 2026",
+          "published_on": "2026-10-05",
+          "displayed_size": "1 MB",
+          "content_status": "not_retrieved"
+        },
+        {
+          "title": "Companies and LLPs registered in August 2026",
+          "published_on": "2026-09-01",
+          "displayed_size": "1 MB",
+          "content_status": "not_retrieved"
+        },
+        {
+          "title": "Companies and LLPs registered in July 2026",
+          "published_on": "2026-08-01",
+          "displayed_size": "1 MB",
+          "content_status": "not_retrieved"
+        },
+        {
+          "title": "Companies and LLPs registered in June 2026",
+          "published_on": "2026-07-01",
+          "displayed_size": "1 MB",
+          "content_status": "not_retrieved"
+        },
+        {
+          "title": "Companies struck off/closed under section 248(2) of the Companies Act, 2013 — September 2026",
+          "published_on": "2026-10-05",
+          "displayed_size": "268 KB",
+          "content_status": "not_retrieved"
+        }
+      ],
+      "retrieval_limitation": "The official archive listing was visible in search results, but direct page retrieval returned an internal error in this review. No download URL was guessed and no file contents or row counts are claimed.",
+      "safe_use": "Potential source for dated incorporation and legal strike-off/closure events after the OGD cutoff, once each official archive file is lawfully retrieved, hashed and schema-checked. Legal strike-off is not exchange delisting.",
+      "classification": "archive_listing_verified; file_contents_restricted_or_inaccessible_pending_direct_retrieval"
+    },
+    {
+      "source_id": "MCA-CORPORATE-SECTOR-MONTHLY-INDICATORS",
+      "title": "MCA home page — Corporate Sector Key Success Indicators",
+      "url": "https://www.mca.gov.in/",
+      "publisher": "Ministry of Corporate Affairs, Government of India",
+      "retrieved_on": "2026-12-18",
+      "reference_period": "2026-11-30",
+      "observed_indicators": {
+        "active_companies": 2223344,
+        "active_llps": 549464,
+        "company_incorporations_during_november_2026": 21160,
+        "llp_incorporations_during_november_2026": 8430,
+        "companies_struck_off_during_november_2026": 4938
+      },
+      "classification": "official_aggregate_indicators_verified",
+      "interpretation": "These are aggregate administrative indicators only. They are not downloaded issuer rows, not a historical listed-company universe, and not a denominator for VARTA's researched issuers. Active-company totals exclude the historical exchange lifecycle questions VARTA must resolve."
+    }
+  ],
+  "mca_cdm_framework_dataset_routes": [
+    {
+      "framework_row": 18,
+      "dataset": "Company Master Dataset",
+      "access_classification": "CAT-1",
+      "catalogue_volume": 5825126,
+      "volume_semantics": "framework catalogue metadata; not a VARTA download or imported-row count",
+      "safe_fields": ["CIN", "company name", "company status", "category", "sub-category", "class", "listed/unlisted status", "incorporation date", "ROC", "authorised capital", "paid-up capital"],
+      "address_handling": "Do not publish registered-office addresses; exclude them from VARTA identity output."
+    },
+    {
+      "framework_row": 20,
+      "dataset": "Name Reservation & Name Change Dataset",
+      "access_classification": "CAT-1",
+      "catalogue_volume": 3047988,
+      "volume_semantics": "framework catalogue metadata; not a VARTA download or imported-row count",
+      "safe_fields": ["CIN", "existing legal name", "approved legal name", "effective date", "name-change linkage"],
+      "use": "Priority identity-history source, subject to obtaining an actual lawful resource, schema and licence."
+    },
+    {
+      "framework_row": 22,
+      "dataset": "Company Conversion / Status Change Dataset",
+      "access_classification": "CAT-1",
+      "catalogue_volume": 58005,
+      "volume_semantics": "framework catalogue metadata; not a VARTA download or imported-row count",
+      "use": "Legal entity status/conversion timeline only; never substitute for exchange lifecycle."
+    },
+    {
+      "framework_row": 23,
+      "dataset": "Share Capital Alteration Dataset",
+      "access_classification": "CAT-1",
+      "catalogue_volume": 12872454,
+      "volume_semantics": "framework catalogue metadata; not a VARTA download or imported-row count",
+      "use": "Aggregate capital-event leads; not proof of individual allotment, rights subscription or eligibility."
+    },
+    {
+      "framework_row": 50,
+      "dataset": "Strike-off / Restoration Dataset",
+      "access_classification": "CAT-1",
+      "catalogue_volume": 193276,
+      "volume_semantics": "framework catalogue metadata; not a VARTA download or imported-row count",
+      "use": "Legal entity strike-off/restoration events; not exchange delisting/relisting."
+    },
+    {
+      "framework_row": 52,
+      "dataset": "Merger / Amalgamation / Arrangement Dataset",
+      "access_classification": "CAT-2",
+      "catalogue_volume": 614699,
+      "volume_semantics": "framework catalogue metadata; not a VARTA download or imported-row count",
+      "use": "Registered-access route; use public NCLT/issuer/exchange primary orders where available. Never infer successor-share conversion from names."
+    },
+    {
+      "framework_row": 28,
+      "dataset": "Share Capital Reduction Dataset",
+      "access_classification": "CAT-2",
+      "catalogue_volume": 766685,
+      "volume_semantics": "framework catalogue metadata; not a VARTA download or imported-row count"
+    },
+    {
+      "framework_row": 29,
+      "dataset": "Buy-back of Securities Dataset",
+      "access_classification": "CAT-2",
+      "catalogue_volume": 605724,
+      "volume_semantics": "framework catalogue metadata; not a VARTA download or imported-row count"
+    },
+    {
+      "framework_row": 1,
+      "dataset": "Corporate Entity and Compliance Master (IEPF-2)",
+      "access_classification": "CAT-3",
+      "catalogue_volume": 57874,
+      "volume_semantics": "framework catalogue metadata; not a VARTA download or imported-row count",
+      "handling": "Do not ingest raw CAT-3 records or investor-wise attachments. Use the separate public nodal search only as a discovery aid and verify any issuer result."
+    },
+    {
+      "framework_row": 3,
+      "dataset": "Share Transaction Details (IEPF-4)",
+      "access_classification": "CAT-3",
+      "catalogue_volume": 24397,
+      "volume_semantics": "framework catalogue metadata; not a VARTA download or imported-row count",
+      "handling": "Never access, copy or publish investor-wise records."
+    }
+  ],
+  "framework_source": {
+    "title": "MCA CDM Data Framework — Data Framework Datasets",
+    "url": "https://mcacdm.nic.in/docs/Data_Framework_Datasets_ocr-20261120.pdf",
+    "framework_date": "2026-11-20",
+    "retrieved_on": "2026-12-18",
+    "page_references": ["PDF p.1, rows 1-9", "PDF pp.2-3, rows 18-29", "PDF p.4, rows 50-52"],
+    "classification": "verified_official_framework_metadata"
+  },
+  "ingestion_gate": [
+    "Obtain the actual official file or documented API through ordinary lawful access.",
+    "Preserve original bytes, retrieval timestamp and SHA-256 before transformation.",
+    "Record the published schema, row-count semantics, pagination and licence/access terms.",
+    "Exclude addresses and all investor/allottee/beneficial-owner personal data.",
+    "Deduplicate by CIN plus source record identity; retain conflicts rather than silently overwrite.",
+    "Do not promote a name/CIN match to verified issuer identity without reconciliation against primary legal evidence.",
+    "Do not convert MCA legal strike-off/restoration into exchange delisting/relisting."
+  ],
+  "coverage_statement": "This register adds source discovery and access classification only. It adds zero issuer rows and zero verified issuer identities. The 70-name starter cohort remains separate from the national historical listed-issuer universe."
+}
