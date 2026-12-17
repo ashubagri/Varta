@@ -2745,3 +2745,8 @@ GitHub Actions site-check run `49746243306` and Pages deployment run `4974624107
 
 - Site-check run 50031062757 executed 78 tests and failed one existing assertion because the newly expanded CSE217-132 lineage text did not contain the literal word `unresolved`; the evidence itself remained explicitly limited, but the test contract was not met.
 - Corrected the row wording to state explicitly that issuer identity and security continuity remain unresolved. No CIN, ISIN, successor or holder entitlement was added. The next site-check run on the corrected commit is the release gate.
+
+
+## 17 December 2026 — CSE217-132 evidence test wording completed
+
+- The next site-check run (50031414273) confirmed the first wording assertion was fixed but exposed a second exact-phrase assertion requiring `does not establish` in the conflict/gap or next-step field. Added an explicit sentence that the CSE scrip, DSE file and Sumedha investee holding are not established as one legal issuer/security. No identifiers or continuity links were inferred. Re-run validation on the next commit.
