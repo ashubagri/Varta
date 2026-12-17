@@ -1,29 +1,34 @@
 # MCA OGD Company Master lookup — 70-company cohort
 
-**Research status:** API query completed locally; candidate output reviewed.  
+**Research status:** Partial 60-row OGD candidate checkpoint reviewed on 17-Dec-2026; the latest importer attempt was cancelled before completion. This is not a completed 70-name lookup or a national master import.  
 **Input cohort:** SEBI 14 September 1999 vanishing-companies notice starter cohort (70 issuer names).  
 **Source:** Ministry of Corporate Affairs, Company Master Data, Open Government Data Platform India.  
 **Catalogue:** https://www.data.gov.in/catalog/company-master-data  
 **Resource ID:** 4dbe5667-7b6b-41d7-82af-211562424d9a
 
-## Results — candidate-file reconciliation (checked 2026-12-16)
+## Results — candidate-file reconciliation (checked 2026-12-17)
 
-The current 70-row candidate file was re-fetched from the repository and counted by its `match_status` field:
+The repository candidate CSV was re-fetched and counted directly by its `match_status` field. It contains 60 rows for the 70-name input cohort:
 
 | Result | Count |
 |---|---:|
 | Exact-name candidate — verify CIN and issuer identity | 1 |
-| Alias-variant candidate — manual legal-identity review required | 34 |
-| No match across conservative name variants — manual review required | 35 |
-| Total issuer names represented | 70 |
+| Alias-variant candidate — manual legal-identity review required | 30 |
+| No match across conservative name variants — manual review required | 27 |
+| API unavailable / no candidate returned | 2 |
+| Candidate rows currently present | 60 |
+| Starter-cohort names not represented in this partial file | 10 |
+| Original SEBI starter cohort | 70 |
 
-These are **candidate classifications**, not 70 verified legal identities. The 34 alias candidates require primary-source CIN/name-history checks. A no-match result is not evidence that a company does not exist, was struck off, was delisted, or made no IEPF filing.
+These are **candidate classifications, not verified legal identities**. The 30 alias candidates require primary-source CIN/name-history checks. A no-match result is not evidence that a company does not exist, was struck off, was delisted, or made no IEPF filing. The 10 names absent from this partial file are not negative search results.
 
-### Latest scheduled sync status
+### Latest OGD sync status — 17 December 2026
 
-The repository's hourly MCA OGD sync last ran at 2026-12-16 06:01:05 UTC (run `49730922932`) and failed during the official OGD connectivity/preflight step. The API-key-presence check passed; the importer step was skipped. The workflow then committed `ogd-sync-status.json` with status `failed`, source dataset date `unknown`, and 70 existing candidate rows. This is **not a successful refresh**.
+The latest inspected run is [50029422833](https://github.com/ashubagri/Varta/actions/runs/50029422833). Its API-key-presence check and authenticated OGD preflight passed, but the importer step was **cancelled** before completion. The workflow checkpoint contains 60 candidate rows; the status manifest records zero issuer rows processed by that run and two API-unavailable candidate rows. The file is therefore a partial checkpoint only, not a successful 70-name refresh.
 
-The candidate CSV currently contains 70 cohort rows but does not provide a raw source-response hash, confirmed source dataset vintage, or import-observation timestamp. Those provenance fields remain unavailable; do not treat the file's existing 70 rows as a newly imported national company-master batch. See `ogd-sync-status.json` and workflow run https://github.com/ashubagri/Varta/actions/runs/49730922932.
+At inspection, `ogd-sync-status.json` used the generic status `import_failed` while its `import_outcome` was `cancelled`. The workflow has since been corrected in commit `a24c8d459224244ead477e9727eca1b4f2a193da` to record future cancellations separately as `import_cancelled`; this code correction does not retroactively make the cancelled run successful.
+
+The candidate rows carry source catalogue date `2026-10-13T09:47:32Z` and observation timestamps on 17-Dec-2026. The official resource page states that the underlying data are only up to **03-Nov-2023**; the catalogue update timestamp is not the underlying data vintage. No raw-response SHA-256 or complete national import is claimed. The 60-row partial cohort file must not be described as a current national company master.
 
 A zero exact-name result is **not** evidence that a company does not exist. Name variants, historical legal names, punctuation, abbreviations, spelling differences, converted company names, and historical CIN changes require separate matching research.
 
@@ -71,7 +76,7 @@ The 1999 SEBI notice is a public notice describing allegations and show-cause pr
 
 1. Preserve the original 70-company cohort unchanged.
 2. Keep VFS-0045 as an official MCA OGD exact-name candidate, pending historical security/notice continuity checks.
-3. Keep the 34 alias candidates and 35 no-match candidates unresolved pending primary-source identity checks; do not mark them non-existent or dissolved.
+3. Keep the 30 alias candidates, 27 no-match candidates, two API-error rows and ten cohort names absent from the partial file separately unresolved pending primary-source identity checks; do not mark them non-existent or dissolved.
 4. Maintain the alias and security-history registers as separate evidence layers; do not overwrite the exact-name OGD result with an alias lead.
 5. Continue CIN and historical-name matching, then retrieve original exchange notices, historic security masters, ISIN evidence and issuer/RTA records.
 6. Do not infer shareholder ownership or recovery entitlement from company-master data.
