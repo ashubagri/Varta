@@ -1,0 +1,88 @@
+{
+  "register_id": "SRC-IEPF-ACCESS-001",
+  "retrieved_on": "2026-12-17",
+  "scope": "Public issuer-level IEPF-2 discovery and privacy-safe use of IEPF services",
+  "sources": [
+    {
+      "source_id": "MCA-IEPF-SERVICE-INDEX",
+      "title": "IEPF related services",
+      "url": "https://www.mca.gov.in/content/mca/global/en/mca/iepf-related-services.html",
+      "publisher": "Ministry of Corporate Affairs, Government of India",
+      "source_type": "official service catalogue",
+      "retrieved_on": "2026-12-17",
+      "observed_services": [
+        "IEPF-1",
+        "IEPF-1A",
+        "IEPF-2",
+        "IEPF-4",
+        "IEPF-5",
+        "Search Unclaimed/Unpaid Amount and Shares",
+        "Details of Nodal Officer and Deputy Nodal Officer"
+      ],
+      "classification": "verified",
+      "limits": "Catalogue establishes service availability, not that a named issuer filed a form or that a particular holder has an entitlement."
+    },
+    {
+      "source_id": "MCA-IEPF-NODAL-SEARCH",
+      "title": "Details of Nodal Officer and Deputy Nodal Officer",
+      "url": "https://www.mca.gov.in/content/mca/global/en/mca/iepf-related-services/details-of-nodal-officer-and-deputy-nodal-officer.html",
+      "publisher": "Ministry of Corporate Affairs, Government of India",
+      "source_type": "public interactive issuer search",
+      "retrieved_on": "2026-12-17",
+      "observed_function": "Search by company name; page states results are based on the latest IEPF-2 submitted by companies.",
+      "classification": "verified_as_search_facility; issuer-specific query result not checked",
+      "limits": "MCA page expressly says details cannot be used for legal purposes and claimants should verify with the concerned company's nodal officer. A search facility is not proof of a particular filing until a result is captured and independently checked."
+    },
+    {
+      "source_id": "MCA-IEPF-FAQ-INVESTOR-ATTACHMENT",
+      "title": "IEPF FAQ — V3 form enhancements",
+      "url": "https://www.mca.gov.in/content/mca/global/en/help-faq/faqs/iepf-website.html",
+      "publisher": "Ministry of Corporate Affairs, Government of India",
+      "source_type": "official form guidance",
+      "retrieved_on": "2026-12-17",
+      "observed_rule": "IEPF-2 uses a mandatory investor-wise Excel attachment; the form validates the attachment against figures entered in the form.",
+      "classification": "verified",
+      "privacy_decision": "Do not download, ingest, reproduce, index or publish investor-wise IEPF-2 attachment rows. Store only issuer-level filing metadata or aggregate figures from public annual reports/issuer disclosures where independently evidenced."
+    }
+  ],
+  "privacy_and_evidence_rules": {
+    "never_collect": [
+      "shareholder names",
+      "folios",
+      "PAN",
+      "Aadhaar",
+      "bank details",
+      "postal addresses",
+      "DP IDs",
+      "client IDs",
+      "signatures",
+      "OTPs",
+      "investor-wise IEPF-2 rows",
+      "investor-wise IEPF-4 rows"
+    ],
+    "never_infer": [
+      "filing absence from failed search or inaccessible interface",
+      "holder entitlement from issuer-level totals",
+      "completed transfer from a future due date",
+      "share conversion from issuer-name similarity"
+    ],
+    "issuer_search_status_for_JMA": "not_checked",
+    "national_issuer_search_coverage": "not_checked",
+    "permitted_public_record_fields": [
+      "issuer legal name",
+      "CIN",
+      "form type",
+      "filing date",
+      "SRN only if safely public and non-personal",
+      "aggregate amount/share quantity",
+      "source title",
+      "source URL",
+      "source date",
+      "retrieval date",
+      "page/row",
+      "evidence status"
+    ],
+    "claim_route": "MCA public nodal search is a discovery aid only; verify current appointment directly with issuer before presenting as current. Do not submit claims or contact investors."
+  },
+  "reconciliation_note": "MCA's service catalogue and nodal-officer search page are evidence that public issuer-level discovery exists. They do not establish that Jullundur Motor Agency (Delhi) Limited filed a specific IEPF-2 form in a particular year. That issuer-specific query remains not checked."
+}

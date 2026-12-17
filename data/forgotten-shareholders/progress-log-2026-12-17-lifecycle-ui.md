@@ -120,3 +120,13 @@
 - Corrected earlier disclosure-count transcription: main contained 8 public disclosure data rows before JMA was added; branch now contains 9. Browser smoke test calculates counts from CSVs rather than hard-coding totals.
 - PR #50 site-check 50102352660, PR validation 50102342333 and GitLab mirror 50102335864 passed on prior commit aae5a2d8270968c2c831951a70e18792ca625b1d. This follow-on commit requires fresh checks; no Pages deployment is claimed.
 - Annual-report SHA-256 not computed; direct binary download was unavailable. Page-level content was reviewed from the NSE-hosted searchable PDF.
+
+
+## 17 December 2026 — official MCA IEPF public-search and privacy boundary register
+
+- Added `data/forgotten-shareholders/iepf-public-access-controls.json` (1 source-control register entry; 3 official MCA source records). This records the MCA IEPF service catalogue, public nodal-officer search and official FAQ as retrieved 17-Dec-2026.
+- MCA's nodal-officer search page states that results are based on the latest IEPF-2 submitted by companies, but also warns the data cannot be used for legal purposes and should be verified with the concerned company. Therefore the existence of the search facility is classified verified; JMA-specific IEPF-2 result and national search coverage remain `not_checked`.
+- MCA's IEPF FAQ states IEPF-2 requires a mandatory investor-wise Excel attachment. VARTA will not download, ingest or publish investor-wise IEPF-2 or IEPF-4 rows. The new register explicitly limits ingestion to issuer metadata and independently published aggregate disclosures.
+- Official sources: https://www.mca.gov.in/content/mca/global/en/mca/iepf-related-services.html ; https://www.mca.gov.in/content/mca/global/en/mca/iepf-related-services/details-of-nodal-officer-and-deputy-nodal-officer.html ; https://www.mca.gov.in/content/mca/global/en/help-faq/faqs/iepf-website.html (retrieved 17-Dec-2026).
+- Validation: JSON generated as structured UTF-8; source URLs are official MCA HTTPS URLs; no personal data or investor-wise attachment content included. Full repository CI and Pages validation are required on the resulting PR; no deployment is claimed.
+- This batch does not mark any JMA IEPF-2 form as filed and does not infer no filing from an unchecked interactive query.
