@@ -11,9 +11,11 @@ on:
 permissions:
   contents: read
 
+# Keep every commit's validation independent. A ref-wide cancel-in-progress
+# group was cancelling the previous run during rapid evidence commits.
 concurrency:
-  group: varta-site-checks-${{ github.ref }}
-  cancel-in-progress: true
+  group: varta-site-checks-${{ github.run_id }}
+  cancel-in-progress: false
 
 jobs:
   validate-static-site:
