@@ -1,0 +1,15 @@
+{
+  "schema": "./exchange-lifecycle-event.schema.json",
+  "dataset_status": "empty_pending_primary_evidence",
+  "coverage": {
+    "normalized_event_records": 0,
+    "legacy_company_history_events": "not_migrated",
+    "cse_notice_rows": "not_normalized"
+  },
+  "events": [],
+  "limitations": [
+    "Zero normalized lifecycle events are currently published in this dataset.",
+    "Legacy free-text history and exchange notice rows remain separate and are not silently promoted to verified normalized events.",
+    "No match or empty dataset is not evidence that a security was never listed, suspended, delisted or relisted."
+  ]
+}
