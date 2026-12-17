@@ -804,6 +804,35 @@ class ForgottenShareholdersEvidenceTests(unittest.TestCase):
             self.assertIn("IEPF-5", page)
 
 
+    def test_alps_motor_finance_bse_listing_and_suspension_are_normalized_from_primary_sources(self):
+        feed = json.loads((DATA / "exchange-lifecycle-events.json").read_text(encoding="utf-8"))
+        events = [event for event in feed["events"] if event["issuer_id"] == "VFS-0004"]
+        by_type = {event["event_type"]: event for event in events}
+        self.assertIn("listing_admission", by_type)
+        self.assertIn("trading_suspension", by_type)
+
+        listing = by_type["listing_admission"]
+        self.assertEqual(listing["event_id"], "XLE-0023")
+        self.assertEqual(listing["exchange"], "BSE")
+        self.assertEqual(listing["event_date"], "2014-06-06")
+        self.assertEqual(listing["evidence_status"], "verified_primary")
+        self.assertIn("SEBI", listing["source"]["authority"])
+        self.assertIsNone(listing["isin_after"])
+        self.assertIn("does not establish a security conversion", " ".join(listing["interpretation_limits"]))
+
+        suspension = by_type["trading_suspension"]
+        self.assertEqual(suspension["event_id"], "XLE-0024")
+        self.assertEqual(suspension["security_id"], "BSE-538423")
+        self.assertEqual(suspension["event_date"], "2015-08-26")
+        self.assertEqual(suspension["announcement_date"], "2015-08-24")
+        self.assertIn("20150821-35", suspension["order_or_notice_reference"])
+        self.assertIn("suspended from trading", suspension["reason"])
+        self.assertIn("not a delisting", " ".join(suspension["interpretation_limits"]))
+
+        self.assertEqual(feed["coverage"]["normalized_event_records"], len(feed["events"]))
+        self.assertEqual(feed["coverage"]["normalized_issuers"], len({event["issuer_id"] for event in feed["events"]}))
+
+
 if __name__ == "__main__":
     unittest.main()
 

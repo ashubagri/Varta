@@ -2,8 +2,8 @@
   "schema": "./exchange-lifecycle-event.schema.json",
   "dataset_status": "partial_primary_evidence",
   "coverage": {
-    "normalized_event_records": 22,
-    "normalized_issuers": 6,
+    "normalized_event_records": 24,
+    "normalized_issuers": 7,
     "cse_notice_rows_total": 217,
     "cse_notice_rows_normalized": 6,
     "dse_suspension_records": 1,
@@ -712,6 +712,70 @@
       "interpretation_limits": [
         "The database status snapshot does not disclose the operative effective delisting date or exit-offer outcome.",
         "It does not establish successor security, ISIN continuity, IEPF transfer or any holder's entitlement."
+      ]
+    },
+    {
+      "event_id": "XLE-0023",
+      "issuer_id": "VFS-0004",
+      "security_id": null,
+      "event_type": "listing_admission",
+      "exchange": "BSE",
+      "event_date": "2014-06-06",
+      "announcement_date": null,
+      "symbol_before": null,
+      "symbol_after": null,
+      "isin_before": null,
+      "isin_after": null,
+      "security_continuity": "issuer_only",
+      "successor_security_id": null,
+      "conversion_evidence_status": "not_applicable",
+      "order_or_notice_reference": null,
+      "reason": "SEBI's WTM order states that ALPS Motor Finance Ltd was earlier listed only on the Delhi Stock Exchange and subsequently got listed on BSE on 06-Jun-2014. The cited paragraph does not provide the BSE scrip code or an ISIN crosswalk.",
+      "evidence_status": "verified_primary",
+      "source": {
+        "authority": "Securities and Exchange Board of India",
+        "title": "WTM/SM/IVD/ID2/9475/2020-21 — Order in the matter of ALPS Motor Finance Ltd",
+        "url": "https://www.sebi.gov.in/sebi_data/attachdocs/oct-2020/1603815603403_2.pdf#page=2",
+        "document_date": null,
+        "retrieved_on": "2026-12-17",
+        "page_or_clause": "PDF page 2, paragraph 2",
+        "sha256": null
+      },
+      "interpretation_limits": [
+        "The SEBI order confirms a BSE listing admission date for the named issuer; the cited paragraph does not identify a BSE scrip code or ISIN.",
+        "It does not establish a security conversion or transfer from the earlier DSE listing, continuous trading, present listing status or any holder's entitlement."
+      ]
+    },
+    {
+      "event_id": "XLE-0024",
+      "issuer_id": "VFS-0004",
+      "security_id": "BSE-538423",
+      "event_type": "trading_suspension",
+      "exchange": "BSE",
+      "event_date": "2015-08-26",
+      "announcement_date": "2015-08-24",
+      "symbol_before": null,
+      "symbol_after": null,
+      "isin_before": null,
+      "isin_after": null,
+      "security_continuity": "issuer_only",
+      "successor_security_id": null,
+      "conversion_evidence_status": "not_applicable",
+      "order_or_notice_reference": "BSE Notice No. 20150821-35 (referenced in the S&P BSE Indices press release)",
+      "reason": "The S&P BSE Indices press release states that BSE scrip 538423 was suspended from trading effective 26-Aug-2015 on account of surveillance measures by the Exchange.",
+      "evidence_status": "verified_primary",
+      "source": {
+        "authority": "Asia Index Private Limited (S&P BSE Indices), hosted on BSE India",
+        "title": "Press release — Alps Motor Finance Ltd (stock code 538423) suspended from trading",
+        "url": "https://www.bseindia.com/downloads/SPDJ_ANN/MediaReleasePDF/Media_Release_SP_BSE_Indices_Exclusion_20150824.pdf#page=1",
+        "document_date": "2015-08-24",
+        "retrieved_on": "2026-12-17",
+        "page_or_clause": "PDF page 1; cites BSE Notice No. 20150821-35",
+        "sha256": null
+      },
+      "interpretation_limits": [
+        "This is a dated BSE trading-suspension event, not a delisting, suspension revocation or trading-restoration order.",
+        "The press release does not establish when or whether trading later resumed, any later compulsory-delisting effective date, ISIN continuity or holder entitlement."
       ]
     }
   ],

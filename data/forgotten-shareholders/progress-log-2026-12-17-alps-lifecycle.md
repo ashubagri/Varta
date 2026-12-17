@@ -48,3 +48,19 @@ A secondary regulatory index reports a compulsory-delisting event dated 22-Aug-2
 ## Interpretation boundary
 
 These observations improve the public issuer/security chronology only. They do not establish the status of any individual's shares, ownership, entitlement, exit-offer participation or recoverable amount. No personal shareholder data were accessed or published.
+
+
+## Normalized exchange lifecycle batch — ALPS Motor Finance Ltd (VFS-0004)
+
+Two additional source-backed events were added to `exchange-lifecycle-events.json`:
+
+- **XLE-0023 — BSE listing admission, 06-Jun-2014.** SEBI's WTM order states that ALPS was previously listed only on the Delhi Stock Exchange and subsequently listed on BSE on 06-Jun-2014 (PDF page 2, paragraph 2). The record is an issuer-level listing admission only; the cited paragraph does not identify the BSE scrip code or ISIN and does not prove migration/conversion of the DSE security.
+- **XLE-0024 — BSE trading suspension, effective 26-Aug-2015.** The S&P BSE Indices press release dated 24-Aug-2015 identifies BSE stock code 538423, cites BSE Notice No. 20150821-35 and states that the scrip was suspended from trading effective 26-Aug-2015 for surveillance measures. This is recorded as a trading suspension, not a delisting or permanent cancellation.
+
+Primary sources:
+- SEBI WTM order: https://www.sebi.gov.in/sebi_data/attachdocs/oct-2020/1603815603403_2.pdf#page=2
+- BSE-hosted S&P BSE Indices press release: https://www.bseindia.com/downloads/SPDJ_ANN/MediaReleasePDF/Media_Release_SP_BSE_Indices_Exclusion_20150824.pdf#page=1
+
+The feed now contains 24 normalized events across 7 issuers (previously 22 across 6). No ISIN continuity was inferred. The separate NSDL/secondary ISIN conflict and the 2024 compulsory-delisting effective date remain unresolved pending original primary lifecycle documents. No annual-report or IEPF status was changed by this work.
+
+A regression test checks both events, dates, source provenance, suspension-versus-delisting interpretation and coverage counts. Full Python, static-site and browser validation must pass on the PR head before merge.
