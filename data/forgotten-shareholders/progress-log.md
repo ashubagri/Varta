@@ -2570,3 +2570,14 @@ GitHub Actions site-check run `49746243306` and Pages deployment run `4974624107
 - Official OGD resource Swagger: https://www.data.gov.in/backend/dataapi/v1/swagger/4dbe5667-7b6b-41d7-82af-211562424d9a ; official API help: https://data.gov.in/help .
 - Privacy: no investor-level data or personal shareholder details accessed.
 
+
+
+## 17 December 2026 — official IEPF-5 free self-filing guidance added
+
+- Freshly checked MCA's official claimant FAQ and IEPF services page on 17-Dec-2026. The claimant FAQ states: professional help is not required; IEPFA has not appointed or empanelled a professional/agency for claims; and no fee applies to filing Form IEPF-5. It describes the MCA V3 online web-form flow and, in the published instructions, subsequent SRN tracking and dispatch-proof steps. Users are directed to confirm current requirements on the live portal because process screens may change.
+- Added a dedicated “Free official IEPF-5 self-filing route” section to `iepf-filing-index.html`, with official MCA links, cautious step guidance, the no-fee/no-appointed-agent facts, and explicit privacy limits. It does not collect or reproduce any claimant information and does not submit claims.
+- Scope is claimant education only. This adds no issuer-specific IEPF-2/IEPF-4 filing verification and does not reduce the 140-row issuer/form workqueue. Existing restricted CAT-3 dataset boundary remains unchanged.
+- Validation before commit: verified insertion marker existed and page was fetched from live default branch with current blob SHA; update committed successfully. The HTML is subsequently re-fetched and Actions site-check/Pages runs must be inspected before deployment is described as successful.
+- Source evidence (retrieved 2026-12-17): MCA claimant FAQ https://www.mca.gov.in/content/mca/global/en/help-faq/faqs/iepf-website/iepf-5-Claimant.html ; MCA IEPF FAQ https://www.mca.gov.in/content/mca/global/en/help-faq/faqs/iepf-website.html ; MCA IEPF services https://www.mca.gov.in/content/mca/global/en/mca/iepf-related-services.html .
+- Files changed: `iepf-filing-index.html`; `data/forgotten-shareholders/progress-log.md` (this entry). No issuer/security records or filing statuses changed.
+- Privacy: no shareholder names, PAN/Aadhaar, folios, DP/client IDs, bank details, addresses, signatures, OTPs or certificate images accessed or published.
