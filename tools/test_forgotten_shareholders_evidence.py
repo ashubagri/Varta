@@ -804,6 +804,41 @@ class ForgottenShareholdersEvidenceTests(unittest.TestCase):
             self.assertIn("IEPF-5", page)
 
 
+
+    def test_mca_national_source_register_separates_catalogue_metadata_from_imported_rows(self):
+        register = json.loads((DATA / "mca-national-issuer-source-register.json").read_text(encoding="utf-8"))
+        self.assertEqual(register["retrieved_on"], "2026-12-18")
+        self.assertIn("adds zero issuer rows", register["coverage_statement"])
+        sources = {item["source_id"]: item for item in register["sources"]}
+        self.assertEqual(sources["MCA-COMPANY-MASTER-OGD"]["underlying_data_cutoff"], "2023-11-03")
+        self.assertEqual(sources["MCA-COMPANY-MASTER-OGD"]["catalogue_updated_on"], "2026-10-13")
+        self.assertEqual(sources["MCA-COMPANY-LIFECYCLE-ARCHIVE"]["classification"],
+                         "archive_listing_verified; file_contents_restricted_or_inaccessible_pending_direct_retrieval")
+        archive_items = sources["MCA-COMPANY-LIFECYCLE-ARCHIVE"]["observed_archive_items"]
+        self.assertTrue(archive_items)
+        self.assertTrue(all(item["content_status"] == "not_retrieved" for item in archive_items))
+        indicators = sources["MCA-CORPORATE-SECTOR-MONTHLY-INDICATORS"]["observed_indicators"]
+        self.assertEqual(indicators["active_companies"], 2223344)
+        self.assertIn("not a historical listed-company universe",
+                      sources["MCA-CORPORATE-SECTOR-MONTHLY-INDICATORS"]["interpretation"])
+
+    def test_mca_national_source_register_enforces_dataset_access_and_privacy_classes(self):
+        register = json.loads((DATA / "mca-national-issuer-source-register.json").read_text(encoding="utf-8"))
+        datasets = {item["framework_row"]: item for item in register["mca_cdm_framework_dataset_routes"]}
+        self.assertEqual(datasets[18]["access_classification"], "CAT-1")
+        self.assertEqual(datasets[20]["access_classification"], "CAT-1")
+        self.assertEqual(datasets[22]["access_classification"], "CAT-1")
+        self.assertEqual(datasets[23]["access_classification"], "CAT-1")
+        self.assertEqual(datasets[50]["access_classification"], "CAT-1")
+        self.assertEqual(datasets[52]["access_classification"], "CAT-2")
+        self.assertEqual(datasets[1]["access_classification"], "CAT-3")
+        self.assertEqual(datasets[3]["access_classification"], "CAT-3")
+        self.assertIn("Never access, copy or publish investor-wise records",
+                      datasets[3]["handling"])
+        for item in register["mca_cdm_framework_dataset_routes"]:
+            self.assertEqual(item["volume_semantics"],
+                             "framework catalogue metadata; not a VARTA download or imported-row count")
+
 if __name__ == "__main__":
     unittest.main()
 
