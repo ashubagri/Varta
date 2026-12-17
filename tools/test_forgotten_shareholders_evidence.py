@@ -745,6 +745,55 @@ class ForgottenShareholdersEvidenceTests(unittest.TestCase):
         self.assertIn('id="delistingRules"', page)
         self.assertIn("sebi-delisting-lifecycle-controls.json", page)
 
+
+    def test_normalized_lifecycle_feed_matches_required_schema_contract(self):
+        schema = json.loads((DATA / "exchange-lifecycle-event.schema.json").read_text(encoding="utf-8"))
+        feed = json.loads((DATA / "exchange-lifecycle-events.json").read_text(encoding="utf-8"))
+        properties = schema["properties"]
+        required = set(schema["required"])
+        event_types = set(properties["event_type"]["enum"])
+        exchanges = set(properties["exchange"]["enum"])
+        evidence_statuses = set(properties["evidence_status"]["enum"])
+        continuity_values = set(properties["security_continuity"]["enum"])
+        conversion_values = set(properties["conversion_evidence_status"]["enum"])
+        ids = [event.get("event_id") for event in feed["events"]]
+        self.assertEqual(len(ids), len(set(ids)), "Lifecycle event IDs must be unique")
+        for event in feed["events"]:
+            with self.subTest(event_id=event.get("event_id")):
+                self.assertTrue(required <= set(event), "All schema-required fields must be present")
+                self.assertFalse(set(event) - set(properties), "Unknown event fields must not enter the public feed")
+                self.assertIn(event["event_type"], event_types)
+                self.assertIn(event["exchange"], exchanges)
+                self.assertIn(event["evidence_status"], evidence_statuses)
+                self.assertIn(event["security_continuity"], continuity_values)
+                self.assertIn(event["conversion_evidence_status"], conversion_values)
+                self.assertRegex(event["event_id"], r"^XLE-[0-9]{4,}$")
+                self.assertTrue(event["issuer_id"])
+                self.assertTrue(event["interpretation_limits"])
+                source = event["source"]
+                self.assertTrue(source["authority"])
+                self.assertTrue(source["title"])
+                self.assertTrue(source["url"].startswith("https://"))
+                self.assertRegex(source["retrieved_on"], r"^\\d{4}-\\d{2}-\\d{2}$")
+                for date_field in ("event_date", "announcement_date"):
+                    value = event.get(date_field)
+                    if value is not None:
+                        self.assertRegex(value, r"^\\d{4}-\\d{2}-\\d{2}$")
+                for isin_field in ("isin_before", "isin_after"):
+                    value = event.get(isin_field)
+                    if value is not None:
+                        self.assertRegex(value, r"^[A-Z]{2}[A-Z0-9]{9}[0-9]$")
+                if event["event_type"] == "relisting_same_security":
+                    self.assertEqual(event["security_continuity"], "same_security")
+                    self.assertTrue(event.get("isin_before") and event.get("isin_after"))
+                if event["event_type"] == "successor_security_admission":
+                    self.assertEqual(event["security_continuity"], "successor_security")
+                    self.assertTrue(event.get("successor_security_id"))
+                if event["event_type"] == "delisting_proposed":
+                    self.assertIsNone(event.get("event_date"), "Proposal date must not masquerade as effective delisting")
+        self.assertEqual(feed["coverage"]["normalized_event_records"], len(feed["events"]))
+        self.assertEqual(feed["coverage"]["normalized_issuers"], len({e["issuer_id"] for e in feed["events"]}))
+
 if __name__ == "__main__":
     unittest.main()
 
