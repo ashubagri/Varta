@@ -1,3 +1,11 @@
+
+
+## 17 December 2026 — final same-day register reconciliation after VFS-0027 annual-report review
+- Recounted the live `issuer-year-coverage.csv` directly: 350 rows, 14 reviewed, 5 access-restricted and 331 not yet checked (336 not reviewed). The 14 reviewed rows are five Charms Industries, five Interactive Financial Services, three Front Line Financial Services and one Hi-Tech Winding Systems / Gujarat Winding Systems FY2024-25 report.
+- Recounted `iepf-issuer-filing-index.csv`: 140 rows, exactly 70 IEPF-2 and 70 IEPF-4; all 140 still say no issuer-specific original filing captured. Recounted `iepf-public-disclosures.csv`: 8 issuer-level disclosures. These are not original MCA filing confirmations.
+- Reviewed the BSE-filed FY2024-25 annual report for VFS-0027; source and period-specific findings are recorded in the completion audit and issuer-year register. No IEPF filing status, present RTA mandate, or shareholder entitlement is inferred.
+- Structural CSV check: issuer-year 350×12, IEPF queue 140×16, public disclosure 8×10, company-history events 31×20; zero malformed row widths in these four files.
+- The main-branch site-check run after the IEPF search/dashboard commits was cancelled by a later push because the workflow concurrency group uses `cancel-in-progress: true`. Do not claim a fresh passing main-branch CI or Pages deployment until a stable commit finishes checks. PR #44's separate site-check passed, but that is not validation of the latest main commit.
 # VARTA Forgotten Shareholders — progress log
 
 ## 17 December 2026 — Front Line annual-report batch and dashboard reconciliation
