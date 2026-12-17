@@ -1,5 +1,26 @@
 # VARTA Forgotten Shareholders — progress log
 
+## 17 December 2026 — Front Line annual-report batch and dashboard reconciliation
+
+### Live default-branch counts after the latest research commits
+- Annual-report workqueue: 350 rows; 13 marked reviewed, 5 access-restricted and 332 not yet checked. Therefore 337 rows are not reviewed. The 13 reviewed rows comprise five Charms Industries years, five Interactive Financial Services years and three Front Line Financial Services years (FY2022-23 to FY2024-25).
+- IEPF-2/IEPF-4 issuer/form workqueue: 140 rows; original issuer-specific MCA filing history remains unverified in the index.
+- Public issuer-level IEPF disclosure register: 7 rows, including three Front Line Financial Services annual-report disclosures added on 17-Dec-2026. These do not establish original MCA IEPF-2/4 filings.
+- Issuer verification register: 123 evidence observations; historical listing evidence: 62 rows; issuer security history: 99 rows; issuer identity evidence: 101 rows; company-history events: 31; normalized exchange lifecycle feed: 22 events across 6 issuers; CSE notice research queue: 217 rows. These are evidence/lead counts, not unique verified issuers or complete national coverage.
+- OGD sync status remains unsuccessful/partial: 60 candidate rows, 0 issuer rows processed in the last run, 2 API-error rows, no successful sync timestamp. The official resource vintage is up to 03-Nov-2023; catalogue metadata update date is not the data vintage.
+
+### Additional research and product changes
+- Reviewed Front Line Financial Services Limited annual reports FY2022-23, FY2023-24 and FY2024-25. The coverage register records the source URLs, filing dates, CIN, report sections, RTA observations, dividend/IEPF statements and limitations. The three public issuer-level disclosures were added to `iepf-public-disclosures.csv`.
+- Updated the public platform dashboard to show 13 reviewed, 5 restricted, 332 not yet checked, 337 not reviewed, and 7 issuer-level IEPF disclosures. The dashboard also now shows the 17-Dec issuer/security/evidence-register counts.
+- Earlier in this execution, refreshed Hindi and Marwari IEPF guidance for SEBI's 30-Jan-2026 direct-credit circular (effective 02-Apr-2026) and added a regression test for the LOC removal, DP-attested CML requirement and distinction from IEPF-5 claims.
+- Main-branch research commits include `171d4c169afc0fa23a3b83b8576c07aa7b6a8216` (Front Line annual-report reviews), `9a9d18bf0aced18316fc689573c5f138abb11ffe` (public issuer-level disclosure index), and `d4a1946a9f924a9d11aa6f7f8d95b873f573ddf8` (dashboard coverage reconciliation).
+
+### Release and completion status
+- The site-check run observed for the preceding main commit was queued; no workflow run was returned for the latest documentation/data commits when checked. A fresh CI result and live Pages deployment are therefore not claimed.
+- The project remains incomplete nationally. The 337 unreviewed annual-report rows, all 140 original IEPF filing-history checks, the partial 70-name MCA candidate resolution, and issuer-by-issuer primary exchange/security/successor reconciliation remain open.
+- The current dashboard is intentionally explicit about the above coverage and does not equate a queue entry, annual-report statement, public disclosure or current ISIN observation with an original MCA filing or shareholder entitlement.
+
+
 ## 17 December 2026 — SEBI claimant guidance refresh and live-state verification
 
 ### Current repository state checked
