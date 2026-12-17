@@ -1,5 +1,35 @@
 # VARTA Forgotten Shareholders — progress log
 
+## 17 December 2026 — SEBI claimant guidance refresh and live-state verification
+
+### Current repository state checked
+- Repository: `ashubagri/Varta`, default branch `main`; write access confirmed.
+- Live annual-report workqueue: 350 issuer-year rows. The repository's 17-Dec coverage audit records 10 reviewed, 5 access-restricted and 335 not yet checked (340 not reviewed).
+- Live IEPF-2/IEPF-4 workqueue: 140 rows; no issuer-specific original MCA filing-history record is verified in the index.
+- Live public issuer-level IEPF evidence register: 12 rows. These are issuer disclosures and source indexes, not investor-level IEPF-4 data or proof of all MCA filing histories.
+- Live OGD status manifest still records a failed/cancelled import after successful preflight: 60 candidate rows, 0 issuer rows processed in the last run, partial checkpoint, 2 API-error rows, and no successful sync timestamp. The 60 rows are candidate matches for the 70-name starter cohort, not a national company-master import.
+- The latest site-check run observed for the preceding main commit was queued; the three guidance/test commits below returned no associated push workflow runs when checked. No fresh CI or Pages deployment is claimed here.
+
+### Work completed in this execution
+- Updated `iepf-5-guide-hindi.html` and `iepf-5-guide-marwari.html` to include SEBI Circular HO/38/13/(3)2026-MIRSD-POD/I/3763/2026 dated 30-Jan-2026: from 02-Apr-2026, the LOC step is removed for the covered investor-service requests and issuer/RTA direct credit to the investor's demat account follows due diligence.
+- Added the circular's latest DP-attested Client Master List requirement (not older than two months), advised claimants to obtain the current issuer/RTA ISR and DCRF checklist, and preserved the distinction between ordinary issuer/RTA investor-service requests and IEPF-5 claims for assets already transferred to IEPF.
+- Added a regression test requiring both language guides to cite the official circular and retain the relevant CML, effective-date and IEPF-5 distinctions.
+- GitHub commits: `6746b9d8abd2a109adcfd546a841ab17a8782413` (Hindi guide), `2b7f8b0facee6d1e0d3d70087adce28e1bb5450d` (Marwari guide), `b6d8c717ccae6ed0ed1c5462169e2de1ee7bd10f` (regression test).
+
+### Primary source used
+- SEBI circular dated 30-Jan-2026: https://www.sebi.gov.in/legal/circulars/jan-2026/ease-of-doing-investment-and-ease-of-doing-business-doing-away-with-requirement-of-issuance-of-letter-of-confirmation-loc-and-to-effect-direct-credit-of-securities-in-dematerialisation-account-o-_99421.html
+- SEBI Investor Service Request FAQ, January 2026: https://www.sebi.gov.in/sebi_data/faqfiles/jan-2026/1767611333081.pdf
+
+### Remaining completion blockers — unchanged
+1. 340 annual-report issuer-year rows are not reviewed; only actual opened and reviewed reports can be marked reviewed.
+2. All 140 IEPF-2/IEPF-4 original filing-history checks remain unverified in the public index. Restricted investor-level data must not be bulk-accessed or published.
+3. The 70-name cohort's legal identities, exchange histories and successor-security links still require issuer-by-issuer primary reconciliation; additional CSE/NSE/BSE workqueues are leads, not completed national coverage.
+4. The OGD import must complete with validated source vintage, row count, schema, duplicate and checksum controls before any national-import claim.
+5. Re-run site checks and verify the live Pages deployment after the latest commits.
+
+This execution improves claimant guidance and adds a regression guard; it does not complete the national issuer database or the 490 annual-report/IEPF checks.
+
+
 ## 13 December 2026 — repository audit and work queue reconciliation
 
 ### Core research register audit
