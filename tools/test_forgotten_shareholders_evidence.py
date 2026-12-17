@@ -122,9 +122,9 @@ class ForgottenShareholdersEvidenceTests(unittest.TestCase):
     def test_normalized_lifecycle_feed_is_separate_and_rendered(self):
         feed = json.loads((DATA / "exchange-lifecycle-events.json").read_text(encoding="utf-8"))
         self.assertEqual(feed["dataset_status"], "partial_primary_evidence")
-        self.assertEqual(feed["coverage"]["normalized_event_records"], 7)
-        self.assertEqual(feed["coverage"]["normalized_issuers"], 2)
-        self.assertEqual(len(feed["events"]), 7)
+        self.assertEqual(feed["coverage"]["normalized_event_records"], 13)
+        self.assertEqual(feed["coverage"]["normalized_issuers"], 4)
+        self.assertEqual(len(feed["events"]), 13)
         ids = [event["event_id"] for event in feed["events"]]
         self.assertEqual(len(ids), len(set(ids)))
         for event in feed["events"]:
@@ -166,6 +166,25 @@ class ForgottenShareholdersEvidenceTests(unittest.TestCase):
             self.assertIn(heading, page)
         self.assertIn("td.colSpan=9;td.textContent='No normalized lifecycle events have passed the evidence gate yet.", page)
         self.assertIn("conversion_evidence_status", page)
+
+    def test_abner_and_alexcon_cse_records_keep_notice_dates_distinct_from_effective_dates(self):
+        feed = json.loads((DATA / "exchange-lifecycle-events.json").read_text(encoding="utf-8"))
+        for issuer_id, scrip, listing_date, serial in (("VFS-0073", "11160", "1987-05-02", "3"), ("VFS-0075", "11186", "1991-12-27", "5")):
+            rows = [event for event in feed["events"] if event["issuer_id"] == issuer_id]
+            self.assertEqual(len(rows), 3)
+            listing = next(event for event in rows if event["event_type"] == "listing_admission")
+            self.assertEqual(listing["event_date"], listing_date)
+            notice = next(event for event in rows if event["event_type"] == "delisting_proposed")
+            self.assertEqual(notice["announcement_date"], "2023-03-23")
+            self.assertIsNone(notice["event_date"])
+            self.assertIn(f"notice serial {serial}; scrip {scrip}", notice["order_or_notice_reference"])
+            status = next(event for event in rows if event["event_type"] == "post_delisting_status")
+            self.assertIsNone(status["event_date"])
+            self.assertIn("De-listed", status["reason"])
+            for event in rows:
+                self.assertEqual(event["security_continuity"], "issuer_only")
+                self.assertIsNone(event["isin_before"])
+                self.assertIsNone(event["isin_after"])
 
     def test_asha_agro_cse_history_keeps_suspension_snapshot_separate_from_delisting(self):
         feed = json.loads((DATA / "exchange-lifecycle-events.json").read_text(encoding="utf-8"))

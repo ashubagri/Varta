@@ -2,10 +2,10 @@
   "schema": "./exchange-lifecycle-event.schema.json",
   "dataset_status": "partial_primary_evidence",
   "coverage": {
-    "normalized_event_records": 7,
-    "normalized_issuers": 2,
+    "normalized_event_records": 13,
+    "normalized_issuers": 4,
     "cse_notice_rows_total": 217,
-    "cse_notice_rows_normalized": 2,
+    "cse_notice_rows_normalized": 4,
     "legacy_company_history_events": "not_migrated"
   },
   "events": [
@@ -232,14 +232,207 @@
         "The database status snapshot does not disclose the operative effective delisting date or exit-offer outcome.",
         "This status does not establish company dissolution, a successor mapping, IEPF transfer or any holder's entitlement."
       ]
+    },
+    {
+      "event_id": "XLE-0008",
+      "issuer_id": "VFS-0073",
+      "security_id": "CSE-011160",
+      "event_type": "listing_admission",
+      "exchange": "CSE",
+      "event_date": "1987-05-02",
+      "announcement_date": null,
+      "symbol_before": null,
+      "symbol_after": null,
+      "isin_before": null,
+      "isin_after": null,
+      "security_continuity": "issuer_only",
+      "successor_security_id": null,
+      "conversion_evidence_status": "not_applicable",
+      "order_or_notice_reference": null,
+      "reason": "The CSE company database reports the Date of Listing as 1987-05-02 for scrip 011160.",
+      "evidence_status": "verified_primary",
+      "source": {
+        "authority": "The Calcutta Stock Exchange Ltd.",
+        "title": "CSE Company Database — ABNER PHARMACEUTICALS LTD (scrip 011160)",
+        "url": "https://www.cse-india.com/listi/database/20",
+        "document_date": null,
+        "retrieved_on": "2026-12-17",
+        "page_or_clause": "Issuer record: CSE Scrip Code 011160; Company Status; Date of Listing",
+        "sha256": null
+      },
+      "interpretation_limits": [
+        "This is the CSE database listing date for the issuer/scrip only; it does not establish an ISIN, BSE/NSE admission or continuous trading.",
+        "A separate NSDL name-change/ISIN record in the issuer research file is not proof that the CSE scrip or a physical certificate maps to that ISIN."
+      ]
+    },
+    {
+      "event_id": "XLE-0009",
+      "issuer_id": "VFS-0073",
+      "security_id": "CSE-011160",
+      "event_type": "delisting_proposed",
+      "exchange": "CSE",
+      "event_date": null,
+      "announcement_date": "2023-03-23",
+      "symbol_before": null,
+      "symbol_after": null,
+      "isin_before": null,
+      "isin_after": null,
+      "security_continuity": "issuer_only",
+      "successor_security_id": null,
+      "conversion_evidence_status": "unresolved",
+      "order_or_notice_reference": "CSE/LD/15801/2023; notice serial 3; scrip 11160",
+      "reason": "The CSE notice states that 217 named companies are being delisted under Rule 21(2)(b) of the Securities Contracts (Regulation) Rules, 1957, and includes scrip 11160. The reviewed notice does not state an individual operative effective date for this scrip.",
+      "evidence_status": "verified_primary",
+      "source": {
+        "authority": "The Calcutta Stock Exchange Ltd.",
+        "title": "Notice CSE/LD/15801/2023 — 217 companies being delisted",
+        "url": "https://www.cse-india.com/upload/cse_notice/NOTICE_FOR_217_DELISTED_COMPANIES.pdf#page=1",
+        "document_date": "2023-03-23",
+        "retrieved_on": "2026-12-17",
+        "page_or_clause": "Page 1: Rule 21(2)(b) notice; serial 3, scrip 11160",
+        "sha256": null
+      },
+      "interpretation_limits": [
+        "The notice date is an announcement date, not an individual effective delisting date.",
+        "The notice does not establish exit-offer payment, IEPF transfer, legal dissolution, successor-security mapping or holder entitlement."
+      ]
+    },
+    {
+      "event_id": "XLE-0010",
+      "issuer_id": "VFS-0073",
+      "security_id": "CSE-011160",
+      "event_type": "post_delisting_status",
+      "exchange": "CSE",
+      "event_date": null,
+      "announcement_date": null,
+      "symbol_before": null,
+      "symbol_after": null,
+      "isin_before": null,
+      "isin_after": null,
+      "security_continuity": "issuer_only",
+      "successor_security_id": null,
+      "conversion_evidence_status": "unresolved",
+      "order_or_notice_reference": "CSE company database record for scrip 011160",
+      "reason": "The CSE company database labels ABNER PHARMACEUTICALS LTD as De-listed; status snapshot observed on 2026-12-17.",
+      "evidence_status": "verified_primary",
+      "source": {
+        "authority": "The Calcutta Stock Exchange Ltd.",
+        "title": "CSE Company Database — ABNER PHARMACEUTICALS LTD (scrip 011160)",
+        "url": "https://www.cse-india.com/listi/database/20",
+        "document_date": null,
+        "retrieved_on": "2026-12-17",
+        "page_or_clause": "Issuer record: CSE Scrip Code 011160; Company Status; Date of Listing",
+        "sha256": null
+      },
+      "interpretation_limits": [
+        "The database status snapshot does not disclose the operative effective delisting date or exit-offer outcome.",
+        "It does not establish that any later company name or ISIN is the successor to this CSE scrip or to a physical certificate."
+      ]
+    },
+    {
+      "event_id": "XLE-0011",
+      "issuer_id": "VFS-0075",
+      "security_id": "CSE-011186",
+      "event_type": "listing_admission",
+      "exchange": "CSE",
+      "event_date": "1991-12-27",
+      "announcement_date": null,
+      "symbol_before": null,
+      "symbol_after": null,
+      "isin_before": null,
+      "isin_after": null,
+      "security_continuity": "issuer_only",
+      "successor_security_id": null,
+      "conversion_evidence_status": "not_applicable",
+      "order_or_notice_reference": null,
+      "reason": "The CSE company database reports the Date of Listing as 1991-12-27 for scrip 011186.",
+      "evidence_status": "verified_primary",
+      "source": {
+        "authority": "The Calcutta Stock Exchange Ltd.",
+        "title": "CSE Company Database — ALEXCON EXTRUSIONS LTD (scrip 011186)",
+        "url": "https://www.cse-india.com/listi/database/40",
+        "document_date": null,
+        "retrieved_on": "2026-12-17",
+        "page_or_clause": "Issuer record: CSE Scrip Code 011186; Company Status; Date of Listing",
+        "sha256": null
+      },
+      "interpretation_limits": [
+        "This is the CSE database listing date for the issuer/scrip only; it does not establish an ISIN, BSE/NSE admission or continuous trading.",
+        "It does not establish current trading status or shareholder ownership."
+      ]
+    },
+    {
+      "event_id": "XLE-0012",
+      "issuer_id": "VFS-0075",
+      "security_id": "CSE-011186",
+      "event_type": "delisting_proposed",
+      "exchange": "CSE",
+      "event_date": null,
+      "announcement_date": "2023-03-23",
+      "symbol_before": null,
+      "symbol_after": null,
+      "isin_before": null,
+      "isin_after": null,
+      "security_continuity": "issuer_only",
+      "successor_security_id": null,
+      "conversion_evidence_status": "unresolved",
+      "order_or_notice_reference": "CSE/LD/15801/2023; notice serial 5; scrip 11186",
+      "reason": "The CSE notice states that 217 named companies are being delisted under Rule 21(2)(b) of the Securities Contracts (Regulation) Rules, 1957, and includes scrip 11186. The reviewed notice does not state an individual operative effective date for this scrip.",
+      "evidence_status": "verified_primary",
+      "source": {
+        "authority": "The Calcutta Stock Exchange Ltd.",
+        "title": "Notice CSE/LD/15801/2023 — 217 companies being delisted",
+        "url": "https://www.cse-india.com/upload/cse_notice/NOTICE_FOR_217_DELISTED_COMPANIES.pdf#page=1",
+        "document_date": "2023-03-23",
+        "retrieved_on": "2026-12-17",
+        "page_or_clause": "Page 1: Rule 21(2)(b) notice; serial 5, scrip 11186",
+        "sha256": null
+      },
+      "interpretation_limits": [
+        "The notice date is an announcement date, not an individual effective delisting date.",
+        "The notice does not establish exit-offer payment, IEPF transfer, legal dissolution, successor-security mapping or holder entitlement."
+      ]
+    },
+    {
+      "event_id": "XLE-0013",
+      "issuer_id": "VFS-0075",
+      "security_id": "CSE-011186",
+      "event_type": "post_delisting_status",
+      "exchange": "CSE",
+      "event_date": null,
+      "announcement_date": null,
+      "symbol_before": null,
+      "symbol_after": null,
+      "isin_before": null,
+      "isin_after": null,
+      "security_continuity": "issuer_only",
+      "successor_security_id": null,
+      "conversion_evidence_status": "unresolved",
+      "order_or_notice_reference": "CSE company database record for scrip 011186",
+      "reason": "The CSE company database labels ALEXCON EXTRUSIONS LTD as De-listed; status snapshot observed on 2026-12-17.",
+      "evidence_status": "verified_primary",
+      "source": {
+        "authority": "The Calcutta Stock Exchange Ltd.",
+        "title": "CSE Company Database — ALEXCON EXTRUSIONS LTD (scrip 011186)",
+        "url": "https://www.cse-india.com/listi/database/40",
+        "document_date": null,
+        "retrieved_on": "2026-12-17",
+        "page_or_clause": "Issuer record: CSE Scrip Code 011186; Company Status; Date of Listing",
+        "sha256": null
+      },
+      "interpretation_limits": [
+        "The database status snapshot does not disclose the operative effective delisting date or exit-offer outcome.",
+        "It does not establish a successor security, ISIN, legal dissolution or any holder's entitlement."
+      ]
     }
   ],
   "limitations": [
-    "The normalized feed currently covers two CSE issuers/scrips and seven source-backed records: original listing dates, a dated-source suspension-status snapshot, the 2023 delisting notices, and later CSE status snapshots.",
-    "The individual operative delisting effective dates and exit-offer outcomes for the two scrips remain unresolved.",
+    "The normalized feed currently covers four CSE issuers/scrips and thirteen source-backed records. It is a verified subset, not a complete exchange history.",
+    "Individual operative delisting effective dates and exit-offer outcomes remain unresolved for the issuers represented by 2023 notice rows.",
     "Asha Agro's CSE disclosure shows a historical SUSPENDED trading-status snapshot, but the suspension date and any restoration date/order are not established.",
-    "No CIN/ISIN continuity, successor-security mapping, shareholder conversion, IEPF transfer or individual entitlement is inferred.",
-    "Legacy free-text history and the 217-row CSE notice index remain separate; only two issuer records have been normalized from the notice.",
+    "Abner Pharmaceuticals' NSDL former-name/ISIN evidence does not establish a CSE scrip or physical-certificate crosswalk to the later name/ISIN.",
+    "No CIN/ISIN continuity, successor-security mapping, shareholder conversion, IEPF transfer or individual entitlement is inferred unless supported by a separate primary security-level bridge.",
+    "Legacy free-text history and the 217-row CSE notice index remain separate; only four issuer records have been normalized from the notice.",
     "No match or empty subset is evidence that a security was never listed, suspended, delisted or relisted."
   ]
 }
