@@ -146,3 +146,14 @@
 - Local validation before PR: JSON structure parsed; test additions check source cutoffs, archive status, aggregate-vs-row semantics and CAT access classes. Full CI is required to execute the new tests; no deployment is claimed. Main Pages/site checks are separate from this research branch.
 - Privacy: no registered-office address, director identity, investor/allottee record, IEPF-2 attachment, IEPF-4 row, PAN/Aadhaar, folio, DP/client ID, bank details, signature or OTP was collected or published.
 - Coverage effect: source discovery/access map improved; zero new issuer rows, zero new verified CIN/name identities and zero completed annual-report or IEPF issuer checks in this batch. National issuer universe remains incomplete.
+
+
+## 18 December 2026 — JMA six-year aggregate unclaimed-dividend schedule reconciled onto current mainline
+
+- Reconciled the previously open PR #51 against current main after the MCA source-register merge. The PR branch was based on an older main commit and was not mergeable, so its complete 28-row dividend register was transplanted onto a fresh branch from current main rather than merging the stale branch.
+- Added six JMA aggregate unclaimed-dividend records DIV-0019–DIV-0024 from the NSE-filed 77th Annual Report FY2025-26, Board Report printed p.19 (PDF viewer page 22): FY2019-20 ₹12.73 lakh; FY2020-21 ₹18.56 lakh; FY2021-22 ₹14.19 lakh; FY2022-23 ₹14.14 lakh; FY2023-24 ₹17.69 lakh; FY2024-25 ₹18.3120 lakh. Each amount is the issuer-reported aggregate as at 31-Mar-2026, with the annual report's future IEPF transfer due date; none is represented as already transferred or attributed to an individual holder.
+- Preserved the six year-specific per-share dividend and payment dates in the source-backed records. Existing FY2025-26 ₹3/share dividend aggregate-payment record DIV-0018 remains separate; it is not conflated with the historical unpaid balances.
+- Applied the PR #51 duplicate-ID repair in the same register: pre-existing collisions are renumbered DIV-0025–DIV-0028 while preserving both issuer records. The branch register has 28 data rows and 28 unique IDs; CSV header and row widths are retained.
+- Primary source: https://nsearchives.nseindia.com/annual_reports/AR_30093_JMA_2025_2026_A_3324796_31072026143958.pdf#page=22 (retrieved/reviewed 17-Dec-2026). No annual-report SHA-256 was computed; direct binary download was unavailable and page-level content was reviewed from the NSE-hosted searchable PDF.
+- Validation required: run full GitHub Actions evidence tests and site/mobile checks on this new branch before merge. No Pages deployment is claimed. Current MCA IEPF-2 lookup for JMA remains unchecked; annual-report aggregate disclosure is not filing-history proof.
+- Privacy: no investor names, folios, certificate/distinctive numbers, PAN/Aadhaar, addresses, bank details, DP/client IDs, signatures, OTPs or investor-wise IEPF-4 data were collected or published.
