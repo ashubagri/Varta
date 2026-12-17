@@ -804,6 +804,30 @@ class ForgottenShareholdersEvidenceTests(unittest.TestCase):
             self.assertIn("IEPF-5", page)
 
 
+    def test_eastern_general_industries_exit_case_preserves_identity_conflicts(self):
+        feed = json.loads((DATA / "exchange-lifecycle-events.json").read_text(encoding="utf-8"))
+        events = [event for event in feed["events"] if event["issuer_id"] == "SUP-EGIL-001"]
+        self.assertEqual({event["event_id"] for event in events}, {"XLE-0023", "XLE-0024"})
+        admission = next(event for event in events if event["event_type"] == "listing_admission")
+        delisting = next(event for event in events if event["event_type"] == "delisting_effective")
+        self.assertEqual(admission["security_id"], "CSE-015070")
+        self.assertEqual(admission["event_date"], "1997-02-26")
+        self.assertEqual(delisting["event_date"], "2025-07-08")
+        self.assertEqual(delisting["isin_before"], "INEGGJ001016")
+        self.assertEqual(delisting["evidence_status"], "conflicting")
+        self.assertEqual(delisting["security_continuity"], "unresolved")
+        limits = " ".join(delisting["interpretation_limits"])
+        self.assertIn("INE0GUO01016", limits)
+        self.assertIn("INE0GUQ01016", limits)
+        self.assertIn("U01131WB1952PLC020342", limits)
+        self.assertIn("does not establish", limits.lower())
+        self.assertEqual(feed["coverage"]["normalized_event_records"], len(feed["events"]))
+        self.assertEqual(feed["coverage"]["normalized_issuers"], len({item["issuer_id"] for item in feed["events"]}))
+        page = (ROOT / "company-history-tracker.html").read_text(encoding="utf-8")
+        self.assertIn("Eastern General Industries Ltd.", page)
+        self.assertIn("later CIN/ISIN conflicts remain unresolved", page)
+
+
 if __name__ == "__main__":
     unittest.main()
 
