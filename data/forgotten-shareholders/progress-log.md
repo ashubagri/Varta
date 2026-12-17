@@ -2581,3 +2581,13 @@ GitHub Actions site-check run `49746243306` and Pages deployment run `4974624107
 - Source evidence (retrieved 2026-12-17): MCA claimant FAQ https://www.mca.gov.in/content/mca/global/en/help-faq/faqs/iepf-website/iepf-5-Claimant.html ; MCA IEPF FAQ https://www.mca.gov.in/content/mca/global/en/help-faq/faqs/iepf-website.html ; MCA IEPF services https://www.mca.gov.in/content/mca/global/en/mca/iepf-related-services.html .
 - Files changed: `iepf-filing-index.html`; `data/forgotten-shareholders/progress-log.md` (this entry). No issuer/security records or filing statuses changed.
 - Privacy: no shareholder names, PAN/Aadhaar, folios, DP/client IDs, bank details, addresses, signatures, OTPs or certificate images accessed or published.
+
+
+## 17 December 2026 — IEPF-5 company-by-company claim distinction added
+
+- Fresh MCA claimant FAQ retrieval confirms that separate IEPF-5 claims are required for separate companies in an amalgamation or demerger; the FAQ gives a demerger example. It also confirms a separate “Shares” claim type. This is a procedural distinction, not a determination of any investor's entitlement.
+- Updated `iepf-filing-index.html` to warn users not to assume one SRN covers predecessor and successor issuers and to distinguish a shares-only claim from combined shares-and-amounts.
+- Added regression test `test_iepf_guidance_explains_separate_company_claims_for_reorganisation` in `tools/test_forgotten_shareholders_evidence.py`.
+- Official source: MCA “FAQs for filing new IEPF-5 — Claimant”, retrieved 2026-12-17: https://www.mca.gov.in/content/mca/global/en/help-faq/faqs/iepf-website/iepf-5-Claimant.html (questions 20 and 24).
+- Validation: source text independently rechecked; test assertion matches the added guidance. Full Python/site checks must run on the resulting commit. No filing, issuer status or shareholder record was changed.
+- Privacy: no claimant personal data was accessed or published.

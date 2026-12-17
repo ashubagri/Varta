@@ -603,6 +603,13 @@ class ForgottenShareholdersEvidenceTests(unittest.TestCase):
         self.assertIn("interpretation_limits", schema["required"])
         self.assertIn("source", schema["required"])
 
+    def test_iepf_guidance_explains_separate_company_claims_for_reorganisation(self):
+        page = (ROOT / "iepf-filing-index.html").read_text(encoding="utf-8")
+        self.assertIn("separate IEPF-5 claims are required for separate companies", page)
+        self.assertIn("one SRN covers every predecessor and successor issuer", page)
+        self.assertIn("a “Shares” claim type", page)
+        self.assertIn("confirm the correct company", page)
+
 
 if __name__ == "__main__":
     unittest.main()
