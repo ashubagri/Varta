@@ -66,3 +66,10 @@ VARTA is not complete merely because the interface and workqueues exist. Complet
 ## IEPF-2 public search clarification — 17 December 2026
 
 The Supreme Court judgment *Sucheta Dalal v. Union of India & Ors.*, W.P. (C) 185/2022, 2026 INSC 1282, paragraph 14 (PDF page 12), records that MCA21 provides a publicly accessible search facility for company-filed IEPF-2 information, including unclaimed/unpaid amounts and nodal-officer particulars. The CAT-3 classification of the underlying MCA dataset must not be read as meaning that no public IEPF-2 search route exists. The 70 issuer-level IEPF-2 checks remain outstanding until the exact issuer/CIN search result and review date are captured. IEPF-4 investor-wise records remain restricted. See `iepf-2-public-search-update-2026-12-17.md`.
+
+
+## Additional annual-report review — VFS-0027 (17-Dec-2026)
+
+Reviewed the BSE-filed Gujarat Winding Systems Limited (formerly Hi-Tech Winding Systems Limited) FY2024-25 annual report: https://bsmedia.business-standard.com/_media/bs/data/announcements/bse/22082025/5a39dd62-7fe6-455d-8e96-277ee99af3b5.pdf. The report identifies CIN L22122GJ1988PLC010503 and scrip 541627; records the 26-Dec-2024 name-change resolution; names Skyline Financial Services as RTA; records no dividend recommendation and the period-specific Section 125(2) statement; and states no delisting/proposed delisting during FY2024-25. The searchable text did not expose IEPF/suspense terms; that is not proof of no filing or no unclaimed shares. RTA mandate dates and original MCA IEPF-2/4 filing history remain unverified.
+
+Annual-report register recomputation: 350 rows = 14 reviewed + 5 access-restricted + 331 not yet checked; 336 not reviewed. Public issuer-level IEPF disclosure register contains 8 rows; these do not prove original MCA IEPF-2/4 filing history.
