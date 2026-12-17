@@ -1,6 +1,6 @@
 # National issuer master import runbook
 
-Last reviewed: 10 December 2026
+Last reviewed: 17 December 2026
 
 ## Official source
 
@@ -72,7 +72,7 @@ The repository contains a manual GitHub Actions workflow, `.github/workflows/ogd
 5. Open **Actions → VARTA Government Company Data Sync → Run workflow**.
 6. Review the run logs. They must show OGD preflight success before issuer queries begin.
 
-If the secret is absent, the workflow now reports a safe skip and does not fail or start a partial import. The importer uses the official `https://api.data.gov.in/resource/{resource_id}` endpoint; the key is read only from the process environment and is never written to output CSVs.
+If the secret is absent, the workflow fails visibly with a non-zero exit and does not start the importer. Configure the repository secret through GitHub Settings; never place the key in source files, workflow inputs, issues, logs or chat. The importer uses the official `https://api.data.gov.in/resource/{resource_id}` endpoint; the key is read only from the process environment and is never written to output CSVs.
 
 **Scope warning:** this workflow resolves the existing SEBI 70-issuer starter cohort. It is not the full national company-master import and must not be described as such. A national fuzzy-search index still requires a separate bulk-data ingestion/storage design and validation of the source's current pagination and licensing limits.
 
@@ -88,7 +88,7 @@ The repository contains a manual GitHub Actions workflow, `.github/workflows/ogd
 5. Open **Actions → VARTA Government Company Data Sync → Run workflow**.
 6. Review the run logs. They must show OGD preflight success before issuer queries begin.
 
-If the secret is absent, the workflow reports a safe skip and does not start a partial import. The importer uses the official `https://api.data.gov.in/resource/{resource_id}` endpoint; the key is read only from the process environment and is never written to output CSVs.
+If the secret is absent, the workflow fails visibly with a non-zero exit and does not start the importer. Configure the repository secret through GitHub Settings; never place the key in source files, workflow inputs, issues, logs or chat. The importer uses the official `https://api.data.gov.in/resource/{resource_id}` endpoint; the key is read only from the process environment and is never written to output CSVs.
 
 **Scope warning:** this workflow resolves the existing SEBI 70-issuer starter cohort. It is not the full national company-master import. A national fuzzy-search index still requires a separate bulk-data ingestion/storage design and validation of the source's current pagination and licensing limits.
 
@@ -130,3 +130,12 @@ VARTA may research the required issuer-level IEPF filing history only from separ
 This boundary does not remove the 70 IEPF-2 plus 70 IEPF-4 research checks from the acceptance criteria; it defines lawful evidence routes for those checks. Catalogue counts are metadata, not VARTA records or verification progress.
 
 Official source: https://mcacdm.nic.in/docs/Data_Framework_Datasets_ocr-20261120.pdf (rows 1 and 3; accessed 17-Dec-2026).
+
+
+## 17 December 2026 — workflow cancellation semantics and current checkpoint
+
+The latest inspected run, [50029422833](https://github.com/ashubagri/Varta/actions/runs/50029422833), passed the API-key-presence check and authenticated OGD preflight, but the issuer-query/import step was cancelled before completion. The repository retained a partial 60-row candidate checkpoint for the 70-name SEBI cohort: 1 exact-name candidate, 30 alias-variant candidates, 27 no-match candidates and 2 API-unavailable rows. Ten cohort names are not represented in that partial file. The run manifest reports zero issuer rows processed in that attempt; do not call this a completed 70-company lookup.
+
+A workflow correction in commit `a24c8d459224244ead477e9727eca1b4f2a193da` now distinguishes an explicitly cancelled importer step (`import_cancelled`) from an actual importer failure (`import_failed`). The existing manifest from the cancelled run predates this correction and still carries the generic status label; its `import_outcome` field correctly says `cancelled`.
+
+This workflow is a 70-name candidate resolver, not the national company-master ingestion pipeline. The official OGD resource's catalogue update timestamp (13-Oct-2026) must not be confused with its stated underlying data cutoff (03-Nov-2023). A complete national import remains blocked until a lawful full export is obtained, hashed, validated, deduplicated and reconciled without gaps.
