@@ -4,6 +4,7 @@ These tests validate public issuer-level datasets only. They never inspect or
 ingest investor-level filings, certificate images, or personal claim documents.
 """
 import csv
+import json
 import re
 import unittest
 from pathlib import Path
