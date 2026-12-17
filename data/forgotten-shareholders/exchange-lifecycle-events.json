@@ -1,15 +1,116 @@
 {
   "schema": "./exchange-lifecycle-event.schema.json",
-  "dataset_status": "empty_pending_primary_evidence",
+  "dataset_status": "partial_primary_evidence",
   "coverage": {
-    "normalized_event_records": 0,
-    "legacy_company_history_events": "not_migrated",
-    "cse_notice_rows": "not_normalized"
+    "normalized_event_records": 3,
+    "normalized_issuers": 1,
+    "cse_notice_rows_total": 217,
+    "cse_notice_rows_normalized": 1,
+    "legacy_company_history_events": "not_migrated"
   },
-  "events": [],
+  "events": [
+    {
+      "event_id": "XLE-0001",
+      "issuer_id": "VFS-0039",
+      "security_id": "CSE-023476",
+      "event_type": "listing_admission",
+      "exchange": "CSE",
+      "event_date": "1996-05-06",
+      "announcement_date": null,
+      "symbol_before": null,
+      "symbol_after": null,
+      "isin_before": null,
+      "isin_after": null,
+      "security_continuity": "issuer_only",
+      "successor_security_id": null,
+      "conversion_evidence_status": "not_applicable",
+      "order_or_notice_reference": null,
+      "reason": "The CSE company database reports the Date of Listing as 1996-05-06 for scrip 023476.",
+      "evidence_status": "verified_primary",
+      "source": {
+        "authority": "The Calcutta Stock Exchange Ltd.",
+        "title": "CSE Company Database — MAA LEAFIN And CAPITAL LTD (scrip 023476)",
+        "url": "https://www.cse-india.com/listi/database/1220",
+        "document_date": null,
+        "retrieved_on": "2026-12-17",
+        "page_or_clause": "Issuer record: CSE Scrip Code 023476; Company Status; Date of Listing",
+        "sha256": null
+      },
+      "interpretation_limits": [
+        "This is the CSE database listing date for the issuer/scrip only; it does not establish BSE or NSE admission, an ISIN, or continuous trading.",
+        "It does not establish current listing on any exchange or shareholder ownership."
+      ]
+    },
+    {
+      "event_id": "XLE-0002",
+      "issuer_id": "VFS-0039",
+      "security_id": "CSE-023476",
+      "event_type": "delisting_proposed",
+      "exchange": "CSE",
+      "event_date": null,
+      "announcement_date": "2023-03-23",
+      "symbol_before": null,
+      "symbol_after": null,
+      "isin_before": null,
+      "isin_after": null,
+      "security_continuity": "issuer_only",
+      "successor_security_id": null,
+      "conversion_evidence_status": "unresolved",
+      "order_or_notice_reference": "CSE/LD/15801/2023; notice serial 103; scrip 23476",
+      "reason": "The CSE notice states that 217 named companies are being delisted under Rule 21(2)(b) of the Securities Contracts (Regulation) Rules, 1957, and includes scrip 23476. The reviewed notice does not state an individual operative effective date for this scrip.",
+      "evidence_status": "verified_primary",
+      "source": {
+        "authority": "The Calcutta Stock Exchange Ltd.",
+        "title": "Notice CSE/LD/15801/2023 — 217 companies being delisted",
+        "url": "https://www.cse-india.com/upload/cse_notice/NOTICE_FOR_217_DELISTED_COMPANIES.pdf#page=3",
+        "document_date": "2023-03-23",
+        "retrieved_on": "2026-12-17",
+        "page_or_clause": "Page 1: Rule 21(2)(b) notice; page 3, serial 103, scrip 23476",
+        "sha256": null
+      },
+      "interpretation_limits": [
+        "The notice date is an announcement date, not an individual effective delisting date.",
+        "The notice does not establish completion or payment of an exit offer, IEPF transfer, legal dissolution, successor security or any holder's entitlement."
+      ]
+    },
+    {
+      "event_id": "XLE-0003",
+      "issuer_id": "VFS-0039",
+      "security_id": "CSE-023476",
+      "event_type": "post_delisting_status",
+      "exchange": "CSE",
+      "event_date": null,
+      "announcement_date": null,
+      "symbol_before": null,
+      "symbol_after": null,
+      "isin_before": null,
+      "isin_after": null,
+      "security_continuity": "issuer_only",
+      "successor_security_id": null,
+      "conversion_evidence_status": "unresolved",
+      "order_or_notice_reference": "CSE company database record for scrip 023476",
+      "reason": "The CSE company database currently labels MAA LEAFIN And CAPITAL LTD as De-listed; this is a status snapshot observed on 2026-12-17.",
+      "evidence_status": "verified_primary",
+      "source": {
+        "authority": "The Calcutta Stock Exchange Ltd.",
+        "title": "CSE Company Database — MAA LEAFIN And CAPITAL LTD (scrip 023476)",
+        "url": "https://www.cse-india.com/listi/database/1220",
+        "document_date": null,
+        "retrieved_on": "2026-12-17",
+        "page_or_clause": "Issuer record: CSE Scrip Code 023476; Company Status; Date of Listing",
+        "sha256": null
+      },
+      "interpretation_limits": [
+        "The database status snapshot does not disclose the operative effective delisting date or exit-offer outcome.",
+        "This status does not establish company dissolution, a successor mapping, IEPF transfer or any holder's entitlement."
+      ]
+    }
+  ],
   "limitations": [
-    "Zero normalized lifecycle events are currently published in this dataset.",
-    "Legacy free-text history and exchange notice rows remain separate and are not silently promoted to verified normalized events.",
-    "No match or empty dataset is not evidence that a security was never listed, suspended, delisted or relisted."
+    "The normalized feed currently covers one CSE issuer/scrip and three source-backed records: original listing date, the 2023 delisting notice, and the later CSE status snapshot.",
+    "The individual operative delisting effective date and exit-offer outcome for scrip 023476 remain unresolved.",
+    "No CIN/ISIN continuity, successor-security mapping, shareholder conversion, IEPF transfer or individual entitlement is inferred.",
+    "Legacy free-text history and the 217-row CSE notice index remain separate; only this issuer's supported events are normalized.",
+    "No match or empty subset is evidence that a security was never listed, suspended, delisted or relisted."
   ]
 }

@@ -121,14 +121,42 @@ class ForgottenShareholdersEvidenceTests(unittest.TestCase):
 
     def test_normalized_lifecycle_feed_is_separate_and_rendered(self):
         feed = json.loads((DATA / "exchange-lifecycle-events.json").read_text(encoding="utf-8"))
-        self.assertEqual(feed["dataset_status"], "empty_pending_primary_evidence")
-        self.assertEqual(feed["coverage"]["normalized_event_records"], 0)
-        self.assertEqual(feed["events"], [])
+        self.assertEqual(feed["dataset_status"], "partial_primary_evidence")
+        self.assertEqual(feed["coverage"]["normalized_event_records"], 3)
+        self.assertEqual(feed["coverage"]["normalized_issuers"], 1)
+        self.assertEqual(len(feed["events"]), 3)
+        ids = [event["event_id"] for event in feed["events"]]
+        self.assertEqual(len(ids), len(set(ids)))
+        for event in feed["events"]:
+            self.assertEqual(event["evidence_status"], "verified_primary")
+            self.assertTrue(event["source"]["url"].startswith("https://"))
+            self.assertTrue(event["source"]["retrieved_on"])
+            self.assertTrue(event["interpretation_limits"])
         page = (ROOT / "company-history-tracker.html").read_text(encoding="utf-8")
         self.assertIn('id="normalizedLifecycle"', page)
         self.assertIn("exchange-lifecycle-events.json", page)
         self.assertIn("No normalized lifecycle events have passed the evidence gate yet", page)
         self.assertIn("Legacy history remains separate", page)
+
+    def test_maa_leafin_cse_lifecycle_records_preserve_unknowns(self):
+        feed = json.loads((DATA / "exchange-lifecycle-events.json").read_text(encoding="utf-8"))
+        rows = [event for event in feed["events"] if event["issuer_id"] == "VFS-0039"]
+        self.assertEqual(len(rows), 3)
+        listing = next(event for event in rows if event["event_type"] == "listing_admission")
+        self.assertEqual(listing["event_date"], "1996-05-06")
+        notice = next(event for event in rows if event["event_type"] == "delisting_proposed")
+        self.assertEqual(notice["announcement_date"], "2023-03-23")
+        self.assertIsNone(notice["event_date"])
+        self.assertIn("does not state an individual operative effective date", notice["reason"])
+        self.assertEqual(notice["order_or_notice_reference"], "CSE/LD/15801/2023; notice serial 103; scrip 23476")
+        status = next(event for event in rows if event["event_type"] == "post_delisting_status")
+        self.assertIsNone(status["event_date"])
+        self.assertIn("De-listed", status["reason"])
+        for event in rows[1:]:
+            self.assertEqual(event["security_continuity"], "issuer_only")
+            self.assertEqual(event["conversion_evidence_status"], "unresolved")
+            self.assertIsNone(event["isin_before"])
+            self.assertIsNone(event["isin_after"])
 
     def test_normalized_lifecycle_ui_exposes_full_event_evidence_fields(self):
         page = (ROOT / "company-history-tracker.html").read_text(encoding="utf-8")
