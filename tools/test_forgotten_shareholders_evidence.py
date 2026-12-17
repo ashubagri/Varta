@@ -794,6 +794,16 @@ class ForgottenShareholdersEvidenceTests(unittest.TestCase):
         self.assertEqual(feed["coverage"]["normalized_event_records"], len(feed["events"]))
         self.assertEqual(feed["coverage"]["normalized_issuers"], len({e["issuer_id"] for e in feed["events"]}))
 
+    def test_claimant_guides_reflect_sebi_direct_credit_from_april_2026(self):
+        circular = "https://www.sebi.gov.in/legal/circulars/jan-2026/ease-of-doing-investment-and-ease-of-doing-business-doing-away-with-requirement-of-issuance-of-letter-of-confirmation-loc-and-to-effect-direct-credit-of-securities-in-dematerialisation-account-o-_99421.html"
+        for filename in ("iepf-5-guide-hindi.html", "iepf-5-guide-marwari.html"):
+            page = (ROOT / filename).read_text(encoding="utf-8")
+            self.assertIn(circular, page)
+            self.assertIn("Client Master List", page)
+            self.assertIn("2 अप्रैल 2026", page) if filename.endswith("hindi.html") else self.assertIn("2 अप्रैल 2026", page)
+            self.assertIn("IEPF-5", page)
+
+
 if __name__ == "__main__":
     unittest.main()
 
