@@ -2774,3 +2774,11 @@ GitHub Actions site-check run `49746243306` and Pages deployment run `4974624107
 - Updated VFS-0024 in issuer-verification-register.csv with the separate official observations and explicit gaps. No annual report, issuer-specific IEPF filing, original exchange admission record, RTA or successor-security chain was verified in this pass; the five FY coverage rows remain unchecked.
 - Sources: SEBI ISIN directory https://www.sebi.gov.in/isin/isin_g.html ; MCA Coimbatore defaulting-company list https://www.mca.gov.in/Ministry/Defaultingcomp/COIMBATORE.pdf#page=49 ; secondary CIN candidate https://www.zaubacorp.com/GLOBAL-BLOOMS-INDIA-LIMITED-U00000TZ1994PLC005659.
 - Privacy boundary maintained: no shareholder-level personal data accessed or copied.
+
+
+## 17 December 2026 — Main-branch IEPF disclosure smoke-test correction
+
+- Main-branch site-check run 50035070278 failed only at the IEPF filing-index browser smoke test: the test still expected 3 public-disclosure rows, while the live table now correctly renders 4 rows after the FY2025-26 Interactive Financial Services disclosure was added. The HTML/link validation step passed; the browser assertion timed out on the stale expected count.
+- Updated `tools/check_mobile_pages.py` on main to expect 4 disclosure rows. Commit: 82bc55ed6d9a3e50f674d11b2ed91838b3132076. Re-run validation is pending; do not call the workflow green until the new run succeeds.
+- Current coverage audit: 350 issuer-year rows exist; 10 have an annual-report review status and 340 do not have a completed review (335 not yet checked and 5 restricted/login or paid access). The 10 reviewed rows are not 350 reviews. The 140 IEPF-2/IEPF-4 index rows all remain unverified for original issuer-specific filings; public annual-report aggregate disclosures are tracked separately. The issuer verification register contains 123 records, but many are partial leads rather than fully reconciled identities.
+- No unverified CIN, ISIN, exchange status, successor or shareholder entitlement was inferred. No shareholder personal data was accessed or copied.
