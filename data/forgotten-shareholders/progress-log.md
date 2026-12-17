@@ -2708,3 +2708,13 @@ GitHub Actions site-check run `49746243306` and Pages deployment run `4974624107
 - Site-check run 49989956692 on CILSON commit 3fc39f5 ran 75 tests and found one test-only failure: the generic lifecycle-feed assertion allowed verified_primary and partial_primary but did not yet allow the intentionally used conflicting status for two CSE listing-date sources.
 - Updated the generic assertion to allow conflicting while the issuer-specific CILSON regression test continues to require both listing records to remain conflicting and both dates to remain visible. No event data or evidence status was changed.
 - Files changed: tools/test_forgotten_shareholders_evidence.py and this progress log. Revalidation is required before claiming the CILSON batch passed.
+
+
+## 17 December 2026 — MCA importer resume-from-checkpoint repair
+
+- Re-read scheduled run 50000113031 logs. The official endpoint passed authenticated preflight, but query requests repeatedly timed out; the run reached VFS-0008 and stopped after three consecutive failures. It saved an eight-issuer progress checkpoint with three API-error rows, but the checkpoint commit failed while rebasing over another default-branch change.
+- The existing importer always initialized an empty output list, so a later scheduled run would start the 70-issuer cohort again instead of continuing from prior candidate records. Its progress detail also used candidate-record row count as if it were issuer count. A successful issuer did not reset the consecutive-error counter.
+- Implemented resume behavior: load the existing CSV checkpoint, preserve completed candidate and no-match issuer rows, remove and retry only issuer IDs previously marked API unavailable, skip already completed issuer IDs, and reset consecutive-error count after a successful API response. Added schema validation to prevent silently resuming from an incompatible CSV.
+- Added distinct GitHub step outputs for issuers processed during this run and total issuers checkpointed; the status manifest now distinguishes issuer counts from candidate CSV row counts. No candidate match is promoted to verified legal identity.
+- Added offline tests for completed-vs-failed checkpoint classification, CSV checkpoint loading and schema rejection. Files changed: tools/import_ogd_company_master.py, tools/test_import_ogd_company_master.py, .github/workflows/ogd-company-master-sync.yml and this progress log.
+- This repair does not remove the upstream OGD timeout problem. It makes each future scheduled run continue from durable completed results instead of repeating them. The next live sync must confirm resume behavior and the checkpoint commit before it is treated as operational.

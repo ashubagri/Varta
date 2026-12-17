@@ -167,6 +167,40 @@ def save_checkpoint(path: Path, rows: list[dict]) -> None:
         writer.writeheader()
         writer.writerows(rows)
 
+def load_checkpoint(path: Path) -> list[dict]:
+    """Load a prior candidate checkpoint without treating API errors as completed work."""
+    if not path.is_file():
+        return []
+    with path.open(encoding="utf-8-sig", newline="") as handle:
+        reader = csv.DictReader(handle)
+        if tuple(reader.fieldnames or ()) != OUTPUT_FIELDS:
+            raise ValueError(f"Checkpoint schema does not match expected fields: {path}")
+        return list(reader)
+
+
+def checkpointed_issuer_ids(rows: list[dict]) -> set[str]:
+    """Return issuers with a completed candidate/no-match result; API failures remain retryable."""
+    statuses: dict[str, list[str]] = {}
+    for row in rows:
+        issuer_id = str(row.get("varta_id", "")).strip()
+        if issuer_id:
+            statuses.setdefault(issuer_id, []).append(str(row.get("match_status", "")))
+    return {
+        issuer_id for issuer_id, values in statuses.items()
+        if values and not any(value.startswith("API unavailable") for value in values)
+    }
+
+
+def failed_checkpoint_issuer_ids(rows: list[dict]) -> set[str]:
+    """Return issuer IDs whose last checkpoint contains an API failure."""
+    return {
+        str(row.get("varta_id", "")).strip()
+        for row in rows
+        if str(row.get("varta_id", "")).strip()
+        and str(row.get("match_status", "")).startswith("API unavailable")
+    }
+
+
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
@@ -206,10 +240,21 @@ def main() -> int:
         print("No VARTA issuer rows found.", file=sys.stderr)
         return 2
 
-    output: list[dict] = []
+    output = load_checkpoint(args.output)
+    failed_ids = failed_checkpoint_issuer_ids(output)
+    completed_ids = checkpointed_issuer_ids(output)
+    # Remove stale API-error rows before retrying those issuer IDs. Keep all
+    # completed candidate/no-match rows intact across scheduled runs.
+    output = [row for row in output if row.get("varta_id") not in failed_ids]
     errors = 0
+    processed_issuers = 0
     consecutive_errors = 0
     for index, issuer in enumerate(issuers, start=1):
+        issuer_id = issuer["varta_id"]
+        if issuer_id in completed_ids:
+            print(f"[{index}/{len(issuers)}] {issuer_id}: already checkpointed; skipped")
+            continue
+        processed_issuers += 1
         name = issuer["company_name_as_published"].strip()
         try:
             found: dict[str, tuple[dict, str]] = {}
@@ -244,7 +289,9 @@ def main() -> int:
                     status = ("Exact-name candidate — verify CIN and issuer identity" if exact
                               else "Alias-variant candidate — manual legal-identity review required")
                     output.append(map_record(candidate, record, status))
-            print(f"[{index}/{len(issuers)}] {issuer['varta_id']}: {len(found)} distinct MCA candidate(s) from {len(variants)} query variants")
+            consecutive_errors = 0
+            completed_ids.add(issuer_id)
+            print(f"[{index}/{len(issuers)}] {issuer_id}: {len(found)} distinct MCA candidate(s) from {len(variants)} query variants")
         except OGDRequestError as exc:
             errors += 1
             consecutive_errors += 1
@@ -264,9 +311,18 @@ def main() -> int:
     print("Attribution: Contains Ministry of Corporate Affairs Company Master Data, published on OGD India under the Government Open Data License – India. MCA and OGD do not endorse VARTA.")
     print("No shareholder personal data is requested. Candidate matches require independent CIN and historical-security review.")
     if errors:
-        set_github_output("import_detail", f"Processed {len(output)} of {len(issuers)} issuer rows; {errors} API failures; partial candidate checkpoint saved.")
+        detail = (f"Processed {processed_issuers} issuer rows this run; "
+                  f"{len(completed_ids)} of {len(issuers)} checkpointed; "
+                  f"{errors} API failures; partial candidate checkpoint saved.")
+        set_github_output("import_detail", detail)
+        set_github_output("processed_issuer_rows", str(processed_issuers))
+        set_github_output("checkpointed_issuer_rows", str(len(completed_ids)))
     else:
-        set_github_output("import_detail", f"Processed all {len(issuers)} issuer rows; candidate register refreshed.")
+        detail = (f"Processed {processed_issuers} issuer rows this run; "
+                  f"{len(completed_ids)} of {len(issuers)} checkpointed; candidate register refreshed.")
+        set_github_output("import_detail", detail)
+        set_github_output("processed_issuer_rows", str(processed_issuers))
+        set_github_output("checkpointed_issuer_rows", str(len(completed_ids)))
     return 1 if errors else 0
 
 

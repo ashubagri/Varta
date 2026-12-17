@@ -121,6 +121,8 @@ jobs:
           PREFLIGHT_DETAIL: ${{ steps.preflight.outputs.detail }}
           IMPORT_OUTCOME: ${{ steps.import.outcome }}
           IMPORT_DETAIL: ${{ steps.import.outputs.import_detail }}
+          PROCESSED_ISSUER_ROWS: ${{ steps.import.outputs.processed_issuer_rows }}
+          CHECKPOINTED_ISSUER_ROWS: ${{ steps.import.outputs.checkpointed_issuer_rows }}
           CANDIDATE_CHECKPOINT_CHANGED: ${{ steps.candidate_checkpoint.outputs.changed }}
           RUN_ID: ${{ github.run_id }}
           RUN_ATTEMPT: ${{ github.run_attempt }}
@@ -178,6 +180,8 @@ jobs:
               "source_dataset_date": sorted(dates)[-1] if dates else previous.get("source_dataset_date", "unknown"),
               "import_observed_at_utc": sorted(observed)[-1] if observed else "",
               "candidate_rows_in_file": rows,
+              "last_run_processed_issuer_rows": int(os.environ.get("PROCESSED_ISSUER_ROWS", "0") or 0),
+              "issuer_rows_checkpointed": int(os.environ.get("CHECKPOINTED_ISSUER_ROWS", "0") or 0),
               "candidate_checkpoint_state": checkpoint_state,
               "candidate_checkpoint_changed": checkpoint_changed,
               "candidate_checkpoint_run_id": os.environ.get("RUN_ID", "") if checkpoint_changed else previous.get("candidate_checkpoint_run_id", ""),

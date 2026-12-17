@@ -6,7 +6,8 @@ from urllib.error import URLError
 from unittest.mock import patch
 from urllib.parse import urlparse, parse_qs
 
-from import_ogd_company_master import ENDPOINT, SYNC_META, fetch_exact_name, map_record, request_records
+from import_ogd_company_master import (ENDPOINT, OUTPUT_FIELDS, SYNC_META, checkpointed_issuer_ids,
+    failed_checkpoint_issuer_ids, fetch_exact_name, load_checkpoint, map_record, request_records)
 
 
 class FakeResponse:
@@ -71,6 +72,38 @@ class OGDResolverTests(unittest.TestCase):
             records = request_records({"limit": "1"}, "test-key", timeout=5, retries=2, retry_base_delay=5)
         self.assertEqual(records, [])
         self.assertEqual([call.args[0] for call in mocked_sleep.call_args_list], [5, 10])
+
+    def test_resume_skips_completed_issuers_and_retries_only_api_failures(self):
+        rows = [
+            {"varta_id": "VFS-0001", "match_status": "Exact-name candidate"},
+            {"varta_id": "VFS-0002", "match_status": "No match across conservative name variants"},
+            {"varta_id": "VFS-0003", "match_status": "API unavailable — manual review"},
+        ]
+        self.assertEqual(checkpointed_issuer_ids(rows), {"VFS-0001", "VFS-0002"})
+        self.assertEqual(failed_checkpoint_issuer_ids(rows), {"VFS-0003"})
+
+    def test_load_checkpoint_preserves_existing_candidate_rows(self):
+        import tempfile
+        import csv
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "checkpoint.csv"
+            row = {field: "" for field in OUTPUT_FIELDS}
+            row.update({"varta_id": "VFS-0001", "match_status": "Exact-name candidate"})
+            with path.open("w", encoding="utf-8-sig", newline="") as handle:
+                writer = csv.DictWriter(handle, fieldnames=OUTPUT_FIELDS)
+                writer.writeheader()
+                writer.writerow(row)
+            loaded = load_checkpoint(path)
+        self.assertEqual(len(loaded), 1)
+        self.assertEqual(loaded[0]["varta_id"], "VFS-0001")
+
+    def test_load_checkpoint_rejects_unexpected_schema(self):
+        import tempfile
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "checkpoint.csv"
+            path.write_text("wrong,header\\n1,2\\n", encoding="utf-8")
+            with self.assertRaises(ValueError):
+                load_checkpoint(path)
 
     def test_sync_workflow_commits_partial_candidates_and_status_together(self):
         root = Path(__file__).resolve().parents[1]
