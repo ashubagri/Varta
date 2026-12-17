@@ -106,7 +106,7 @@ def main():
             assert page.locator("#iepfRows a").count() >= 140
             page.locator("#q").fill("VFS-0032")
             page.wait_for_timeout(100)
-            assert page.locator("#iepfRows tr").count() == 4
+            assert page.locator("#iepfRows tr").count() == 5
             page.locator("#iepfType").select_option("filing")
             assert page.locator("#iepfRows tr").count() == 2
             assert all("Not verified" in value for value in page.locator("#iepfRows").inner_text().splitlines() if "VFS-0032" in value)
