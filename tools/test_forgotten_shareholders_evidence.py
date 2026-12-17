@@ -881,7 +881,7 @@ class ForgottenShareholdersEvidenceTests(unittest.TestCase):
         self.assertIn("FY2018-19 interim dividend", transfer[0]["public_evidence_description"])
         self.assertIn("#page=22", transfer[0]["source_url"])
         self.assertIn("No holder names", transfer[0]["personal_data_policy"])
-        self.assertIn("not stated", transfer[0]["verification_note"].lower())
+        self.assertIn("no amounts", transfer[0]["verification_note"].lower())
 
 if __name__ == "__main__":
     unittest.main()
