@@ -734,3 +734,16 @@ class ForgottenShareholdersEvidenceTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+    def test_sebi_delisting_lifecycle_controls_are_published_and_linked(self):
+        controls = json.loads((DATA / "sebi-delisting-lifecycle-controls.json").read_text(encoding="utf-8"))
+        self.assertEqual(controls["last_amended_on"], "2025-09-03")
+        rules = {item["rule_id"]: item for item in controls["rules"]}
+        self.assertIn("SEBI-DEL-2021-SCH-III-5", rules)
+        self.assertIn("SEBI-DEL-2021-REG-33", rules)
+        self.assertIn("SEBI-DEL-2021-REG-40", rules)
+        self.assertIn("not be promoted to delisting_effective", rules["SEBI-DEL-2021-SCH-III-5"]["varta_control"])
+        self.assertIn("Never infer conversion", rules["SEBI-DEL-2021-REG-40"]["varta_control"])
+        page = (ROOT / "company-history-tracker.html").read_text(encoding="utf-8")
+        self.assertIn('id="delistingRules"', page)
+        self.assertIn("sebi-delisting-lifecycle-controls.json", page)
