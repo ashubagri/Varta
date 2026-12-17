@@ -2764,3 +2764,13 @@ GitHub Actions site-check run `49746243306` and Pages deployment run `4974624107
 - Added provisional evidence row HLE-0003 to `historical-listing-evidence.csv`. No ISIN, original admission date, Ahmedabad scrip, suspension/delisting event, current status or successor security was inferred. The 5 FY coverage rows remain unreviewed; no annual report or IEPF filing was found/verified in this research pass.
 - Sources: BSE-hosted SES report https://www.bseindia.com/download/Research_Report/Report/531519/2013-14/Ankush%20Finstock%20Ltd_SES_BSE%20Mandate%20II%20Quarter%20Update%201.pdf ; BSE Feb-2014 cash-market dataset https://www.bseindia.com/downloads1/Underlying_Disclosurer_under_LEIPS_Cash_Feb.pdf#page=160 ; BSE Apr-2014 cash-market dataset https://www.bseindia.com/downloads1/Underlying_Disclosurer_under_LEIPS_Cash_Apr.pdf#page=139.
 - Privacy boundary maintained: no shareholder-level personal data accessed or copied.
+
+
+## 17 December 2026 — Global Blooms (India) issuer identifier reconciliation
+
+- SEBI's official alphabetical ISIN directory lists the exact issuer name GLOBAL BLOOMS (INDIA) LIMITED with fully paid equity ISIN INE402601012 and status ACTIVE.
+- MCA's official Coimbatore defaulting-company list independently records the exact issuer name at registration number 5659 (row 2675, p.49). This is a government-hosted name/registration cross-reference, not a complete CIN master extract.
+- Secondary company-data sources map the exact name and registration number to candidate CIN U00000TZ1994PLC005659 and describe the company as unlisted. Those are secondary claims only; they are not promoted to verified CIN or exchange status. An ACTIVE ISIN entry is not proof of current exchange trading/admission.
+- Updated VFS-0024 in issuer-verification-register.csv with the separate official observations and explicit gaps. No annual report, issuer-specific IEPF filing, original exchange admission record, RTA or successor-security chain was verified in this pass; the five FY coverage rows remain unchecked.
+- Sources: SEBI ISIN directory https://www.sebi.gov.in/isin/isin_g.html ; MCA Coimbatore defaulting-company list https://www.mca.gov.in/Ministry/Defaultingcomp/COIMBATORE.pdf#page=49 ; secondary CIN candidate https://www.zaubacorp.com/GLOBAL-BLOOMS-INDIA-LIMITED-U00000TZ1994PLC005659.
+- Privacy boundary maintained: no shareholder-level personal data accessed or copied.
