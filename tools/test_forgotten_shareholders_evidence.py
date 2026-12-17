@@ -130,6 +130,15 @@ class ForgottenShareholdersEvidenceTests(unittest.TestCase):
         self.assertIn("No normalized lifecycle events have passed the evidence gate yet", page)
         self.assertIn("Legacy history remains separate", page)
 
+    def test_normalized_lifecycle_ui_exposes_full_event_evidence_fields(self):
+        page = (ROOT / "company-history-tracker.html").read_text(encoding="utf-8")
+        for field in ("announcement_date", "event_date", "symbol_before", "symbol_after", "isin_before", "isin_after", "order_or_notice_reference", "reason"):
+            self.assertIn("event." + field, page)
+        for heading in ("Announcement / event date", "Symbol / ISIN transition", "Order / notice reference and reason"):
+            self.assertIn(heading, page)
+        self.assertIn("td.colSpan=9;td.textContent='No normalized lifecycle events have passed the evidence gate yet.", page)
+        self.assertIn("conversion_evidence_status", page)
+
     def test_alias_register_is_source_backed_and_cautious(self):
         rows = read_rows(DATA / "issuer-alias-evidence-register.csv")
         self.assertTrue(rows)

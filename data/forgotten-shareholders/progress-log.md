@@ -2614,3 +2614,13 @@ GitHub Actions site-check run `49746243306` and Pages deployment run `4974624107
 - Fresh MCA claimant FAQ (retrieved 2026-12-17) confirms separate IEPF-5 claims for separate companies in amalgamation/demerger, a distinct “Shares” claim type, no filing fee, and no appointed/empanelled claims agent: https://www.mca.gov.in/content/mca/global/en/help-faq/faqs/iepf-website/iepf-5-Claimant.html . This is procedural guidance, not issuer-specific IEPF-2/4 evidence.
 - Files changed in this log-only commit: `data/forgotten-shareholders/progress-log.md`. No issuer/security rows, lifecycle events, filing statuses or personal data changed.
 - Privacy: no shareholder names, folios, PAN/Aadhaar, bank details, addresses, DP/client IDs, signatures, OTPs or certificate images accessed or published.
+
+
+## 17 December 2026 — normalized exchange lifecycle evidence display expanded
+
+- Inspected the live default-branch lifecycle schema, empty normalized feed, company-history tracker, and regression suite. The strict schema already captures announcement/event dates, before/after symbols and ISINs, continuity classification, conversion-evidence status, order/notice reference, reason, source provenance and interpretation limits; the normalized history table previously displayed only a subset of those fields.
+- Updated `company-history-tracker.html` so every future schema-valid normalized event displays announcement and event dates; before/after symbol and ISIN; issuer/security continuity; conversion-evidence status; order/notice reference; reason; evidence classification and source link. The empty-feed row spans all nine columns and still explicitly states that an empty feed is not proof no event occurred.
+- Added regression test `test_normalized_lifecycle_ui_exposes_full_event_evidence_fields` in `tools/test_forgotten_shareholders_evidence.py` to require every schema field and the corresponding table headings/empty-state layout.
+- Added the already-published `exchange-event-search.html` URL to `sitemap.xml`, resolving the previously recorded indexable-page omission.
+- Files changed: `company-history-tracker.html`, `tools/test_forgotten_shareholders_evidence.py`, `sitemap.xml`, and this progress log. No normalized event records were fabricated or migrated; the feed remains 0 verified events pending primary issuer/security-level evidence. No shareholder personal data accessed or published.
+- Validation performed before commit: source replacement guards passed; new test assertions match all eight rendered event fields and the nine-column empty state; sitemap contains exactly one exchange-event-search URL. Full Python/site/browser and GitLab mirror validation will be checked on the pushed commit before deployment is claimed.
