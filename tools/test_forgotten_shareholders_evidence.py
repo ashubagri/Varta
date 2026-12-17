@@ -656,21 +656,26 @@ class ForgottenShareholdersEvidenceTests(unittest.TestCase):
 
     def test_mca_sync_run_fails_after_recording_preflight_or_import_failure(self):
         workflow = (ROOT / ".github" / "workflows" / "ogd-company-master-sync.yml").read_text(encoding="utf-8")
-        manifest_step = workflow.index("name: Commit sync status manifest")
+        manifest_step = workflow.index("name: Commit OGD candidate checkpoint and status manifest")
         failure_step = workflow.index("name: Fail the run when the sync did not complete")
         self.assertGreater(failure_step, manifest_step)
         self.assertIn("steps.preflight.outcome != 'success'", workflow)
         self.assertIn("steps.import.outcome != 'success'", workflow)
-        self.assertIn("redacted status manifest has been committed", workflow)
+        self.assertIn("Candidate and status checkpoints were committed where available", workflow)
         self.assertIn("failure_stage", workflow)
 
     def test_mca_sync_shell_blocks_are_closed_and_failure_gate_is_last(self):
         workflow = (ROOT / ".github" / "workflows" / "ogd-company-master-sync.yml").read_text(encoding="utf-8")
-        candidate = workflow.split("name: Commit refreshed issuer-level candidates", 1)[1].split("name: Record source vintage", 1)[0]
-        self.assertIn("git push\n          fi\n", candidate)
+        candidate = workflow.split("name: Detect candidate checkpoint changes", 1)[1].split("name: Record source vintage", 1)[0]
+        self.assertIn("git diff --quiet -- data/forgotten-shareholders/ogd-company-master-candidates.csv", candidate)
+        commit = workflow.split("name: Commit OGD candidate checkpoint and status manifest", 1)[1].split("name: Fail the run", 1)[0]
+        self.assertIn("git add data/forgotten-shareholders/ogd-company-master-candidates.csv", commit)
+        self.assertIn("git add data/forgotten-shareholders/ogd-sync-status.json", commit)
+        self.assertIn("git pull --rebase origin main", commit)
+        self.assertIn("git push\n          fi\n", commit)
         self.assertNotIn("exit 1\n          fi", workflow)
         self.assertGreater(workflow.index("name: Fail the run when the sync did not complete"),
-                           workflow.index("name: Commit sync status manifest"))
+                           workflow.index("name: Commit OGD candidate checkpoint and status manifest"))
         self.assertTrue(workflow.rstrip().endswith("exit 1"))
 
 
