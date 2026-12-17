@@ -2790,3 +2790,14 @@ GitHub Actions site-check run `49746243306` and Pages deployment run `4974624107
 - This materially strengthens the existing issuer/BSE link for CIN L65910GJ1994PLC023393 and BSE scrip 539692, which are also printed in issuer-originated BSE disclosures. It does NOT resolve SEBI's separate current directory entry for the exact issuer name with ISIN INE395601011. Both ISIN observations remain recorded; no merge or deletion is made without SEBI/depository allotment and cancellation history.
 - No holder-level continuity or entitlement is inferred. Next step is official ISIN allotment/corporate-action/cancellation linkage for INE395601011.
 - Sources: NSDL Issuer Details May 2020, p.13 https://nsdl.co.in/downloadables/Issuer%20Details%20May%202020.pdf#page=13 ; CDSL parent-company information https://www.cdslindia.com/publications/FII/Parent%20company%20information/Apex.html ; SEBI ISIN directory https://www.sebi.gov.in/isin/isin_i.html.
+
+
+## 17 December 2026 — IFSL 2025 rights issue terms and aggregate allotment recorded
+
+- Reviewed the issuer's official Letter of Offer dated 13-Jan-2025 and FY2024-25 Annual Report. The offer specifies 13 rights equity shares for every 10 fully paid equity shares held on record date 17-Jan-2025, issue price ₹30 per share (₹10 face value + ₹20 premium), opening 27-Jan-2025 and closing 05-Feb-2025. The FY2024-25 Board Report states 39,17,030 rights shares were allotted on 10-Feb-2025 and paid-up capital rose from 30,13,100 to 69,30,130 shares.
+- Added CA-0005 to `corporate-action-history.csv`, linked to CIN L65910GJ1994PLC023393, BSE scrip 539692 / ISIN INE064T01018. The row expressly limits the evidence to issuer terms and aggregate allotment; it does not infer any holder's entitlement, subscription, allotment or credit. It also does not merge the separate unresolved SEBI directory entry INE395601011.
+- Sources: issuer Letter of Offer https://www.ifinservices.in/pdf/LOF-IFSL.pdf ; issuer Annual Report FY2024-25 https://ifinservices.in/pdf/Annual%20Reports/IFSL-AR-2024-25.pdf ; BSE-hosted issuer Regulation 30 filing https://bsmedia.business-standard.com/_media/bs/data/announcements/bse/13012025/5dfab760-f389-422b-99a0-23dea21c35a3.pdf#page=3.
+
+## 17 December 2026 — second stale IEPF browser assertion corrected
+
+- The site-check run 50036590245 passed HTML/link checks but failed a second browser assertion in `tools/check_mobile_pages.py`: the IEPF page summary still expected “3 public disclosures; 140 form-status rows” after the fourth public disclosure was added. Updated the expected count to four in commit ae48970e6ce1771a22e4b889f70d80e9e6b08e74. Revalidation is pending; no green CI claim is made until the subsequent run passes.
