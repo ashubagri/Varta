@@ -38,3 +38,11 @@ The workflow change itself is committed, but its post-change GitHub Actions run 
 1. Confirm the post-repair site-check run completes successfully on the resulting main commit.
 2. Confirm Pages deployment and independently check the live platform/data URLs.
 3. Continue the highest-priority evidence work: issuer identity/CIN reconciliation, actual annual-report review, issuer-specific public IEPF-2 checks and source-backed exchange lifecycle/security continuity.
+
+## Additional identity evidence batch — VFS-0028 Hitesh Textile Mills
+
+- The official MCA-hosted 1994 company-registration list records HITESH TEXTILE MILLS LIMITED, CIN `L17100MH1994PLC076502`, registration date 09-Feb-1994 (PDF page 62, row 3212): https://www.mca.gov.in/Ministry/pdf/llpreg_1994.pdf#page=62
+- Updated `issuer-identity-evidence.csv` and `issuer-verification-register.csv` with the official record and explicit interpretation limits.
+- Exact-name correspondence supports a same-name legal-entity candidate only. It does not prove the SEBI notice-to-CIN link, historical BSE admission, reported BSE code 531284, current exchange status, ISIN, RTA, or shareholder entitlement.
+- A search result that appeared to be a Hitesh Textile annual report was actually the FY2023-24 report of Shahlon Silk Industries Limited and was rejected as a false-positive match. No annual-report period was marked reviewed from that result.
+- VFS-0028's five annual-report workqueue rows remain not yet checked; IEPF filing status remains unverified.
