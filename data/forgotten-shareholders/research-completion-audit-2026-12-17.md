@@ -130,3 +130,23 @@ Core issuer research, official links, calculators, claim guidance, draft letters
 Do not label the project nationally complete, the 490 checks complete, an IEPF filing verified, a successor security confirmed, or a shareholder claim recoverable until the relevant primary evidence, data-quality checks and live acceptance tests are recorded. Until then the accurate status is **in progress — evidence coverage limited**.
 
 **Audit limitation:** this is a repository-state and register-count audit. It is not a substitute for the 340 outstanding annual-report reviews, 140 original IEPF filing checks, issuer identity reconciliation, or complete successor-security research.
+
+
+## Live-register recount correction — 17 December 2026
+
+A direct parse of the current default-branch `issuer-year-coverage.csv` and `iepf-issuer-filing-index.csv` corrects earlier status arithmetic in this file. The live annual-report register contains 350 data rows across 70 issuers and five financial years. Exact status counts are:
+
+| Live annual-report status | Rows |
+|---|---:|
+| Reviewed — official issuer annual report; dividend, IEPF wording, listing and RTA sections reviewed | 5 |
+| Reviewed — official issuer annual report; IEPF, dividend, listing and RTA sections reviewed | 4 |
+| Reviewed — official annual report; IEPF disclosure extracted | 4 |
+| Restricted / login or paid access required | 5 |
+| Not yet checked | 332 |
+| **Total** | **350** |
+
+Thus **13/350 reports are marked reviewed**, **5/350 are access-restricted**, and **332/350 are not yet checked**. The 13 reviewed rows are Charms Industries Ltd. (five FYs, FY2021-22 to FY2025-26), Front Line Financial Services Ltd. (three FYs, FY2022-23 to FY2024-25), and Interactive Financial Services Ltd. (five FYs, FY2021-22 to FY2025-26). The five restricted rows are not reviews. Annual-report disclosures do not prove original MCA IEPF filings.
+
+The live IEPF issuer/form register contains 140 rows: 70 IEPF-2 and 70 IEPF-4. All 140 currently have `issuer_filing_status` = “Not verified; no issuer-specific original filing captured”. No original issuer-specific MCA IEPF-2/IEPF-4 filing record is verified in this register. Public annual-report disclosures and issuer notices remain separate evidence classes.
+
+**Correct arithmetic:** 13 reviewed + 5 restricted + 332 not yet checked = 350. The 140-row original-form queue is separate; the two queues represent 490 planned checks, not 490 completed reviews. This recount is a status audit, not a new review of the 337 non-reviewed annual-report rows and not a new capture of original IEPF filings. No missing report or filing is interpreted as “not filed”, zero unclaimed shares or no entitlement.
