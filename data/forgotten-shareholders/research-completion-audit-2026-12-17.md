@@ -150,3 +150,10 @@ Thus **13/350 reports are marked reviewed**, **5/350 are access-restricted**, an
 The live IEPF issuer/form register contains 140 rows: 70 IEPF-2 and 70 IEPF-4. All 140 currently have `issuer_filing_status` = “Not verified; no issuer-specific original filing captured”. No original issuer-specific MCA IEPF-2/IEPF-4 filing record is verified in this register. Public annual-report disclosures and issuer notices remain separate evidence classes.
 
 **Correct arithmetic:** 13 reviewed + 5 restricted + 332 not yet checked = 350. The 140-row original-form queue is separate; the two queues represent 490 planned checks, not 490 completed reviews. This recount is a status audit, not a new review of the 337 non-reviewed annual-report rows and not a new capture of original IEPF filings. No missing report or filing is interpreted as “not filed”, zero unclaimed shares or no entitlement.
+
+
+## 7. IEPF-2 public-search route clarification — 17 December 2026
+
+The Supreme Court judgment *Sucheta Dalal v. Union of India & Ors.*, W.P. (C) 185/2022, 2026 INSC 1282, paragraph 14 (PDF page 12), records that MCA21 provides a publicly accessible search facility for company-filed IEPF-2 information, including unclaimed/unpaid amounts and nodal-officer particulars. This clarifies the distinction between the CAT-3 classification of the underlying MCA dataset and the public search service. The 70 IEPF-2 checks should be executed issuer-by-issuer after CIN/identity verification. The existing 140-row IEPF-2/IEPF-4 queue remains unverified until those individual results are captured; IEPF-4 investor-wise data remains restricted and must not be ingested. This source update does not itself verify any issuer filing. See [IEPF-2 public-search evidence and field protocol](iepf-2-public-search-update-2026-12-17.md).
+
+Primary judgment: https://api.sci.gov.in/supremecourt/2022/6954/6954_2022_2_1501_76485_Judgement_27-Nov-2026.pdf#page=12.
