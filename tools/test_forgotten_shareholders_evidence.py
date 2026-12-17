@@ -685,14 +685,14 @@ class ForgottenShareholdersEvidenceTests(unittest.TestCase):
         workflow = (ROOT / ".github" / "workflows" / "ogd-company-master-sync.yml").read_text(encoding="utf-8")
         candidate = workflow.split("name: Detect candidate checkpoint changes", 1)[1].split("name: Record source vintage", 1)[0]
         self.assertIn("git diff --quiet -- data/forgotten-shareholders/ogd-company-master-candidates.csv", candidate)
-        commit = workflow.split("name: Commit OGD candidate checkpoint and status manifest", 1)[1].split("name: Fail the run", 1)[0]
+        commit = workflow.split("name: Commit OGD checkpoint with race-safe row reconciliation", 1)[1].split("name: Fail the run", 1)[0]
         self.assertIn('git add "$candidate" "$status"', commit)
         self.assertIn("git fetch origin main", commit)
         self.assertIn("base_groups, new_groups", commit)
         self.assertIn("git push origin HEAD:main", commit)
         self.assertNotIn("exit 1\n          fi", workflow)
         self.assertGreater(workflow.index("name: Fail the run when the sync did not complete"),
-                           workflow.index("name: Commit OGD candidate checkpoint and status manifest"))
+                           workflow.index("name: Commit OGD checkpoint with race-safe row reconciliation"))
         self.assertTrue(workflow.rstrip().endswith("exit 1"))
 
 
