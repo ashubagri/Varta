@@ -108,9 +108,10 @@ class OGDResolverTests(unittest.TestCase):
     def test_sync_workflow_commits_partial_candidates_and_status_together(self):
         root = Path(__file__).resolve().parents[1]
         workflow = (root / ".github/workflows/ogd-company-master-sync.yml").read_text(encoding="utf-8")
-        self.assertIn("name: Commit OGD candidate checkpoint and status manifest", workflow)
-        self.assertIn("git add data/forgotten-shareholders/ogd-company-master-candidates.csv", workflow)
-        self.assertIn("git add data/forgotten-shareholders/ogd-sync-status.json", workflow)
+        self.assertIn("name: Commit OGD checkpoint with race-safe row reconciliation", workflow)
+        self.assertIn('git add "$candidate" "$status"', workflow)
+        self.assertIn("git fetch origin main", workflow)
+        self.assertIn("git push origin HEAD:main", workflow)
         self.assertIn("candidate_checkpoint_state", workflow)
         self.assertNotIn("name: Commit refreshed issuer-level candidates", workflow)
 
