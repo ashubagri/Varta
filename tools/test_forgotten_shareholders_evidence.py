@@ -820,7 +820,7 @@ class ForgottenShareholdersEvidenceTests(unittest.TestCase):
         self.assertIn("INE0GUO01016", limits)
         self.assertIn("INE0GUQ01016", limits)
         self.assertIn("U01131WB1952PLC020342", limits)
-        self.assertIn("does not establish", limits.lower())
+        self.assertIn("does not prove", limits.lower())
         self.assertEqual(feed["coverage"]["normalized_event_records"], len(feed["events"]))
         self.assertEqual(feed["coverage"]["normalized_issuers"], len({item["issuer_id"] for item in feed["events"]}))
         page = (ROOT / "company-history-tracker.html").read_text(encoding="utf-8")
