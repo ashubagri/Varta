@@ -1,91 +1,132 @@
 # VARTA Forgotten Shareholders — Evidence and Completion Audit
 
 **Audit date:** 17 December 2026  
-**Repository:** `ashubagri/Varta`  
-**Scope:** Review of the live repository's public project description, Forgotten Shareholders page, platform checkpoint, issuer-verification register, issuer-identity evidence register and official-data access register.
+**Repository:** https://github.com/ashubagri/Varta  
+**Scope:** 70-name SEBI starter cohort, separate CSE notice research population, issuer/security history, annual-report and IEPF queues, and shareholder wealth-history / claim-roadmap workflow.
 
-## Executive finding
+> **Executive finding: NOT COMPLETE.** The dashboard and research tools exist, but national issuer coverage and the source-backed research queues remain incomplete. This audit reports the actual register status and does not turn missing, inaccessible or unresolved evidence into a positive or negative legal finding.
 
-The project is **not complete** as a national issuer-history or IEPF research database. The public interface and several research tools exist, but the source-backed records remain a starter cohort and workqueues. A dashboard row, candidate CIN, similar company name, exchange event, or missing search result is not proof of legal continuity, IEPF transfer, shareholder ownership or recovery entitlement.
+## 1. Recomputed workqueue status
 
-This audit deliberately does not convert pending work into completed work.
+The following counts were recomputed from the current default-branch CSV files on 17-Dec-2026.
 
-## Evidence-backed repository snapshot
+| Workstream | Current denominator | Recorded status | Remaining |
+|---|---:|---|---:|
+| Annual reports | 350 issuer × FY rows (FY2021-22 to FY2025-26) | 10 reviewed; 5 restricted/login-or-paid; 335 not yet checked | 340 not reviewed |
+| IEPF-2 / IEPF-4 | 140 issuer × form rows | 140 “Not verified; no issuer-specific original filing captured” | 140 unverified |
+| Issuer verification | 123 register rows | Mixed primary evidence, secondary leads, conflicts and unresolved identity/security links | Reconcile the original 70-company cohort; do not equate row count with verified companies |
+| Issuer-level IEPF evidence | Separate evidence register | Public issuer/annual-report disclosures and notices are recorded separately from the original-form queue | Verify source/version and never mislabel an annual-report statement as an original MCA form |
+| Corporate actions, dividend and successor links | Dedicated registers | Limited issuer/event records; not a complete national chronology | Complete source-backed events and predecessor/successor reconciliation issuer by issuer |
 
-| Workstream | Current repository statement | Audit interpretation |
-|---|---:|---|
-| Historical SEBI starter cohort | 70 company names | A bounded discovery cohort, not the national issuer universe. |
-| Annual-report review queue | 350 issuer-year rows | 10 marked reviewed; 5 marked restricted/login-or-paid-access; 335 not yet checked. Thus 340 are not reviewed. |
-| IEPF form workqueue | 140 rows (70 issuers × IEPF-2 and IEPF-4) | Workqueue rows are not proof that MCA filings were found or checked. |
-| Issuer-level IEPF disclosures | 4 separately indexed public disclosures | These do not establish the full filing history or holder-level transfer records. |
-| Corporate-action register | 4 rows | A small evidence set, not a complete event chain. |
-| Issuer dividend disclosures | 17 rows | A limited disclosure sample; no inference of payment or non-payment without the relevant evidence. |
-| Company-name/successor events | 2 leads | Leads only; do not establish successor-security continuity unless the underlying documents do. |
-| Exchange delisting/status-correction register | 153 event records | A documented subset, not a complete historical BSE/NSE universe. |
+**Annual-report arithmetic:** 350 = 10 reviewed + 5 access-restricted + 335 not yet checked. The 10 reviewed rows comprise five financial years for Charms Industries and five for Interactive Financial Services. The five restricted rows are not reviewed reports and are not “no filing” findings.
 
-The above counts are transcribed from the repository's published page and its linked research registers as reviewed on this audit date. They are not independently re-counted from every underlying row in this pass.
+**IEPF arithmetic:** 140 rows are a research queue, not 140 completed checks. None currently records an issuer-specific original MCA IEPF-2/IEPF-4 filing captured in `iepf-issuer-filing-index.csv`. Separate annual-report statements and issuer notices remain useful public evidence but do not prove the original MCA form filing history.
 
-## Material data-quality controls
+The two principal queues total 490 checks (350 + 140), not 490 completed reviews.
 
-1. **Identity before joining:** exact legal name, CIN and dated name-change evidence must be reconciled before linking an issuer to an exchange security, ISIN, RTA, annual report, dividend, IEPF disclosure or successor.
-2. **Do not resolve identifier conflicts by guess:** the issuer register records an unresolved L/U CIN-prefix conflict for ACME SPINNERS. Keep the conflicting identifiers visible and do not link security or claim records until primary records resolve it.
-3. **Do not merge near-name entities:** the ADITYA/ADITHYA ALKALOIDS records explicitly distinguish the historical notice issuer from a similarly named private-company candidate. No CIN or successor crosswalk should be inferred from spelling or incorporation-era proximity.
-4. **Separate legal status from exchange status:** incorporation, public/private status, listing, suspension, compulsory delisting, strike-off, liquidation and restoration are different events requiring their own dated primary evidence.
-5. **Separate issuer disclosures from personal claim data:** no investor names, PAN/Aadhaar, folio, DP identifiers, addresses, bank details or certificate images belong in the public VARTA database.
-6. **Do not infer absence:** an inaccessible portal, CAPTCHA, login wall, paid document, empty search result or missing CSV row means the evidence is unavailable in that retrieval—not that the record or entitlement does not exist.
+## 2. Evidence classes and mandatory interpretation
 
-## Official data access boundary
+- **Original MCA filing:** use only when an issuer/form/period filing record or original official document has actually been captured and reviewed.
+- **Issuer disclosure:** an annual report, unclaimed-dividend notice, suspense-account notice or issuer website statement supports only the statement and period it expressly covers. It is not automatically an IEPF-2/4 filing.
+- **Exchange record:** a BSE/NSE notice establishes only the issuer/security/event and legal effect it identifies. A historic notice naming a company does not by itself prove BSE/NSE admission.
+- **MCA identity:** an exact name, CIN and dated name-change/legal-continuity evidence are required before joining a historic issuer to a present entity. Conflicting CIN prefixes and similar names remain separate until primary evidence resolves them.
+- **Depository/security link:** NSDL/CDSL/ISIN observations are leads unless issuer identity, operative corporate action, allotment implementation and exchange/depository evidence support the chain.
+- **Corporate action:** distinguish announcement, approval, operative order, effective date and implementation. Rights entitlement is not allotment; do not add rights shares without subscription/allotment evidence.
+- **Dividend:** declaration, record-date eligibility, payment, unpaid/unclaimed status and IEPF transfer are separate states. A due date or aggregate disclosure is not proof that a transfer or payment occurred.
+- **Calculated / confirmed / recovered:** arithmetic, issuer/depository/IEPFA confirmation, and actual credit/payment/recovery must remain separate labels.
 
-The repository's official-data access register records the November 2026 MCA data framework as classifying the IEPF-2 corporate-entity/compliance master and IEPF-4 investor/share-transaction details as **Restricted Access CAT-3**. In particular, IEPF-4 includes investor-level personal identifiers and holding details. VARTA must not attempt to bulk-ingest or republish those restricted records.
+## 3. Known unresolved identity and security risks
 
-The same register identifies the MCA Company Master and name/status-change datasets as Open Access CAT-1, subject to obtaining and validating the actual lawful resource. The OGD catalogue/resource checks recorded on 15 December 2026 did not capture a successful raw download or API response; the resource's displayed catalogue update date must not be confused with the older underlying data coverage stated in that register. The registered OGD API key is not evidence that a sync has succeeded.
+The current issuer register includes unresolved or provisional crosswalks. Examples that must remain visibly unresolved until primary evidence is obtained:
 
-## Work required before any "complete" claim
+- **ACME SPINNERS:** the historical MCA-hosted name list and secondary MCA-derived sources conflict on the L/U CIN prefix. This is material to legal/listing identity; do not choose a prefix or attach an exchange security by assumption.
+- **ADITYA ALKALOIDS:** historical records name ADITYA ALKALOIDS LTD, while a similarly named ADITHYA ALKALOIDS PVT LTD candidate appears in secondary sources. No legal continuity should be inferred from spelling or incorporation-era proximity.
+- **ALPS MOTOR FINANCE:** the register records conflicting ISIN observations (IN8729P01021 and INE729P01022). Do not merge them until NSDL/CDSL and BSE primary security histories reconcile the identifiers.
 
-### A. National issuer backbone
-- Obtain the actual current lawful OGD/MCA company-master resource and preserve the raw file, retrieval timestamp, resource metadata, checksum and licence/terms.
-- Validate schema, row counts, CIN uniqueness, duplicate names, nulls, status/date fields and update vintage.
-- Import in restartable batches with checkpoints; reconcile name-change/status events by CIN and effective date.
-- Publish source vintage and coverage denominator. Do not label a 2023-vintage resource as current 2026 master data.
+These examples are not the only open identity/security questions. A populated evidence row is not a verified company identity or a holder-level match.
 
-### B. 70-company historical cohort
-- For every cohort member, resolve exact legal entity, CIN and registered-name history from primary MCA/government records.
-- Retrieve original BSE/NSE admission, security-code, ISIN, suspension and delisting evidence where applicable.
-- Preserve conflicts and unresolved identities; do not force a match to reach 70/70.
-- Verify successor/security continuity only from dated scheme, exchange, issuer and depository evidence.
+## 4. MCA / IEPF access boundary
 
-### C. Annual reports and IEPF
-- Review each available annual report against a defined issuer-year checklist; record the actual report URL, publication date, financial year, retrieval date, relevant pages, IEPF/unpaid-dividend statements and reviewer outcome.
-- Mark inaccessible or paid/restricted records with the precise access limitation and attempted source; never count them as reviewed.
-- Treat IEPF-2/IEPF-4 workqueue entries as discovery tasks only. Verify public issuer-level statements from annual reports, exchange filings, issuer/RTA notices and official public disclosures.
-- Never claim to have accessed restricted investor-level MCA filing data.
+The repository's November 2026 MCA data-framework assessment classifies the underlying IEPF-2 corporate-entity/compliance dataset and IEPF-4 share-transaction dataset as restricted access (CAT-3). IEPF-4 includes investor-level data. This is a dataset-level access boundary, not an issuer-by-issuer determination that a form was or was not filed.
 
-### D. Corporate actions, dividends and RTA
-- Capture each event with issuer identity, security/ISIN, announcement date, effective date, ratio/terms, source document and page.
-- Reconcile event chains and successor securities before calculating adjusted quantities.
-- Keep dividend declaration, record-date eligibility, payment, unpaid/unclaimed status and IEPF transfer as separate states.
-- Verify current RTA and nodal-officer contacts on official issuer/RTA sources and record the date checked.
+MCA public-document access may require authentication and/or payment. The OGD Company Master Data API is an identity-candidate source, not an annual-report archive or proof of IEPF filing history. A generated API key does not prove a successful data sync. The previous repository audit records that the OGD raw resource download/API response had not yet been captured; preserve that blocker until an actual response, timestamp, checksum, schema and data vintage are validated.
 
-### E. Release and automation gates
-- Run deterministic schema, duplicate, referential-integrity, source-URL and stale-data checks on every data refresh.
-- Keep raw source snapshots immutable; log parser version, row counts, errors and checksums.
-- Add scheduled refresh only for sources whose terms permit it; record successful run timestamps and failure states.
-- Run GitHub Actions tests and verify the deployed GitHub Pages URLs after each production change.
-- Display denominator-based progress and last-verified dates; never use an empty or unreviewed row to imply a clean result.
+Do not bypass CAPTCHA, login, payment, rate limits or access restrictions. Do not ingest or publish investor-wise IEPF attachments or personal identifiers.
+
+## 5. Required execution order — finish the existing scope before adding features
+
+### P0 — reconcile the 70 original SEBI cohort identities
+For each VFS-0001 to VFS-0070:
+1. Obtain current and historical MCA master/CIN/name-change evidence.
+2. Establish the exact legal entity and relevant-period legal status.
+3. Retrieve original BSE/NSE or other relevant exchange admission, security-code, ISIN, suspension, delisting/revocation and corporate-action evidence where applicable.
+4. Check NSDL/CDSL issuer/ISIN lifecycle evidence where lawfully available.
+5. Identify the issuer/RTA and any successor only from primary evidence.
+6. Record conflicts and unresolved cases explicitly. Do not force 70/70 matches.
+
+### P1 — complete the 335 unchecked annual-report rows
+Work in issuer batches after identity gating. For every issuer/FY:
+- Search the relevant official exchange annual-report archive and issuer investor-relations archive.
+- Where appropriate, record MCA AOC-4/AOC-4 XBRL/public-document access separately; do not treat XBRL as a substitute for reading the full annual report.
+- Open the actual report and review board report, auditor report, financial statements, dividend, IEPF, suspense-account, corporate-action and RTA sections.
+- Record document title, FY, source URL, publication/filing date where visible, review date, exact page references and concise finding.
+- If inaccessible, record the exact portal/access limitation and attempted source. Do not count it as reviewed.
+- Keep the five restricted rows blocked until lawful access is available.
+
+### P2 — resolve the 140 IEPF-2 / IEPF-4 workqueue rows
+For each issuer/form:
+- Complete CIN/legal-identity gating first.
+- Search issuer and exchange annual reports, dated public notices, unclaimed-dividend/suspense-account disclosures and official public IEPF references.
+- Capture only public issuer-level aggregates and source metadata.
+- Mark original MCA form history “verified” only after the original official filing record/document is actually captured.
+- Otherwise retain “Portal access required / filing not independently verified” or “Identity unresolved”. Never mark “Not filed” from an empty search.
+
+### P3 — complete successor-security and corporate-action chains
+For each event/link, capture issuer identity, predecessor/successor security, ISIN, event/approval/effective dates, operative scheme/order, ratio/consideration, fractional/cash terms, allotment implementation, and primary issuer/exchange/depository sources. Keep each demerger branch separate. Unresolved links must not feed confirmed calculator quantities or claim roadmaps.
+
+### P4 — issuer/RTA, dividend and route verification
+Verify current RTA and IEPF nodal officer from issuer/exchange primary sources, with as-of date. Record dividend declaration, record-date eligibility, payment evidence, unclaimed state and IEPF transfer as distinct records. Never invent a recipient, address, deadline or recovery outcome.
+
+### P5 — tests, live deployment and acceptance
+After research updates:
+- Validate CSV schemas, row counts, duplicate keys, foreign keys, source URLs and status vocabulary.
+- Keep raw source snapshots immutable and log retrieval date, parser version, checksum, row counts and errors.
+- Reconcile dashboard counters to the registers and denominators.
+- Run repository tests and GitHub Actions; verify the Pages deployment and live URLs for the exact commit.
+- Complete manual keyboard/accessibility, mobile, privacy/network and browser-local data reset/close checks.
+- Treat successful CI/deployment as delivery validation only, not research completion.
+
+## 6. Privacy and commercial boundaries
+
+The public database contains issuer/corporate evidence only. Never commit holder names, family details, folios, PAN/Aadhaar, DP/client IDs, addresses, bank details, signatures, OTPs, passwords or certificate images. Private worksheet data must remain browser-local unless a separately reviewed lawful, consented and secure architecture is approved.
+
+Core issuer research, official links, calculators, claim guidance, draft letters and follow-up checklists remain free. No percentage-of-recovery commission, guaranteed recovery, paid access to MCA/IEPFA or handling of investor proceeds.
+
+## 7. Repository source registers
+
+- `issuer-year-coverage.csv` — annual-report and issuer-period coverage (350 rows).
+- `iepf-issuer-filing-index.csv` — IEPF-2/IEPF-4 issuer/form queue (140 rows).
+- `issuer-iepfevidence-register.csv` — separately recorded issuer-level public IEPF-related evidence.
+- `issuer-identity-evidence.csv` — identity leads, evidence and unresolved crosswalks.
+- `issuer-verification-register.csv` — issuer-level verification status and next actions (123 rows).
+- `ANNUAL-REPORT-IEPF-REVIEW-PROTOCOL.md` — review requirements and controlled status vocabulary.
+- `shareholder-wealth-history-and-action-roadmap.md` — product requirements and release gates.
+
+## 8. Official starting points
+
+- MCA Company Master Data catalogue: https://www.data.gov.in/catalog/company-master-data
+- MCA Company Master Details: https://www.mcacdm.nic.in/company-master-details.php
+- MCA portal: https://www.mca.gov.in/
+- MCA IEPF services: https://www.mca.gov.in/content/mca/global/en/mca/iepf-related-services.html
+- MCA IEPF FAQ: https://www.mca.gov.in/content/mca/global/en/help-faq/faqs/iepf-website.html
+- NSE annual reports: https://www.nseindia.in/companies-listing/corporate-filings-annual-reports
+- BSE corporate announcements: https://www.bseindia.com/corporates/ann.html
+- SEBI: https://www.sebi.gov.in/
+- NSDL: https://nsdl.co.in/
+- CDSL: https://www.cdslindia.com/
 
 ## Completion rule
 
-The project may be described as complete only when the declared universe and its denominator are explicit, each in-scope record has a source-backed outcome (including an honest unresolved/access-limited state), data-quality checks pass, and the live site reflects the same verified snapshot. Until then, use **"in progress — evidence coverage limited"**, not "complete".
+Do not label the project nationally complete, the 490 checks complete, an IEPF filing verified, a successor security confirmed, or a shareholder claim recoverable until the relevant primary evidence, data-quality checks and live acceptance tests are recorded. Until then the accurate status is **in progress — evidence coverage limited**.
 
-## Primary and official references already recorded in the repository
-
-- MCA Company Master Data catalogue: https://data.gov.in/catalog/company-master-data
-- MCA RoC-wise Company Master resource: https://data.gov.in/resource/registrars-companies-roc-wise-company-master-data
-- MCA Corporate Data Management portal: https://www.mcacdm.nic.in/company-master-details
-- MCA data framework PDF (November 2026): https://mcacdm.nic.in/docs/Data_Framework_Datasets_ocr-20261120.pdf
-- MCA IEPF services: https://www.mca.gov.in/content/mca/global/en/mca/iepf-related-services.html
-- SEBI 14 September 1999 public notice: https://www.sebi.gov.in/media/public-notices/sep-1999/vanishing-companies-public-notice_18732.html
-- NSE corporate filings: https://www.nseindia.com/companies-listing/corporate-filings-announcements
-- BSE corporate announcements: https://www.bseindia.com/corporates/ann.html
-
-**Audit limitation:** This is a repository-state and evidence-governance audit, not a completed review of all 350 annual reports, 140 IEPF workqueue rows, 70 historical issuers or every historical security/corporate-action record.
+**Audit limitation:** this is a repository-state and register-count audit. It is not a substitute for the 340 outstanding annual-report reviews, 140 original IEPF filing checks, issuer identity reconciliation, or complete successor-security research.
