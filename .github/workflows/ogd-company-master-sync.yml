@@ -95,42 +95,13 @@ jobs:
         env:
           DATA_GOV_IN_API_KEY: ${{ secrets.DATA_GOV_IN_API_KEY }}
         run: |
-          python - <<'PY'
-          import json, os, time
-          from urllib.error import HTTPError, URLError
-          from urllib.parse import urlencode
-          from urllib.request import Request, urlopen
-          endpoint = "https://api.data.gov.in/resource/4dbe5667-7b6b-41d7-82af-211562424d9a"
-          params = {"api-key": os.environ["DATA_GOV_IN_API_KEY"], "format": "json", "limit": "1"}
-          request = Request(endpoint + "?" + urlencode(params), headers={"Accept": "application/json"})
-          last_error = None
-          for attempt in range(3):
-              try:
-                  with urlopen(request, timeout=45) as response:
-                      body = json.loads(response.read().decode("utf-8"))
-                  if body.get("status") not in (None, "ok") or not isinstance(body.get("records"), list):
-                      raise SystemExit("OGD preflight failed: invalid records response.")
-                  print("OGD preflight passed; source dataset date: " + str(body.get("updated_date") or body.get("updated") or "not supplied by API"))
-                  break
-              except HTTPError as exc:
-                  if exc.code in (401, 403):
-                      raise SystemExit(f"OGD rejected the configured API key (HTTP {exc.code}); verify the repository secret.") from exc
-                  last_error = f"HTTP {exc.code}"
-              except (URLError, TimeoutError, OSError, json.JSONDecodeError) as exc:
-                  last_error = f"{type(exc).__name__}: {getattr(exc, 'reason', str(exc))}"
-              if attempt < 2:
-                  wait = 5 * (attempt + 1)
-                  print(f"OGD preflight transient failure ({last_error}); retry {attempt + 1}/2 after {wait}s.")
-                  time.sleep(wait)
-          else:
-              raise SystemExit(f"OGD preflight failed after 3 attempts: {last_error}")
-          PY
+          python tools/import_ogd_company_master.py --timeout 45 --preflight-timeout 120 --retries 3 --preflight-only
       - name: Query official OGD company master data
         id: import
         if: steps.key_check.outputs.configured == 'true' && steps.preflight.outcome == 'success'
         env:
           DATA_GOV_IN_API_KEY: ${{ secrets.DATA_GOV_IN_API_KEY }}
-        run: python tools/import_ogd_company_master.py --timeout 45 --retries 3 --delay 1
+        run: python tools/import_ogd_company_master.py --timeout 45 --preflight-timeout 120 --retries 3 --delay 1 --preflight-validated
       - name: Commit refreshed issuer-level candidates
         if: steps.import.outcome == 'success'
         run: |
@@ -149,6 +120,7 @@ jobs:
         env:
           KEY_CONFIGURED: ${{ steps.key_check.outputs.configured }}
           PREFLIGHT_OUTCOME: ${{ steps.preflight.outcome }}
+          PREFLIGHT_DETAIL: ${{ steps.preflight.outputs.detail }}
           IMPORT_OUTCOME: ${{ steps.import.outcome }}
           RUN_ID: ${{ github.run_id }}
           RUN_ATTEMPT: ${{ github.run_attempt }}
@@ -166,7 +138,7 @@ jobs:
           if key_state == "false":
               status, failure_stage, failure_detail = "skipped_missing_secret", "key_check", "DATA_GOV_IN_API_KEY is not configured."
           elif preflight != "success":
-              status, failure_stage, failure_detail = "preflight_failed", "authenticated_preflight", "Authenticated OGD preflight did not complete successfully; inspect the redacted workflow job log."
+              status, failure_stage, failure_detail = "preflight_failed", "authenticated_preflight", os.environ.get("PREFLIGHT_DETAIL", "").strip() or "Authenticated OGD preflight did not complete successfully; inspect the redacted workflow job log."
           elif outcome != "success":
               status, failure_stage, failure_detail = "import_failed", "import", "Preflight passed but the importer did not complete successfully; inspect the workflow job log."
           else:

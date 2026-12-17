@@ -93,10 +93,22 @@ def request_records(params: dict[str, str], api_key: str, timeout: int,
     raise OGDRequestError("OGD request failed after bounded retries")
 
 
+def set_github_output(name: str, value: str) -> None:
+    """Write a single-line, secret-safe GitHub Actions step output when available."""
+    output_path = os.environ.get("GITHUB_OUTPUT")
+    if not output_path:
+        return
+    safe_value = " ".join(str(value).split()).replace("%", "%25").replace(":", "%3A").replace(",", "%2C")
+    with open(output_path, "a", encoding="utf-8") as handle:
+        handle.write(f"{name}={safe_value}\n")
+
+
 def preflight(api_key: str, timeout: int, retries: int) -> None:
     # Tiny request against the exact resource and same API key; no cohort loop.
     request_records({"limit": "1"}, api_key, timeout, retries)
     print("OGD preflight passed: resource returned a valid records response.")
+    set_github_output("detail", "Authenticated OGD request returned a valid records response.")
+    set_github_output("source_dataset_date", SYNC_META["source_dataset_date"] or "not supplied by API")
 
 
 def name_query_variants(name: str) -> list[str]:
@@ -161,6 +173,8 @@ def main() -> int:
     parser.add_argument("--output", type=Path, default=DEFAULT_OUTPUT)
     parser.add_argument("--delay", type=float, default=2.0)
     parser.add_argument("--timeout", type=int, default=12)
+    parser.add_argument("--preflight-timeout", type=int, default=120)
+    parser.add_argument("--preflight-validated", action="store_true", help=argparse.SUPPRESS)
     parser.add_argument("--retries", type=int, default=0)
     parser.add_argument("--max-consecutive-errors", type=int, default=3)
     parser.add_argument("--preflight-only", action="store_true")
@@ -170,11 +184,13 @@ def main() -> int:
     if not api_key:
         print("Missing DATA_GOV_IN_API_KEY; secret value is never printed.", file=sys.stderr)
         return 2
-    try:
-        preflight(api_key, min(args.timeout, 12), min(args.retries, 1))
-    except OGDRequestError as exc:
-        print(f"OGD preflight failed; cohort was not started: {exc}", file=sys.stderr)
-        return 3
+    if not args.preflight_validated:
+        try:
+            preflight(api_key, args.preflight_timeout, args.retries)
+        except OGDRequestError as exc:
+            set_github_output("detail", str(exc))
+            print(f"OGD preflight failed; cohort was not started: {exc}", file=sys.stderr)
+            return 3
     if args.preflight_only:
         return 0
 

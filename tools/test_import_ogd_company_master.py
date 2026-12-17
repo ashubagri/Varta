@@ -52,6 +52,13 @@ class OGDResolverTests(unittest.TestCase):
         self.assertNotIn("DirectorName", result)
         self.assertEqual(result["match_status"], "candidate")
 
+    @patch("import_ogd_company_master.request_records")
+    def test_preflight_uses_configured_timeout_and_retry_budget(self, mocked_request):
+        from import_ogd_company_master import preflight
+        mocked_request.return_value = [{"CIN": "L12345RJ2000PLC012345"}]
+        preflight("test-key", timeout=120, retries=3)
+        mocked_request.assert_called_once_with({"limit": "1"}, "test-key", 120, 3)
+
     @patch("import_ogd_company_master.urlopen")
     def test_fetch_uses_exact_company_name_filter(self, mocked_urlopen):
         mocked_urlopen.return_value = FakeResponse({"status": "ok", "records": [{"CIN": "L12345RJ2000PLC012345"}]})
