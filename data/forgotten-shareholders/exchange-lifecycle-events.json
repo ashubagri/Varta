@@ -741,7 +741,11 @@
         "document_date": null,
         "retrieved_on": "2026-12-17",
         "page_or_clause": "Issuer row for EASTERN GENERAL INDUSTRIES LTD"
-      }
+      },
+      "interpretation_limits": [
+        "The CSE database row supports the recorded issuer name, CSE scrip 015070, listing date and database status at retrieval; it is not the original admission order.",
+        "The CSE page does not establish a CIN, ISIN, security class, face value, shareholder ownership or successor-security relationship."
+      ]
     },
     {
       "event_id": "XLE-0024",
@@ -768,7 +772,13 @@
         "document_date": "2025-07-16",
         "retrieved_on": "2026-12-17",
         "page_or_clause": "Sections 1.1–1.2, 2.1–2.4"
-      }
+      },
+      "interpretation_limits": [
+        "The issuer exit announcement supports its statement that CSE communicated delisting effective 08-Jul-2025 under reference CSE/LD/DLL/16840/2025; it does not replace the original CSE letter.",
+        "The 2025 announcement states CIN L01131WB1952PLC020342 and ISIN INEGGJ001016, while later NSE-hosted notices report CIN U01131WB1952PLC020342 and ISIN INE0GUO01016 or INE0GUQ01016; these identity and security conflicts are unresolved.",
+        "The exit price of ₹200.50 and exit period 08-Jul-2025 to 07-Jul-2027 apply to the stated exit offer; the announcement does not prove any particular holder tendered, qualified, was paid or retains a specific entitlement.",
+        "No current successor security, relisting, ISIN continuity, conversion, dissolution, liquidation or holder entitlement is established."
+      ]
     }
   ],
   "limitations": [
