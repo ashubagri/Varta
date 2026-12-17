@@ -822,6 +822,23 @@ class ForgottenShareholdersEvidenceTests(unittest.TestCase):
         self.assertIn("not a historical listed-company universe",
                       sources["MCA-CORPORATE-SECTOR-MONTHLY-INDICATORS"]["interpretation"])
 
+    def test_jma_annual_report_iepf_transfer_is_recorded_as_aggregate_only(self):
+        rows = read_rows(DATA / "issuer-dividend-disclosures.csv")
+        records = {row["record_id"]: row for row in rows}
+        for record_id, period in (("DIV-0029", "FY2017-18 Final"), ("DIV-0030", "FY2018-19 Interim")):
+            self.assertIn(record_id, records)
+            row = records[record_id]
+            self.assertEqual(row["issuer_name"], "JULLUNDUR MOTOR AGENCY (DELHI) LIMITED")
+            self.assertEqual(row["dividend_year_or_period"], period)
+            self.assertIn("transferred to IEPF during FY2025-26", row["security_or_share_note"])
+            self.assertEqual(row["unpaid_amount"], "Not stated")
+            self.assertIn("annual report", row["source_title"].lower())
+            self.assertIn("#page=22", row["source_url"])
+            self.assertIn("No holder names", row["review_note"])
+        ids = [row["record_id"] for row in rows]
+        self.assertEqual(len(ids), len(set(ids)))
+        self.assertEqual(len(rows), 30)
+
     def test_mca_national_source_register_enforces_dataset_access_and_privacy_classes(self):
         register = json.loads((DATA / "mca-national-issuer-source-register.json").read_text(encoding="utf-8"))
         datasets = {item["framework_row"]: item for item in register["mca_cdm_framework_dataset_routes"]}
