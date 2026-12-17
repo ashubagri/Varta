@@ -118,6 +118,17 @@ class ForgottenShareholdersEvidenceTests(unittest.TestCase):
         self.assertIn("lifecycleCategory(e.event_type)===typeFilter", page)
         self.assertIn("relisting / re-admission records", page)
 
+    def test_normalized_lifecycle_feed_is_separate_and_rendered(self):
+        feed = json.loads((DATA / "exchange-lifecycle-events.json").read_text(encoding="utf-8"))
+        self.assertEqual(feed["dataset_status"], "empty_pending_primary_evidence")
+        self.assertEqual(feed["coverage"]["normalized_event_records"], 0)
+        self.assertEqual(feed["events"], [])
+        page = (ROOT / "company-history-tracker.html").read_text(encoding="utf-8")
+        self.assertIn('id="normalizedLifecycle"', page)
+        self.assertIn("exchange-lifecycle-events.json", page)
+        self.assertIn("No normalized lifecycle events have passed the evidence gate yet", page)
+        self.assertIn("Legacy history remains separate", page)
+
     def test_alias_register_is_source_backed_and_cautious(self):
         rows = read_rows(DATA / "issuer-alias-evidence-register.csv")
         self.assertTrue(rows)
