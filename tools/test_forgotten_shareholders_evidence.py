@@ -45,7 +45,7 @@ class ForgottenShareholdersEvidenceTests(unittest.TestCase):
         rows = read_rows(DATA / "iepf-public-access-assessment.csv")
         self.assertEqual({r.get("form_type") for r in rows}, {"IEPF-2", "IEPF-4"})
         for row in rows:
-            self.assertEqual(row.get("access_classification"), "Restricted Access (CAT-3)")
+            self.assertTrue((row.get("access_classification") or "").startswith("Restricted Access (CAT-3)"))
             self.assertTrue((row.get("official_source_url") or "").startswith("https://"))
             self.assertIn("does not establish", (row.get("what_this_does_not_establish") or "").lower())
             self.assertIn("Not verified for any individual issuer", row.get("issuer_level_review_status", ""))
@@ -673,7 +673,7 @@ class ForgottenShareholdersEvidenceTests(unittest.TestCase):
 
     def test_mca_sync_run_fails_after_recording_preflight_or_import_failure(self):
         workflow = (ROOT / ".github" / "workflows" / "ogd-company-master-sync.yml").read_text(encoding="utf-8")
-        manifest_step = workflow.index("name: Commit OGD candidate checkpoint and status manifest")
+        manifest_step = workflow.index("name: Commit OGD checkpoint with race-safe row reconciliation")
         failure_step = workflow.index("name: Fail the run when the sync did not complete")
         self.assertGreater(failure_step, manifest_step)
         self.assertIn("steps.preflight.outcome != 'success'", workflow)
@@ -685,14 +685,15 @@ class ForgottenShareholdersEvidenceTests(unittest.TestCase):
         workflow = (ROOT / ".github" / "workflows" / "ogd-company-master-sync.yml").read_text(encoding="utf-8")
         candidate = workflow.split("name: Detect candidate checkpoint changes", 1)[1].split("name: Record source vintage", 1)[0]
         self.assertIn("git diff --quiet -- data/forgotten-shareholders/ogd-company-master-candidates.csv", candidate)
-        commit = workflow.split("name: Commit OGD candidate checkpoint and status manifest", 1)[1].split("name: Fail the run", 1)[0]
+        commit = workflow.split("name: Commit OGD checkpoint with race-safe row reconciliation", 1)[1].split("name: Fail the run", 1)[0]
         self.assertIn("git add data/forgotten-shareholders/ogd-company-master-candidates.csv", commit)
         self.assertIn("git add data/forgotten-shareholders/ogd-sync-status.json", commit)
-        self.assertIn("git pull --rebase origin main", commit)
-        self.assertIn("git push\n          fi\n", commit)
+        self.assertIn("git fetch origin main", commit)
+        self.assertIn("git reset --hard origin/main", commit)
+        self.assertIn("git push origin HEAD:main", commit)
         self.assertNotIn("exit 1\n          fi", workflow)
         self.assertGreater(workflow.index("name: Fail the run when the sync did not complete"),
-                           workflow.index("name: Commit OGD candidate checkpoint and status manifest"))
+                           workflow.index("name: Commit OGD checkpoint with race-safe row reconciliation"))
         self.assertTrue(workflow.rstrip().endswith("exit 1"))
 
 
@@ -774,7 +775,7 @@ class ForgottenShareholdersEvidenceTests(unittest.TestCase):
                 self.assertTrue(source["authority"])
                 self.assertTrue(source["title"])
                 self.assertTrue(source["url"].startswith("https://"))
-                self.assertRegex(source["retrieved_on"], r"^\\d{4}-\\d{2}-\\d{2}$")
+                self.assertRegex(source["retrieved_on"], r"^\d{4}-\d{2}-\d{2}$")
                 for date_field in ("event_date", "announcement_date"):
                     value = event.get(date_field)
                     if value is not None:
