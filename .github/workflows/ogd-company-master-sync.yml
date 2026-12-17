@@ -95,25 +95,23 @@ jobs:
         env:
           DATA_GOV_IN_API_KEY: ${{ secrets.DATA_GOV_IN_API_KEY }}
         run: |
-          python tools/import_ogd_company_master.py --timeout 45 --preflight-timeout 120 --retries 3 --preflight-only
+          python tools/import_ogd_company_master.py --timeout 45 --preflight-timeout 120 --retries 3 --retry-base-delay 5 --preflight-only
       - name: Query official OGD company master data
         id: import
         if: steps.key_check.outputs.configured == 'true' && steps.preflight.outcome == 'success'
         env:
           DATA_GOV_IN_API_KEY: ${{ secrets.DATA_GOV_IN_API_KEY }}
-        run: python tools/import_ogd_company_master.py --timeout 45 --preflight-timeout 120 --retries 3 --delay 1 --preflight-validated
-      - name: Commit refreshed issuer-level candidates
-        if: steps.import.outcome == 'success'
+        run: python tools/import_ogd_company_master.py --timeout 45 --preflight-timeout 120 --retries 3 --retry-base-delay 5 --delay 3 --preflight-validated
+      - name: Detect candidate checkpoint changes
+        id: candidate_checkpoint
+        if: always()
         run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/forgotten-shareholders/ogd-company-master-candidates.csv
-          if git diff --cached --quiet; then
-            echo "Candidate file unchanged; sync outcome will still be recorded."
+          if git diff --quiet -- data/forgotten-shareholders/ogd-company-master-candidates.csv; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            echo "No candidate checkpoint changes were written by this run."
           else
-            git commit -m "Refresh MCA OGD company master candidates"
-            git pull --rebase origin main
-            git push
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+            echo "A complete or partial candidate checkpoint is ready to commit with the status manifest."
           fi
       - name: Record source vintage and sync outcome
         if: always()
@@ -122,6 +120,8 @@ jobs:
           PREFLIGHT_OUTCOME: ${{ steps.preflight.outcome }}
           PREFLIGHT_DETAIL: ${{ steps.preflight.outputs.detail }}
           IMPORT_OUTCOME: ${{ steps.import.outcome }}
+          IMPORT_DETAIL: ${{ steps.import.outputs.import_detail }}
+          CANDIDATE_CHECKPOINT_CHANGED: ${{ steps.candidate_checkpoint.outputs.changed }}
           RUN_ID: ${{ github.run_id }}
           RUN_ATTEMPT: ${{ github.run_attempt }}
           EVENT_NAME: ${{ github.event_name }}
@@ -135,22 +135,31 @@ jobs:
           key_state = os.environ.get("KEY_CONFIGURED", "")
           preflight = os.environ.get("PREFLIGHT_OUTCOME", "")
           outcome = os.environ.get("IMPORT_OUTCOME", "")
+          checkpoint_changed = os.environ.get("CANDIDATE_CHECKPOINT_CHANGED", "false").lower() == "true"
           if key_state == "false":
               status, failure_stage, failure_detail = "skipped_missing_secret", "key_check", "DATA_GOV_IN_API_KEY is not configured."
           elif preflight != "success":
               status, failure_stage, failure_detail = "preflight_failed", "authenticated_preflight", os.environ.get("PREFLIGHT_DETAIL", "").strip() or "Authenticated OGD preflight did not complete successfully; inspect the redacted workflow job log."
           elif outcome != "success":
-              status, failure_stage, failure_detail = "import_failed", "import", "Preflight passed but the importer did not complete successfully; inspect the workflow job log."
+              status, failure_stage, failure_detail = "import_failed", "import", os.environ.get("IMPORT_DETAIL", "").strip() or "Preflight passed but the importer did not complete successfully; inspect the workflow job log."
           else:
               status, failure_stage, failure_detail = "success", "", ""
           candidates = Path("data/forgotten-shareholders/ogd-company-master-candidates.csv")
-          dates, observed, rows = set(), set(), 0
+          dates, observed = set(), set()
+          candidate_rows = []
           if candidates.exists():
               with candidates.open(encoding="utf-8-sig", newline="") as f:
-                  for row in csv.DictReader(f):
-                      rows += 1
-                      if row.get("source_dataset_date"): dates.add(row["source_dataset_date"])
-                      if row.get("sync_observed_at_utc"): observed.add(row["sync_observed_at_utc"])
+                  candidate_rows = list(csv.DictReader(f))
+          rows = len(candidate_rows)
+          for row in candidate_rows:
+              if row.get("source_dataset_date"): dates.add(row["source_dataset_date"])
+              if row.get("sync_observed_at_utc"): observed.add(row["sync_observed_at_utc"])
+          statuses = [str(row.get("match_status", "")) for row in candidate_rows]
+          api_error_rows = sum(value.startswith("API unavailable") for value in statuses) if checkpoint_changed else 0
+          exact_candidate_rows = sum(value.startswith("Exact-name candidate") for value in statuses) if checkpoint_changed else 0
+          alias_candidate_rows = sum(value.startswith("Alias-variant candidate") for value in statuses) if checkpoint_changed else 0
+          no_match_rows = sum(value.startswith("No match across") for value in statuses) if checkpoint_changed else 0
+          checkpoint_state = "complete" if status == "success" else ("partial" if checkpoint_changed else "not_updated")
           now = datetime.now(timezone.utc).isoformat(timespec="seconds")
           result = {
               "workflow": "VARTA Government Company Data Sync",
@@ -169,6 +178,13 @@ jobs:
               "source_dataset_date": sorted(dates)[-1] if dates else previous.get("source_dataset_date", "unknown"),
               "import_observed_at_utc": sorted(observed)[-1] if observed else "",
               "candidate_rows_in_file": rows,
+              "candidate_checkpoint_state": checkpoint_state,
+              "candidate_checkpoint_changed": checkpoint_changed,
+              "candidate_checkpoint_run_id": os.environ.get("RUN_ID", "") if checkpoint_changed else previous.get("candidate_checkpoint_run_id", ""),
+              "candidate_checkpoint_api_error_rows": api_error_rows,
+              "candidate_checkpoint_exact_name_rows": exact_candidate_rows,
+              "candidate_checkpoint_alias_rows": alias_candidate_rows,
+              "candidate_checkpoint_no_match_rows": no_match_rows,
               "last_successful_sync_utc": now if status == "success" else previous.get("last_successful_sync_utc", ""),
               "scope": "70-name SEBI 1999 starter cohort only; not the full historical BSE/NSE universe",
               "interpretation": "Successful import creates candidates only; it does not verify historical listing, ISIN continuity, legal successor, IEPF filing or shareholder entitlement."
@@ -177,21 +193,28 @@ jobs:
           path.write_text(json.dumps(result, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
           print(json.dumps(result, indent=2))
           PY
-      - name: Commit sync status manifest
+      - name: Commit OGD candidate checkpoint and status manifest
         if: always()
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/forgotten-shareholders/ogd-sync-status.json
+          git add data/forgotten-shareholders/ogd-company-master-candidates.csv data/forgotten-shareholders/ogd-sync-status.json
           if git diff --cached --quiet; then
-            echo "Sync status manifest unchanged."
+            echo "No candidate or sync-status changes to commit."
           else
-            git commit -m "Record MCA company master sync outcome"
+            if [ "${{ steps.import.outcome }}" = "success" ]; then
+              message="Refresh MCA OGD candidates and sync status"
+            elif [ "${{ steps.candidate_checkpoint.outputs.changed }}" = "true" ]; then
+              message="Checkpoint partial MCA OGD candidates and sync status (run ${GITHUB_RUN_ID})"
+            else
+              message="Record MCA OGD sync status (run ${GITHUB_RUN_ID})"
+            fi
+            git commit -m "$message"
             git pull --rebase origin main
             git push
           fi
       - name: Fail the run when the sync did not complete
         if: ${{ !cancelled() && steps.key_check.outputs.configured == 'true' && (steps.preflight.outcome != 'success' || steps.import.outcome != 'success') }}
         run: |
-          echo "::error::MCA sync did not complete. The redacted status manifest has been committed; inspect failure_stage and the authenticated preflight/import job logs."
+          echo "::error::MCA sync did not complete. Candidate and status checkpoints were committed where available; inspect failure_stage and the redacted importer detail."
           exit 1

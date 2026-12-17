@@ -1,6 +1,8 @@
 """Offline tests for the OGD company-master resolver; no network or API key needed."""
 import json
 import unittest
+from pathlib import Path
+from urllib.error import URLError
 from unittest.mock import patch
 from urllib.parse import urlparse, parse_qs
 
@@ -57,8 +59,33 @@ class OGDResolverTests(unittest.TestCase):
         from import_ogd_company_master import preflight
         mocked_request.return_value = [{"CIN": "L12345RJ2000PLC012345"}]
         preflight("test-key", timeout=120, retries=3)
-        mocked_request.assert_called_once_with({"limit": "1"}, "test-key", 120, 3)
+        mocked_request.assert_called_once_with({"limit": "1"}, "test-key", 120, 3, 5.0)
 
+    def test_transient_network_errors_use_exponential_backoff(self):
+        with patch("import_ogd_company_master.urlopen") as mocked_urlopen, patch("import_ogd_company_master.time.sleep") as mocked_sleep:
+            mocked_urlopen.side_effect = [
+                URLError("connection refused"),
+                URLError("timed out"),
+                FakeResponse({"status": "ok", "records": []}),
+            ]
+            records = request_records({"limit": "1"}, "test-key", timeout=5, retries=2, retry_base_delay=5)
+        self.assertEqual(records, [])
+        self.assertEqual([call.args[0] for call in mocked_sleep.call_args_list], [5, 10])
+
+    def test_sync_workflow_commits_partial_candidates_and_status_together(self):
+        root = Path(__file__).resolve().parents[1]
+        workflow = (root / ".github/workflows/ogd-company-master-sync.yml").read_text(encoding="utf-8")
+        self.assertIn("name: Commit OGD candidate checkpoint and status manifest", workflow)
+        self.assertIn("git add data/forgotten-shareholders/ogd-company-master-candidates.csv", workflow)
+        self.assertIn("git add data/forgotten-shareholders/ogd-sync-status.json", workflow)
+        self.assertIn("candidate_checkpoint_state", workflow)
+        self.assertNotIn("name: Commit refreshed issuer-level candidates", workflow)
+
+    def test_mca_research_workflow_is_manual_only_to_prevent_duplicate_api_load(self):
+        root = Path(__file__).resolve().parents[1]
+        workflow = (root / ".github/workflows/mca-ogd-issuer-research.yml").read_text(encoding="utf-8")
+        self.assertIn("workflow_dispatch:", workflow)
+        self.assertNotIn("\n  push:\n", workflow)
     @patch("import_ogd_company_master.urlopen")
     def test_fetch_uses_exact_company_name_filter(self, mocked_urlopen):
         mocked_urlopen.return_value = FakeResponse({"status": "ok", "records": [{"CIN": "L12345RJ2000PLC012345"}]})

@@ -43,7 +43,7 @@ class OGDRequestError(RuntimeError):
 
 
 def request_records(params: dict[str, str], api_key: str, timeout: int,
-                    retries: int) -> list[dict]:
+                    retries: int, retry_base_delay: float = 5.0) -> list[dict]:
     query = {"api-key": api_key, "format": "json", **params}
     request = Request(ENDPOINT + "?" + urlencode(query), headers={
         "Accept": "application/json", "User-Agent": "Mozilla/5.0 (compatible; VARTA-OpenData-Resolver/1.3)",
@@ -79,14 +79,14 @@ def request_records(params: dict[str, str], api_key: str, timeout: int,
                     try:
                         wait = max(1, min(int(parsedate_to_datetime(retry_after).timestamp() - time.time()), 90))
                     except (TypeError, ValueError, OverflowError):
-                        wait = 60
+                        wait = min(max(1.0, retry_base_delay) * (2 ** attempt), 90)
             else:
-                wait = min(2 ** attempt, 3)
+                wait = min(max(1.0, retry_base_delay) * (2 ** attempt), 60)
         except (URLError, TimeoutError, OSError, json.JSONDecodeError) as exc:
             error = f"OGD network/timeout/response error: {getattr(exc, 'reason', str(exc))}"
             if attempt >= retries:
                 raise OGDRequestError(error) from exc
-            wait = min(2 ** attempt, 3)
+            wait = min(max(1.0, retry_base_delay) * (2 ** attempt), 60)
         if attempt < retries:
             print(f"  bounded retry {attempt + 1}/{retries} in {wait}s: {error}", file=sys.stderr)
             time.sleep(wait)
@@ -103,9 +103,9 @@ def set_github_output(name: str, value: str) -> None:
         handle.write(f"{name}={safe_value}\n")
 
 
-def preflight(api_key: str, timeout: int, retries: int) -> None:
+def preflight(api_key: str, timeout: int, retries: int, retry_base_delay: float = 5.0) -> None:
     # Tiny request against the exact resource and same API key; no cohort loop.
-    request_records({"limit": "1"}, api_key, timeout, retries)
+    request_records({"limit": "1"}, api_key, timeout, retries, retry_base_delay)
     print("OGD preflight passed: resource returned a valid records response.")
     set_github_output("detail", "Authenticated OGD request returned a valid records response.")
     set_github_output("source_dataset_date", SYNC_META["source_dataset_date"] or "not supplied by API")
@@ -127,9 +127,10 @@ def name_query_variants(name: str) -> list[str]:
     return result
 
 
-def fetch_exact_name(name: str, api_key: str, timeout: int, retries: int) -> list[dict]:
+def fetch_exact_name(name: str, api_key: str, timeout: int, retries: int,
+                     retry_base_delay: float = 5.0) -> list[dict]:
     return request_records({"limit": "100", "filters[CompanyName]": name},
-                           api_key, timeout, retries)
+                           api_key, timeout, retries, retry_base_delay)
 
 
 def map_record(issuer: dict, record: dict, status: str) -> dict:
@@ -171,11 +172,12 @@ def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--input", type=Path, default=DEFAULT_INPUT)
     parser.add_argument("--output", type=Path, default=DEFAULT_OUTPUT)
-    parser.add_argument("--delay", type=float, default=2.0)
+    parser.add_argument("--delay", type=float, default=3.0)
     parser.add_argument("--timeout", type=int, default=12)
     parser.add_argument("--preflight-timeout", type=int, default=120)
     parser.add_argument("--preflight-validated", action="store_true", help=argparse.SUPPRESS)
     parser.add_argument("--retries", type=int, default=0)
+    parser.add_argument("--retry-base-delay", type=float, default=5.0)
     parser.add_argument("--max-consecutive-errors", type=int, default=3)
     parser.add_argument("--preflight-only", action="store_true")
     args = parser.parse_args()
@@ -186,7 +188,7 @@ def main() -> int:
         return 2
     if not args.preflight_validated:
         try:
-            preflight(api_key, args.preflight_timeout, args.retries)
+            preflight(api_key, args.preflight_timeout, args.retries, args.retry_base_delay)
         except OGDRequestError as exc:
             set_github_output("detail", str(exc))
             print(f"OGD preflight failed; cohort was not started: {exc}", file=sys.stderr)
@@ -218,7 +220,7 @@ def main() -> int:
             # variant for every issuer wastes requests and makes the job needlessly slow.
             variants_to_query = variants[:1]
             for variant in variants_to_query:
-                records = fetch_exact_name(variant, api_key, args.timeout, args.retries)
+                records = fetch_exact_name(variant, api_key, args.timeout, args.retries, args.retry_base_delay)
                 for record in records:
                     cin = str(record.get("CIN", "")).strip()
                     key = cin or json.dumps(record, sort_keys=True, ensure_ascii=False)
@@ -261,6 +263,10 @@ def main() -> int:
     print("Sync observed UTC: " + SYNC_META["sync_observed_at_utc"])
     print("Attribution: Contains Ministry of Corporate Affairs Company Master Data, published on OGD India under the Government Open Data License – India. MCA and OGD do not endorse VARTA.")
     print("No shareholder personal data is requested. Candidate matches require independent CIN and historical-security review.")
+    if errors:
+        set_github_output("import_detail", f"Processed {len(output)} of {len(issuers)} issuer rows; {errors} API failures; partial candidate checkpoint saved.")
+    else:
+        set_github_output("import_detail", f"Processed all {len(issuers)} issuer rows; candidate register refreshed.")
     return 1 if errors else 0
 
 

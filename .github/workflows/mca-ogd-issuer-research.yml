@@ -2,18 +2,12 @@ name: VARTA MCA OGD issuer identity research
 
 on:
   workflow_dispatch:
-  push:
-    branches: [main]
-    paths:
-      - "tools/import_ogd_company_master.py"
-      - "data/forgotten-shareholders/sebi-vanishing-notice-1999.csv"
-      - ".github/workflows/mca-ogd-issuer-research.yml"
 
 permissions:
   contents: write
 
 concurrency:
-  group: varta-mca-ogd-issuer-research
+  group: varta-mca-ogd-issuer-research-manual
   cancel-in-progress: false
 
 jobs:
@@ -35,9 +29,9 @@ jobs:
           fi
           echo "DATA_GOV_IN_API_KEY is present (value intentionally not displayed)."
       - name: Preflight official MCA OGD endpoint (one small request)
-        run: python tools/import_ogd_company_master.py --preflight-only --timeout 10 --retries 0
+        run: python tools/import_ogd_company_master.py --timeout 45 --preflight-timeout 120 --retries 3 --retry-base-delay 5 --preflight-only
       - name: Query official MCA Company Master Data (bounded requests and early stop)
-        run: python tools/import_ogd_company_master.py --delay 2 --timeout 12 --retries 1 --max-consecutive-errors 3
+        run: python tools/import_ogd_company_master.py --timeout 45 --preflight-timeout 120 --retries 3 --retry-base-delay 5 --delay 3 --max-consecutive-errors 3 --preflight-validated
       - name: Commit completed issuer candidate register
         if: success()
         run: |
