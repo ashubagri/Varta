@@ -122,9 +122,9 @@ class ForgottenShareholdersEvidenceTests(unittest.TestCase):
     def test_normalized_lifecycle_feed_is_separate_and_rendered(self):
         feed = json.loads((DATA / "exchange-lifecycle-events.json").read_text(encoding="utf-8"))
         self.assertEqual(feed["dataset_status"], "partial_primary_evidence")
-        self.assertEqual(feed["coverage"]["normalized_event_records"], 13)
-        self.assertEqual(feed["coverage"]["normalized_issuers"], 4)
-        self.assertEqual(len(feed["events"]), 13)
+        self.assertEqual(feed["coverage"]["normalized_event_records"], 17)
+        self.assertEqual(feed["coverage"]["normalized_issuers"], 5)
+        self.assertEqual(len(feed["events"]), 17)
         ids = [event["event_id"] for event in feed["events"]]
         self.assertEqual(len(ids), len(set(ids)))
         for event in feed["events"]:
@@ -166,6 +166,26 @@ class ForgottenShareholdersEvidenceTests(unittest.TestCase):
             self.assertIn(heading, page)
         self.assertIn("td.colSpan=9;td.textContent='No normalized lifecycle events have passed the evidence gate yet.", page)
         self.assertIn("conversion_evidence_status", page)
+
+    def test_aircommand_dse_suspension_is_separate_from_cse_lifecycle(self):
+        feed = json.loads((DATA / "exchange-lifecycle-events.json").read_text(encoding="utf-8"))
+        rows = [event for event in feed["events"] if event["issuer_id"] == "VFS-0074"]
+        self.assertEqual(len(rows), 4)
+        cse_listing = next(event for event in rows if event["event_type"] == "listing_admission")
+        self.assertEqual((cse_listing["exchange"], cse_listing["security_id"], cse_listing["event_date"]), ("CSE", "CSE-011086", "1993-08-13"))
+        dse_suspension = next(event for event in rows if event["event_type"] == "trading_suspension")
+        self.assertEqual((dse_suspension["exchange"], dse_suspension["security_id"], dse_suspension["event_date"]), ("DSE", "DSE-06406", "2002-03-04"))
+        self.assertEqual(dse_suspension["security_continuity"], "unresolved")
+        self.assertEqual(dse_suspension["conversion_evidence_status"], "unresolved")
+        self.assertNotEqual(dse_suspension["security_id"], cse_listing["security_id"])
+        notice = next(event for event in rows if event["event_type"] == "delisting_proposed")
+        self.assertEqual(notice["announcement_date"], "2023-03-23")
+        self.assertIsNone(notice["event_date"])
+        status = next(event for event in rows if event["event_type"] == "post_delisting_status")
+        self.assertIn("De-listed", status["reason"])
+        self.assertIsNone(status["event_date"])
+        schema = json.loads((DATA / "exchange-lifecycle-event.schema.json").read_text(encoding="utf-8"))
+        self.assertIn("DSE", schema["properties"]["exchange"]["enum"])
 
     def test_abner_and_alexcon_cse_records_keep_notice_dates_distinct_from_effective_dates(self):
         feed = json.loads((DATA / "exchange-lifecycle-events.json").read_text(encoding="utf-8"))

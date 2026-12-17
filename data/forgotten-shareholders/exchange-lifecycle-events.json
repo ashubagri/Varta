@@ -2,10 +2,11 @@
   "schema": "./exchange-lifecycle-event.schema.json",
   "dataset_status": "partial_primary_evidence",
   "coverage": {
-    "normalized_event_records": 13,
-    "normalized_issuers": 4,
+    "normalized_event_records": 17,
+    "normalized_issuers": 5,
     "cse_notice_rows_total": 217,
-    "cse_notice_rows_normalized": 4,
+    "cse_notice_rows_normalized": 5,
+    "dse_suspension_records": 1,
     "legacy_company_history_events": "not_migrated"
   },
   "events": [
@@ -424,15 +425,144 @@
         "The database status snapshot does not disclose the operative effective delisting date or exit-offer outcome.",
         "It does not establish a successor security, ISIN, legal dissolution or any holder's entitlement."
       ]
+    },
+    {
+      "event_id": "XLE-0014",
+      "issuer_id": "VFS-0074",
+      "security_id": "CSE-011086",
+      "event_type": "listing_admission",
+      "exchange": "CSE",
+      "event_date": "1993-08-13",
+      "announcement_date": null,
+      "symbol_before": null,
+      "symbol_after": null,
+      "isin_before": null,
+      "isin_after": null,
+      "security_continuity": "issuer_only",
+      "successor_security_id": null,
+      "conversion_evidence_status": "not_applicable",
+      "order_or_notice_reference": null,
+      "reason": "The CSE company database reports the Date of Listing as 1993-08-13 for scrip 011086.",
+      "evidence_status": "verified_primary",
+      "source": {
+        "authority": "The Calcutta Stock Exchange Ltd.",
+        "title": "CSE Company Database — AIRCOMMAND AIRTECHNICS LTD (scrip 011086)",
+        "url": "https://www.cse-india.com/listi/database/30",
+        "document_date": null,
+        "retrieved_on": "2026-12-17",
+        "page_or_clause": "Issuer record: CSE Scrip Code 011086; Company Status; Date of Listing",
+        "sha256": null
+      },
+      "interpretation_limits": [
+        "This is the CSE database listing date for the issuer/scrip only; it does not establish an ISIN or continuous trading.",
+        "It does not establish any relationship to a separate DSE file/security identifier."
+      ]
+    },
+    {
+      "event_id": "XLE-0015",
+      "issuer_id": "VFS-0074",
+      "security_id": "DSE-06406",
+      "event_type": "trading_suspension",
+      "exchange": "DSE",
+      "event_date": "2002-03-04",
+      "announcement_date": null,
+      "symbol_before": null,
+      "symbol_after": null,
+      "isin_before": null,
+      "isin_after": null,
+      "security_continuity": "unresolved",
+      "successor_security_id": null,
+      "conversion_evidence_status": "unresolved",
+      "order_or_notice_reference": "DSE List of Suspended Companies as on 29-Oct-2012; file no. 6406",
+      "reason": "The Delhi Stock Exchange's historical suspended-company list records AIRCOMMAND AIRTECHNICS LTD, file no. 6406, with suspension date 4 March 2002.",
+      "evidence_status": "verified_primary",
+      "source": {
+        "authority": "Delhi Stock Exchange Ltd.",
+        "title": "List of Suspended Companies as on 29-Oct-2012",
+        "url": "https://www.dseindia.org.in/suspended.pdf#page=1",
+        "document_date": "2012-10-29",
+        "retrieved_on": "2026-12-17",
+        "page_or_clause": "Page 1, row 37: file no. 6406, AIRCOMMAND AIRTECHNICS LTD, suspension date 4 March 2002",
+        "sha256": null
+      },
+      "interpretation_limits": [
+        "The DSE file no. 6406 is kept separate from CSE scrip 011086; the matching issuer name does not prove the two exchange securities are identical.",
+        "The list does not establish a later DSE restoration/revocation date, current DSE status or any conversion to the CSE security."
+      ]
+    },
+    {
+      "event_id": "XLE-0016",
+      "issuer_id": "VFS-0074",
+      "security_id": "CSE-011086",
+      "event_type": "delisting_proposed",
+      "exchange": "CSE",
+      "event_date": null,
+      "announcement_date": "2023-03-23",
+      "symbol_before": null,
+      "symbol_after": null,
+      "isin_before": null,
+      "isin_after": null,
+      "security_continuity": "issuer_only",
+      "successor_security_id": null,
+      "conversion_evidence_status": "unresolved",
+      "order_or_notice_reference": "CSE/LD/15801/2023; notice serial 4; scrip 11086",
+      "reason": "The CSE notice states that 217 named companies are being delisted under Rule 21(2)(b) of the Securities Contracts (Regulation) Rules, 1957, and includes scrip 11086. The reviewed notice does not state an individual operative effective date for this scrip.",
+      "evidence_status": "verified_primary",
+      "source": {
+        "authority": "The Calcutta Stock Exchange Ltd.",
+        "title": "Notice CSE/LD/15801/2023 — 217 companies being delisted",
+        "url": "https://www.cse-india.com/upload/cse_notice/NOTICE_FOR_217_DELISTED_COMPANIES.pdf#page=1",
+        "document_date": "2023-03-23",
+        "retrieved_on": "2026-12-17",
+        "page_or_clause": "Page 1: Rule 21(2)(b) notice; serial 4, scrip 11086",
+        "sha256": null
+      },
+      "interpretation_limits": [
+        "The notice date is an announcement date, not an individual effective delisting date.",
+        "The notice does not establish exit-offer payment, IEPF transfer, legal dissolution, successor-security mapping or holder entitlement."
+      ]
+    },
+    {
+      "event_id": "XLE-0017",
+      "issuer_id": "VFS-0074",
+      "security_id": "CSE-011086",
+      "event_type": "post_delisting_status",
+      "exchange": "CSE",
+      "event_date": null,
+      "announcement_date": null,
+      "symbol_before": null,
+      "symbol_after": null,
+      "isin_before": null,
+      "isin_after": null,
+      "security_continuity": "issuer_only",
+      "successor_security_id": null,
+      "conversion_evidence_status": "unresolved",
+      "order_or_notice_reference": "CSE company database record for scrip 011086",
+      "reason": "The CSE company database labels AIRCOMMAND AIRTECHNICS LTD as De-listed; status snapshot observed on 2026-12-17.",
+      "evidence_status": "verified_primary",
+      "source": {
+        "authority": "The Calcutta Stock Exchange Ltd.",
+        "title": "CSE Company Database — AIRCOMMAND AIRTECHNICS LTD (scrip 011086)",
+        "url": "https://www.cse-india.com/listi/database/30",
+        "document_date": null,
+        "retrieved_on": "2026-12-17",
+        "page_or_clause": "Issuer record: CSE Scrip Code 011086; Company Status; Date of Listing",
+        "sha256": null
+      },
+      "interpretation_limits": [
+        "The database status snapshot does not disclose the operative effective delisting date or exit-offer outcome.",
+        "It does not establish a successor security or any link to the DSE file no. 6406."
+      ]
     }
   ],
   "limitations": [
-    "The normalized feed currently covers four CSE issuers/scrips and thirteen source-backed records. It is a verified subset, not a complete exchange history.",
-    "Individual operative delisting effective dates and exit-offer outcomes remain unresolved for the issuers represented by 2023 notice rows.",
+    "The normalized feed currently covers five CSE issuers/scrips and seventeen source-backed records, including one dated DSE suspension record. It is a verified subset, not a complete exchange history.",
+    "Individual operative delisting effective dates and exit-offer outcomes remain unresolved for the issuers represented by CSE 2023 notice rows.",
     "Asha Agro's CSE disclosure shows a historical SUSPENDED trading-status snapshot, but the suspension date and any restoration date/order are not established.",
+    "Aircommand's DSE file no. 6406 suspension and CSE scrip 011086 listing/delisting are distinct exchange records; no security-level equivalence is asserted.",
     "Abner Pharmaceuticals' NSDL former-name/ISIN evidence does not establish a CSE scrip or physical-certificate crosswalk to the later name/ISIN.",
     "No CIN/ISIN continuity, successor-security mapping, shareholder conversion, IEPF transfer or individual entitlement is inferred unless supported by a separate primary security-level bridge.",
-    "Legacy free-text history and the 217-row CSE notice index remain separate; only four issuer records have been normalized from the notice.",
+    "Legacy free-text history and the 217-row CSE notice index remain separate; only five issuer records have been normalized from the notice.",
     "No match or empty subset is evidence that a security was never listed, suspended, delisted or relisted."
   ]
 }
