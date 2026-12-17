@@ -2942,3 +2942,13 @@ GitHub Actions site-check run `49746243306` and Pages deployment run `4974624107
 - Directors' report states no dividend was recommended and Section 125(2) did not apply because no dividend was declared and paid in the preceding year. Searchable report text contains no IEPF or suspense-account text; this is not evidence that no historic IEPF filing or unclaimed shares exist. Secretarial audit says no delisting/proposed delisting occurred during FY2024-25; this is a period-specific statement, not current status.
 - Updated issuer-year coverage, public IEPF disclosure, dividend disclosure and RTA evidence registers. No original MCA IEPF-2/IEPF-4 filing history was verified.
 - Annual-report coverage now totals 350 rows: 14 reviewed, 5 access-restricted and 331 not yet checked (336 not reviewed). Original IEPF workqueue remains 140 rows, all unverified.
+
+ 
+## 17 December 2026 — Hitesh Textile Mills historical BSE status corroborated from SEBI primary order (VFS-0028)
+
+- Reviewed SEBI Adjudication Order No. AKD/AO-1-40/2018-19 dated 28-Nov-2018: https://www.sebi.gov.in/sebi_data/attachdocs/nov-2018/1543398761768.pdf#page=12
+- The order's paragraph 12.1 table row 20 records Hitesh Textile Mills Ltd. as “BSE: Compulsory Delisted”. Paragraph 14 says BSE, by email dated 27-Sep-2018, confirmed that all 40 noticee companies were “delisted”. Paragraph 13 separately states that Ahmedabad Stock Exchange had been granted exit by SEBI on 02-Apr-2018.
+- The SEBI order identifies the issuer at 26 Rajnikant Mansion, 2nd Floor, 51/55 Old Hanuman Lane, Mumbai. This matches the address in the MCA-hosted 1994 registration list already captured for HITESH TEXTILE MILLS LIMITED, CIN L17100MH1994PLC076502. This strengthens the historical notice-name to MCA legal-entity crosswalk.
+- Updated issuer-verification-register.csv and appended a dated primary-source observation to historical-listing-evidence.csv. The 2018 status is explicitly historical. No current status, BSE scrip 531284, ISIN, successor security or holder entitlement is inferred.
+- Annual-report coverage is unchanged: 14/350 reviewed, 5 restricted and 331 not yet checked. All 140 original MCA IEPF-2/IEPF-4 issuer/form rows remain unverified. This update reviewed no annual report and captured no original IEPF form.
+- Next evidence gate: original BSE admission and compulsory-delisting notice/order, scrip 531284 validation, and official NSDL/CDSL ISIN lifecycle records.
