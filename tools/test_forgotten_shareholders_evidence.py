@@ -856,6 +856,33 @@ class ForgottenShareholdersEvidenceTests(unittest.TestCase):
             self.assertEqual(item["volume_semantics"],
                              "framework catalogue metadata; not a VARTA download or imported-row count")
 
+    def test_jma_rta_route_and_aggregate_iepf_transfer_are_source_bounded(self):
+        rta = read_rows(DATA / "issuer-rta-evidence.csv")
+        jma_rta = [row for row in rta if row.get("record_id") == "RTA-0006"]
+        self.assertEqual(len(jma_rta), 1)
+        self.assertEqual(jma_rta[0]["varta_id"], "VFS-0124")
+        self.assertEqual(jma_rta[0]["cin"], "L35999HR1998PLC033943")
+        self.assertEqual(jma_rta[0]["security_isin"], "INE412C01023")
+        self.assertEqual(jma_rta[0]["rta_name"], "MAS Services Limited")
+        self.assertIn("#page=49", jma_rta[0]["evidence_url"])
+
+        routes = read_rows(DATA / "issuer-rta-contact-directory.csv")
+        route = [row for row in routes if row.get("varta_id") == "VFS-0124"]
+        self.assertEqual(len(route), 1)
+        self.assertEqual(route[0]["rta_email"], "investor@masserv.com")
+        self.assertIn("04-Feb-2027", route[0]["scope_notes"])
+        self.assertIn("not a generic IEPF claim route", route[0]["scope_notes"])
+
+        iepf = read_rows(DATA / "issuer-iepfevidence-register.csv")
+        transfer = [row for row in iepf if row.get("record_id") == "IEPF-0014"]
+        self.assertEqual(len(transfer), 1)
+        self.assertEqual(transfer[0]["issuer_name"], "JULLUNDUR MOTOR AGENCY (DELHI) LIMITED")
+        self.assertIn("FY2017-18 final dividend", transfer[0]["public_evidence_description"])
+        self.assertIn("FY2018-19 interim dividend", transfer[0]["public_evidence_description"])
+        self.assertIn("#page=22", transfer[0]["source_url"])
+        self.assertIn("No holder names", transfer[0]["personal_data_policy"])
+        self.assertIn("not stated", transfer[0]["verification_note"].lower())
+
 if __name__ == "__main__":
     unittest.main()
 
