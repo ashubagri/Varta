@@ -2691,3 +2691,13 @@ GitHub Actions site-check run `49746243306` and Pages deployment run `4974624107
 - Updated the legacy workflow tests to assert the new Detect candidate checkpoint changes step and the single atomic Commit OGD candidate checkpoint and status manifest step. Split the two git-add commands for readability; both files remain staged for the same commit.
 - The main OGD workflow run 49989075636 was already running its official authenticated query stage when this test-only repair was prepared. The test-only push does not touch importer/workflow trigger paths, so it does not start another OGD query run. The active run can rebase its candidate/status commit over this test commit.
 - Files changed: tools/test_forgotten_shareholders_evidence.py, tools/test_import_ogd_company_master.py (no change expected), .github/workflows/ogd-company-master-sync.yml, and this progress log. The current failing assertions are corrected; validation must pass on the new commit before being claimed.
+
+
+## 17 December 2026 — CILSON conflicting listing dates and suspension snapshot normalized
+
+- Added five primary-source CSE records for existing VARTA issuer VFS-0014, CILSON FINANCE & INVESTMENT LTD / scrip 13069: CSE database listing date 1995-08-03; CSE profile listing date 05-Aug-1995; profile trading status SUSPENDED with no effective date/order; 2023 CSE/LD/15801/2023 notice (serial 35; announcement date only); and CSE database De-listed status snapshot observed 2026-12-17.
+- The two official CSE listing dates are preserved as separate records with evidence_status conflicting; neither is chosen as canonical. The suspension remains partial_primary with event_date null. The 2023 notice remains delisting_proposed with event_date null. The later database status does not supply the effective delisting date or exit-offer outcome.
+- Added two official CSE sources to the source register and a regression test proving that listing-date conflict, suspension snapshot and delisting notice remain distinct. No CIN, ISIN, successor, holder conversion or entitlement is inferred.
+- Coverage now records 22 normalized events across 6 issuers, 6 of 217 CSE notice rows normalized, and 1 dated DSE suspension record. Files changed: exchange-lifecycle-events.json, official-data-access-register.csv, tools/test_forgotten_shareholders_evidence.py and this progress log.
+- Correction to the prior test-alignment note: commit a6f2c7f also split the two git-add commands in the OGD workflow, so it did trigger one additional OGD run. The workflow concurrency setting queues that run behind the active sync rather than cancelling it.
+- Privacy: only issuer-level scrip/date/status fields were recorded; no shareholder or director personal data accessed, copied or published.

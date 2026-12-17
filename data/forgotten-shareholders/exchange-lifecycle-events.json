@@ -2,10 +2,10 @@
   "schema": "./exchange-lifecycle-event.schema.json",
   "dataset_status": "partial_primary_evidence",
   "coverage": {
-    "normalized_event_records": 17,
-    "normalized_issuers": 5,
+    "normalized_event_records": 22,
+    "normalized_issuers": 6,
     "cse_notice_rows_total": 217,
-    "cse_notice_rows_normalized": 5,
+    "cse_notice_rows_normalized": 6,
     "dse_suspension_records": 1,
     "legacy_company_history_events": "not_migrated"
   },
@@ -553,16 +553,178 @@
         "The database status snapshot does not disclose the operative effective delisting date or exit-offer outcome.",
         "It does not establish a successor security or any link to the DSE file no. 6406."
       ]
+    },
+    {
+      "event_id": "XLE-0018",
+      "issuer_id": "VFS-0014",
+      "security_id": "CSE-013069",
+      "event_type": "listing_admission",
+      "exchange": "CSE",
+      "event_date": "1995-08-03",
+      "announcement_date": null,
+      "symbol_before": null,
+      "symbol_after": null,
+      "isin_before": null,
+      "isin_after": null,
+      "security_continuity": "issuer_only",
+      "successor_security_id": null,
+      "conversion_evidence_status": "not_applicable",
+      "order_or_notice_reference": null,
+      "reason": "The CSE company database reports Date of Listing 1995-08-03; a separate CSE profile reports 05-Aug-1995. Both primary-source dates are retained as conflicting evidence; no canonical date is selected.",
+      "evidence_status": "conflicting",
+      "source": {
+        "authority": "The Calcutta Stock Exchange Ltd.",
+        "title": "CSE Company Database — CILSON FINANCE & INVESTMENT LTD (scrip 013069)",
+        "url": "https://www.cse-india.com/listi/database/390",
+        "document_date": null,
+        "retrieved_on": "2026-12-17",
+        "page_or_clause": "Issuer record: CSE Scrip Code 013069; Company Status De-listed; Date of Listing 1995-08-03",
+        "sha256": null
+      },
+      "interpretation_limits": [
+        "The CSE database and CSE profile disagree by two days on the original listing date; neither date is promoted as canonical without an exchange clarification.",
+        "This is not evidence of two separate admissions."
+      ]
+    },
+    {
+      "event_id": "XLE-0019",
+      "issuer_id": "VFS-0014",
+      "security_id": "CSE-013069",
+      "event_type": "listing_admission",
+      "exchange": "CSE",
+      "event_date": "1995-08-05",
+      "announcement_date": null,
+      "symbol_before": null,
+      "symbol_after": null,
+      "isin_before": null,
+      "isin_after": null,
+      "security_continuity": "issuer_only",
+      "successor_security_id": null,
+      "conversion_evidence_status": "not_applicable",
+      "order_or_notice_reference": null,
+      "reason": "The CSE listed-company profile reports Date of Initial Listing 05-Aug-1995; the CSE company database separately reports 1995-08-03. Both primary-source dates are retained as conflicting evidence; no canonical date is selected.",
+      "evidence_status": "conflicting",
+      "source": {
+        "authority": "The Calcutta Stock Exchange Ltd.",
+        "title": "CSE listed-company disclosure — CILSON FINANCE & INVESTMENT LTD (scrip 13069)",
+        "url": "https://www.cse-india.com/listi/company/420",
+        "document_date": null,
+        "retrieved_on": "2026-12-17",
+        "page_or_clause": "Issuer record: scrip 13069; Date of Initial Listing 05-Aug-1995; Status of Trading SUSPENDED",
+        "sha256": null
+      },
+      "interpretation_limits": [
+        "The CSE profile and CSE database disagree by two days on the original listing date; neither date is promoted as canonical without an exchange clarification.",
+        "This is not evidence of two separate admissions."
+      ]
+    },
+    {
+      "event_id": "XLE-0020",
+      "issuer_id": "VFS-0014",
+      "security_id": "CSE-013069",
+      "event_type": "trading_suspension",
+      "exchange": "CSE",
+      "event_date": null,
+      "announcement_date": null,
+      "symbol_before": null,
+      "symbol_after": null,
+      "isin_before": null,
+      "isin_after": null,
+      "security_continuity": "issuer_only",
+      "successor_security_id": null,
+      "conversion_evidence_status": "unresolved",
+      "order_or_notice_reference": null,
+      "reason": "The CSE listed-company profile reports Status of Trading as SUSPENDED for scrip 13069; the reviewed profile does not provide an operative suspension effective date or order reference.",
+      "evidence_status": "partial_primary",
+      "source": {
+        "authority": "The Calcutta Stock Exchange Ltd.",
+        "title": "CSE listed-company disclosure — CILSON FINANCE & INVESTMENT LTD (scrip 13069)",
+        "url": "https://www.cse-india.com/listi/company/420",
+        "document_date": null,
+        "retrieved_on": "2026-12-17",
+        "page_or_clause": "Issuer record: scrip 13069; Date of Initial Listing 05-Aug-1995; Status of Trading SUSPENDED",
+        "sha256": null
+      },
+      "interpretation_limits": [
+        "This is a CSE trading-status snapshot, not a dated suspension event or operative suspension order.",
+        "It does not establish a later restoration date or the duration of suspension."
+      ]
+    },
+    {
+      "event_id": "XLE-0021",
+      "issuer_id": "VFS-0014",
+      "security_id": "CSE-013069",
+      "event_type": "delisting_proposed",
+      "exchange": "CSE",
+      "event_date": null,
+      "announcement_date": "2023-03-23",
+      "symbol_before": null,
+      "symbol_after": null,
+      "isin_before": null,
+      "isin_after": null,
+      "security_continuity": "issuer_only",
+      "successor_security_id": null,
+      "conversion_evidence_status": "unresolved",
+      "order_or_notice_reference": "CSE/LD/15801/2023; notice serial 35; scrip 13069",
+      "reason": "The CSE notice states that 217 named companies are being delisted under Rule 21(2)(b) of the Securities Contracts (Regulation) Rules, 1957, and includes scrip 13069. The reviewed notice does not state an individual operative effective date for this scrip.",
+      "evidence_status": "verified_primary",
+      "source": {
+        "authority": "The Calcutta Stock Exchange Ltd.",
+        "title": "Notice CSE/LD/15801/2023 — 217 companies being delisted",
+        "url": "https://www.cse-india.com/upload/cse_notice/NOTICE_FOR_217_DELISTED_COMPANIES.pdf#page=2",
+        "document_date": "2023-03-23",
+        "retrieved_on": "2026-12-17",
+        "page_or_clause": "Page 2, serial 35, scrip 13069",
+        "sha256": null
+      },
+      "interpretation_limits": [
+        "The notice date is an announcement date, not an individual effective delisting date.",
+        "The notice does not establish exit-offer payment, IEPF transfer, legal dissolution, successor-security mapping or holder entitlement."
+      ]
+    },
+    {
+      "event_id": "XLE-0022",
+      "issuer_id": "VFS-0014",
+      "security_id": "CSE-013069",
+      "event_type": "post_delisting_status",
+      "exchange": "CSE",
+      "event_date": null,
+      "announcement_date": null,
+      "symbol_before": null,
+      "symbol_after": null,
+      "isin_before": null,
+      "isin_after": null,
+      "security_continuity": "issuer_only",
+      "successor_security_id": null,
+      "conversion_evidence_status": "unresolved",
+      "order_or_notice_reference": "CSE company database record for scrip 013069",
+      "reason": "The CSE company database labels CILSON FINANCE & INVESTMENT LTD as De-listed; this is a status snapshot observed on 2026-12-17.",
+      "evidence_status": "verified_primary",
+      "source": {
+        "authority": "The Calcutta Stock Exchange Ltd.",
+        "title": "CSE Company Database — CILSON FINANCE & INVESTMENT LTD (scrip 013069)",
+        "url": "https://www.cse-india.com/listi/database/390",
+        "document_date": null,
+        "retrieved_on": "2026-12-17",
+        "page_or_clause": "Issuer record: CSE Scrip Code 013069; Company Status De-listed; Date of Listing 1995-08-03",
+        "sha256": null
+      },
+      "interpretation_limits": [
+        "The database status snapshot does not disclose the operative effective delisting date or exit-offer outcome.",
+        "It does not establish successor security, ISIN continuity, IEPF transfer or any holder's entitlement."
+      ]
     }
   ],
   "limitations": [
-    "The normalized feed currently covers five CSE issuers/scrips and seventeen source-backed records, including one dated DSE suspension record. It is a verified subset, not a complete exchange history.",
+    "The normalized feed currently covers six CSE issuers/scrips and twenty-two source-backed records, including one dated DSE suspension record. It is a verified subset, not a complete exchange history.",
+    "CILSON's two official CSE pages differ by two days on its original listing date; both dates remain marked conflicting pending exchange clarification.",
+    "CILSON's CSE profile records a SUSPENDED trading-status snapshot without an operative suspension date; the CSE 2023 notice is only an announcement and the later database shows De-listed. No exact transition date is inferred.",
     "Individual operative delisting effective dates and exit-offer outcomes remain unresolved for the issuers represented by CSE 2023 notice rows.",
     "Asha Agro's CSE disclosure shows a historical SUSPENDED trading-status snapshot, but the suspension date and any restoration date/order are not established.",
     "Aircommand's DSE file no. 6406 suspension and CSE scrip 011086 listing/delisting are distinct exchange records; no security-level equivalence is asserted.",
     "Abner Pharmaceuticals' NSDL former-name/ISIN evidence does not establish a CSE scrip or physical-certificate crosswalk to the later name/ISIN.",
     "No CIN/ISIN continuity, successor-security mapping, shareholder conversion, IEPF transfer or individual entitlement is inferred unless supported by a separate primary security-level bridge.",
-    "Legacy free-text history and the 217-row CSE notice index remain separate; only five issuer records have been normalized from the notice.",
+    "Legacy free-text history and the 217-row CSE notice index remain separate; only six issuer records have been normalized from the notice.",
     "No match or empty subset is evidence that a security was never listed, suspended, delisted or relisted."
   ]
 }

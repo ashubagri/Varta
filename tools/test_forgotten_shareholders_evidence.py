@@ -122,9 +122,9 @@ class ForgottenShareholdersEvidenceTests(unittest.TestCase):
     def test_normalized_lifecycle_feed_is_separate_and_rendered(self):
         feed = json.loads((DATA / "exchange-lifecycle-events.json").read_text(encoding="utf-8"))
         self.assertEqual(feed["dataset_status"], "partial_primary_evidence")
-        self.assertEqual(feed["coverage"]["normalized_event_records"], 17)
-        self.assertEqual(feed["coverage"]["normalized_issuers"], 5)
-        self.assertEqual(len(feed["events"]), 17)
+        self.assertEqual(feed["coverage"]["normalized_event_records"], 22)
+        self.assertEqual(feed["coverage"]["normalized_issuers"], 6)
+        self.assertEqual(len(feed["events"]), 22)
         ids = [event["event_id"] for event in feed["events"]]
         self.assertEqual(len(ids), len(set(ids)))
         for event in feed["events"]:
@@ -166,6 +166,23 @@ class ForgottenShareholdersEvidenceTests(unittest.TestCase):
             self.assertIn(heading, page)
         self.assertIn("td.colSpan=9;td.textContent='No normalized lifecycle events have passed the evidence gate yet.", page)
         self.assertIn("conversion_evidence_status", page)
+
+    def test_cilson_cse_listing_date_conflict_and_suspension_are_not_resolved_by_guess(self):
+        feed = json.loads((DATA / "exchange-lifecycle-events.json").read_text(encoding="utf-8"))
+        rows = [event for event in feed["events"] if event["issuer_id"] == "VFS-0014"]
+        self.assertEqual(len(rows), 5)
+        listings = [event for event in rows if event["event_type"] == "listing_admission"]
+        self.assertEqual({event["event_date"] for event in listings}, {"1995-08-03", "1995-08-05"})
+        self.assertTrue(all(event["evidence_status"] == "conflicting" for event in listings))
+        suspension = next(event for event in rows if event["event_type"] == "trading_suspension")
+        self.assertIsNone(suspension["event_date"])
+        self.assertEqual(suspension["evidence_status"], "partial_primary")
+        notice = next(event for event in rows if event["event_type"] == "delisting_proposed")
+        self.assertEqual(notice["announcement_date"], "2023-03-23")
+        self.assertIsNone(notice["event_date"])
+        status = next(event for event in rows if event["event_type"] == "post_delisting_status")
+        self.assertIn("De-listed", status["reason"])
+        self.assertIsNone(status["event_date"])
 
     def test_aircommand_dse_suspension_is_separate_from_cse_lifecycle(self):
         feed = json.loads((DATA / "exchange-lifecycle-events.json").read_text(encoding="utf-8"))
