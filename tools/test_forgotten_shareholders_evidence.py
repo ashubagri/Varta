@@ -128,7 +128,7 @@ class ForgottenShareholdersEvidenceTests(unittest.TestCase):
         ids = [event["event_id"] for event in feed["events"]]
         self.assertEqual(len(ids), len(set(ids)))
         for event in feed["events"]:
-            self.assertIn(event["evidence_status"], {"verified_primary", "partial_primary"})
+            self.assertIn(event["evidence_status"], {"verified_primary", "partial_primary", "conflicting"})
             self.assertTrue(event["source"]["url"].startswith("https://"))
             self.assertTrue(event["source"]["retrieved_on"])
             self.assertTrue(event["interpretation_limits"])

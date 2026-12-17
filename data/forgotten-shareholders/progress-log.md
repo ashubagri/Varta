@@ -2701,3 +2701,10 @@ GitHub Actions site-check run `49746243306` and Pages deployment run `4974624107
 - Coverage now records 22 normalized events across 6 issuers, 6 of 217 CSE notice rows normalized, and 1 dated DSE suspension record. Files changed: exchange-lifecycle-events.json, official-data-access-register.csv, tools/test_forgotten_shareholders_evidence.py and this progress log.
 - Correction to the prior test-alignment note: commit a6f2c7f also split the two git-add commands in the OGD workflow, so it did trigger one additional OGD run. The workflow concurrency setting queues that run behind the active sync rather than cancelling it.
 - Privacy: only issuer-level scrip/date/status fields were recorded; no shareholder or director personal data accessed, copied or published.
+
+
+## 17 December 2026 — conflicting evidence test allowlist corrected
+
+- Site-check run 49989956692 on CILSON commit 3fc39f5 ran 75 tests and found one test-only failure: the generic lifecycle-feed assertion allowed verified_primary and partial_primary but did not yet allow the intentionally used conflicting status for two CSE listing-date sources.
+- Updated the generic assertion to allow conflicting while the issuer-specific CILSON regression test continues to require both listing records to remain conflicting and both dates to remain visible. No event data or evidence status was changed.
+- Files changed: tools/test_forgotten_shareholders_evidence.py and this progress log. Revalidation is required before claiming the CILSON batch passed.
