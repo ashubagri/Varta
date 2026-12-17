@@ -2,12 +2,14 @@
   "schema": "./exchange-lifecycle-event.schema.json",
   "dataset_status": "partial_primary_evidence",
   "coverage": {
-    "normalized_event_records": 22,
-    "normalized_issuers": 6,
+    "normalized_event_records": 24,
+    "normalized_issuers": 7,
     "cse_notice_rows_total": 217,
     "cse_notice_rows_normalized": 6,
     "dse_suspension_records": 1,
-    "legacy_company_history_events": "not_migrated"
+    "legacy_company_history_events": "not_migrated",
+    "supplemental_issuer_cases": 1,
+    "coverage_note": "Includes one supplemental external issuer case (Eastern General Industries Ltd.) outside the 70-name SEBI starter cohort. Its 2025 CSE delisting date is supported by the issuer exit announcement, but CIN and ISIN conflicts in later notices remain unresolved; no successor or holder entitlement is inferred."
   },
   "events": [
     {
@@ -713,6 +715,60 @@
         "The database status snapshot does not disclose the operative effective delisting date or exit-offer outcome.",
         "It does not establish successor security, ISIN continuity, IEPF transfer or any holder's entitlement."
       ]
+    },
+    {
+      "event_id": "XLE-0023",
+      "issuer_id": "SUP-EGIL-001",
+      "security_id": "CSE-015070",
+      "event_type": "listing_admission",
+      "exchange": "CSE",
+      "event_date": "1997-02-26",
+      "announcement_date": null,
+      "symbol_before": null,
+      "symbol_after": null,
+      "isin_before": null,
+      "isin_after": null,
+      "security_continuity": "unresolved",
+      "successor_security_id": null,
+      "conversion_evidence_status": "unresolved",
+      "order_or_notice_reference": "CSE Company Database; scrip 015070",
+      "reason": "CSE's company database records Eastern General Industries Ltd., CSE scrip 015070, date of listing 1997-02-26; the same current database page labels the issuer De-listed. The page is a database observation, not the original admission order.",
+      "evidence_status": "partial_primary",
+      "source": {
+        "authority": "Calcutta Stock Exchange",
+        "title": "CSE Company Database — Eastern General Industries Ltd. (scrip 015070)",
+        "url": "https://www.cse-india.com/listi/database/580",
+        "document_date": null,
+        "retrieved_on": "2026-12-17",
+        "page_or_clause": "Issuer row for EASTERN GENERAL INDUSTRIES LTD"
+      }
+    },
+    {
+      "event_id": "XLE-0024",
+      "issuer_id": "SUP-EGIL-001",
+      "security_id": "CSE-015070",
+      "event_type": "delisting_effective",
+      "exchange": "CSE",
+      "event_date": "2025-07-08",
+      "announcement_date": "2025-07-16",
+      "symbol_before": null,
+      "symbol_after": null,
+      "isin_before": "INEGGJ001016",
+      "isin_after": null,
+      "security_continuity": "unresolved",
+      "successor_security_id": null,
+      "conversion_evidence_status": "unresolved",
+      "order_or_notice_reference": "CSE/LD/DLL/16840/2025 dated 07-Jul-2025",
+      "reason": "The issuer's exit post-offer public announcement states that CSE communicated delisting effective 08-Jul-2025; it records ISIN INEGGJ001016 and an exit price of ₹200.50 during 08-Jul-2025 to 07-Jul-2027, payable only to shareholders who validly tender. Later NSE-hosted quarterly notices report a conflicting CIN prefix (U01131WB1952PLC020342) and different ISIN observations (INE0GUO01016 and INE0GUQ01016); these have not been reconciled.",
+      "evidence_status": "conflicting",
+      "source": {
+        "authority": "SEBI-hosted issuer exit announcement",
+        "title": "Exit Post Offer Public Announcement to the Equity Shareholders of Eastern General Industries Limited",
+        "url": "https://www.sebi.gov.in/sebi_data/commondocs/jul-2025/AVI%20Polymers%20Limited_CPOOA_p.pdf",
+        "document_date": "2025-07-16",
+        "retrieved_on": "2026-12-17",
+        "page_or_clause": "Sections 1.1–1.2, 2.1–2.4"
+      }
     }
   ],
   "limitations": [
