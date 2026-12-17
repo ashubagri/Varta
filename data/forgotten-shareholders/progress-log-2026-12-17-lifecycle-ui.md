@@ -99,3 +99,5 @@
 - Privacy boundary maintained: no investor names, folios, DP/client identifiers, PAN/Aadhaar, bank details or claim documents were accessed or published. No shareholder payment or entitlement is inferred.
 - Branch: research/eastern-general-industries-exit-case. Commits: 9a180584b30932a57b9c3e42bf13bdfdb4ac7c2c, dca6e07550bcdcf3b6dccd1dd603e98e128d56ec, 3680916d08661f36ea29ee0ecf466eccf519f7d5, 790f64bfaf42aaa23120fa3d776f948875e4be5c, 90a97bcc10a6d26571c1c04038cd2a4e562da725.
 - Validation status at log time: source claims and event fields manually reviewed; automated regression suite, PR checks and Pages deployment remain pending. Do not call this deployed or fully verified until those checks complete.
+
+- Follow-up regression-test review corrected the new assertion to match the recorded interpretation limit wording (`does not prove`); commit `ba4d2f70ec7d3f22b3a6823c80447e64ccdb3316`. Automated CI is still queued.
