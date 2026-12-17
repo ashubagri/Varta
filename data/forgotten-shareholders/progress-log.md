@@ -2801,3 +2801,12 @@ GitHub Actions site-check run `49746243306` and Pages deployment run `4974624107
 ## 17 December 2026 — second stale IEPF browser assertion corrected
 
 - The site-check run 50036590245 passed HTML/link checks but failed a second browser assertion in `tools/check_mobile_pages.py`: the IEPF page summary still expected “3 public disclosures; 140 form-status rows” after the fourth public disclosure was added. Updated the expected count to four in commit ae48970e6ce1771a22e4b889f70d80e9e6b08e74. Revalidation is pending; no green CI claim is made until the subsequent run passes.
+
+
+## 17 December 2026 — Global Blooms CSE scrip crosswalk lead identified
+
+- Reviewed the official Calcutta Stock Exchange Company Database. It records GLOBAL BLOOMS I LTD, CSE scrip 017095, listing date 1997-02-26, status Suspended, paid-up capital ₹34,416,000, address 57-C Race Course, Coimbatore 641018; the State field is shown as KERALA despite the Coimbatore address and is retained as a source-data anomaly.
+- Compared this with the existing VFS-0024 Global Blooms (India) Limited leads: SEBI's official directory lists ISIN INE402601012 as ACTIVE; MCA's Coimbatore defaulting-company list records the exact name and registration no. 5659; secondary MCA-derived company data reports paid-up capital ₹34,416,000 and CIN candidate U00000TZ1994PLC005659, with FCI Colony, Coimbatore address. The exact paid-up-capital match is a strong crosswalk lead, but the shortened CSE name and address mismatch mean the legal entity/security link is NOT verified.
+- Added provisional HLE-0061 to `historical-listing-evidence.csv` and SEC-0094 to `issuer-security-history.csv`; annotated VFS-0024 in `issuer-verification-register.csv`. All entries explicitly retain the CSE status as Suspended (not delisted) and block ISIN/CSE-scrip merging until MCA name/CIN history and CSE/depository records prove continuity.
+- Primary CSE source: https://www.cse-india.com/listi/database/750 (database lines 142–153). Other existing leads: SEBI ISIN directory https://www.sebi.gov.in/isin/isin_g.html ; MCA Coimbatore defaulting-company list https://www.mca.gov.in/Ministry/Defaultingcomp/COIMBATORE.pdf#page=49 ; secondary CIN/capital candidate https://www.zaubacorp.com/GLOBAL-BLOOMS-INDIA-LIMITED-U00000TZ1994PLC005659.
+- No annual-report year was marked reviewed; Global Blooms' five FY rows remain unchecked. No IEPF-2/IEPF-4 original filing was verified. No shareholder-level data or entitlement was inferred.
