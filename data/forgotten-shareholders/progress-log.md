@@ -2810,3 +2810,9 @@ GitHub Actions site-check run `49746243306` and Pages deployment run `4974624107
 - Added provisional HLE-0061 to `historical-listing-evidence.csv` and SEC-0094 to `issuer-security-history.csv`; annotated VFS-0024 in `issuer-verification-register.csv`. All entries explicitly retain the CSE status as Suspended (not delisted) and block ISIN/CSE-scrip merging until MCA name/CIN history and CSE/depository records prove continuity.
 - Primary CSE source: https://www.cse-india.com/listi/database/750 (database lines 142–153). Other existing leads: SEBI ISIN directory https://www.sebi.gov.in/isin/isin_g.html ; MCA Coimbatore defaulting-company list https://www.mca.gov.in/Ministry/Defaultingcomp/COIMBATORE.pdf#page=49 ; secondary CIN/capital candidate https://www.zaubacorp.com/GLOBAL-BLOOMS-INDIA-LIMITED-U00000TZ1994PLC005659.
 - No annual-report year was marked reviewed; Global Blooms' five FY rows remain unchecked. No IEPF-2/IEPF-4 original filing was verified. No shareholder-level data or entitlement was inferred.
+
+
+## 17 December 2026 — Global Blooms identity evidence register updated
+
+- Added a separate issuer-identity evidence row for VFS-0024 documenting the primary CSE database observation for GLOBAL BLOOMS I LTD, scrip 017095, and the related official MCA registration-number and SEBI ISIN observations. The row explicitly records the secondary nature of the CIN/capital profile and the address/State anomaly; it does not assert that the CSE and MCA names are one legal entity.
+- Commit: 3e541925fb37cd93e17a8b1ca633ffe6d752478f. The CSE historical listing row HLE-0061, security candidate SEC-0094 and issuer-register annotation are in earlier commits a162ce9, d6bfb0b and 3a6170d. GitLab mirror succeeded for 3a6170d; latest mirror and site checks for the current main head are queued.
