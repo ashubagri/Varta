@@ -101,7 +101,7 @@ def main():
             assert all("Verified" in value and "Provisional" not in value for value in verified_cells)
             # Company-history IEPF panel: both public disclosures and issuer-level
             # filing-status rows must load from their separate CSV sources.
-            page.wait_for_function("document.querySelector('#iepfCount').textContent.includes('3 public disclosures; 140 form-status rows')")
+            page.wait_for_function("document.querySelector('#iepfCount').textContent.includes('4 public disclosures; 140 form-status rows')")
             assert page.locator("#iepfRows tr").count() == 143
             assert page.locator("#iepfRows a").count() >= 140
             page.locator("#q").fill("VFS-0032")
