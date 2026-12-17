@@ -15,7 +15,7 @@ This checkpoint was compiled from the current `main` branch CSV registers and wo
 | Company history events | 31 | Event rows; each retains its own evidence status |
 | Normalized exchange lifecycle feed | 22 | Source-gated events across 6 issuers; separate from legacy events |
 | CSE notice research queue | 217 | Notice-index cohort; 6 rows currently normalized into the lifecycle feed |
-| Annual-report workqueue | 350 | 10 reviewed; 5 access-restricted; 335 not yet checked; 340 not reviewed |
+| Annual-report workqueue | 350 | 13 reviewed; 5 access-restricted; 332 not yet checked; 337 not reviewed |
 | IEPF-2 / IEPF-4 workqueue | 140 | All 140 remain unverified for issuer-specific original MCA filing history |
 | Public issuer-level IEPF disclosures | 4 | Separate public disclosures; do not prove original MCA filing history |
 | MCA OGD candidate checkpoint | 60 of 70 | 1 exact-name candidate; 30 alias-variant candidates; 27 no-match/manual-review; 2 API-unavailable; 10 cohort names have no completed checkpoint |
@@ -45,7 +45,7 @@ The MCA data framework classifies the IEPF-2 corporate entity/compliance master 
 ## Current blockers and next execution order
 
 1. **MCA import:** obtain a lawful full OGD export or resolve the API query/import failure; record exact source vintage, file hash, raw row count, duplicate count and schema validation before any national import claim.
-2. **Annual reports:** complete the 340 unreviewed issuer-year rows using actual issuer/exchange-hosted reports or record an explicit access limitation. A located link is not a reviewed report.
+2. **Annual reports:** complete the 337 unreviewed issuer-year rows using actual issuer/exchange-hosted reports or record an explicit access limitation. A located link is not a reviewed report.
 3. **IEPF:** keep all 140 original filing-history checks unverified until an issuer-specific official filing record is captured. Expand the four public disclosures only when an actual dated issuer/RTA/exchange source is preserved.
 4. **Exchange history:** retrieve each operative BSE/NSE/CSE order or notice, identify issuer and security identifiers, and preserve source page/clause plus effective date before promoting a normalized event.
 5. **Successor securities:** require primary corporate-action/scheme/depository evidence for each old-to-new ISIN or successor link. Similar names, CIN candidates, exchange codes and current active status do not prove continuity.
@@ -58,6 +58,6 @@ The MCA data framework classifies the IEPF-2 corporate entity/compliance master 
 - Opened PR #45 for the SEBI delisting lifecycle regulatory-controls panel. It is not merged; GitHub initially reported it as not mergeable against the then-current main base. Reconcile its branch with main and rerun CI before merge. Regulatory controls are guidance metadata, not issuer event evidence.
 - The hourly OGD workflow remains enabled, but an enabled schedule is not proof of a successful data import. Inspect the latest workflow run and status manifest before claiming progress.
 
-## Completion standard
+## Incremental research — 17 December 2026\n\nThree annual reports were reviewed for VFS-0021 Front Line Financial Services Limited (FY2022-23, FY2023-24 and FY2024-25). The issuer-year coverage register, public IEPF-disclosure register, dividend-disclosure register and historical RTA-evidence register were updated. The annual-report workqueue now contains 13 reviewed rows, 5 access-restricted rows and 332 not-yet-checked rows (337 not reviewed).\n\nThe reports' no-dividend recommendations and Section 125(2) wording are recorded as period-specific issuer disclosures only. They do not establish that no historic IEPF transfer or filing occurred. Secretarial-audit statements that BSE trading was suspended are historical report-period observations, not a current exchange-status determination. The RTA names are historical report-period disclosures, not verified present mandates.\n\nThe original IEPF-2/IEPF-4 queue remains 140 rows and no issuer-specific original MCA filing history has been verified by this work.\n\n## Completion standard
 
 VARTA is not complete merely because the interface and workqueues exist. Completion requires: validated national issuer source data; issuer-by-issuer primary evidence; resolved identity and security continuity; 350 annual-report reviews or explicit per-row access dispositions; 140 issuer-specific IEPF filing checks where lawful evidence is available; reproducible corporate-action chains; and successful release checks. Unknown and restricted cases must remain explicitly labelled.
