@@ -142,6 +142,8 @@ jobs:
               status, failure_stage, failure_detail = "skipped_missing_secret", "key_check", "DATA_GOV_IN_API_KEY is not configured."
           elif preflight != "success":
               status, failure_stage, failure_detail = "preflight_failed", "authenticated_preflight", os.environ.get("PREFLIGHT_DETAIL", "").strip() or "Authenticated OGD preflight did not complete successfully; inspect the redacted workflow job log."
+          elif outcome == "cancelled":
+              status, failure_stage, failure_detail = "import_cancelled", "import", "The importer step was cancelled before completion. Any changed candidate file is a partial checkpoint only; no successful refresh may be claimed."
           elif outcome != "success":
               status, failure_stage, failure_detail = "import_failed", "import", os.environ.get("IMPORT_DETAIL", "").strip() or "Preflight passed but the importer did not complete successfully; inspect the workflow job log."
           else:
