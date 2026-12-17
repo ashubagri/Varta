@@ -608,7 +608,7 @@ class ForgottenShareholdersEvidenceTests(unittest.TestCase):
         self.assertIn("separate IEPF-5 claims are required for separate companies", page)
         self.assertIn("one SRN covers every predecessor and successor issuer", page)
         self.assertIn("a “Shares” claim type", page)
-        self.assertIn("confirm the correct company", page)
+        self.assertIn("Confirm the correct company and current claim type", page)
 
 
 if __name__ == "__main__":
