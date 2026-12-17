@@ -9,6 +9,7 @@ from pathlib import Path
 from threading import Thread
 from functools import partial
 import base64
+import csv
 import sys
 from playwright.sync_api import sync_playwright
 
@@ -84,8 +85,12 @@ def main():
             # Functional smoke tests for the five priority shareholder features.
             page = browser.new_page(viewport={"width": 1280, "height": 900})
             page.goto(f"{base}/iepf-filing-index.html", wait_until="domcontentloaded")
-            page.wait_for_function("document.querySelector('#count').textContent.includes('140 issuer/form rows')")
-            page.wait_for_function("document.querySelector('#disclosureRows').querySelectorAll('tr').length === 4")
+            with (ROOT / "data/forgotten-shareholders/iepf-issuer-filing-index.csv").open(encoding="utf-8", newline="") as handle:
+                form_status_count = sum(1 for _ in csv.DictReader(handle))
+            with (ROOT / "data/forgotten-shareholders/iepf-public-disclosures.csv").open(encoding="utf-8", newline="") as handle:
+                public_disclosure_count = sum(1 for _ in csv.DictReader(handle))
+            page.wait_for_function(f"document.querySelector('#count').textContent.includes('{form_status_count} issuer/form rows')")
+            page.wait_for_function(f"document.querySelector('#disclosureRows').querySelectorAll('tr').length === {public_disclosure_count}")
             assert "2024-25" in page.locator("#disclosureRows").inner_text()
             page.locator("#q").fill("VFS-0032")
             page.wait_for_function("document.querySelectorAll('#rows tr').length === 2")
@@ -101,9 +106,9 @@ def main():
             assert all("Verified" in value and "Provisional" not in value for value in verified_cells)
             # Company-history IEPF panel: both public disclosures and issuer-level
             # filing-status rows must load from their separate CSV sources.
-            page.wait_for_function("document.querySelector('#iepfCount').textContent.includes('4 public disclosures; 140 form-status rows')")
-            assert page.locator("#iepfRows tr").count() == 144
-            assert page.locator("#iepfRows a").count() >= 140
+            page.wait_for_function(f"document.querySelector('#iepfCount').textContent.includes('{public_disclosure_count} public disclosures; {form_status_count} form-status rows')")
+            assert page.locator("#iepfRows tr").count() == public_disclosure_count + form_status_count
+            assert page.locator("#iepfRows a").count() >= form_status_count
             page.locator("#q").fill("VFS-0032")
             page.wait_for_timeout(100)
             assert page.locator("#iepfRows tr").count() == 5
