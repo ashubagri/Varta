@@ -7,7 +7,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: varta-mca-ogd-issuer-research-manual
+  group: varta-ogd-company-master-sync
   cancel-in-progress: false
 
 jobs:

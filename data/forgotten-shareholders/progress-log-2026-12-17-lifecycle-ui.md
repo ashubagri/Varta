@@ -63,3 +63,14 @@
 2. Resume source-backed expansion of exchange lifecycle records beyond the six normalized issuers; prioritize operative exchange orders and explicit security identifiers, not additional notice-queue promotion.
 3. Investigate the OGD sync query-stage failure and only promote MCA candidates after official response records are validated and deduplicated.
 4. National identity, 350 issuer-year checks, issuer-specific IEPF evidence, successor-security continuity and wealth-chain coverage remain incomplete.
+
+
+## 17 December 2026 — MCA writer-race prevention and retry outcome
+
+- Re-inspected default branch at `ec11f0cf11742bd9ff518b6b85751605579b4880`, the MCA candidate checkpoint and the two OGD sync workflows.
+- The scheduled OGD sync workflow uses concurrency group `varta-ogd-company-master-sync`; the manually dispatched issuer-research workflow used a different group while both workflows write `ogd-company-master-candidates.csv`. This allowed concurrent writers to overlap and made candidate checkpoint commits vulnerable to non-fast-forward/rebase conflicts.
+- Changed `.github/workflows/mca-ogd-issuer-research.yml` to use the same concurrency group as the scheduled writer. Both OGD writers now serialize and do not cancel in-progress work (`cancel-in-progress: false`).
+- Latest scheduled checkpoint run `50000113031` did not complete the national import: manifest reports `import_failed`, 16 of 70 starter rows processed, 3 API-error rows, 7 alias candidates, 6 no-match rows and 0 exact-name candidates. Candidate rows remain unverified; no legal identity was promoted.
+- The checkpoint commit `ec11f0cf11742bd9ff518b6b85751605579b4880` records the partial candidate file and `ogd-sync-status.json`. The preceding source query did complete its bounded attempts, but the overall workflow correctly remains failed because the import was partial.
+- Official OGD catalogue search on 17 December 2026 confirms the catalogue metadata was updated 13 October 2026. The resource page states its underlying company data are only up to 3 November 2023. This vintage limitation is retained; it is not described as a live December 2026 company register. Sources: https://data.gov.in/catalog/company-master-data and https://data.gov.in/resource/registrars-companies-roc-wise-company-master-data.
+- Validation for this change: reviewed the two workflow definitions and confirmed both writer jobs now share the same concurrency group and both preserve in-progress runs. GitHub Actions site checks and Pages checks for the resulting commit are required before release. No investor-level personal data were accessed or published.
