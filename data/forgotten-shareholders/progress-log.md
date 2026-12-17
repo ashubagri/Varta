@@ -2755,3 +2755,12 @@ GitHub Actions site-check run `49746243306` and Pages deployment run `4974624107
 ## 17 December 2026 — final literal evidence-test phrase correction
 
 - Site-check run 50031552140 showed the evidence row used “do not establish” while a regression assertion requires the exact phrase “does not establish”. Added a grammatically explicit sentence (“This evidence does not establish...”) without changing the unresolved status or adding any identity/security link. Validation is pending on the new commit.
+
+
+## 17 December 2026 — Ankush Finstock historical exchange evidence review
+
+- Located a BSE-hosted Stakeholders Empowerment Services research report dated 21-Aug-2014 for Ankush Finstock Limited. It identifies BSE code 531519, face value ₹10, and states that the company's shares were listed on BSE and Ahmedabad Stock Exchange. The report is third-party research hosted by BSE, not an original exchange admission order or issuer annual report.
+- Cross-checked BSE cash-market disclosure datasets for February and April 2014, which separately include scrip 531519 under the Ankush Finstock name. This corroborates historical market-data presence, not present-day listing or security continuity.
+- Added provisional evidence row HLE-0003 to `historical-listing-evidence.csv`. No ISIN, original admission date, Ahmedabad scrip, suspension/delisting event, current status or successor security was inferred. The 5 FY coverage rows remain unreviewed; no annual report or IEPF filing was found/verified in this research pass.
+- Sources: BSE-hosted SES report https://www.bseindia.com/download/Research_Report/Report/531519/2013-14/Ankush%20Finstock%20Ltd_SES_BSE%20Mandate%20II%20Quarter%20Update%201.pdf ; BSE Feb-2014 cash-market dataset https://www.bseindia.com/downloads1/Underlying_Disclosurer_under_LEIPS_Cash_Feb.pdf#page=160 ; BSE Apr-2014 cash-market dataset https://www.bseindia.com/downloads1/Underlying_Disclosurer_under_LEIPS_Cash_Apr.pdf#page=139.
+- Privacy boundary maintained: no shareholder-level personal data accessed or copied.
