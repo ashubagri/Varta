@@ -139,3 +139,11 @@
 - Pre-commit validation: all 28 data rows in issuer-dividend-disclosures.csv match the 14-column header; record IDs unique; the six new due dates and amounts match the source schedule; no investor-wise data included. Full repository CI is still required on the resulting PR branch.
 - PR #50 was merged after all six check-runs for head 922bf2e171c7176bbc132f8d8bf82329dc3aaf04 completed successfully (site/mobile checks, CodeQL Python/JavaScript/actions analyses and GitLab mirror). Merge commit: 54db0a1196f895e57e448d6ebebfb0a661647e6a. The new batch is on a separate branch and has not been deployed.
 - Privacy: only aggregate rupee balances, dates, and aggregate suspense counts were recorded. No names, folios, PAN/Aadhaar, bank details, addresses, DP/client IDs, signatures, OTPs, or investor-wise IEPF-4 data were accessed or published.
+
+
+## 17 December 2026 — dividend disclosure ID collision and PDF page-link quality repair
+
+- Post-append parser QA found four pre-existing duplicate record IDs in issuer-dividend-disclosures.csv: DIV-0004, DIV-0005, DIV-0006 and DIV-0007 each appeared twice for different issuers. These were genuine identifier collisions, not duplicate disclosure content. Preserved both records and reassigned only the later conflicting records to DIV-0025 through DIV-0028; no source facts were changed.
+- Re-ran the entire CSV parser: 28 data rows, 14 columns each, 28 unique IDs. This closes the identifier uniqueness defect in this register.
+- Corrected the six new JMA annual-report links to PDF viewer page 22. The annual report's extracted page marker P21 corresponds to the physical PDF page 22; printed report page is 19. The previous #page=19 fragment would have opened the wrong page.
+- These are data-integrity corrections within the same batch; PR #51 must be revalidated on the new head before merge.
