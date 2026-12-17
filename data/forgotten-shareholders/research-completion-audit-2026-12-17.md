@@ -170,3 +170,37 @@ One additional issuer annual report was opened and reviewed on 17-Dec-2026 and r
 This review is period-specific. The report's Section 125(2) wording and absence of IEPF/suspense strings in searchable text do not prove that no historic IEPF filing or transfer exists. The RTA mention does not establish appointment start/end dates or a current mandate. The original MCA IEPF-2/IEPF-4 filing history remains unverified.
 
 The recomputed annual-report queue now reconciles as 350 = 14 reviewed + 5 access-restricted + 331 not yet checked; 336 rows are not reviewed.
+
+## Current-main recount and automation failure correction — 17 December 2026, 18:37 IST
+
+This section supersedes earlier inconsistent recounts in this audit. Counts were recomputed directly from the current main-branch CSV files after the latest research commits.
+
+| Register | Current data rows | Meaning |
+|---|---:|---|
+| Annual-report coverage | 350 | 14 reviewed; 5 access-restricted; 331 not yet checked; 336 not reviewed |
+| Original IEPF-2 / IEPF-4 issuer/form queue | 140 | 70 issuers × 2 forms; all 140 remain unverified for issuer-specific original MCA filing history |
+| Public issuer-level IEPF disclosures | 8 | Separate issuer/public disclosures; not original MCA form confirmations |
+| Issuer verification register | 123 | Evidence observations; not 123 verified issuers |
+| Historical listing evidence | 63 | Exchange/listing observations; not all establish continuous security identity |
+| Issuer security history | 99 | Security identifier observations; not all are confirmed successor links |
+| Issuer identity evidence | 103 | Evidence observations; not a count of unique verified companies |
+| Company history events | 31 | Event rows with event-specific evidence status |
+| CSE notice research cohort | 217 | Separate CSE notice population; do not add to the 70-name SEBI cohort |
+
+Annual-report arithmetic: 350 = 14 reviewed + 5 access-restricted + 331 not yet checked. The 14 reviewed periods comprise Charms Industries (5), Interactive Financial Services (5), Front Line Financial Services (3), and Gujarat Winding Systems (1). The restricted rows are not reviews. The 140 original-form IEPF rows remain unverified; no empty search or annual-report wording has been converted into a not-filed finding.
+
+### Latest OGD sync attempt — failed, not a successful import
+
+GitHub Actions run 50029422833, attempt 2, completed with failure. Authenticated preflight passed. The importer step did not complete successfully; its runner-local output reported 7 issuer rows processed, 17 candidate rows written, and 3 API-error rows (0 exact-name, 9 alias-variant, 8 no-match). The subsequent checkpoint commit failed during `git pull --rebase` because main advanced and both `ogd-company-master-candidates.csv` and `ogd-sync-status.json` had content conflicts. Those runner-local candidate rows were not pushed to main. The repository's candidate file therefore remains the earlier 60-row partial checkpoint; no successful full OGD sync is recorded.
+
+The current `ogd-sync-status.json` now records the failure and distinguishes the uncommitted runner-local attempt from the 60-row checkpoint still present in the repository. The 60 candidates are not verified legal identities and are not a nationwide issuer import.
+
+### Incremental identity work — VFS-0029 Ichalkaranji Soya
+
+Added a separate primary MCA identity-evidence row and a dated research note for ICHALKARANJI SOYA LTD. MCA's 1991 registration list identifies ICHALKARANJI SOYA LIMITED, CIN U15142MH1991PLC061259, incorporated 16-Apr-1991. SEBI's ISIN directory separately lists the exact issuer name with equity ISIN INE436001015 marked ACTIVE; SEBI's 1999 notice corroborates the historical notice-name. This does not prove that reported BSE scrip 531315 is the same security as the ISIN, current exchange trading, current legal status, IEPF filing history or holder entitlement. No annual-report row or original IEPF form was marked complete.
+
+### Release status
+
+The latest changes triggered new site-check, Pages deployment and GitLab mirror runs. At the time of this recount those runs were queued/pending; do not report the latest commit as CI-passed, deployed or mirror-verified until their results are inspected. CI/deployment success would validate delivery, not national research completeness.
+
+**Accurate project status: IN PROGRESS — evidence coverage limited.** The platform features and workflows are substantially present, but the 336 non-reviewed annual-report rows, 140 unverified original IEPF filing rows, remaining identity/security/lifecycle gaps and live acceptance checks prevent a claim of end-to-end national completion.
