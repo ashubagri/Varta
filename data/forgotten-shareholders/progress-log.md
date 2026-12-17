@@ -2782,3 +2782,11 @@ GitHub Actions site-check run `49746243306` and Pages deployment run `4974624107
 - Updated `tools/check_mobile_pages.py` on main to expect 4 disclosure rows. Commit: 82bc55ed6d9a3e50f674d11b2ed91838b3132076. Re-run validation is pending; do not call the workflow green until the new run succeeds.
 - Current coverage audit: 350 issuer-year rows exist; 10 have an annual-report review status and 340 do not have a completed review (335 not yet checked and 5 restricted/login or paid access). The 10 reviewed rows are not 350 reviews. The 140 IEPF-2/IEPF-4 index rows all remain unverified for original issuer-specific filings; public annual-report aggregate disclosures are tracked separately. The issuer verification register contains 123 records, but many are partial leads rather than fully reconciled identities.
 - No unverified CIN, ISIN, exchange status, successor or shareholder entitlement was inferred. No shareholder personal data was accessed or copied.
+
+
+## 17 December 2026 — Interactive Financial Services depository cross-check
+
+- Added SEC-0093 to `issuer-security-history.csv` after locating NSDL's May-2020 issuer details PDF. The official NSDL directory lists INTERACTIVE FINANCIAL SERVICES LIMITED, ISIN INE064T01018, as Listed and Active as of 31-May-2020. CDSL's parent-company information independently associates Interactive Financial Services Ltd with INE064T01018.
+- This materially strengthens the existing issuer/BSE link for CIN L65910GJ1994PLC023393 and BSE scrip 539692, which are also printed in issuer-originated BSE disclosures. It does NOT resolve SEBI's separate current directory entry for the exact issuer name with ISIN INE395601011. Both ISIN observations remain recorded; no merge or deletion is made without SEBI/depository allotment and cancellation history.
+- No holder-level continuity or entitlement is inferred. Next step is official ISIN allotment/corporate-action/cancellation linkage for INE395601011.
+- Sources: NSDL Issuer Details May 2020, p.13 https://nsdl.co.in/downloadables/Issuer%20Details%20May%202020.pdf#page=13 ; CDSL parent-company information https://www.cdslindia.com/publications/FII/Parent%20company%20information/Apex.html ; SEBI ISIN directory https://www.sebi.gov.in/isin/isin_i.html.
