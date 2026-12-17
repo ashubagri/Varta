@@ -42,3 +42,24 @@
 1. Obtain a successful site-check run on a commit at or after `c149312591bc267ca4ad450ac7e0217b3f9ec18a`; verify Python tests, HTML/link validation and browser checks.
 2. Obtain a successful GitHub Pages build/deployment and verify both live tracker and JSON feed URLs independently.
 3. Resolve the MCA OGD API query-stage failure and resume the national issuer candidate import; partial candidates remain candidates only.
+
+
+## 17 December 2026 — final-commit CI and Pages release verification
+
+- Inspected the live default branch. HEAD before this log update was `ffab9effc470cea3d803b3e5d7ffbedd249f7148`; the previous progress entry's uncertainty about post-fix validation is now superseded by the following final-commit checks.
+- GitHub Actions site-check run [49994021397](https://github.com/ashubagri/Varta/actions/runs/49994021397) completed successfully on `ffab9effc470cea3d803b3e5d7ffbedd249f7148`. Its sole validation job, “Validate HTML, links and mobile rendering”, and all listed steps completed successfully, including Python maintenance-tool compilation, HTML/local-link checks, browser dependency setup and mobile/tablet shareholder-page checks.
+- GitHub Pages run [49994019525](https://github.com/ashubagri/Varta/actions/runs/49994019525) completed successfully on the same commit. The build, artifact upload, report-build-status and deploy jobs all concluded success.
+- Independently fetched both deployed URLs with a live page fetch (17 December 2026; no fetch errors):
+  - Tracker: https://ashubagri.github.io/Varta/company-history-tracker.html — returned the expected “Company History Tracker | VARTA Forgotten Shareholders” page and lifecycle section.
+  - Feed: https://ashubagri.github.io/Varta/data/forgotten-shareholders/exchange-lifecycle-events.json — returned valid JSON content with `dataset_status=partial_primary_evidence`, 22 normalized event records across 6 issuers, 6/217 CSE notice rows normalized and 1 dated DSE suspension record.
+- This verifies deployment and URL reachability for commit `ffab9effc470cea3d803b3e5d7ffbedd249f7148`; it does not automatically validate a later commit.
+- The scheduled MCA OGD sync run [50000113031](https://github.com/ashubagri/Varta/actions/runs/50000113031) was still in progress at inspection time. No national import success is claimed.
+- No additional exchange events were promoted: the verified subset remains 22 records / 6 issuers. This run's tangible repository change is this release-gate audit trail; the live deployment itself is now verified.
+- Privacy boundary maintained: no investor-level personal data, claim documents or certificate images accessed or published.
+
+## Current release gate and next research priority
+
+1. CI and Pages are verified successful for `ffab9effc470cea3d803b3e5d7ffbedd249f7148`; any subsequent commit requires its own checks before deployment claims.
+2. Resume source-backed expansion of exchange lifecycle records beyond the six normalized issuers; prioritize operative exchange orders and explicit security identifiers, not additional notice-queue promotion.
+3. Investigate the OGD sync query-stage failure and only promote MCA candidates after official response records are validated and deduplicated.
+4. National identity, 350 issuer-year checks, issuer-specific IEPF evidence, successor-security continuity and wealth-chain coverage remain incomplete.
