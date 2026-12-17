@@ -732,9 +732,6 @@ class ForgottenShareholdersEvidenceTests(unittest.TestCase):
         self.assertIn("Confirm the correct company and current claim type", page)
 
 
-if __name__ == "__main__":
-    unittest.main()
-
     def test_sebi_delisting_lifecycle_controls_are_published_and_linked(self):
         controls = json.loads((DATA / "sebi-delisting-lifecycle-controls.json").read_text(encoding="utf-8"))
         self.assertEqual(controls["last_amended_on"], "2025-09-03")
@@ -747,3 +744,7 @@ if __name__ == "__main__":
         page = (ROOT / "company-history-tracker.html").read_text(encoding="utf-8")
         self.assertIn('id="delistingRules"', page)
         self.assertIn("sebi-delisting-lifecycle-controls.json", page)
+
+if __name__ == "__main__":
+    unittest.main()
+
