@@ -2591,3 +2591,13 @@ GitHub Actions site-check run `49746243306` and Pages deployment run `4974624107
 - Official source: MCA “FAQs for filing new IEPF-5 — Claimant”, retrieved 2026-12-17: https://www.mca.gov.in/content/mca/global/en/help-faq/faqs/iepf-website/iepf-5-Claimant.html (questions 20 and 24).
 - Validation: source text independently rechecked; test assertion matches the added guidance. Full Python/site checks must run on the resulting commit. No filing, issuer status or shareholder record was changed.
 - Privacy: no claimant personal data was accessed or published.
+
+
+## 17 December 2026 — IEPF claim-guidance regression assertion corrected
+
+- Inspected live main and failed site-check run 49977458850 for commit 5d61066e680b36a4a6b77c8da2af59ab3b75ef0b. Python test suite ran 66 tests; 65 passed and one failed in `test_iepf_guidance_explains_separate_company_claims_for_reorganisation` because the assertion expected lowercase “confirm the correct company” while the published page correctly begins the sentence with uppercase “Confirm”. The product guidance itself was present and unchanged.
+- Corrected the test to assert the exact complete phrase “Confirm the correct company and current claim type” used by `iepf-filing-index.html`; no weakening of the product requirement and no issuer/claim data changed.
+- Pre-commit source assertions executed against the fetched live page and revised test content: all 5 checks passed. Full Python/site/browser suite must run on the resulting commit; not claimed passed until Actions completes.
+- The same site-check log prints “OGD preflight passed: resource returned a valid records response”. This is a successful preflight response, not proof of a complete 70-company import or national import. The dedicated sync workflow outcome and imported-row manifest must be checked separately before claiming MCA import progress.
+- Files changed: `tools/test_forgotten_shareholders_evidence.py`; `data/forgotten-shareholders/progress-log.md`. No issuer records, normalized lifecycle events, annual-report reviews or IEPF filing statuses were added.
+- Privacy: no investor-level personal information accessed or published.
