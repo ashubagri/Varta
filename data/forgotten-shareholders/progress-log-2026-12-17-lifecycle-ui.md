@@ -98,3 +98,10 @@
 - JMA coverage: one issuer identity row, three security identifier records, one corporate-action record. No BSE admission, original NSE admission date, MCA name history, NSDL/CDSL lifecycle, individual allocation/payment or post-deadline extinguishment confirmation is asserted.
 - Retrieval date: 17-Dec-2026. PDF SHA-256 not computed in this run. Source page/section references preserved in rows.
 - Validation: GitHub run 50065508254 failed with 24 test failures and 2 errors; root causes recorded above. The test corrections and JMA batch are on this isolated branch; a new targeted/full CI run is required before merge. No Pages deployment is claimed. Main remains unchanged.
+
+
+## 17 December 2026 — second CI failure analysis and correction
+
+- PR #49 CI run 50076872242 still failed in the Python maintenance-tool suite. The exact remaining failures were: two OGD workflow tests asserting literal git-add paths even though the workflow now stages the candidate/status via shell variables; and the lifecycle event-date assertion still contained a double-escaped regex. These are test-contract defects, not importer runtime failures.
+- Corrected the remaining event-date regex and changed the OGD tests to assert the actual candidate/status variable declarations, preserving checks that the workflow stages both files via git add "$candidate" "$status". Updated tools/test_forgotten_shareholders_evidence.py and tools/test_import_ogd_company_master.py. Commits: 470882736906c78cc99bb4905a5bdaa6b72f1cd5; 6b50d4f2c2c9fab28f59c12d2c1e31d5d7db7a1b.
+- The corrected PR branch is expected to rerun site checks automatically. No merge or Pages release is claimed until the complete workflow passes.
