@@ -2850,3 +2850,9 @@ GitHub Actions site-check run `49746243306` and Pages deployment run `4974624107
 
 - The IEPF source files contain 4 public disclosure rows and 140 issuer/form rows. The company-history page renders both sources into one combined table, so the correct row count is 144. The previous smoke test asserted 143 and failed at tools/check_mobile_pages.py line 105. Updated the assertion to 144 in commit 45f67d922c6264f2458a85802e09ff132eb6375c. The immediate workflow was cancelled by a later push before completion; the latest main-head test run must be checked separately.
 - This is a test-count correction only. It does not verify any additional IEPF-2/IEPF-4 filing or change the evidence status of the 140 form rows.
+
+
+## 17 December 2026 — second IEPF browser assertion aligned with issuer disclosures
+
+- Inspection of the browser test after the 144-row correction identified one more stale expected count: VFS-0032 has three public issuer disclosures (FY2021-22, FY2024-25 and FY2025-26) plus two issuer/form status rows, so the combined search result is five rows, not four. Updated the filtered assertion in tools/check_mobile_pages.py to expect five in commit 7d008a04727ef2e623a49110d274dd2168e933ca. The filing-only filter remains expected to return two form rows.
+- This is a browser-test correction based on the two source CSVs, not a new IEPF filing verification. All original IEPF-2/IEPF-4 form rows remain unverified.
