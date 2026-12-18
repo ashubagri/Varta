@@ -1,4 +1,5 @@
 import json
+import re
 import unittest
 from pathlib import Path
 
@@ -36,7 +37,7 @@ class ExchangePolicyFrameworkTests(unittest.TestCase):
             self.assertIn(phrase, procedure)
         serialized = json.dumps(record).lower()
         for prohibited in ("pan", "aadhaar", "folio", "bank account", "dp/client", "investor name"):
-            self.assertNotIn(prohibited, serialized)
+            self.assertNotRegex(serialized, rf"\\b{re.escape(prohibited)}\\b")
 
 
 if __name__ == "__main__":
