@@ -57,3 +57,28 @@ Primary sources:
 Sources retrieved 18-Dec-2026: CSE notice CSE/LD/15801/2023, 23-Mar-2023, p.1, serials 5–8, https://www.cse-india.com/upload/cse_notice/NOTICE_FOR_217_DELISTED_COMPANIES.pdf ; CSE index pages https://www.cse-india.com/listi/database/50 (ALEXCON), https://www.cse-india.com/listi/database/100 (ANAND), https://www.cse-india.com/listi/database/80 (ANKIT), https://www.cse-india.com/listi/database/150 (ARIHANT); detail page https://www.cse-india.com/listi/company/100 (ANKIT YARNS and ANAND COTSPIN). CSE states that index information reflects latest data available to the Exchange and errors/omissions are regretted.
 
 No CIN/ISIN/successor/RTA/claim route established. No investor-level data collected. Four additional notice rows; four current index De-listed observations, with one detail-page trading-suspension conflict.
+
+
+## Additional CSE records — notice serials 9–12 (18 December 2026)
+
+The original CSE notice dated 23-Mar-2023, reference CSE/LD/15801/2023, page 1, serials 9–12, lists:
+- 9 — ASEAN INDUSTRIAL STRUCTURES LTD, notice scrip 11139.
+- 10 — ASHA AGRO INDUSTRIES LTD, notice scrip 11107.
+- 11 — ASHOK FASHIONS LTD, notice scrip 11044.
+- 12 — ASIA PACIFIC FINANCIAL SERVICES LTD, notice scrip 11050.
+
+Current CSE Company Database observations retrieved 18-Dec-2026:
+- ASEAN INDUSTRIAL STRUCTURES LTD: index scrip 011139, status De-listed, listing date 1996-07-08.
+- ASHA AGRO INDUSTRIES LTD: index scrip 011107, status De-listed, listing date 1993-09-28.
+- ASHOK FASHIONS LTD: index scrip 011044, status De-listed, listing date 1992-12-17.
+- ASIA PACIFIC FINANCIAL SERVICES LTD: index scrip 011050, status De-listed, listing date 1994-08-05.
+
+Separate CSE company-detail observations (legacy detail page, retrieved via indexed CSE records; page URL https://www.cse-india.com/listi/company/160) report trading status SUSPENDED for ASEAN INDUSTRIAL STRUCTURES (scrip 11139), ASHA AGRO INDUSTRIES (11107), ASHOK FASHIONS (11044) and ASIA PACIFIC FINANCIAL SERVICES (11050). The index/detail disagreement is classified **conflicting** for all four; do not translate the detail-page trading field into a current listing/delisting determination. No operative Rule 21(2)(b) effective-date order was retrieved in this batch.
+
+Sources:
+- CSE notice, 23-Mar-2023, CSE/LD/15801/2023, p.1, serials 9–12: https://www.cse-india.com/upload/cse_notice/NOTICE_FOR_217_DELISTED_COMPANIES.pdf
+- CSE database page https://www.cse-india.com/listi/database/150 (ASHOK and ASIA PACIFIC); https://www.cse-india.com/listi/database/170 (ASEAN and ASHA); CSE detail page https://www.cse-india.com/listi/company/160.
+- CSE database caveat: information is as per latest data available with the Exchange; errors and omissions are regretted.
+- Retrieval date: 18-Dec-2026. Notice source date: 23-Mar-2023. Hashes not available from rendered/indexed responses.
+
+Four more notice rows reconciled; all four have current index De-listed observations and separate detail-page SUSPENDED observations. No CIN/ISIN/successor/RTA/claim route established. Do not copy any director names, PAN, DIN, address or other personal data exposed in legacy detail records. No investor-level data collected.
