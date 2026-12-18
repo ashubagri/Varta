@@ -3155,3 +3155,13 @@ GitHub Actions site-check run `49746243306` and Pages deployment run `4974624107
 - CSE source caveat retained: database says information is as per latest data available to the Exchange and errors/omissions are regretted. Search-rendered pages did not provide response bytes; no hashes are claimed. PDF page 1 visually inspected; no binary hash available.
 - Privacy: only company names, CSE scrips, listing dates, statuses and source references retained. No director/address/PAN or investor-level information copied.
 - Files: new `data/forgotten-shareholders/cse-217-primary-crosscheck-serials-21-24-2026-12-18.md`; this progress log. Research owner: VARTA Continuous Build batch. In-flight files: this evidence file and progress-log append on isolated branch `research/cse-notice-21-24-20261218`. Next: notice serials 25–28; in parallel, prioritise operative delisting orders and legal CIN/name-history evidence rather than status-only expansion.
+
+
+## 18 December 2026 — CSE notice serials 25–28 cross-check
+
+- Re-fetched GitHub main before this batch; parent SHA: `8752856f156e7ef5abd6b9dcc86a86d553dc15cc`. No conflicting progress-log update was present at that point.
+- Visually inspected page 1 of the original CSE notice CSE/LD/15801/2023 dated 23-Mar-2023 and transcribed serials 25–28: BHUVAN TRIPURA INDUSTRIES LTD (12053), BLUE DIAMOND SECURITIES And FINANCE LTD (12083), BONANZA PHARMACEUTICALS LTD (12021), BOSS TECHNOLOGIES LTD (12218).
+- CSE Company Database indexed observations retrieved 18-Dec-2026 report De-listed for all four; listing dates: 1995-01-20, 1995-08-18, 1997-02-26 and 1997-02-26 respectively. Source URLs and caveat are in the batch evidence file.
+- Coverage increment: 4 notice rows cross-checked; 4 current De-listed index labels; 4 listing dates. Operative orders/effective dates: 0/4; CIN/name histories: 0/4; successor and claim routes: 0/4. All four remain **partial**, not fully lifecycle-verified.
+- No source hashes claimed because rendered/search-indexed pages did not expose reproducible response bytes. No investor-level or personal data collected.
+- Files: new `data/forgotten-shareholders/cse-217-primary-crosscheck-serials-25-28-2026-12-18.md` and this progress-log append. Owner: VARTA Continuous Build research batch. Parent main SHA: `8752856f156e7ef5abd6b9dcc86a86d553dc15cc`. Next: serials 29–32, while prioritising operative orders, CIN/name history and legal/security identity evidence over status-only expansion.
