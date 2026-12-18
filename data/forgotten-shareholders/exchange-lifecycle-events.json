@@ -2,12 +2,14 @@
   "schema": "./exchange-lifecycle-event.schema.json",
   "dataset_status": "partial_primary_evidence",
   "coverage": {
-    "normalized_event_records": 22,
-    "normalized_issuers": 6,
+    "normalized_event_records": 26,
+    "normalized_issuers": 8,
     "cse_notice_rows_total": 217,
     "cse_notice_rows_normalized": 6,
     "dse_suspension_records": 1,
-    "legacy_company_history_events": "not_migrated"
+    "legacy_company_history_events": "not_migrated",
+    "supplemental_issuer_cases": 2,
+    "coverage_note": "Includes two supplemental issuer cases outside the 70-name SEBI starter cohort: Eastern General Industries Ltd. (CSE listing and issuer-announced delisting; unresolved CIN/ISIN conflicts) and ALPS Motor Finance Ltd. (SEBI-supported BSE admission and BSE-hosted trading suspension; unresolved security continuity). No successor-security or holder-entitlement inference is made."
   },
   "events": [
     {
@@ -712,6 +714,134 @@
       "interpretation_limits": [
         "The database status snapshot does not disclose the operative effective delisting date or exit-offer outcome.",
         "It does not establish successor security, ISIN continuity, IEPF transfer or any holder's entitlement."
+      ]
+    },
+    {
+      "event_id": "XLE-0023",
+      "issuer_id": "SUP-EGIL-001",
+      "security_id": "CSE-015070",
+      "event_type": "listing_admission",
+      "exchange": "CSE",
+      "event_date": "1997-02-26",
+      "announcement_date": null,
+      "symbol_before": null,
+      "symbol_after": null,
+      "isin_before": null,
+      "isin_after": null,
+      "security_continuity": "unresolved",
+      "successor_security_id": null,
+      "conversion_evidence_status": "unresolved",
+      "order_or_notice_reference": "CSE Company Database; scrip 015070",
+      "reason": "CSE's company database records Eastern General Industries Ltd., CSE scrip 015070, date of listing 1997-02-26; the same current database page labels the issuer De-listed. The page is a database observation, not the original admission order.",
+      "evidence_status": "partial_primary",
+      "source": {
+        "authority": "Calcutta Stock Exchange",
+        "title": "CSE Company Database — Eastern General Industries Ltd. (scrip 015070)",
+        "url": "https://www.cse-india.com/listi/database/580",
+        "document_date": null,
+        "retrieved_on": "2026-12-17",
+        "page_or_clause": "Issuer row for EASTERN GENERAL INDUSTRIES LTD"
+      },
+      "interpretation_limits": [
+        "The CSE database row supports the recorded issuer name, CSE scrip 015070, listing date and database status at retrieval; it is not the original admission order.",
+        "The CSE page does not establish a CIN, ISIN, security class, face value, shareholder ownership or successor-security relationship."
+      ]
+    },
+    {
+      "event_id": "XLE-0024",
+      "issuer_id": "SUP-EGIL-001",
+      "security_id": "CSE-015070",
+      "event_type": "delisting_effective",
+      "exchange": "CSE",
+      "event_date": "2025-07-08",
+      "announcement_date": "2025-07-16",
+      "symbol_before": null,
+      "symbol_after": null,
+      "isin_before": "INEGGJ001016",
+      "isin_after": null,
+      "security_continuity": "unresolved",
+      "successor_security_id": null,
+      "conversion_evidence_status": "unresolved",
+      "order_or_notice_reference": "CSE/LD/DLL/16840/2025 dated 07-Jul-2025",
+      "reason": "The issuer's exit post-offer public announcement states that CSE communicated delisting effective 08-Jul-2025; it records ISIN INEGGJ001016 and an exit price of ₹200.50 during 08-Jul-2025 to 07-Jul-2027, payable only to shareholders who validly tender. Later NSE-hosted quarterly notices report a conflicting CIN prefix (U01131WB1952PLC020342) and different ISIN observations (INE0GUO01016 and INE0GUQ01016); these have not been reconciled.",
+      "evidence_status": "conflicting",
+      "source": {
+        "authority": "SEBI-hosted issuer exit announcement",
+        "title": "Exit Post Offer Public Announcement to the Equity Shareholders of Eastern General Industries Limited",
+        "url": "https://www.sebi.gov.in/sebi_data/commondocs/jul-2025/AVI%20Polymers%20Limited_CPOOA_p.pdf",
+        "document_date": "2025-07-16",
+        "retrieved_on": "2026-12-17",
+        "page_or_clause": "Sections 1.1–1.2, 2.1–2.4"
+      },
+      "interpretation_limits": [
+        "The issuer exit announcement supports its statement that CSE communicated delisting effective 08-Jul-2025 under reference CSE/LD/DLL/16840/2025; it does not replace the original CSE letter.",
+        "The 2025 announcement states CIN L01131WB1952PLC020342 and ISIN INEGGJ001016, while later NSE-hosted notices report CIN U01131WB1952PLC020342 and ISIN INE0GUO01016 (08-Aug-2026 notice: https://nsearchives.nseindia.com/corporate/IKIO_10082026141930_CoveringFinal.pdf#page=2) or INE0GUQ01016 (30-Jan-2026 notice: https://nsearchives.nseindia.com/corporate/LALPATHLAB_31012026140153_newspaper.pdf#page=2); these identity and security conflicts are unresolved.",
+        "The exit price of ₹200.50 and exit period 08-Jul-2025 to 07-Jul-2027 apply to the stated exit offer; the announcement does not prove any particular holder tendered, qualified, was paid or retains a specific entitlement.",
+        "No current successor security, relisting, ISIN continuity, conversion, dissolution, liquidation or holder entitlement is established."
+      ]
+    },
+    {
+      "event_id": "XLE-0025",
+      "issuer_id": "VFS-0004",
+      "security_id": null,
+      "event_type": "listing_admission",
+      "exchange": "BSE",
+      "event_date": "2014-06-06",
+      "announcement_date": null,
+      "symbol_before": null,
+      "symbol_after": null,
+      "isin_before": null,
+      "isin_after": null,
+      "security_continuity": "issuer_only",
+      "successor_security_id": null,
+      "conversion_evidence_status": "not_applicable",
+      "order_or_notice_reference": null,
+      "reason": "SEBI's WTM order states that ALPS Motor Finance Ltd was earlier listed only on the Delhi Stock Exchange and subsequently got listed on BSE on 06-Jun-2014. The cited paragraph does not provide the BSE scrip code or an ISIN crosswalk.",
+      "evidence_status": "verified_primary",
+      "source": {
+        "authority": "Securities and Exchange Board of India",
+        "title": "WTM/SM/IVD/ID2/9475/2020-21 — Order in the matter of ALPS Motor Finance Ltd",
+        "url": "https://www.sebi.gov.in/sebi_data/attachdocs/oct-2020/1603815603403_2.pdf#page=2",
+        "document_date": null,
+        "retrieved_on": "2026-12-17",
+        "page_or_clause": "PDF page 2, paragraph 2",
+        "sha256": null
+      },
+      "interpretation_limits": [
+        "The SEBI order confirms a BSE listing admission date for the named issuer; the cited paragraph does not identify a BSE scrip code or ISIN.",
+        "It does not establish a security conversion or transfer from the earlier DSE listing, continuous trading, present listing status or any holder's entitlement."
+      ]
+    },
+    {
+      "event_id": "XLE-0026",
+      "issuer_id": "VFS-0004",
+      "security_id": "BSE-538423",
+      "event_type": "trading_suspension",
+      "exchange": "BSE",
+      "event_date": "2015-08-26",
+      "announcement_date": "2015-08-24",
+      "symbol_before": null,
+      "symbol_after": null,
+      "isin_before": null,
+      "isin_after": null,
+      "security_continuity": "issuer_only",
+      "successor_security_id": null,
+      "conversion_evidence_status": "not_applicable",
+      "order_or_notice_reference": "BSE Notice No. 20150821-35 (referenced in the S&P BSE Indices press release)",
+      "reason": "The S&P BSE Indices press release states that BSE scrip 538423 was suspended from trading effective 26-Aug-2015 on account of surveillance measures by the Exchange.",
+      "evidence_status": "verified_primary",
+      "source": {
+        "authority": "Asia Index Private Limited (S&P BSE Indices), hosted on BSE India",
+        "title": "Press release — Alps Motor Finance Ltd (stock code 538423) suspended from trading",
+        "url": "https://www.bseindia.com/downloads/SPDJ_ANN/MediaReleasePDF/Media_Release_SP_BSE_Indices_Exclusion_20150824.pdf#page=1",
+        "document_date": "2015-08-24",
+        "retrieved_on": "2026-12-17",
+        "page_or_clause": "PDF page 1; cites BSE Notice No. 20150821-35",
+        "sha256": null
+      },
+      "interpretation_limits": [
+        "This is a dated BSE trading-suspension event, not a delisting, suspension revocation or trading-restoration order.",
+        "The press release does not establish when or whether trading later resumed, any later compulsory-delisting effective date, ISIN continuity or holder entitlement."
       ]
     }
   ],
