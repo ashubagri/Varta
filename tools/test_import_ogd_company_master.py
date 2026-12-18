@@ -82,6 +82,21 @@ class OGDResolverTests(unittest.TestCase):
         self.assertEqual(checkpointed_issuer_ids(rows), {"VFS-0001", "VFS-0002"})
         self.assertEqual(failed_checkpoint_issuer_ids(rows), {"VFS-0003"})
 
+    def test_checkpoint_write_is_atomic_and_leaves_valid_csv(self):
+        import tempfile
+        import csv
+        from import_ogd_company_master import save_checkpoint
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "checkpoint.csv"
+            row = {field: "" for field in OUTPUT_FIELDS}
+            row.update({"varta_id": "VFS-0001", "match_status": "Exact-name candidate"})
+            save_checkpoint(path, [row])
+            with path.open(encoding="utf-8-sig", newline="") as handle:
+                saved = list(csv.DictReader(handle))
+            self.assertEqual(len(saved), 1)
+            self.assertEqual(saved[0]["varta_id"], "VFS-0001")
+            self.assertFalse(path.with_name(path.name + ".tmp").exists())
+
     def test_load_checkpoint_preserves_existing_candidate_rows(self):
         import tempfile
         import csv
@@ -119,6 +134,8 @@ class OGDResolverTests(unittest.TestCase):
         root = Path(__file__).resolve().parents[1]
         workflow = (root / ".github/workflows/ogd-company-master-sync.yml").read_text(encoding="utf-8")
         self.assertIn("success_noop_all_issuers_checkpointed", workflow)
+        self.assertIn("refresh_cohort:", workflow)
+        self.assertIn("--refresh-existing", workflow)
         self.assertIn("last_run_noop_reason", workflow)
         self.assertIn('api_error_rows = sum(value.startswith("API unavailable") for value in statuses)', workflow)
         self.assertIn('exact_candidate_rows = sum(value.startswith("Exact-name candidate") for value in statuses)', workflow)
