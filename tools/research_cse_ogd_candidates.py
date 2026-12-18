@@ -3,7 +3,7 @@
 from __future__ import annotations
 import argparse, csv, json, os, sys, time
 from pathlib import Path
-from import_ogd_company_master import OGDRequestError, SYNC_META, fetch_exact_name, name_query_variants, preflight
+from import_ogd_company_master import OGDRequestError, SYNC_META, SOURCE_DATA_CUTOFF_AS_PUBLISHED, fetch_exact_name, name_query_variants, preflight
 
 ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_INPUT = ROOT / "data/forgotten-shareholders/cse-217-issuer-research-queue.csv"
@@ -16,7 +16,7 @@ OUTPUT_FIELDS = (
     "company_class", "company_category", "company_subcategory", "authorised_capital_inr",
     "paid_up_capital_inr", "registration_date", "roc", "state", "nic_code",
     "industrial_classification", "match_status", "query_variant", "source_catalogue",
-    "source_resource_id", "source_dataset_date", "sync_observed_at_utc",
+    "source_resource_id", "source_api_updated_at", "source_data_cutoff_as_published", "sync_observed_at_utc",
 )
 
 def set_output(name, value):
@@ -79,7 +79,7 @@ def map_candidate(issuer, record, status, variant=""):
         "industrial_classification": record.get("CompanyIndustrialClassification", ""),
         "match_status": status, "query_variant": variant,
         "source_catalogue": CATALOGUE, "source_resource_id": RESOURCE_ID,
-        "source_dataset_date": SYNC_META["source_dataset_date"],
+        "source_api_updated_at": SYNC_META["source_api_updated_at"],\n        "source_data_cutoff_as_published": SOURCE_DATA_CUTOFF_AS_PUBLISHED,
         "sync_observed_at_utc": SYNC_META["sync_observed_at_utc"],
     }
 
@@ -171,13 +171,13 @@ def main():
     }
     print(f"Checkpoint saved: {args.output} ({len(rows)} rows; {errors} API failures this run)")
     print("CSE 217-name cohort is separate from the SEBI 70-name cohort.")
-    print("OGD dataset date: " + (SYNC_META["source_dataset_date"] or "not supplied"))
+    print("OGD API updated_at metadata: " + (SYNC_META["source_api_updated_at"] or "not supplied"))\n    print("OGD resource-page data cutoff: " + SOURCE_DATA_CUTOFF_AS_PUBLISHED)
     print("No investor personal data is requested or exported.")
     print(json.dumps(counts, indent=2))
     set_output("processed_issuer_rows", processed)
     set_output("checkpointed_issuer_rows", len(completed))
     set_output("candidate_rows", len(rows))
-    set_output("source_dataset_date", SYNC_META["source_dataset_date"] or "not supplied")
+    set_output("source_api_updated_at", SYNC_META["source_api_updated_at"] or "not supplied")\n    set_output("source_data_cutoff_as_published", SOURCE_DATA_CUTOFF_AS_PUBLISHED)
     for key, value in counts.items():
         set_output(key, value)
     return 1 if errors else 0

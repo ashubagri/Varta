@@ -1,3 +1,7 @@
+## 18 December 2026 — CSE resolver compatibility after OGD metadata schema change
+
+The first combined test run found that the separate CSE resolver imported the shared OGD metadata dictionary but still expected the retired `source_dataset_date` key. The CSE candidate resolver, its offline regression test and workflow summary are now migrated to the explicit `source_api_updated_at` and `source_data_cutoff_as_published` fields. The CSE 217-name cohort remains separate from the SEBI 70-name cohort and no candidate results are promoted to verified identities.
+
 ## 18 December 2026 — second CI formatting fix
 
 The follow-up CI exposed two remaining newline-escaping defects: the GitHub step-output writer's intended escaped newline was converted into a physical line break inside an f-string, and the OGD workflow status dictionary retained a literal `\\n` between two properties. Both are corrected in this commit. The workflow has not yet completed validation; the next CI run is the acceptance check.

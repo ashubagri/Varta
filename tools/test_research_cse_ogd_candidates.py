@@ -11,7 +11,7 @@ class CSEOGDCandidateTests(unittest.TestCase):
         record = {"CIN":"L12345WB1990PLC012345","CompanyName":"A C E LABORATORIES LIMITED","CompanyStatus":"Active","Listingstatus":"Unlisted","Registered_Office_Address":"private","DirectorName":"private","PAN":"private"}
         mapped = map_candidate(issuer, record, "Alias-variant candidate", "A C E LABORATORIES LIMITED")
         self.assertEqual(mapped["cse_research_id"], "CSE217-001")
-        self.assertEqual(mapped["cin"], "L12345WB1990PLC012345")
+        self.assertEqual(mapped["cin"], "L12345WB1990PLC012345")\n        self.assertEqual(mapped["source_api_updated_at"], "")\n        self.assertEqual(mapped["source_data_cutoff_as_published"], "2023-11-03")
         self.assertNotIn("Registered_Office_Address", mapped)
         self.assertNotIn("DirectorName", mapped)
         self.assertNotIn("PAN", mapped)
