@@ -1,3 +1,30 @@
+## 18 December 2026 — cross-device handoff after validation
+
+### Validated main snapshot
+- Main SHA before this handoff note: `cdb60fc96e073e33fa366f3ad488d36dbd111e13`.
+- Code/data batch commit: `cdb60fc96e073e33fa366f3ad488d36dbd111e13`.
+- Files in the final code batch: `tools/test_research_cse_ogd_candidates.py` plus this progress log; earlier related batch files are listed in the preceding sections.
+- Site-check run: [50234106000](https://github.com/ashubagri/Varta/actions/runs/50234106000) — **success**. Python compilation and **95 unit tests passed**; HTML/local-link checks and XML sitemap validation passed; **87 responsive page/viewport checks across 29 pages and 3 widths** passed; nine recovery-journey smoke checks passed.
+- GitHub Pages deployment: [50234104861](https://github.com/ashubagri/Varta/actions/runs/50234104861) — **success**.
+- GitLab mirror for the validated snapshot: [50234105937](https://github.com/ashubagri/Varta/actions/runs/50234105937) — **success**.
+- Live public status JSON and 70-row candidate CSV fetched successfully after deployment. Live status JSON ETag: `W/"6b24c7c2-61a"`; last modified 18-Dec-2026 05:42:26 UTC. Candidate CSV Git blob SHA at validated snapshot: `88c5bfa7413e49fc5a2ebc451f62ec23c0b472d1`.
+
+### Latest importer state
+- 70 SEBI starter-cohort rows; 1 exact-name candidate, 34 alias-variant candidates, 35 no-match rows, 0 API-error rows. These are discovery classifications only, not legal identity confirmations.
+- Last actual issuer-query success: run `50084914535`, one issuer queried; the following scheduled runs processed zero rows because all 70 were already checkpointed. Current run status correctly says `success_noop_all_issuers_checkpointed` and does not advance the successful-refresh timestamp.
+- API `updated_date` is metadata (`2026-10-13T09:47:32Z`); the resource page states underlying company data only through `2023-11-03`. Both values are now separately represented in candidate rows and status JSON.
+- CSE 217 resolver code and workflow summaries use the same explicit source metadata fields. Its migrated code passed the 95-test suite, but a fresh 217-name resolver execution has not yet been observed after this migration; the scheduled workflow remains the next execution path.
+
+### Remaining blockers and next batch
+- National universe: no complete current machine-readable national export has yet been obtained. MCA CDM Company Master export controls are CAPTCHA-protected; do not bypass them. OGD company-master rows are stale to 03-Nov-2023 and the current importer is only the 70-name starter cohort.
+- IEPF-2 corporate entity master and investor-wise IEPF-4 are restricted in the MCA framework; do not bulk-ingest restricted or investor-personal data.
+- 350 annual-report issuer-year checks, 140 IEPF checks, historic exchange lifecycle, corporate-action wealth chain and successor-security evidence remain incomplete.
+- Next batch: run the CSE 217-name resolver at its next scheduled window; then expand issuer-year annual-report reviews using actual BSE/NSE/issuer-hosted documents, keeping each batch in disjoint evidence files and marking partial/unresolved where primary evidence is absent.
+
+### Ownership and synchronization
+- GitHub `main` is the only authoritative shared handoff. No device-local draft is authoritative until committed and pushed.
+- In-flight files/owners: no uncommitted or device-local work is designated as authoritative. Next execution should re-fetch `main` and reconcile any new mobile/desktop commits before touching a file.
+
 ## 18 December 2026 — CSE metadata test fixture correction
 
 The CSE resolver test compares its mapped API update timestamp with the shared OGD metadata value. The importer tests run in the same Python process, so a hard-coded blank expectation was incorrect. This is a regression-test fixture correction only; no source rows or candidate classifications changed.
