@@ -883,10 +883,6 @@ class ForgottenShareholdersEvidenceTests(unittest.TestCase):
         self.assertIn("No holder names", transfer[0]["personal_data_policy"])
         self.assertIn("no amounts", transfer[0]["verification_note"].lower())
 
-if __name__ == "__main__":
-    unittest.main()
-
-
 
     def test_supplemental_eastern_general_and_alps_lifecycle_events_keep_conflicts_unresolved(self):
         feed = json.loads((DATA / "exchange-lifecycle-events.json").read_text(encoding="utf-8"))
@@ -906,3 +902,7 @@ if __name__ == "__main__":
         self.assertEqual(alps_suspension["event_date"], "2015-08-26")
         self.assertIn("not a delisting", " ".join(alps_suspension["interpretation_limits"]))
         self.assertEqual(feed["coverage"]["supplemental_issuer_cases"], 2)
+
+
+if __name__ == "__main__":
+    unittest.main()
