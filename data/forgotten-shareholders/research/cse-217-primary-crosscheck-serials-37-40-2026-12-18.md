@@ -55,4 +55,4 @@
 - Files owned by this batch: this new evidence file only; no shared progress log or existing register was overwritten.
 - Next batch: CSE notice serials 41–44, while continuing to reconcile the earlier open CSE batches and national MCA importer.
 - Device-local uncommitted edits are not visible or authoritative until pushed to GitHub.
-- Commit SHA: pending push.
+- Evidence-file commit SHA: `8f4e8ceea11cc3d4ff6d6759c60201fa3e48ba33` (initial file commit; this handoff correction is a subsequent commit).
