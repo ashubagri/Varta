@@ -311,12 +311,17 @@ def main():
             # Recipient directory: public workqueue search/filter and local-only record save/export.
             page.goto(f"{base}/recipient-verification.html", wait_until="domcontentloaded")
             with (ROOT / "data/forgotten-shareholders/issuer-rta-contact-directory.csv").open(encoding="utf-8-sig", newline="") as handle:
-                recipient_count = sum(1 for _ in csv.DictReader(handle))
+                recipient_rows = list(csv.DictReader(handle))
+            recipient_count = len(recipient_rows)
+            verified_count = sum(
+                1 for row in recipient_rows
+                if row.get("verification_status", "").strip().lower().startswith("verified")
+            )
             page.wait_for_function(f"document.querySelectorAll('#cohortRows tr').length === {recipient_count}")
             assert page.locator("#cohortRows tr").count() == recipient_count
             page.locator("#cohortStatus").select_option("Verified")
             page.wait_for_timeout(100)
-            assert f"1 of {recipient_count}" in page.locator("#cohortCount").inner_text()
+            assert f"{verified_count} of {recipient_count}" in page.locator("#cohortCount").inner_text()
             page.locator("#cohortStatus").select_option("")
             page.locator("#cohortSearch").fill("VFS-0032")
             page.wait_for_timeout(100)
