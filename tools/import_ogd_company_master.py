@@ -35,7 +35,8 @@ OUTPUT_FIELDS = (
     "industrial_classification", "match_status", "query_variant", "source_catalogue",
     "source_resource_id", "source_api_updated_at", "source_data_cutoff_as_published", "sync_observed_at_utc",
 )
-SOURCE_DATA_CUTOFF_AS_PUBLISHED = "2023-11-03"  # OGD resource page states data are up to this date; re-verify on each source review.\nSYNC_META = {"source_api_updated_at": "", "sync_observed_at_utc": ""}
+SOURCE_DATA_CUTOFF_AS_PUBLISHED = "2023-11-03"  # OGD resource page states data are up to this date; re-verify on each source review.
+SYNC_META = {"source_api_updated_at": "", "sync_observed_at_utc": ""}
 
 
 class OGDRequestError(RuntimeError):
@@ -100,7 +101,8 @@ def set_github_output(name: str, value: str) -> None:
         return
     safe_value = " ".join(str(value).split()).replace("%", "%25").replace(":", "%3A").replace(",", "%2C")
     with open(output_path, "a", encoding="utf-8") as handle:
-        handle.write(f"{name}={safe_value}\n")
+        handle.write(f"{name}={safe_value}
+")
 
 
 def preflight(api_key: str, timeout: int, retries: int, retry_base_delay: float = 5.0) -> None:
@@ -155,7 +157,8 @@ def map_record(issuer: dict, record: dict, status: str) -> dict:
         "query_variant": issuer.get("_query_variant", ""),
         "source_catalogue": CATALOGUE,
         "source_resource_id": RESOURCE_ID,
-        "source_api_updated_at": SYNC_META["source_api_updated_at"],\n        "source_data_cutoff_as_published": SOURCE_DATA_CUTOFF_AS_PUBLISHED,
+        "source_api_updated_at": SYNC_META["source_api_updated_at"],
+        "source_data_cutoff_as_published": SOURCE_DATA_CUTOFF_AS_PUBLISHED,
         "sync_observed_at_utc": SYNC_META["sync_observed_at_utc"],
     }
 
@@ -306,7 +309,8 @@ def main() -> int:
             time.sleep(args.delay)
 
     print(f"Checkpoint saved: {args.output} ({len(output)} rows; {errors} API failures)")
-    print("OGD API updated_at metadata: " + (SYNC_META["source_api_updated_at"] or "not supplied by API"))\n    print("OGD resource-page data cutoff: " + SOURCE_DATA_CUTOFF_AS_PUBLISHED)
+    print("OGD API updated_at metadata: " + (SYNC_META["source_api_updated_at"] or "not supplied by API"))
+    print("OGD resource-page data cutoff: " + SOURCE_DATA_CUTOFF_AS_PUBLISHED)
     print("Sync observed UTC: " + SYNC_META["sync_observed_at_utc"])
     print("Attribution: Contains Ministry of Corporate Affairs Company Master Data, published on OGD India under the Government Open Data License – India. MCA and OGD do not endorse VARTA.")
     print("No shareholder personal data is requested. Candidate matches require independent CIN and historical-security review.")

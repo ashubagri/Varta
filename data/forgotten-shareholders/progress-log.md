@@ -1,3 +1,7 @@
+## 18 December 2026 — final Python source formatting correction
+
+The previous formatting correction did not convert all three literal escaped newline sequences in the importer. The source file has now been normalized to real line breaks, and the regression test no longer references the retired `source_dataset_date` key. CI had caught the compile failure before the importer could run; no source data was changed by the failed run.
+
 ## 18 December 2026 — OGD source timestamp provenance correction
 
 The importer previously stored the API response's `updated_date` under `source_dataset_date`, which could be mistaken for the underlying company-record vintage. The official OGD resource page separately states that its data are up to 03-Nov-2023, while the API/catalogue metadata timestamp is 13-Oct-2026. The importer and candidate schema now distinguish `source_api_updated_at` from `source_data_cutoff_as_published` (2023-11-03 as displayed on the resource page at this review). All 70 persisted candidate rows were migrated without changing their issuer match classifications. The current status manifest preserves the last actual issuer-query success (run 50084914535; one issuer queried) rather than later no-op run timestamps.

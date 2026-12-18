@@ -159,13 +159,14 @@ class OGDResolverTests(unittest.TestCase):
         SYNC_META["sync_observed_at_utc"] = ""
         records = request_records({"limit": "1"}, "test-key", timeout=5, retries=0)
         self.assertEqual(len(records), 1)
-        self.assertEqual(SYNC_META["source_api_updated_at"], "2026-10-13")\n        self.assertEqual(SOURCE_DATA_CUTOFF_AS_PUBLISHED, "2023-11-03")
+        self.assertEqual(SYNC_META["source_api_updated_at"], "2026-10-13")
+        self.assertEqual(SOURCE_DATA_CUTOFF_AS_PUBLISHED, "2023-11-03")
         self.assertTrue(SYNC_META["sync_observed_at_utc"].endswith("+00:00"))
 
     @patch("import_ogd_company_master.urlopen")
     def test_missing_api_updated_metadata_stays_blank(self, mocked_urlopen):
         mocked_urlopen.return_value = FakeResponse({"status": "ok", "records": []})
-        SYNC_META["source_dataset_date"] = ""
+        SYNC_META["source_api_updated_at"] = ""
         SYNC_META["sync_observed_at_utc"] = ""
         request_records({"limit": "1"}, "test-key", timeout=5, retries=0)
         self.assertEqual(SYNC_META["source_api_updated_at"], "")
