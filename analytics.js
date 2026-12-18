@@ -6,7 +6,7 @@
   'use strict';
 
   var CONSENT_KEY = 'varta-optional-analytics-consent-v1';
-  var measurementId = 'G-K6Z4ZZYT9Y';
+  var measurementId = 'G-K6Z4Z7YT9Y';
   var analyticsLoaded = false;
   var counterSent = false;
 
