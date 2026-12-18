@@ -201,3 +201,12 @@
 - Added `tools/test_exchange_policy_frameworks.py` with three targeted tests for primary provenance, policy-vs-issuer event separation, lifecycle distinctions, procedural timing and privacy boundary terms. Both files are on branch `research/nse-suspension-sop-20261218`; commits: `9c163280e03737afd1836cf8ed4a27508351ae0b` (policy register), `90aafcfbb62953ceb44896c351f6f1582ee3689a` (tests).
 - Local JSON/test content review performed; full GitHub CI is pending in the PR gate. No issuer counts, suspension records, delistings, revocations or successor-security links were added from this exchange-wide circular. No Pages deployment is claimed.
 - Privacy: no investor-level data was accessed or published.
+
+
+## 18 December 2026 — NSE lifecycle policy framework merged and validated
+
+- PR #59 merged to `main` as `05d622d10e8cbb2f2bb01975d07f40a32994d30b`: https://github.com/ashubagri/Varta/pull/59
+- The new privacy-boundary regression test initially failed because the substring `pan` matched ordinary words such as `company`. Replaced substring matching with whole-word regular-expression matching; this was a test assertion defect, not a finding of personal data.
+- Final validation on head `e6b735ce32cbcc806a99881b467b5c032f70e4e0` passed: Python compilation/unit tests, HTML/local-link checks, mobile/tablet browser tests, CodeQL (Python, JavaScript/TypeScript and Actions) and GitLab mirror push.
+- Merge adds one exchange-wide NSE policy framework record only. It does not create issuer-specific suspension, revocation or delisting events.
+- Scope remains incomplete: national issuer/CIN universe, annual-report and IEPF source coverage, issuer-specific lifecycle and successor-security evidence, and end-to-end deployment/Google Search Console verification still require work. No claim of national completeness or Google indexing is made.
