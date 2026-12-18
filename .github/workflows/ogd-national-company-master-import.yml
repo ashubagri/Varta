@@ -38,6 +38,10 @@ jobs:
         uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+      - name: Validate importer and run offline tests
+        run: |
+          python -m py_compile tools/import_ogd_national_company_master.py
+          python -m unittest discover -s tools -p 'test_import_ogd_national_company_master.py' -v
       - name: Restore previous verified snapshot pages
         if: inputs.resume_run_id != ''
         uses: actions/download-artifact@v4
@@ -46,8 +50,6 @@ jobs:
           run-id: ${{ inputs.resume_run_id }}
           github-token: ${{ github.token }}
           path: artifacts/mca-national-company-master
-      - name: Validate importer syntax
-        run: python -m py_compile tools/import_ogd_national_company_master.py
       - name: Run national import
         env:
           DATA_GOV_IN_API_KEY: ${{ secrets.DATA_GOV_IN_API_KEY }}
