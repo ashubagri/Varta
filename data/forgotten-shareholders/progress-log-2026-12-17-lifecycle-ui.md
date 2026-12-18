@@ -217,3 +217,11 @@
 - Existing main records already contain JMA issuer identity VFS-0124, CIN, NSE symbol and ISIN evidence, plus CA-0006 for aggregate purchase/settlement. EVT-0032 supplements that corporate-action record with a date-indexed lifecycle entry; no duplicate security identifier was added.
 - Source: https://nsearchives.nseindia.com/corporate/JMA_09122026144637_JMA_PostBuybackPublicAnnouncement.pdf#page=1. Separate proof of extinguishment remains outstanding; do not mark complete based only on the issuer's stated deadline.
 - This change is issuer-level public evidence only. No investor names, folios, PAN, DP/client IDs, tender-level allocations or bank details were collected or published.
+
+## 18 December 2026 — Eastern General Industries and ALPS Motor Finance lifecycle records reconciled
+
+- Reconciled two stale research branches that reused XLE-0023/XLE-0024 for different issuers. The records are now normalized on a clean branch with unique IDs: Eastern General Industries Ltd. XLE-0023/XLE-0024; ALPS Motor Finance Ltd. XLE-0025/XLE-0026.
+- Eastern General: CSE database listing observation dated 26-Feb-1997 and issuer-announced CSE delisting effective 08-Jul-2025. The delisting event retains conflicting CIN and ISIN observations; no successor/security continuity or holder entitlement is inferred.
+- ALPS Motor Finance: SEBI WTM order supports BSE listing admission on 06-Jun-2014; BSE-hosted S&P BSE Indices release supports trading suspension effective 26-Aug-2015. Suspension is not delisting; no DSE-to-BSE security conversion or ISIN continuity is asserted.
+- Primary sources are preserved within each event object. Coverage changes from 22 events / 6 issuers to 26 events / 8 issuers; two supplemental issuer cases are outside the 70-name SEBI starter cohort. This is still a partial-evidence dataset, not national issuer completeness.
+- Added regression coverage for unique event IDs, dates, source provenance and the unresolved identity/security boundaries. No personal shareholder data was accessed or published.
