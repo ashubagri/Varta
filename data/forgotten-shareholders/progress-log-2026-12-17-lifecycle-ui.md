@@ -210,3 +210,11 @@
 - Final validation on head `e6b735ce32cbcc806a99881b467b5c032f70e4e0` passed: Python compilation/unit tests, HTML/local-link checks, mobile/tablet browser tests, CodeQL (Python, JavaScript/TypeScript and Actions) and GitLab mirror push.
 - Merge adds one exchange-wide NSE policy framework record only. It does not create issuer-specific suspension, revocation or delisting events.
 - Scope remains incomplete: national issuer/CIN universe, annual-report and IEPF source coverage, issuer-specific lifecycle and successor-security evidence, and end-to-end deployment/Google Search Console verification still require work. No claim of national completeness or Google indexing is made.
+
+## 18 December 2026 — Eastern General Industries and ALPS Motor Finance lifecycle records reconciled
+
+- Reconciled two stale research branches that reused XLE-0023/XLE-0024 for different issuers. The records are now normalized on a clean branch with unique IDs: Eastern General Industries Ltd. XLE-0023/XLE-0024; ALPS Motor Finance Ltd. XLE-0025/XLE-0026.
+- Eastern General: CSE database listing observation dated 26-Feb-1997 and issuer-announced CSE delisting effective 08-Jul-2025. The delisting event retains conflicting CIN and ISIN observations; no successor/security continuity or holder entitlement is inferred.
+- ALPS Motor Finance: SEBI WTM order supports BSE listing admission on 06-Jun-2014; BSE-hosted S&P BSE Indices release supports trading suspension effective 26-Aug-2015. Suspension is not delisting; no DSE-to-BSE security conversion or ISIN continuity is asserted.
+- Primary sources are preserved within each event object. Coverage changes from 22 events / 6 issuers to 26 events / 8 issuers; two supplemental issuer cases are outside the 70-name SEBI starter cohort. This is still a partial-evidence dataset, not national issuer completeness.
+- Added regression coverage for unique event IDs, primary provenance and the unresolved identity/security boundaries. No personal shareholder data was accessed or published.
