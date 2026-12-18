@@ -54,7 +54,8 @@ jobs:
           ALIAS: ${{ steps.resolve.outputs.alias_candidate_rows }}
           NO_MATCH: ${{ steps.resolve.outputs.no_match_rows }}
           API_ERRORS: ${{ steps.resolve.outputs.api_error_rows }}
-          SOURCE_API_UPDATED_AT: ${{ steps.resolve.outputs.source_api_updated_at }}\n          SOURCE_DATA_CUTOFF: ${{ steps.resolve.outputs.source_data_cutoff_as_published }}
+          SOURCE_API_UPDATED_AT: ${{ steps.resolve.outputs.source_api_updated_at }}
+          SOURCE_DATA_CUTOFF: ${{ steps.resolve.outputs.source_data_cutoff_as_published }}
         run: |
           {
             echo "## CSE 217 to MCA OGD candidate resolution"
@@ -66,7 +67,8 @@ jobs:
             echo "- Alias candidates: $ALIAS"
             echo "- No-match rows: $NO_MATCH"
             echo "- API-error rows: $API_ERRORS"
-            echo "- OGD API updated_at metadata: $SOURCE_API_UPDATED_AT"\n            echo "- OGD resource-page data cutoff: $SOURCE_DATA_CUTOFF"
+            echo "- OGD API updated_at metadata: $SOURCE_API_UPDATED_AT"
+            echo "- OGD resource-page data cutoff: $SOURCE_DATA_CUTOFF"
             echo ""
             echo "Candidates are discovery leads only. They do not prove CIN continuity, historical exchange admission, ISIN continuity, IEPF filing or shareholder entitlement."
           } >> "$GITHUB_STEP_SUMMARY"

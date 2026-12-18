@@ -1,3 +1,7 @@
+## 18 December 2026 — CSE resolver line-break correction
+
+The CSE resolver migration initially retained three literal newline escapes in Python expressions and two in the workflow YAML. CI caught these before the CSE importer executed. The actual line breaks are now restored; the intentional `\\n` in the GitHub output writer remains an escaped newline string. The CSE cohort data were not modified by the failed test.
+
 ## 18 December 2026 — CSE resolver compatibility after OGD metadata schema change
 
 The first combined test run found that the separate CSE resolver imported the shared OGD metadata dictionary but still expected the retired `source_dataset_date` key. The CSE candidate resolver, its offline regression test and workflow summary are now migrated to the explicit `source_api_updated_at` and `source_data_cutoff_as_published` fields. The CSE 217-name cohort remains separate from the SEBI 70-name cohort and no candidate results are promoted to verified identities.
