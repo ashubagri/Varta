@@ -225,3 +225,11 @@
 - ALPS Motor Finance Ltd.: SEBI WTM order supports BSE admission 06-Jun-2014; BSE-hosted S&P BSE Indices release supports trading suspension effective 26-Aug-2015. Suspension is not delisting and no DSE-to-BSE security continuity is inferred.
 - Coverage becomes 26 normalized lifecycle events across 8 issuers, including two supplemental cases outside the 70-name SEBI starter cohort. This remains partial evidence, not national coverage.
 - Added regression coverage for unique event IDs, dates, source provenance and unresolved identity/security boundaries. No investor personal data is included.
+
+## 18 December 2026 — CSE 217-name MCA OGD candidate resolver added
+
+- Added a separate hourly and manually dispatchable workflow to resolve the 217-name CSE 23-Mar-2023 delisting-notice cohort against the official MCA RoC-wise Company Master Data OGD resource.
+- Input remains the CSE notice research queue; output is a separate resumable issuer-level candidate file. The SEBI 70-name candidate register is not overwritten.
+- Candidate fields are limited to issuer/CSE notice identifiers and public corporate master fields. No investor, director or registered-office personal data is exported.
+- Exact-name, alias and no-match outcomes are explicitly candidate/research states. They do not establish CIN continuity, historical exchange admission/delisting, ISIN continuity, IEPF filing or holder entitlement.
+- The first scheduled run after merge is pending; no CSE-to-MCA candidate match count is claimed until the workflow actually completes. The OGD underlying dataset vintage remains 03-Nov-2023 despite the 13-Oct-2026 catalogue update.
