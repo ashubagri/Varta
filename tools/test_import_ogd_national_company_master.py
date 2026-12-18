@@ -1,7 +1,10 @@
 import gzip
+import http.client
+import json
 import importlib.util
 import tempfile
 import unittest
+from unittest.mock import patch
 from pathlib import Path
 
 MODULE_PATH = Path(__file__).with_name("import_ogd_national_company_master.py")
@@ -54,6 +57,25 @@ class NationalMCAImporterTests(unittest.TestCase):
             with self.assertRaises(mod.ImportErrorSafe):
                 mod.load_manifest(path, pages, 1000)
 
+    def test_incomplete_http_read_is_retried(self):
+        payload = {"status": "ok", "records": [{"CIN": "U1", "CompanyName": "EXAMPLE"}]}
+        raw = json.dumps(payload).encode("utf-8")
+
+        class Response:
+            def __enter__(self):
+                return self
+            def __exit__(self, *args):
+                return False
+            def read(self):
+                return raw
+
+        with patch.object(mod, "urlopen", side_effect=[
+            http.client.IncompleteRead(b'{"records":', 100), Response(),
+        ]) as mocked, patch.object(mod.time, "sleep"):
+            result, response_bytes = mod.request_page(0, 10, "test-key", 1, 1, 0)
+        self.assertEqual(result["records"][0]["CompanyName"], "EXAMPLE")
+        self.assertEqual(response_bytes, raw)
+        self.assertEqual(mocked.call_count, 2)
     def test_safe_schema_excludes_personal_or_address_fields(self):
         self.assertNotIn("Registered_Office_Address", mod.SAFE_FIELDS)
         self.assertNotIn("DirectorName", mod.SAFE_FIELDS)

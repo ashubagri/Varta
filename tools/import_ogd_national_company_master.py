@@ -12,6 +12,7 @@ import argparse
 import csv
 import gzip
 import hashlib
+import http.client
 import json
 import os
 import sys
@@ -82,7 +83,7 @@ def request_page(offset: int, limit: int, key: str, timeout: int,
             retry_after = exc.headers.get("Retry-After")
             if retry_after and retry_after.isdigit():
                 wait = min(max(1, int(retry_after)), 120)
-        except (URLError, TimeoutError, OSError, json.JSONDecodeError) as exc:
+        except (URLError, TimeoutError, OSError, http.client.IncompleteRead, json.JSONDecodeError) as exc:
             if attempt >= retries:
                 raise ImportErrorSafe(f"OGD network/response failure: {type(exc).__name__}.") from exc
             wait = min(base_delay * (2 ** attempt), 120)
