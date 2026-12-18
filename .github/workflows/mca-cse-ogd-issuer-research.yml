@@ -1,0 +1,100 @@
+name: VARTA CSE issuer MCA OGD candidate sync
+
+on:
+  schedule:
+    - cron: "37 * * * *" # Hourly at 07 minutes IST
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: varta-ogd-company-master-sync
+  cancel-in-progress: false
+
+jobs:
+  resolve-cse-issuer-candidates:
+    name: Resolve CSE 217 notice names against MCA OGD
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      DATA_GOV_IN_API_KEY: ${{ secrets.DATA_GOV_IN_API_KEY }}
+    steps:
+      - name: Check out VARTA
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Validate resolver and offline tests
+        run: |
+          python -m py_compile tools/research_cse_ogd_candidates.py
+          python -m unittest discover -s tools -p 'test_research_cse_ogd_candidates.py'
+      - name: Check private OGD API key is configured
+        run: |
+          if [ -z "$DATA_GOV_IN_API_KEY" ]; then
+            echo "::error::DATA_GOV_IN_API_KEY is missing; do not paste the key into chat or commit it."
+            exit 1
+          fi
+          echo "Private OGD API key is configured (value not displayed)."
+      - name: Preflight official MCA OGD resource
+        run: |
+          python tools/research_cse_ogd_candidates.py --timeout 45 --preflight-timeout 120 --retries 3 --retry-base-delay 5 --preflight-only
+      - name: Resolve CSE issuer-name candidates with resumable checkpoints
+        id: resolve
+        run: |
+          python tools/research_cse_ogd_candidates.py --timeout 45 --preflight-timeout 120 --retries 3 --retry-base-delay 5 --delay 1.5 --max-consecutive-errors 3 --preflight-validated
+      - name: Write run summary
+        if: always()
+        env:
+          PROCESSED: ${{ steps.resolve.outputs.processed_issuer_rows }}
+          CHECKPOINTED: ${{ steps.resolve.outputs.checkpointed_issuer_rows }}
+          CANDIDATES: ${{ steps.resolve.outputs.candidate_rows }}
+          EXACT: ${{ steps.resolve.outputs.exact_name_candidate_rows }}
+          ALIAS: ${{ steps.resolve.outputs.alias_candidate_rows }}
+          NO_MATCH: ${{ steps.resolve.outputs.no_match_rows }}
+          API_ERRORS: ${{ steps.resolve.outputs.api_error_rows }}
+          SOURCE_DATE: ${{ steps.resolve.outputs.source_dataset_date }}
+        run: |
+          {
+            echo "## CSE 217 to MCA OGD candidate resolution"
+            echo ""
+            echo "- Issuer rows processed this run: $PROCESSED"
+            echo "- Issuer IDs checkpointed: $CHECKPOINTED / 217"
+            echo "- Candidate rows: $CANDIDATES"
+            echo "- Exact-name candidates: $EXACT"
+            echo "- Alias candidates: $ALIAS"
+            echo "- No-match rows: $NO_MATCH"
+            echo "- API-error rows: $API_ERRORS"
+            echo "- OGD source dataset date: $SOURCE_DATE"
+            echo ""
+            echo "Candidates are discovery leads only. They do not prove CIN continuity, historical exchange admission, ISIN continuity, IEPF filing or shareholder entitlement."
+          } >> "$GITHUB_STEP_SUMMARY"
+      - name: Commit CSE candidate checkpoint, including partial results
+        if: always()
+        run: |
+          set -euo pipefail
+          candidate=data/forgotten-shareholders/cse-217-ogd-company-master-candidates.csv
+          if [ ! -f "$candidate" ]; then
+            echo "No candidate checkpoint was written; nothing to commit."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add "$candidate"
+          if git diff --cached --quiet; then
+            echo "CSE candidate checkpoint unchanged; no commit required."
+            exit 0
+          fi
+          git commit -m "Refresh CSE 217 MCA OGD candidate checkpoint"
+          git fetch origin main
+          git rebase origin/main
+          git push origin HEAD:main
+      - name: Upload issuer candidate checkpoint
+        if: always() && hashFiles('data/forgotten-shareholders/cse-217-ogd-company-master-candidates.csv') != ''
+        uses: actions/upload-artifact@v4
+        with:
+          name: varta-cse-217-ogd-candidates
+          path: data/forgotten-shareholders/cse-217-ogd-company-master-candidates.csv
+          if-no-files-found: warn
+          retention-days: 30
