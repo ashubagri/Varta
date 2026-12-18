@@ -1,3 +1,7 @@
+## 18 December 2026 — second CI formatting fix
+
+The follow-up CI exposed two remaining newline-escaping defects: the GitHub step-output writer's intended escaped newline was converted into a physical line break inside an f-string, and the OGD workflow status dictionary retained a literal `\\n` between two properties. Both are corrected in this commit. The workflow has not yet completed validation; the next CI run is the acceptance check.
+
 ## 18 December 2026 — final Python source formatting correction
 
 The previous formatting correction did not convert all three literal escaped newline sequences in the importer. The source file has now been normalized to real line breaks, and the regression test no longer references the retired `source_dataset_date` key. CI had caught the compile failure before the importer could run; no source data was changed by the failed run.

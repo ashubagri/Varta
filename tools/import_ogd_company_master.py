@@ -101,8 +101,7 @@ def set_github_output(name: str, value: str) -> None:
         return
     safe_value = " ".join(str(value).split()).replace("%", "%25").replace(":", "%3A").replace(",", "%2C")
     with open(output_path, "a", encoding="utf-8") as handle:
-        handle.write(f"{name}={safe_value}
-")
+        handle.write(f"{name}={safe_value}\n")
 
 
 def preflight(api_key: str, timeout: int, retries: int, retry_base_delay: float = 5.0) -> None:
