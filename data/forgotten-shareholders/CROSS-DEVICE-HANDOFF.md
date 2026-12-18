@@ -1,0 +1,71 @@
+# VARTA cross-device handoff
+
+Updated: 2026-12-18 (Asia/Kolkata)
+Repository: https://github.com/ashubagri/Varta
+Shared source of truth: `main`
+
+## Synchronisation contract
+
+Mobile ChatGPT sessions, desktop ChatGPT sessions, GitHub web edits and local working copies are not a single live editor. The durable handoff between them is the repository's committed state on GitHub `main`.
+
+- Before starting a batch, fetch the latest `main` and inspect recent commits.
+- Before committing, fetch `main` again and reconcile any newer commit.
+- Commit/push all durable research, code and progress-log changes to this repository.
+- Never assume uncommitted edits on another device are visible. They become shared only after being committed and pushed.
+- Keep parallel research streams in disjoint files or isolated branches. Do not overwrite another stream's file.
+- Do not force-push. On conflict, preserve both sets of work, re-fetch, reconcile, test and then commit.
+- Batch coherent work to avoid repeatedly restarting CI and Pages.
+- Keep personal investor information and investor-wise IEPF-4 material out of public files.
+
+## Latest verified repository handoff
+
+Latest commit observed from the repository commit search at this handoff:
+- Commit: `316ef5f100713be020c038c7c39a7b0ced6334ce`
+- Message: `Document MCA open datasets and IEPF claim routing evidence`
+- URL: https://github.com/ashubagri/Varta/commit/316ef5f100713be020c038c7c39a7b0ced6334ce
+- Research note: https://github.com/ashubagri/Varta/blob/main/data/forgotten-shareholders/mca-open-dataset-expansion-2026-12-18.md
+
+This SHA is the latest commit observed during the 18-Dec-2026 cross-device synchronisation pass. Always fetch `main` again before relying on it; a later mobile or desktop commit may already exist.
+
+## Current workstream handoff
+
+| Workstream | File ownership rule | Next action |
+|---|---|---|
+| MCA identity / OGD | `data/forgotten-shareholders/mca-*` and importer-specific files | Establish official CAT-1 resource/API identifiers; ingest lawful company-master data; preserve exact CIN/name events and source vintage |
+| Exchange lifecycle | Separate `exchange-lifecycle-*` files | Collect primary BSE/NSE/regional exchange security and operative order evidence; distinguish suspension, revocation/restoration, delisting and relisting |
+| Annual reports | Separate issuer-year batches/register shards | Retrieve actual reports; record page-level evidence and classify each of the 350 checks |
+| Public IEPF-2 | Issuer-level search evidence only | Use lawful public nodal/issuer search where exact legal identity is resolved; never infer no filing from a failed search |
+| Corporate actions / successor securities | Separate issuer/security evidence files | Require primary scheme, exchange, depository, issuer or RTA evidence before mapping successors |
+
+## Known baseline and limitations
+
+- Starter cohort checkpoint: 70 names; national expansion is not yet complete.
+- Annual-report workqueue: 350 issuer-year checks; not complete.
+- IEPF workqueue: 140 form checks; not complete.
+- The latest inspected OGD scheduled run succeeded but processed zero new issuer rows because the existing 70-row checkpoint was already complete. Do not call that national ingestion or a failed run.
+- MCA's IEPF-2/IEPF-4 internal datasets are restricted; only lawful public issuer-level outputs may be used. Investor-wise IEPF-4 records must not be collected or published.
+- No inference of shareholder entitlement may be made from a matching successor-company name alone.
+
+## Batch completion log
+
+Add one entry after each coherent committed batch:
+- Date/time and timezone
+- Main SHA fetched before work
+- Exact files added/changed
+- Record counts by evidence status (verified, partial, unresolved, conflicting, restricted/inaccessible, not checked)
+- Source URLs, titles, publication/effective dates, retrieval dates and page/row references
+- Hashes for downloaded source documents where feasible
+- Targeted tests and results
+- Commit SHA and URL
+- CI, Pages deployment and live URL verification state
+
+## How to resume on either device
+
+1. Open https://github.com/ashubagri/Varta.
+2. Switch to `main` and refresh/fetch the latest commits.
+3. Read this handoff and the latest execution-delta note in `data/forgotten-shareholders/`.
+4. Check GitHub Actions before starting a new batch.
+5. Choose a workstream whose files are not being edited elsewhere.
+6. Commit validated work to `main` (or a dedicated branch followed by a reviewed merge); then update the handoff in the same coherent batch.
+
+This file is a coordination aid, not evidence of project completion or of any issuer-level fact.
