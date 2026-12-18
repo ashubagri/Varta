@@ -210,3 +210,10 @@
 - Final validation on head `e6b735ce32cbcc806a99881b467b5c032f70e4e0` passed: Python compilation/unit tests, HTML/local-link checks, mobile/tablet browser tests, CodeQL (Python, JavaScript/TypeScript and Actions) and GitLab mirror push.
 - Merge adds one exchange-wide NSE policy framework record only. It does not create issuer-specific suspension, revocation or delisting events.
 - Scope remains incomplete: national issuer/CIN universe, annual-report and IEPF source coverage, issuer-specific lifecycle and successor-security evidence, and end-to-end deployment/Google Search Console verification still require work. No claim of national completeness or Google indexing is made.
+
+## 18 December 2026 — JMA buyback lifecycle event normalized
+
+- Added EVT-0032 for Jullundur Motor Agency (Delhi) Limited to the normalized company-history event feed, using the issuer-signed post-buyback announcement hosted by NSE (filed 09-Dec-2026). The event records the 18-Nov-2026 record date and aggregate buyback terms; it does not assert individual acceptance/payment or share extinguishment.
+- Existing main records already contain JMA issuer identity VFS-0124, CIN, NSE symbol and ISIN evidence, plus CA-0006 for aggregate purchase/settlement. EVT-0032 supplements that corporate-action record with a date-indexed lifecycle entry; no duplicate security identifier was added.
+- Source: https://nsearchives.nseindia.com/corporate/JMA_09122026144637_JMA_PostBuybackPublicAnnouncement.pdf#page=1. Separate proof of extinguishment remains outstanding; do not mark complete based only on the issuer's stated deadline.
+- This change is issuer-level public evidence only. No investor names, folios, PAN, DP/client IDs, tender-level allocations or bank details were collected or published.
