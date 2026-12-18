@@ -115,6 +115,17 @@ class OGDResolverTests(unittest.TestCase):
         self.assertIn("candidate_checkpoint_state", workflow)
         self.assertNotIn("name: Commit refreshed issuer-level candidates", workflow)
 
+    def test_ogd_workflow_does_not_report_checkpoint_noop_as_a_fresh_sync(self):
+        root = Path(__file__).resolve().parents[1]
+        workflow = (root / ".github/workflows/ogd-company-master-sync.yml").read_text(encoding="utf-8")
+        self.assertIn("success_noop_all_issuers_checkpointed", workflow)
+        self.assertIn("last_run_noop_reason", workflow)
+        self.assertIn('api_error_rows = sum(value.startswith("API unavailable") for value in statuses)', workflow)
+        self.assertIn('exact_candidate_rows = sum(value.startswith("Exact-name candidate") for value in statuses)', workflow)
+        self.assertIn('alias_candidate_rows = sum(value.startswith("Alias-variant candidate") for value in statuses)', workflow)
+        self.assertIn('no_match_rows = sum(value.startswith("No match across") for value in statuses)', workflow)
+        self.assertIn('now if status == "success" and processed_rows > 0', workflow)
+
     def test_mca_research_workflow_is_manual_only_to_prevent_duplicate_api_load(self):
         root = Path(__file__).resolve().parents[1]
         workflow = (root / ".github/workflows/mca-ogd-issuer-research.yml").read_text(encoding="utf-8")

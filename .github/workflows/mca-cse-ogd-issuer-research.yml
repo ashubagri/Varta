@@ -2,7 +2,7 @@ name: VARTA CSE issuer MCA OGD candidate sync
 
 on:
   schedule:
-    - cron: "37 * * * *" # Hourly at 07 minutes IST
+    - cron: "37 * * * *" # Hourly at 13:07 IST, then every hour
   workflow_dispatch:
 
 permissions:

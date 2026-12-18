@@ -1,6 +1,6 @@
 # National issuer master import runbook
 
-Last reviewed: 17 December 2026
+Last reviewed: 18 December 2026
 
 ## Official source
 
@@ -153,3 +153,32 @@ A separate resumable resolver processes the official CSE 23-Mar-2023 217-name no
 - The first scheduled run after merge will create the first CSE OGD candidate checkpoint. Until that run succeeds, the candidate register is not populated and no match count is claimed.
 
 The OGD source vintage is still the 03-Nov-2023 underlying snapshot despite the 13-Oct-2026 catalogue update. This resolver does not make the source a live national register and does not replace the 70-name SEBI cohort.
+
+
+## 18 December 2026 — OGD no-op semantics and candidate-count correction
+
+A review of the completed scheduled run [50185349921](https://github.com/ashubagri/Varta/actions/runs/50185349921) and its job log found that the authenticated preflight and importer both exited successfully, but the importer processed **0 issuer rows** because all 70 input IDs were already checkpointed. The workflow nevertheless labelled that run `success` and advanced `last_successful_sync_utc`. It also counted candidate classes only when the CSV changed, causing a no-change run to report zero exact/alias/no-match/API-error rows even though the persisted CSV contained candidates.
+
+This is a workflow-status/reporting defect, not evidence that the OGD API itself failed on that run. The existing importer resume logic correctly skips completed issuer IDs; a no-op must not be presented as a fresh data refresh.
+
+Correction committed on 18-Dec-2026:
+- Distinguish `success_noop_all_issuers_checkpointed` from a successful run that actually queried issuer rows.
+- Preserve the previous `last_successful_sync_utc` on a no-op.
+- Recount exact-name, alias, no-match and API-error rows from the complete persisted candidate CSV on every run, regardless of whether the file changed.
+- Add a regression assertion to the offline importer/workflow test suite.
+- Correct the CSE workflow's UTC-to-IST schedule comment: cron minute 37 UTC is 13:07 IST, not 07:37 IST.
+
+The 70-name file is a candidate resolver only. The latest observed checkpoint contains 70 rows, but the 2026-10-13 catalogue timestamp is not a current underlying-data vintage; the official resource page states the underlying dataset is only through 03-Nov-2023. The separate national company-master import remains blocked pending a lawful, machine-readable export and verified schema/pagination/terms. The MCA CDM portal currently exposes CAPTCHA-protected export controls; no bypass was attempted. IEPF-2 and investor-wise IEPF-4 datasets are classified CAT-3 restricted in the 20-Nov-2026 MCA framework and are excluded from bulk ingestion.
+
+Sources:
+- OGD catalogue: https://www.data.gov.in/catalog/company-master-data
+- OGD RoC-wise resource: https://data.gov.in/resource/registrars-companies-roc-wise-company-master-data
+- MCA CDM Data Framework (20-Nov-2026): https://mcacdm.nic.in/docs/Data_Framework_Datasets_ocr-20261120.pdf
+- IEPF-2 instruction kit: https://www.iepf.gov.in/content/dam/iepf/pdf/iepf-forms/Instruction-Kit-Form-No-IEPF-2-20240718.pdf
+- MCA CDM Company Master export page: https://mcacdm.nic.in/company-master-details
+
+Coverage at this checkpoint: 70 SEBI starter-cohort candidate rows; 350 annual-report issuer-year queue and 140 IEPF form checks remain incomplete. No national completion, issuer identity graph completion, exchange lifecycle completion, successor-security verification or entitlement conclusion is claimed.
+
+## 18 December 2026 — correction to no-op status reporting
+
+See `progress-log.md` for the detailed run diagnosis. Run 50185349921 passed the authenticated OGD preflight, but processed zero issuer IDs because the 70-name cohort was already checkpointed. This is a successful no-op, not a fresh source refresh. The workflow correction now records that distinction and counts persisted candidate classes from the full CSV on each run. Do not use the catalogue's 13-Oct-2026 metadata update as the source-data vintage: the resource page states the underlying rows are only through 03-Nov-2023.

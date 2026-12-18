@@ -1,3 +1,36 @@
+## 18 December 2026 — OGD workflow diagnosis and truthful checkpoint accounting
+
+### Repository and run verification
+- Latest `main` inspected before edit: `7b8aa2fedfa38ba848c9957d8b253cc87bb2d489`.
+- Completed scheduled run inspected: [50185349921](https://github.com/ashubagri/Varta/actions/runs/50185349921), conclusion `success`; authenticated preflight and importer steps both passed.
+- Job log shows `0` issuer rows processed because all 70 input IDs were already checkpointed. This was an intentional resume no-op, not a fresh OGD data refresh.
+- The old workflow incorrectly called this `success`, advanced `last_successful_sync_utc`, and zeroed candidate-class counts whenever the CSV did not change. This made status misleading.
+
+### Coherent corrections in this batch
+- OGD workflow now distinguishes `success_noop_all_issuers_checkpointed` from a fresh successful issuer-query run.
+- A no-op no longer advances `last_successful_sync_utc`.
+- Candidate class counts are calculated from the full persisted CSV every run, not only from changed rows.
+- Added a regression test to guard all three behaviours.
+- Corrected the CSE workflow schedule comment: minute 37 UTC is 13:07 IST.
+
+### Source and access findings
+- Official OGD catalogue metadata showed 13-Oct-2026 update; the underlying RoC-wise resource page says its data are only up to 03-Nov-2023. Do not treat catalogue update time as source data vintage.
+- The official MCA CDM Company Master page currently presents CAPTCHA-protected export controls. No CAPTCHA or access-control bypass was attempted; a national snapshot cannot be imported until a lawful export/API response, schema, paging semantics and licence are obtained.
+- MCA's 20-Nov-2026 Data Framework classifies IEPF-2 Corporate Entity and Compliance Master and investor-wise IEPF-4 as CAT-3 restricted. VARTA must not bulk ingest either dataset or any investor-level personal data.
+
+### Coverage and limitations
+- Persisted SEBI 1999 starter cohort candidate file: 70 rows; candidates are not legally verified issuer identities.
+- Annual-report work queue: 350 issuer-year rows; most remain unchecked.
+- IEPF work queue: 140 checks (70 IEPF-2 + 70 IEPF-4); issuer-specific original filing confirmations remain unverified.
+- Historical BSE/NSE/regional exchange lifecycle, corporate-action wealth chain, successor-security mapping and issuer-specific RTA routing still require primary evidence.
+- No national coverage or project completion is claimed.
+
+### Handoff
+- Files changed: `.github/workflows/ogd-company-master-sync.yml`, `tools/test_import_ogd_company_master.py`, `.github/workflows/mca-cse-ogd-issuer-research.yml`, `data/forgotten-shareholders/national-issuer-import-runbook.md`, `data/forgotten-shareholders/progress-log.md`.
+- Latest commit and validation state to be filled after push/CI verification.
+- Next batch: inspect the 217-name CSE resolver run and its checkpoint; then select actual issuer annual reports from primary BSE/NSE/issuer archives, preserving source/page/date/hash and updating disjoint research files only.
+- In-flight ownership: no local/device-only work is authoritative; GitHub `main` remains the handoff point.
+
 
 
 ## 17 December 2026 — final same-day register reconciliation after VFS-0027 annual-report review

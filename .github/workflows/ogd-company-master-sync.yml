@@ -138,6 +138,7 @@ jobs:
           preflight = os.environ.get("PREFLIGHT_OUTCOME", "")
           outcome = os.environ.get("IMPORT_OUTCOME", "")
           checkpoint_changed = os.environ.get("CANDIDATE_CHECKPOINT_CHANGED", "false").lower() == "true"
+          processed_rows = int(os.environ.get("PROCESSED_ISSUER_ROWS", "0") or 0)
           if key_state == "false":
               status, failure_stage, failure_detail = "skipped_missing_secret", "key_check", "DATA_GOV_IN_API_KEY is not configured."
           elif preflight != "success":
@@ -146,6 +147,8 @@ jobs:
               status, failure_stage, failure_detail = "import_cancelled", "import", "The importer step was cancelled before completion. Any changed candidate file is a partial checkpoint only; no successful refresh may be claimed."
           elif outcome != "success":
               status, failure_stage, failure_detail = "import_failed", "import", os.environ.get("IMPORT_DETAIL", "").strip() or "Preflight passed but the importer did not complete successfully; inspect the workflow job log."
+          elif int(os.environ.get("PROCESSED_ISSUER_ROWS", "0") or 0) == 0:
+              status, failure_stage, failure_detail = "success_noop_all_issuers_checkpointed", "", ""
           else:
               status, failure_stage, failure_detail = "success", "", ""
           candidates = Path("data/forgotten-shareholders/ogd-company-master-candidates.csv")
@@ -159,11 +162,12 @@ jobs:
               if row.get("source_dataset_date"): dates.add(row["source_dataset_date"])
               if row.get("sync_observed_at_utc"): observed.add(row["sync_observed_at_utc"])
           statuses = [str(row.get("match_status", "")) for row in candidate_rows]
-          api_error_rows = sum(value.startswith("API unavailable") for value in statuses) if checkpoint_changed else 0
-          exact_candidate_rows = sum(value.startswith("Exact-name candidate") for value in statuses) if checkpoint_changed else 0
-          alias_candidate_rows = sum(value.startswith("Alias-variant candidate") for value in statuses) if checkpoint_changed else 0
-          no_match_rows = sum(value.startswith("No match across") for value in statuses) if checkpoint_changed else 0
-          checkpoint_state = "complete" if status == "success" else ("partial" if checkpoint_changed else "not_updated")
+          # Counts describe the full persisted cohort, not only this run's diff.
+          api_error_rows = sum(value.startswith("API unavailable") for value in statuses)
+          exact_candidate_rows = sum(value.startswith("Exact-name candidate") for value in statuses)
+          alias_candidate_rows = sum(value.startswith("Alias-variant candidate") for value in statuses)
+          no_match_rows = sum(value.startswith("No match across") for value in statuses)
+          checkpoint_state = "complete" if status in ("success", "success_noop_all_issuers_checkpointed") else ("partial" if checkpoint_changed else "not_updated")
           now = datetime.now(timezone.utc).isoformat(timespec="seconds")
           result = {
               "workflow": "VARTA Government Company Data Sync",
@@ -182,7 +186,8 @@ jobs:
               "source_dataset_date": sorted(dates)[-1] if dates else previous.get("source_dataset_date", "unknown"),
               "import_observed_at_utc": sorted(observed)[-1] if observed else "",
               "candidate_rows_in_file": rows,
-              "last_run_processed_issuer_rows": int(os.environ.get("PROCESSED_ISSUER_ROWS", "0") or 0),
+              "last_run_processed_issuer_rows": processed_rows,
+              "last_run_noop_reason": "All input issuers already have completed checkpoints; no API issuer query was made." if status == "success_noop_all_issuers_checkpointed" else "",
               "issuer_rows_checkpointed": int(os.environ.get("CHECKPOINTED_ISSUER_ROWS", "0") or 0),
               "candidate_checkpoint_state": checkpoint_state,
               "candidate_checkpoint_changed": checkpoint_changed,
@@ -191,7 +196,7 @@ jobs:
               "candidate_checkpoint_exact_name_rows": exact_candidate_rows,
               "candidate_checkpoint_alias_rows": alias_candidate_rows,
               "candidate_checkpoint_no_match_rows": no_match_rows,
-              "last_successful_sync_utc": now if status == "success" else previous.get("last_successful_sync_utc", ""),
+              "last_successful_sync_utc": now if status == "success" and processed_rows > 0 else previous.get("last_successful_sync_utc", ""),
               "scope": "70-name SEBI 1999 starter cohort only; not the full historical BSE/NSE universe",
               "interpretation": "Successful import creates candidates only; it does not verify historical listing, ISIN continuity, legal successor, IEPF filing or shareholder entitlement."
           }
