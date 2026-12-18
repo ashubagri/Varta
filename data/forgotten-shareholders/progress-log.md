@@ -3165,3 +3165,13 @@ GitHub Actions site-check run `49746243306` and Pages deployment run `4974624107
 - Coverage increment: 4 notice rows cross-checked; 4 current De-listed index labels; 4 listing dates. Operative orders/effective dates: 0/4; CIN/name histories: 0/4; successor and claim routes: 0/4. All four remain **partial**, not fully lifecycle-verified.
 - No source hashes claimed because rendered/search-indexed pages did not expose reproducible response bytes. No investor-level or personal data collected.
 - Files: new `data/forgotten-shareholders/cse-217-primary-crosscheck-serials-25-28-2026-12-18.md` and this progress-log append. Owner: VARTA Continuous Build research batch. Parent main SHA: `8752856f156e7ef5abd6b9dcc86a86d553dc15cc`. Next: serials 29–32, while prioritising operative orders, CIN/name history and legal/security identity evidence over status-only expansion.
+
+
+## 19 December 2026 — CSE notice serials 57–60 cross-check
+
+- Re-fetched main before the batch: `4d9492fe365ce80c79a366b4e0b16e529aeda157`. PR #82 for serials 53–56 had a successful VARTA site check (50373606613), was rechecked as mergeable and squash-merged as `4d9492fe365ce80c79a366b4e0b16e529aeda157`.
+- Cross-checked CSE notice serials 57–60: Gujarat Investment Castings Ltd (17084), H P M Industries Ltd (18080), Hallmark Healthcare Ltd (18054), Hamco Mining And Smelting Ltd (18028). Original notice CSE/LD/15801/2023 dated 2023-03-23, PDF p.2.
+- Current CSE index records show De-listed for all four, with listing dates 1997-02-26, 1996-04-02, 1992-05-14 and 1993-05-28. Hallmark Healthcare and Hamco legacy CSE detail records separately show SUSPENDED and listing dates 1992-05-16 and 1993-05-30; conflicts retained, not collapsed into final lifecycle events.
+- Four notice rows matched to four current index records. Operative issuer-specific order/effective date, CIN/name history, ISIN/successor, corporate-action chain, dividend/IEPF status and claim routing remain unresolved. Two partial; two conflicting/partial. No investor-level data collected.
+- Sources, page/row, retrieval date and limitations are recorded in `data/forgotten-shareholders/research/cse-217-primary-crosscheck-serials-57-60-2026-12-19.md`. Rendered pages did not expose response bytes; no hashes claimed.
+- Branch `research/cse-notice-57-60-20261219`, evidence commit `bde9fda35339bfa30fde63aa32d36b68ee2b30cf`; progress log appended on this branch. In-flight owner: VARTA Continuous Build research batch. Next: reconcile older PRs #76–#81; prioritize operative CSE orders and CIN/ISIN identity evidence before further index-only batches.
