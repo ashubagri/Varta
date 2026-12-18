@@ -6,8 +6,8 @@
   'use strict';
 
   var CONSENT_KEY = 'varta-optional-analytics-consent-v1';
-  var measurementId = 'G-K6Z4Z7YT9Y';
-  var analyticsLoaded = false;
+  var gtmContainerId = 'GTM-MMQGZ39M';
+  var tagManagerLoaded = false;
   var counterSent = false;
 
   window.dataLayer = window.dataLayer || [];
@@ -21,14 +21,13 @@
     security_storage: 'granted'
   });
 
-  function loadGoogleAnalytics() {
-    if (analyticsLoaded) return;
-    analyticsLoaded = true;
-    window.gtag('js', new Date());
-    window.gtag('config', measurementId, { anonymize_ip: true });
+  function loadGoogleTagManager() {
+    if (tagManagerLoaded) return;
+    tagManagerLoaded = true;
+    window.dataLayer.push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
     var script = document.createElement('script');
     script.async = true;
-    script.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(measurementId);
+    script.src = 'https://www.googletagmanager.com/gtm.js?id=' + encodeURIComponent(gtmContainerId);
     document.head.appendChild(script);
   }
 
@@ -65,7 +64,7 @@
       ad_personalization: 'denied'
     });
     if (granted) {
-      loadGoogleAnalytics();
+      loadGoogleTagManager();
       sendFirstPartyCounter();
     }
     saveChoice(granted ? 'accepted' : 'rejected');
