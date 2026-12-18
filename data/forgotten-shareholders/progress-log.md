@@ -1,3 +1,7 @@
+## 18 December 2026 — CSE regression-test formatting correction
+
+CI isolated the remaining CSE syntax failure to the newly added metadata assertions in `tools/test_research_cse_ogd_candidates.py`; the resolver source itself now has only the intentional escaped newline in its GitHub output writer. The test assertions are separated onto real Python lines. No CSE issuer candidate rows were created or altered by these failing test runs.
+
 ## 18 December 2026 — CSE resolver line-break correction
 
 The CSE resolver migration initially retained three literal newline escapes in Python expressions and two in the workflow YAML. CI caught these before the CSE importer executed. The actual line breaks are now restored; the intentional `\\n` in the GitHub output writer remains an escaped newline string. The CSE cohort data were not modified by the failed test.
