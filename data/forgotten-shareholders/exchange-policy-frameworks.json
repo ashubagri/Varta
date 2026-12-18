@@ -1,0 +1,57 @@
+{
+  "schema_version": "1.0",
+  "dataset_status": "partial_primary_evidence",
+  "description": "Exchange-wide policy frameworks relevant to interpreting listed-security lifecycle records. These are not issuer-specific lifecycle events and must never be counted as suspensions, delistings or revocations of named issuers.",
+  "frameworks": [
+    {
+      "framework_id": "XPF-0001",
+      "authority": "National Stock Exchange of India Limited",
+      "document_title": "Suspension of trading in Listed Companies having fundamental issues relating to their existence, financial position, performance, ownership and governance",
+      "circular_reference": "NSE/CML/2026/26",
+      "document_date": "2026-12-14",
+      "retrieved_on": "2026-12-18",
+      "source_url": "https://nsearchives.nseindia.in/web/circular/2026-12/Suspension_of_trading_in_Listed_Companies_20261214185013.pdf",
+      "source_listing_url": "https://www.nseindia.in/companies-listing/circular-for-listed-companies-equity-market",
+      "source_clauses": [
+        "1.1-1.5",
+        "2-9",
+        "10.1-10.3",
+        "11-15"
+      ],
+      "evidence_status": "verified_primary",
+      "scope": "Exchange-wide SOP for possible trading suspension of listed companies with fundamental issues relating to existence, financial position, performance, ownership or governance.",
+      "trigger_criteria": [
+        "Registered office unknown, unverifiable or non-functional",
+        "Promoter, director, key managerial personnel or compliance-officer identity/contact details unknown or unverifiable",
+        "Incorrect ownership disclosure in shareholding pattern",
+        "Significant assets disclosed but not existing or not verifiable to disclosed value",
+        "Business operations disclosed but not existing or not verifiable to disclosed value"
+      ],
+      "procedure": [
+        "Exchange examination and due diligence may be initiated suo motu or on SEBI reference.",
+        "Before suspension, written notice is issued to company and promoters with 21 days to respond; no extension is provided.",
+        "A simultaneous public notice states possible suspension, with the possible suspension date being the trading day immediately following 30 days from the notice date.",
+        "Fresh in-principle/listing/trading approvals for new share issues are kept in abeyance while the notice is pending or a resulting suspension remains.",
+        "If response is absent or unsatisfactory, trading is suspended on the date in the public notice and promoter securities are frozen; other exchanges are notified to align suspension dates.",
+        "After 15 days of suspension, weekly Trade-for-Trade trading may be permitted for six months, subject to the stated client-confirmation process.",
+        "The exchange publishes a caution that continued non-revocation may lead to trading stopping completely and compulsory delisting being initiated.",
+        "A suspended issuer may apply for revocation after corrective action and adequate controls, accompanied by an empanelled independent auditor report covering corrective action, controls and review/restatement where needed of at least the preceding three financial years.",
+        "Revocation follows seven days' public notice; trading then remains Trade-for-Trade for seven days before return to the normal category."
+      ],
+      "lifecycle_interpretation": {
+        "notice_is_not_suspension": true,
+        "suspension_is_not_delisting": true,
+        "possible_compulsory_delisting_is_not_effective_delisting": true,
+        "revocation_is_distinct_from_trading_restoration": true,
+        "issuer_specific_event_requires_separate_exchange_notice": true
+      },
+      "limitations": [
+        "This policy record is not an issuer-specific notice, suspension, revocation, restoration or delisting event.",
+        "No issuer names, CINs, security symbols or ISINs are inferred from this exchange-wide circular.",
+        "The possible compulsory-delisting caution is not proof that compulsory delisting has been initiated or completed.",
+        "Any issuer-level lifecycle event must be supported by its own exchange notice/order and effective date.",
+        "No SHA-256 was computed for the PDF in this run."
+      ]
+    }
+  ]
+}
