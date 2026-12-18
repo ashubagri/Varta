@@ -29,7 +29,7 @@ jobs:
       - name: Validate resolver and offline tests
         run: |
           python -m py_compile tools/research_cse_ogd_candidates.py
-          python -m unittest tools.test_research_cse_ogd_candidates
+          python -m unittest discover -s tools -p 'test_research_cse_ogd_candidates.py'
       - name: Check private OGD API key is configured
         run: |
           if [ -z "$DATA_GOV_IN_API_KEY" ]; then
@@ -70,18 +70,25 @@ jobs:
             echo ""
             echo "Candidates are discovery leads only. They do not prove CIN continuity, historical exchange admission, ISIN continuity, IEPF filing or shareholder entitlement."
           } >> "$GITHUB_STEP_SUMMARY"
-      - name: Commit CSE candidate checkpoint
-        if: success()
+      - name: Commit CSE candidate checkpoint, including partial results
+        if: always()
         run: |
           set -euo pipefail
+          candidate=data/forgotten-shareholders/cse-217-ogd-company-master-candidates.csv
+          if [ ! -f "$candidate" ]; then
+            echo "No candidate checkpoint was written; nothing to commit."
+            exit 0
+          fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/forgotten-shareholders/cse-217-ogd-company-master-candidates.csv
+          git add "$candidate"
           if git diff --cached --quiet; then
             echo "CSE candidate checkpoint unchanged; no commit required."
             exit 0
           fi
           git commit -m "Refresh CSE 217 MCA OGD candidate checkpoint"
+          git fetch origin main
+          git rebase origin/main
           git push origin HEAD:main
       - name: Upload issuer candidate checkpoint
         if: always() && hashFiles('data/forgotten-shareholders/cse-217-ogd-company-master-candidates.csv') != ''
