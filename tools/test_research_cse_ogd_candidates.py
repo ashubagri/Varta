@@ -57,6 +57,8 @@ class CSEOGDCandidateTests(unittest.TestCase):
         self.assertIn('cron: "37 * * * *"',workflow)
         self.assertIn("secrets.DATA_GOV_IN_API_KEY",workflow)
         self.assertNotIn("echo $DATA_GOV_IN_API_KEY",workflow)
+        self.assertIn("if: always()",workflow)
+        self.assertIn("Commit CSE candidate checkpoint, including partial results",workflow)
 
 if __name__ == "__main__":
     unittest.main()
