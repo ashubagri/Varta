@@ -35,6 +35,23 @@ jobs:
           python -m unittest discover -s tools -p 'test_*.py'
       - name: Check HTML files and local links
         run: python tools/check_site.py
+      - name: Validate XML sitemap
+        run: |
+          python - <<'PY'
+          import xml.etree.ElementTree as ET
+          from pathlib import Path
+
+          path = Path("sitemap.xml")
+          root = ET.parse(path).getroot()
+          ns = {"sm": "http://www.sitemaps.org/schemas/sitemap/0.9"}
+          urls = [node.text.strip() for node in root.findall("sm:url/sm:loc", ns) if node.text]
+          assert root.tag == "{http://www.sitemaps.org/schemas/sitemap/0.9}urlset", "Unexpected sitemap root"
+          assert urls, "Sitemap contains no URLs"
+          assert len(urls) == len(set(urls)), "Duplicate sitemap URLs"
+          base = "https://ashubagri.github.io/Varta/"
+          assert all(url.startswith(base) for url in urls), "Sitemap contains a URL outside the VARTA project site"
+          print(f"Valid XML sitemap: {len(urls)} unique VARTA URLs")
+          PY
       - name: Install real-browser test dependencies
         run: |
           python -m pip install --upgrade pip
