@@ -6,7 +6,7 @@
   'use strict';
 
   var CONSENT_KEY = 'varta-optional-analytics-consent-v1';
-  var gtmContainerId = 'GTM-MMQGZ39M';
+  var gtmContainerId = 'GTM-MMGQZ39M';
   var tagManagerLoaded = false;
   var counterSent = false;
 
