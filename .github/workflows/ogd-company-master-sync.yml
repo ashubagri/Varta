@@ -159,7 +159,7 @@ jobs:
                   candidate_rows = list(csv.DictReader(f))
           rows = len(candidate_rows)
           for row in candidate_rows:
-              if row.get("source_dataset_date"): dates.add(row["source_dataset_date"])
+              if row.get("source_api_updated_at"): dates.add(row["source_api_updated_at"])
               if row.get("sync_observed_at_utc"): observed.add(row["sync_observed_at_utc"])
           statuses = [str(row.get("match_status", "")) for row in candidate_rows]
           # Counts describe the full persisted cohort, not only this run's diff.
@@ -183,7 +183,7 @@ jobs:
               "source": "MCA RoC-wise Company Master Data via data.gov.in",
               "source_resource_id": "4dbe5667-7b6b-41d7-82af-211562424d9a",
               "source_catalogue": "https://www.data.gov.in/catalog/company-master-data",
-              "source_dataset_date": sorted(dates)[-1] if dates else previous.get("source_dataset_date", "unknown"),
+              "source_api_updated_at": sorted(dates)[-1] if dates else previous.get("source_api_updated_at", "unknown"),\n              "source_data_cutoff_as_published": "2023-11-03",
               "import_observed_at_utc": sorted(observed)[-1] if observed else "",
               "candidate_rows_in_file": rows,
               "last_run_processed_issuer_rows": processed_rows,

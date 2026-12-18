@@ -182,3 +182,8 @@ Coverage at this checkpoint: 70 SEBI starter-cohort candidate rows; 350 annual-r
 ## 18 December 2026 — correction to no-op status reporting
 
 See `progress-log.md` for the detailed run diagnosis. Run 50185349921 passed the authenticated OGD preflight, but processed zero issuer IDs because the 70-name cohort was already checkpointed. This is a successful no-op, not a fresh source refresh. The workflow correction now records that distinction and counts persisted candidate classes from the full CSV on each run. Do not use the catalogue's 13-Oct-2026 metadata update as the source-data vintage: the resource page states the underlying rows are only through 03-Nov-2023.
+
+
+## OGD timestamp semantics — corrected 18 December 2026
+
+The API response field `updated_date` is stored as `source_api_updated_at`; it is metadata supplied by the API and is **not** the underlying data coverage cutoff. The OGD resource page separately states that the rows are only up to **03-Nov-2023**. VARTA candidate CSVs now store both fields: `source_api_updated_at` and `source_data_cutoff_as_published`. The latter is the resource-page cutoff observed on 18-Dec-2026 and must be re-checked against the official resource page on every source refresh. Never label the API's 13-Oct-2026 timestamp as the company-data vintage.

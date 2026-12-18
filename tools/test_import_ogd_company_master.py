@@ -6,7 +6,7 @@ from urllib.error import URLError
 from unittest.mock import patch
 from urllib.parse import urlparse, parse_qs
 
-from import_ogd_company_master import (ENDPOINT, OUTPUT_FIELDS, SYNC_META, checkpointed_issuer_ids,
+from import_ogd_company_master import (ENDPOINT, OUTPUT_FIELDS, SYNC_META, SOURCE_DATA_CUTOFF_AS_PUBLISHED, checkpointed_issuer_ids,
     failed_checkpoint_issuer_ids, fetch_exact_name, load_checkpoint, map_record, request_records)
 
 
@@ -148,27 +148,27 @@ class OGDResolverTests(unittest.TestCase):
         self.assertEqual(fetch_exact_name("NOT FOUND LTD.", "test-key", timeout=5, retries=0), [])
 
     @patch("import_ogd_company_master.urlopen")
-    def test_records_official_dataset_vintage_separately_from_retrieval_time(self, mocked_urlopen):
+    def test_records_api_updated_metadata_separately_from_resource_data_cutoff(self, mocked_urlopen):
         mocked_urlopen.return_value = FakeResponse({
             "status": "ok",
             "updated_date": "2026-10-13",
             "total": "3738721",
             "records": [{"CIN": "L12345RJ2000PLC012345"}],
         })
-        SYNC_META["source_dataset_date"] = ""
+        SYNC_META["source_api_updated_at"] = ""
         SYNC_META["sync_observed_at_utc"] = ""
         records = request_records({"limit": "1"}, "test-key", timeout=5, retries=0)
         self.assertEqual(len(records), 1)
-        self.assertEqual(SYNC_META["source_dataset_date"], "2026-10-13")
+        self.assertEqual(SYNC_META["source_api_updated_at"], "2026-10-13")\n        self.assertEqual(SOURCE_DATA_CUTOFF_AS_PUBLISHED, "2023-11-03")
         self.assertTrue(SYNC_META["sync_observed_at_utc"].endswith("+00:00"))
 
     @patch("import_ogd_company_master.urlopen")
-    def test_missing_source_vintage_is_not_filled_from_catalogue_date(self, mocked_urlopen):
+    def test_missing_api_updated_metadata_stays_blank(self, mocked_urlopen):
         mocked_urlopen.return_value = FakeResponse({"status": "ok", "records": []})
         SYNC_META["source_dataset_date"] = ""
         SYNC_META["sync_observed_at_utc"] = ""
         request_records({"limit": "1"}, "test-key", timeout=5, retries=0)
-        self.assertEqual(SYNC_META["source_dataset_date"], "")
+        self.assertEqual(SYNC_META["source_api_updated_at"], "")
         self.assertTrue(SYNC_META["sync_observed_at_utc"])
 
 

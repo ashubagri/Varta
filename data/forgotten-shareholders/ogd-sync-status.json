@@ -12,7 +12,6 @@
   "source": "MCA RoC-wise Company Master Data via data.gov.in",
   "source_resource_id": "4dbe5667-7b6b-41d7-82af-211562424d9a",
   "source_catalogue": "https://www.data.gov.in/catalog/company-master-data",
-  "source_dataset_date": "2026-10-13T09:47:32Z",
   "import_observed_at_utc": "2026-12-17T15:12:16+00:00",
   "candidate_rows_in_file": 70,
   "last_run_processed_issuer_rows": 0,
@@ -25,7 +24,11 @@
   "candidate_checkpoint_exact_name_rows": 1,
   "candidate_checkpoint_alias_rows": 34,
   "candidate_checkpoint_no_match_rows": 35,
-  "last_successful_sync_utc": "2026-12-17T23:41:34+00:00",
+  "last_successful_sync_utc": "2026-12-17T15:12:19+00:00",
   "scope": "70-name SEBI 1999 starter cohort only; not the full historical BSE/NSE universe",
-  "interpretation": "Successful import creates candidates only; it does not verify historical listing, ISIN continuity, legal successor, IEPF filing or shareholder entitlement."
+  "interpretation": "Successful import creates candidates only; it does not verify historical listing, ISIN continuity, legal successor, IEPF filing or shareholder entitlement.",
+  "source_api_updated_at": "2026-10-13T09:47:32Z",
+  "source_data_cutoff_as_published": "2023-11-03",
+  "last_successful_sync_run_id": "50084914535",
+  "last_successful_sync_processed_issuer_rows": 1
 }
