@@ -181,3 +181,12 @@
 - Privacy: no investor names, folios, certificate/distinctive numbers, PAN/Aadhaar, addresses, bank details, DP/client IDs, signatures, OTPs or investor-wise IEPF-4 data were collected or published. Only corporate issuer/RTA contact details in the public notice were recorded.
 - Limitations: MCA's public nodal search facility was rechecked but no JMA-specific result was retrieved; current IEPF-2 filing/nodal appointment remains not checked, not “not filed”. PDF binary SHA-256 was not computed; page-level searchable content was reviewed. National 350 annual-report / 140 IEPF-form coverage remains incomplete.
 - Rebased branch commits: 67f49a0325993fbc898ae46513760ddd4e484c92 (IEPF evidence CSV), d3c88e1ea9ba7c67ef4a30e7414f8a19bf4acc27 (RTA contact directory), 9f9d1101d85da98e5137055342870bf49f5dd039 (RTA evidence), and 2cb1123e7887c29da8218a73c5b21acba763a0d5 (test suite). Progress-log file is updated in the rebased branch; full PR CI and Pages checks are required before merge.
+
+
+## 18 December 2026 — recipient-directory browser assertion made evidence-count aware
+
+- PR #58 browser run 50193165022 completed with Python compilation and HTML/local-link checks passing, but mobile/tablet validation failed at `tools/check_mobile_pages.py` line 319. The assertion hard-coded exactly one Verified recipient.
+- Inspection of the PR branch's actual `issuer-rta-contact-directory.csv` found two records whose verification status begins with Verified: VFS-0012 (Charms Industries) and VFS-0124 (Jullundur Motor Agency). The JMA row is validly added by this PR, so the previous expected count was stale, not a data defect.
+- Corrected the browser test to calculate `verified_count` from the CSV's `verification_status` values and assert the rendered filtered count as `{verified_count} of {recipient_count}`. The total workqueue row count remains independently checked against the CSV. This supports future evidence growth without hard-coded cohort status totals.
+- Corrective commit: 9bb26e7826e2e946b320616e6bf329b965e2e866. Python compile/unit tests and complete browser/site checks must be rerun on the final PR head. No PR merge or Pages deployment is claimed.
+- No source data was altered by this correction; no additional issuer evidence or personal data was added.
