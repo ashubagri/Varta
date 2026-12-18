@@ -217,3 +217,11 @@
 - Existing main records already contain JMA issuer identity VFS-0124, CIN, NSE symbol and ISIN evidence, plus CA-0006 for aggregate purchase/settlement. EVT-0032 supplements that corporate-action record with a date-indexed lifecycle entry; no duplicate security identifier was added.
 - Source: https://nsearchives.nseindia.com/corporate/JMA_09122026144637_JMA_PostBuybackPublicAnnouncement.pdf#page=1. Separate proof of extinguishment remains outstanding; do not mark complete based only on the issuer's stated deadline.
 - This change is issuer-level public evidence only. No investor names, folios, PAN, DP/client IDs, tender-level allocations or bank details were collected or published.
+
+## 18 December 2026 — Eastern General Industries and ALPS Motor Finance lifecycle records rebased
+
+- Rebased the four source-backed lifecycle events onto the latest main branch after the OGD/IEPF access audit commit.
+- Eastern General Industries Ltd.: CSE listing observation dated 26-Feb-1997 and issuer-announced CSE delisting effective 08-Jul-2025. Conflicting CIN/ISIN observations remain unresolved.
+- ALPS Motor Finance Ltd.: SEBI WTM order supports BSE admission 06-Jun-2014; BSE-hosted S&P BSE Indices release supports trading suspension effective 26-Aug-2015. Suspension is not delisting and no DSE-to-BSE security continuity is inferred.
+- Coverage becomes 26 normalized lifecycle events across 8 issuers, including two supplemental cases outside the 70-name SEBI starter cohort. This remains partial evidence, not national coverage.
+- Added regression coverage for unique event IDs, dates, source provenance and unresolved identity/security boundaries. No investor personal data is included.
