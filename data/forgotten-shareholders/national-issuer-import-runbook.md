@@ -139,3 +139,17 @@ The latest inspected run, [50029422833](https://github.com/ashubagri/Varta/actio
 A workflow correction in commit `a24c8d459224244ead477e9727eca1b4f2a193da` now distinguishes an explicitly cancelled importer step (`import_cancelled`) from an actual importer failure (`import_failed`). The existing manifest from the cancelled run predates this correction and still carries the generic status label; its `import_outcome` field correctly says `cancelled`.
 
 This workflow is a 70-name candidate resolver, not the national company-master ingestion pipeline. The official OGD resource's catalogue update timestamp (13-Oct-2026) must not be confused with its stated underlying data cutoff (03-Nov-2023). A complete national import remains blocked until a lawful full export is obtained, hashed, validated, deduplicated and reconciled without gaps.
+
+## CSE 217-name MCA OGD candidate resolver — added 18 December 2026
+
+A separate resumable resolver processes the official CSE 23-Mar-2023 217-name notice queue against the same open MCA RoC-wise Company Master Data resource. It is deliberately separate from the SEBI 70-name resolver and writes to cse-217-ogd-company-master-candidates.csv; it does not overwrite the SEBI cohort checkpoint.
+
+- Workflow: .github/workflows/mca-cse-ogd-issuer-research.yml
+- Schedule: hourly, plus manual dispatch; it serialises with the existing OGD sync using the same concurrency group.
+- Input: cse-217-issuer-research-queue.csv (CSE research ID, historical CSE company name, notice reference and scrip code).
+- Output: issuer-level MCA name/CIN/status/capital candidates, source dataset vintage and retrieval timestamp. No registered-office addresses, director names, shareholder names or personal identifiers are exported.
+- Resume behaviour: completed exact/alias/no-match candidates are skipped; API-error rows are retried; each issuer checkpoint is saved after processing.
+- Evidence boundary: exact/alias name matches are discovery candidates only. They do not establish that the MCA entity is the historical CSE issuer, that a CSE scrip was admitted/delisted on a particular date, that an ISIN is continuous, or that a holder has a claim.
+- The first scheduled run after merge will create the first CSE OGD candidate checkpoint. Until that run succeeds, the candidate register is not populated and no match count is claimed.
+
+The OGD source vintage is still the 03-Nov-2023 underlying snapshot despite the 13-Oct-2026 catalogue update. This resolver does not make the source a live national register and does not replace the 70-name SEBI cohort.
