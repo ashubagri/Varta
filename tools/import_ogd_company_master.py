@@ -163,11 +163,20 @@ def map_record(issuer: dict, record: dict, status: str) -> dict:
 
 
 def save_checkpoint(path: Path, rows: list[dict]) -> None:
+    """Atomically replace the checkpoint so interruption cannot leave a truncated CSV."""
     path.parent.mkdir(parents=True, exist_ok=True)
-    with path.open("w", encoding="utf-8-sig", newline="") as handle:
-        writer = csv.DictWriter(handle, fieldnames=OUTPUT_FIELDS)
-        writer.writeheader()
-        writer.writerows(rows)
+    temporary = path.with_name(path.name + ".tmp")
+    try:
+        with temporary.open("w", encoding="utf-8-sig", newline="") as handle:
+            writer = csv.DictWriter(handle, fieldnames=OUTPUT_FIELDS)
+            writer.writeheader()
+            writer.writerows(rows)
+            handle.flush()
+            os.fsync(handle.fileno())
+        os.replace(temporary, path)
+    finally:
+        if temporary.exists():
+            temporary.unlink()
 
 def load_checkpoint(path: Path) -> list[dict]:
     """Load a prior candidate checkpoint without treating API errors as completed work."""
@@ -216,6 +225,7 @@ def main() -> int:
     parser.add_argument("--retry-base-delay", type=float, default=5.0)
     parser.add_argument("--max-consecutive-errors", type=int, default=3)
     parser.add_argument("--preflight-only", action="store_true")
+    parser.add_argument("--refresh-existing", action="store_true", help="Re-query all cohort issuers; retain prior candidate rows if a refresh request fails.")
     args = parser.parse_args()
 
     api_key = os.environ.get("DATA_GOV_IN_API_KEY", "").strip()
@@ -244,10 +254,12 @@ def main() -> int:
 
     output = load_checkpoint(args.output)
     failed_ids = failed_checkpoint_issuer_ids(output)
-    completed_ids = checkpointed_issuer_ids(output)
-    # Remove stale API-error rows before retrying those issuer IDs. Keep all
-    # completed candidate/no-match rows intact across scheduled runs.
-    output = [row for row in output if row.get("varta_id") not in failed_ids]
+    completed_ids = set() if args.refresh_existing else checkpointed_issuer_ids(output)
+    # In normal scheduled mode, retry only failed issuer IDs and preserve completed
+    # candidates. A manual refresh re-queries every issuer without discarding its
+    # last good candidate rows until that issuer's replacement response succeeds.
+    if not args.refresh_existing:
+        output = [row for row in output if row.get("varta_id") not in failed_ids]
     errors = 0
     processed_issuers = 0
     consecutive_errors = 0
@@ -282,6 +294,9 @@ def main() -> int:
                         found.setdefault(key, (record, variant))
                     if args.delay > 0 and variant != variants[-1]:
                         time.sleep(args.delay)
+            # Replace this issuer's previous rows only after all name-variant
+            # requests completed successfully. A failed refresh keeps last-good rows.
+            output = [row for row in output if row.get("varta_id") != issuer_id]
             if not found:
                 output.append(map_record(issuer, {}, "No match across conservative name variants — manual review required"))
             else:
