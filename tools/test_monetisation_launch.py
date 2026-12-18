@@ -46,7 +46,10 @@ class MonetisationLaunchTests(unittest.TestCase):
         self.assertIn("Accept optional analytics", script)
         self.assertIn("Reject optional analytics", script)
         self.assertIn("if (granted)", script)
-        self.assertIn("loadGoogleAnalytics();", script)
+        self.assertIn("loadGoogleTagManager();", script)
+        self.assertIn("GTM-MMQGZ39M", script)
+        self.assertIn("https://www.googletagmanager.com/gtm.js", script)
+        self.assertNotIn("loadGoogleAnalytics();", script)
         self.assertIn("sendFirstPartyCounter();", script)
 
     def test_sitemap_includes_new_public_commercial_pages(self):

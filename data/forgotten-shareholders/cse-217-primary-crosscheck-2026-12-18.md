@@ -43,3 +43,17 @@ Primary sources:
 - Resolve equity security identifiers and cross-exchange listings through original BSE/NSE/depository/issuer evidence.
 - Verify any successor only against scheme, exchange, depository, issuer or RTA primary records.
 - Keep all four issuer claim routes unresolved until the responsible company/IEPF/RTA route is evidenced.
+
+
+## Additional CSE records — notice serials 5–8 (18 December 2026)
+
+| CSE notice serial | Company | Notice scrip | Current index scrip/status | Initial listing date | Classification |
+|---:|---|---:|---|---|---|
+| 5 | ALEXCON EXTRUSIONS LTD | 11186 | 011186 / De-listed | 1991-12-27 | Index and 2023 notice agree; operative effective-date order not separately retrieved. |
+| 6 | ANAND COTSPIN LTD | 11095 | 011095 / De-listed | 1994-08-19 | Index and 2023 notice agree; CSE detail reports CIN NA, so legal identity unresolved. |
+| 7 | ANKIT YARNS LTD | 11096 | 011096 / De-listed | 1994-04-01 | Conflict: CSE company-detail page reports trading SUSPENDED. Preserve both records. |
+| 8 | ARIHANT THERMOWARE LTD | 11274 | 011274 / De-listed | 1994-09-28 | Index and 2023 notice agree; operative effective-date order not separately retrieved. |
+
+Sources retrieved 18-Dec-2026: CSE notice CSE/LD/15801/2023, 23-Mar-2023, p.1, serials 5–8, https://www.cse-india.com/upload/cse_notice/NOTICE_FOR_217_DELISTED_COMPANIES.pdf ; CSE index pages https://www.cse-india.com/listi/database/50 (ALEXCON), https://www.cse-india.com/listi/database/100 (ANAND), https://www.cse-india.com/listi/database/80 (ANKIT), https://www.cse-india.com/listi/database/150 (ARIHANT); detail page https://www.cse-india.com/listi/company/100 (ANKIT YARNS and ANAND COTSPIN). CSE states that index information reflects latest data available to the Exchange and errors/omissions are regretted.
+
+No CIN/ISIN/successor/RTA/claim route established. No investor-level data collected. Four additional notice rows; four current index De-listed observations, with one detail-page trading-suspension conflict.
