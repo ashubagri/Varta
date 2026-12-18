@@ -122,9 +122,9 @@ class ForgottenShareholdersEvidenceTests(unittest.TestCase):
     def test_normalized_lifecycle_feed_is_separate_and_rendered(self):
         feed = json.loads((DATA / "exchange-lifecycle-events.json").read_text(encoding="utf-8"))
         self.assertEqual(feed["dataset_status"], "partial_primary_evidence")
-        self.assertEqual(feed["coverage"]["normalized_event_records"], 22)
-        self.assertEqual(feed["coverage"]["normalized_issuers"], 6)
-        self.assertEqual(len(feed["events"]), 22)
+        self.assertEqual(feed["coverage"]["normalized_event_records"], 26)
+        self.assertEqual(feed["coverage"]["normalized_issuers"], 8)
+        self.assertEqual(len(feed["events"]), 26)
         ids = [event["event_id"] for event in feed["events"]]
         self.assertEqual(len(ids), len(set(ids)))
         for event in feed["events"]:
@@ -886,3 +886,23 @@ class ForgottenShareholdersEvidenceTests(unittest.TestCase):
 if __name__ == "__main__":
     unittest.main()
 
+
+
+    def test_supplemental_eastern_general_and_alps_lifecycle_events_keep_conflicts_unresolved(self):
+        feed = json.loads((DATA / "exchange-lifecycle-events.json").read_text(encoding="utf-8"))
+        egil = [e for e in feed["events"] if e["issuer_id"] == "SUP-EGIL-001"]
+        alps = [e for e in feed["events"] if e["issuer_id"] == "VFS-0004"]
+        self.assertEqual({e["event_id"] for e in egil}, {"XLE-0023", "XLE-0024"})
+        self.assertEqual({e["event_id"] for e in alps}, {"XLE-0025", "XLE-0026"})
+        egil_delisting = next(e for e in egil if e["event_type"] == "delisting_effective")
+        self.assertEqual(egil_delisting["event_date"], "2025-07-08")
+        self.assertEqual(egil_delisting["evidence_status"], "conflicting")
+        self.assertEqual(egil_delisting["security_continuity"], "unresolved")
+        self.assertTrue(any("CIN" in note and "ISIN" in note for note in egil_delisting["interpretation_limits"]))
+        alps_listing = next(e for e in alps if e["event_type"] == "listing_admission")
+        alps_suspension = next(e for e in alps if e["event_type"] == "trading_suspension")
+        self.assertEqual(alps_listing["event_date"], "2014-06-06")
+        self.assertIsNone(alps_listing["isin_after"])
+        self.assertEqual(alps_suspension["event_date"], "2015-08-26")
+        self.assertIn("not a delisting", " ".join(alps_suspension["interpretation_limits"]))
+        self.assertEqual(feed["coverage"]["supplemental_issuer_cases"], 2)
