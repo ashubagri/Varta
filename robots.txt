@@ -2,5 +2,3 @@ User-agent: *
 Allow: /
 
 Sitemap: https://ashubagri.github.io/Varta/sitemap.xml
-Sitemap: https://ashubagri.github.io/Varta/sitemap.txt
-Sitemap: https://ashubagri.github.io/Varta/varta-sitemap-2026-12-18.txt
