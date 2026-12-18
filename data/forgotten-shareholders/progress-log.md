@@ -3165,3 +3165,14 @@ GitHub Actions site-check run `49746243306` and Pages deployment run `4974624107
 - Coverage increment: 4 notice rows cross-checked; 4 current De-listed index labels; 4 listing dates. Operative orders/effective dates: 0/4; CIN/name histories: 0/4; successor and claim routes: 0/4. All four remain **partial**, not fully lifecycle-verified.
 - No source hashes claimed because rendered/search-indexed pages did not expose reproducible response bytes. No investor-level or personal data collected.
 - Files: new `data/forgotten-shareholders/cse-217-primary-crosscheck-serials-25-28-2026-12-18.md` and this progress-log append. Owner: VARTA Continuous Build research batch. Parent main SHA: `8752856f156e7ef5abd6b9dcc86a86d553dc15cc`. Next: serials 29–32, while prioritising operative orders, CIN/name history and legal/security identity evidence over status-only expansion.
+
+
+## 18 December 2026 — CSE notice serials 41–44
+
+- Main was re-fetched before the branch update; latest main SHA at reconciliation: `f0156bd7e6b01f3501fa2785818f22c02adb3995`. The research branch remains additive and does not modify any existing evidence file.
+- Added `data/forgotten-shareholders/research/cse-217-primary-crosscheck-serials-41-44-2026-12-18.md` for notice serials 41–44: Dhar Industries Ltd (14129), Diaruza Exports Ltd (14036), Dynachem Pharmaceuticals Exports Ltd (14131), and Eggro Paper Moulds Ltd (15030).
+- Source: CSE/LD/15801/2023 dated 23-Mar-2023, page 2, rows 41–44: https://www.cse-india.com/upload/cse_notice/NOTICE_FOR_217_DELISTED_COMPANIES.pdf (retrieved 18-Dec-2026).
+- Four notice entries transcribed; current issuer-specific CSE status/listing dates, operative orders, CIN histories, securities, successors and claim routes remain not checked/unresolved. All four classified partial. No lifecycle or entitlement inference.
+- Test: evidence file manually checked against the notice's page-2 table. Automated site checks have not yet run on this branch; no Pages deployment claimed.
+- Source hashes unavailable from rendered source response; no hash claimed. Privacy review: corporate identifiers only, no investor/person-level data.
+- Evidence-file commit: `fcf4e0cdbf0552fb59417743ff8939a74ef70c0b`. Progress-log update follows in this branch. Owner: VARTA continuous-build CSE research batch. In-flight files: evidence file and progress log on `research/cse-notice-41-44-20261218`. Next: retrieve operative issuer-specific delisting orders and CIN/name evidence; then serials 45–48 only as secondary queue expansion.
