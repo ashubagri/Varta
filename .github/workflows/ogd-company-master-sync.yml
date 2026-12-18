@@ -4,6 +4,12 @@ on:
   schedule:
     - cron: "17 * * * *" # Every hour at minute 47 IST
   workflow_dispatch:
+    inputs:
+      refresh_cohort:
+        description: "Re-query all 70 starter-cohort names (preserves last-good rows if an issuer request fails)"
+        required: false
+        default: false
+        type: boolean
   push:
     branches:
       - main
@@ -101,7 +107,15 @@ jobs:
         if: steps.key_check.outputs.configured == 'true' && steps.preflight.outcome == 'success'
         env:
           DATA_GOV_IN_API_KEY: ${{ secrets.DATA_GOV_IN_API_KEY }}
-        run: python tools/import_ogd_company_master.py --timeout 45 --preflight-timeout 120 --retries 3 --retry-base-delay 5 --delay 3 --preflight-validated
+        env:
+          REFRESH_COHORT: ${{ inputs.refresh_cohort }}
+        run: |
+          args=(--timeout 45 --preflight-timeout 120 --retries 3 --retry-base-delay 5 --delay 3 --preflight-validated)
+          if [ "${REFRESH_COHORT}" = "true" ]; then
+            args+=(--refresh-existing)
+            echo "Manual full-cohort refresh requested; each issuer's last-good rows are retained until replacement queries succeed."
+          fi
+          python tools/import_ogd_company_master.py "${args[@]}"
       - name: Detect candidate checkpoint changes
         id: candidate_checkpoint
         if: always()
