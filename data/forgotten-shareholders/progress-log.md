@@ -1,3 +1,23 @@
+## 18 December 2026 — live coverage recount and MCA dataset access clarification
+
+### Recounted source registers on main
+- Annual-report queue: **351 issuer-year rows across 71 issuers** (not 350); 15 reviewed, 5 restricted/inaccessible, 331 not yet checked. The extra 71st issuer is only represented for FY2025-26, so the queue is not a complete 71×5 grid.
+- IEPF issuer/form queue: 140 rows, exactly 70 IEPF-2 and 70 IEPF-4; all 140 remain `Not verified; no issuer-specific original filing captured`.
+- Public issuer-level disclosure register: 8 records. These are annual-report/issuer disclosures, not original MCA filing-history confirmations.
+- Company-history events: 31 rows. These are not a complete corporate-action chain.
+
+### New official access-classification finding
+- MCA's 20-Nov-2026 Data Framework classifies Company Master Dataset (row 18) as **Open Access (CAT-1)** and gives a framework catalogue volume of 5,825,126. This is not a downloaded-row count.
+- The live MCA CDM Company Master page shows CAPTCHA and an Export Data control. Do not bypass CAPTCHA. The correct status is CAT-1 open-access dataset with CAPTCHA-protected export workflow; the full file remains not retrieved.
+- The OGD API is not wholly unreachable: authenticated preflight passed in run 50233692202 and the bounded name-query importer queried one issuer in run 50084914535. Full national pagination has not been tested. The OGD RoC-wise resource is a separate stale snapshot whose underlying data cutoff is 03-Nov-2023; the API metadata timestamp 13-Oct-2026 is not its data vintage.
+- MCA framework classifies IEPF-2 Corporate Entity and Compliance Master and investor-wise IEPF-4 as CAT-3 Restricted Access. The public MCA nodal-officer search interface is a separate issuer-by-issuer route; no bulk or investor-level extraction is authorised.
+
+### Official source links
+- MCA CDM Company Master export interface (CAPTCHA visible): https://mcacdm.nic.in/company-master-details
+- MCA CDM Data Framework (20-Nov-2026): https://mcacdm.nic.in/docs/Data_Framework_Datasets_ocr-20261120.pdf
+- MCA IEPF FAQ (IEPF-2/IEPF-4 form purposes): https://www.mca.gov.in/content/mca/global/en/help-faq/faqs/iepf-website.html
+- OGD RoC-wise resource (data through 03-Nov-2023): https://data.gov.in/resource/registrars-companies-roc-wise-company-master-data
+
 ## 18 December 2026 — cross-device handoff after validation
 
 ### Validated main snapshot

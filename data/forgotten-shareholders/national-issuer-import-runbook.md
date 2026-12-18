@@ -28,7 +28,7 @@ Official MCA CDM portal: https://www.mcacdm.nic.in/company-master-details
 
 The OGD RoC-wise company-master resource page advertises a catalogue update date of 13-Oct-2026, but the resource page itself states the underlying data are up to **03-Nov-2023**. These dates are different. Do not use the catalogue update timestamp as the data vintage or describe this snapshot as current live MCA master data. Store the API response's own `updated_date` (when supplied), retrieval timestamp, resource ID, request window, response total/count and raw-file hash independently.
 
-The OGD API host remains unreachable from recent GitHub Actions runner tests. The CDM portal presents a CAPTCHA-protected export interface; no CAPTCHA bypass is permitted. The practical next route is a human-authorised official export through published CDM/OGD controls, followed by local validation. Until that file is actually obtained and validated, the national import remains blocked and no new rows may be claimed.
+The OGD API is reachable for authenticated preflight and bounded name-query requests from GitHub Actions: preflight passed in run 50233692202, and run 50084914535 queried one issuer. This does **not** validate full national pagination or import the 5,825,126-row framework volume. MCA's 20-Nov-2026 Data Framework classifies the Company Master Dataset (row 18) as Open Access (CAT-1), with a framework catalogue volume of 5,825,126; this is metadata, not an imported-row count or a guaranteed current snapshot. The CDM Company Master page visibly presents a CAPTCHA and an Export Data control. Do not bypass CAPTCHA. The next lawful route is a human-authorised export or a bounded, documented OGD API pagination probe, followed by schema, offset/total, licence, privacy-field and hash validation. Until a full file is actually obtained and validated, the national import remains incomplete and no national coverage may be claimed.
 
 ## Browser importer
 
@@ -187,3 +187,8 @@ See `progress-log.md` for the detailed run diagnosis. Run 50185349921 passed the
 ## OGD timestamp semantics — corrected 18 December 2026
 
 The API response field `updated_date` is stored as `source_api_updated_at`; it is metadata supplied by the API and is **not** the underlying data coverage cutoff. The OGD resource page separately states that the rows are only up to **03-Nov-2023**. VARTA candidate CSVs now store both fields: `source_api_updated_at` and `source_data_cutoff_as_published`. The latter is the resource-page cutoff observed on 18-Dec-2026 and must be re-checked against the official resource page on every source refresh. Never label the API's 13-Oct-2026 timestamp as the company-data vintage.
+
+
+## 18 December 2026 — framework access-classification clarification
+
+The MCA CDM framework distinguishes the **Company Master Dataset (CAT-1 Open Access)** from IEPF-2 and investor-wise IEPF-4 (both CAT-3 Restricted Access). The CDM website's CAPTCHA-protected export control is an access gate, not evidence that the dataset itself is CAT-3. VARTA must not bypass CAPTCHA; use an authorised human export or a documented public API path. The OGD RoC-wise resource is a separate stale snapshot with underlying rows only through 03-Nov-2023. Do not conflate the framework's 5,825,126 catalogue-volume metadata with downloaded rows.
