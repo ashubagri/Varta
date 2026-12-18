@@ -1,3 +1,7 @@
+## 18 December 2026 — CSE metadata test fixture correction
+
+The CSE resolver test compares its mapped API update timestamp with the shared OGD metadata value. The importer tests run in the same Python process, so a hard-coded blank expectation was incorrect. This is a regression-test fixture correction only; no source rows or candidate classifications changed.
+
 ## 18 December 2026 — CSE regression-test formatting correction
 
 CI isolated the remaining CSE syntax failure to the newly added metadata assertions in `tools/test_research_cse_ogd_candidates.py`; the resolver source itself now has only the intentional escaped newline in its GitHub output writer. The test assertions are separated onto real Python lines. No CSE issuer candidate rows were created or altered by these failing test runs.

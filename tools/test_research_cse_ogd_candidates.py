@@ -4,6 +4,7 @@ import tempfile
 import unittest
 from pathlib import Path
 from research_cse_ogd_candidates import OUTPUT_FIELDS, completed_ids, failed_ids, load_checkpoint, map_candidate, save_checkpoint
+from import_ogd_company_master import SYNC_META
 
 class CSEOGDCandidateTests(unittest.TestCase):
     def test_candidate_mapping_excludes_personal_and_address_fields(self):
@@ -12,7 +13,7 @@ class CSEOGDCandidateTests(unittest.TestCase):
         mapped = map_candidate(issuer, record, "Alias-variant candidate", "A C E LABORATORIES LIMITED")
         self.assertEqual(mapped["cse_research_id"], "CSE217-001")
         self.assertEqual(mapped["cin"], "L12345WB1990PLC012345")
-        self.assertEqual(mapped["source_api_updated_at"], "")
+        self.assertEqual(mapped["source_api_updated_at"], SYNC_META["source_api_updated_at"])
         self.assertEqual(mapped["source_data_cutoff_as_published"], "2023-11-03")
         self.assertNotIn("Registered_Office_Address", mapped)
         self.assertNotIn("DirectorName", mapped)
