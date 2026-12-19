@@ -294,3 +294,35 @@ PR #98, #90, #89, #83, #81, #80, #79, #78, #77, #76, #40 and #41 remain open alo
 5. Keep real client storage disabled until authentication, encryption/key management, tenant/case isolation, audit, retention/deletion and security review are implemented.
 
 **Privacy:** no client names, folios, certificate/distinctive-number identifiers, addresses, signatures, bank details, personal correspondence, investor-wise IEPF rows or OCR content are included.
+
+
+## 12. Issuer-research coverage audit — 19 December 2026
+
+**Audit file:** `data/forgotten-shareholders/research/issuer-research-coverage-audit-2026-12-19.md`  
+**Audit commit:** `9dd1069bf5449aff3524f166df78e1c08bd70d4b`  
+**Main SHA at audit:** `259773bfe8b737aec2896431dd39714ff756f1cd`
+
+### Newly reconciled register counts
+- CSE notice cohort: 217 distinct notice IDs.
+- MCA candidate CSV: 228 candidate rows across those 217 IDs; 11 IDs have two candidate rows. These are alternatives, not extra issuers.
+- Candidate outcomes: 19 exact-name candidate rows; 100 alias-variant candidate rows; 109 no-match rows. All require further legal-identity verification; none of these counts is a verified identity total.
+- Issuer verification register: 124 rows; security-history register: 102 rows.
+- Annual-report workqueue: 352 rows; 16 reviewed; 5 restricted; 331 not yet checked.
+- IEPF issuer/form index: 140 rows; zero original issuer-specific filings currently captured/verified in that index. This is not proof that companies have not filed.
+
+### Deployment and automation checkpoint
+- GitHub Pages deployment for main SHA `259773bfe8b737aec2896431dd39714ff756f1cd`: run 50522963852 success.
+- VARTA site checks: run 50522965065 success.
+- GitLab mirror: run 50522965025 success.
+- Public homepage discoverable at https://ashubagri.github.io/Varta/index.html.
+- Google Search Console indexing remains unverified; successful Pages deployment is not proof of Google indexing.
+
+### Immediate next actions
+1. Resolve 11 multi-candidate CSE notice IDs using primary MCA name/CIN history.
+2. Manually research 109 no-match IDs without lowering identity-matching standards.
+3. Verify 19 exact-name and 100 alias candidates against primary legal-identity evidence.
+4. Increase actual annual-report reviews from 16/352; keep 5 restricted and 331 unchecked rows explicit.
+5. Continue issuer-level IEPF-2 and public disclosure checks only after identity resolution; do not access or republish restricted investor-level IEPF-4 records.
+6. Build the lawful national issuer denominator separately from the 217-company CSE cohort; the existing 70-name starter cohort and 2023-11-03 OGD snapshot are not national historical coverage.
+
+**Completion status:** not complete. Website deployment and site checks are verified for the SHA above; national issuer coverage, identity resolution, annual-report review, IEPF verification, security histories, Google indexing and secure client intake remain outstanding. Unknown and restricted records must remain clearly classified, not counted as complete.
