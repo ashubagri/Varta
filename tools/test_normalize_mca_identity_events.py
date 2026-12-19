@@ -35,6 +35,17 @@ class IdentityEventNormalizerTests(unittest.TestCase):
         self.assertEqual(rows[0]["verification_status"], "unresolved")
         self.assertEqual(counts["invalid_effective_date"], 1)
 
+    def test_date_parser_rejects_trailing_text_and_accepts_explicit_formats(self):
+        rows, _ = self.normalize([
+            {"cin": CIN, "company_name": "Example A Ltd", "event_type": "effective_name_change", "event_date": "2020-04-01garbage"},
+            {"cin": CIN, "company_name": "Example B Ltd", "event_type": "effective_name_change", "event_date": "01-04-2020"},
+            {"cin": CIN, "company_name": "Example C Ltd", "event_type": "effective_name_change", "event_date": "01/04/2020"},
+        ])
+        self.assertEqual(rows[0]["verification_status"], "unresolved")
+        self.assertEqual(rows[0]["event_date_iso"], "")
+        self.assertEqual(rows[1]["event_date_iso"], "2020-04-01")
+        self.assertEqual(rows[2]["event_date_iso"], "2020-04-01")
+
     def test_missing_or_invalid_cin_is_not_joined(self):
         rows, counts = self.normalize([
             {"cin": "", "company_name": "Example Ltd", "event_type": "current_master_observation", "event_date": ""},
