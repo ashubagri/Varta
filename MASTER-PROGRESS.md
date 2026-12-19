@@ -326,3 +326,32 @@ PR #98, #90, #89, #83, #81, #80, #79, #78, #77, #76, #40 and #41 remain open alo
 6. Build the lawful national issuer denominator separately from the 217-company CSE cohort; the existing 70-name starter cohort and 2023-11-03 OGD snapshot are not national historical coverage.
 
 **Completion status:** not complete. Website deployment and site checks are verified for the SHA above; national issuer coverage, identity resolution, annual-report review, IEPF verification, security histories, Google indexing and secure client intake remain outstanding. Unknown and restricted records must remain clearly classified, not counted as complete.
+
+
+## CIN/name-event normalizer implementation — 20 December 2026 01:06 IST
+
+**Latest main inspected before branch:** `1fcb0d39a053cdba537c90f1afb54259a4ad521d`  
+**Branch:** `feature/cin-name-event-normalizer-20261220`  
+**Branch is currently 3 commits ahead / 0 behind main.**
+
+### New implementation files
+- `tools/normalize_mca_identity_events.py` — commit `b4a53e7bf6f717c52ca48c6c7dc59af5a898aa17`.
+- `tools/test_normalize_mca_identity_events.py` — commit `df444401a6df2d80d6ce94b5cbdbfe1567a9f93e`.
+- `data/forgotten-shareholders/research/mca-open-identity-datasets-integration.md` — commit `02e2099011a83e860d2dbcdb2558c0cffef44d83`.
+
+The adapter is allowlist-based, hashes its input, retains raw dates and source vintage, requires an explicit parseable effective date, never promotes proposals to effective names, and flags multiple effective names for one CIN/date as a conflict. Six offline synthetic tests cover proposal/effective separation, invalid dates, missing/invalid CIN, conflicting effective names, multiple historical names, and source hashing/output-field allowlisting. Tests have not yet been run in this tool session; PR CI is required before merge.
+
+### Research update
+MCA CDM catalogue dated 2026-11-20: Company Master and Name Reservation/Name Change are CAT-1; Share Capital Alteration is CAT-1; Merger/Amalgamation/Arrangement is CAT-2 registered; Securities Allotment and Shareholding & Members are CAT-3 restricted. Catalogue volumes are not verified VARTA coverage. No restricted data accessed or ingested. Official sources and limitations are recorded in the new research file.
+
+### PR reconciliation
+PR #114 is stale/diverged (2 ahead / 1 behind, mergeable false). Its research was re-authored on the current main in the new branch with additional share-capital and merger access classifications. Do not merge #114 as-is; close it after the replacement PR is open and verified.
+
+### Next actions
+1. Open PR from this branch; run full site checks and offline unittest discovery.
+2. Fix any failures before merge; do not claim the tests pass until CI reports success.
+3. After merge, obtain a permitted CAT-1 export and inspect schema/vintage; no CAPTCHA bypass.
+4. Integrate normalized issuer events with exchange/security lifecycle as a separate evidence layer.
+5. Continue keeping private claimant data and restricted investor-wise IEPF rows out of public GitHub.
+
+**Current main checkpoint at start of this batch:** `1fcb0d39a053cdba537c90f1afb54259a4ad521d`. Fetch latest main again before any further edit or merge.
