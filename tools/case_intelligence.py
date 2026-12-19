@@ -19,7 +19,7 @@ def validate_evidence_item(item: dict[str, Any]) -> list[str]:
     required = (
         "evidence_id", "document_vault_ref", "document_sha256",
         "document_type", "source_class", "received_at",
-        "verification_status", "access_scope",
+        "verification_status", "access_scope", "contains_personal_data",
     )
     for key in required:
         if not item.get(key):
@@ -31,8 +31,8 @@ def validate_evidence_item(item: dict[str, Any]) -> list[str]:
         errors.append("invalid:verification_status")
     if item.get("access_scope") != "private":
         errors.append("privacy:case_evidence_must_be_private")
-    if item.get("contains_personal_data") is False:
-        errors.append("review:case_evidence_must_be_classified_for_personal_data")
+    if not isinstance(item.get("contains_personal_data"), bool):
+        errors.append("missing_or_invalid:contains_personal_data")
     return errors
 
 
