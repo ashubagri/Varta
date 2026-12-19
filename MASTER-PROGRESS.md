@@ -355,3 +355,40 @@ PR #114 is stale/diverged (2 ahead / 1 behind, mergeable false). Its research wa
 5. Continue keeping private claimant data and restricted investor-wise IEPF rows out of public GitHub.
 
 **Current main checkpoint at start of this batch:** `1fcb0d39a053cdba537c90f1afb54259a4ad521d`. Fetch latest main again before any further edit or merge.
+
+
+## 20 December 2026 — 02:10 IST overnight execution checkpoint
+
+**Latest main SHA at checkpoint:** `7461887cd83b36189b44d1ff51d55b049c2ca0ea`  
+**Latest merged change:** PR #116, strict MCA event-date parsing. Merge commit: `7461887cd83b36189b44d1ff51d55b049c2ca0ea`.
+
+### Completed work since the previous checkpoint
+- CIN-keyed MCA issuer name-event normalizer is on main (`cdee97860915b410f8e84bb9d3a614e1ab4158a6`): allowlisted issuer-level fields, source-file SHA-256, raw date retention, source vintage, proposal/effective separation, and conflicting same-CIN/date effective-name events flagged rather than selected.
+- Strict date parsing merged via PR #116 (`7461887cd83b36189b44d1ff51d55b049c2ca0ea`). Accepted formats are complete ISO YYYY-MM-DD, DD-MM-YYYY and DD/MM/YYYY only; trailing text is rejected.
+- The normalizer's seven offline synthetic unit tests were executed manually in an isolated Python temporary directory during this run: **7 passed, 0 failed**. PR #116 site workflow **50536219479** passed compile, HTML/local links, sitemap and mobile/tablet browser checks. That workflow did not itself run unittest discovery; the seven-test result is the separate manual run.
+- Latest main push workflow runs at inspection: VARTA site checks **50537259621 queued**; GitLab mirror **50537259642 queued**. Earlier main site check **50536183015** and mirror **50536182988** for the immediately preceding normalizer commit succeeded; duplicate mirror run **50536190946** was cancelled.
+- PR #109 is stale and diverged: 1 commit ahead / 9 behind latest main, mergeable false. Do not merge as-is; replace with this current handoff.
+
+### MCA data-access research / limitations
+- MCA CDM catalogue vintage recorded as 2026-11-20 in `data/forgotten-shareholders/research/mca-open-identity-datasets-integration.md`.
+- CAT-1 Company Master and Name Reservation/Name Change datasets are the intended public identity inputs; Share Capital Alteration is also catalogued CAT-1.
+- Merger/Amalgamation/Arrangement records are catalogued CAT-2 registered; Securities Allotment and Shareholding & Members are CAT-3 restricted. No restricted dataset was accessed or ingested. Catalogue volumes are not VARTA coverage counts.
+- Existing 2023-11-03 OGD snapshot is not a current national denominator. Existing issuer research and annual-report/IEPF workqueues remain incomplete and must retain explicit not-checked/restricted/unresolved statuses.
+- Official MCA current portal pages were also reviewed: Find CIN exposes current and old-company-name search fields but uses CAPTCHA; no CAPTCHA bypass is permitted. MCA master data is described as based on company eForms. Official references: https://www.mca.gov.in/content/mca/global/en/mca/fo-llp-services/findCinFinalSingleCom.html and https://www.mca.gov.in/MCA21/dca/WebHelp/Help_MCA21_English.pdf#page=24.
+
+### Open PR state at checkpoint
+- PR #109 old handoff: open but stale/diverged (1 ahead / 9 behind); replace, then close it.
+- PR #98 Nexome FY2025-26 dividend approval: open; verify base and fresh CI before merge. Actual payment and individual entitlement remain unverified.
+- PR #90 CSE lifecycle events; PR #89 Kabra Steel; PRs #83, #81, #80, #79, #78, #77, #76 CSE evidence batches: open; reconcile individually to current main and revalidate primary sources.
+- PR #40 and #41 Dependabot updates: review separately.
+- PR #116 strict-date fix is merged; do not leave it in active queue.
+
+### Next actions
+1. Re-check main workflows **50537259621** and **50537259642**; verify Pages deployment independently where possible.
+2. Create/merge this updated handoff PR, then close stale PR #109.
+3. Integrate the CIN normalizer with exchange/security lifecycle as a separate evidence layer; keep name-effective dates distinct from listing, suspension, revocation/restoration, delisting and relisting dates.
+4. Obtain and inspect only a permitted CAT-1 Company Master/Name Change export, documenting export date, schema, vintage and hash; do not bypass CAPTCHA or use CAT-3 restricted shareholder data.
+5. Continue the evidence-gated dossier generator and synthetic Case A/B acceptance coverage; require verified issuer identity, separately evidenced allotment and human approval.
+6. Preserve Case B's ₹17,019 amount as unidentified until the original company-wise filing or another primary issuer identifier is supplied. Do not match on name/address similarity.
+
+**Privacy:** no claimant names, folios, certificate/distinctive-number identifiers, addresses, signatures, bank details, personal correspondence or investor-wise IEPF rows are included in this public handoff.
