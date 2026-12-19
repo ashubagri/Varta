@@ -326,3 +326,31 @@ PR #98, #90, #89, #83, #81, #80, #79, #78, #77, #76, #40 and #41 remain open alo
 6. Build the lawful national issuer denominator separately from the 217-company CSE cohort; the existing 70-name starter cohort and 2023-11-03 OGD snapshot are not national historical coverage.
 
 **Completion status:** not complete. Website deployment and site checks are verified for the SHA above; national issuer coverage, identity resolution, annual-report review, IEPF verification, security histories, Google indexing and secure client intake remain outstanding. Unknown and restricted records must remain clearly classified, not counted as complete.
+
+
+## MCA open issuer-identity dataset integration — 20 December 2026
+
+**Base main SHA fetched before this batch:** `1cad1f9be0bcc0b23e5bea88b347d0028133c996`  
+**Branch:** `research/mca-open-identity-datasets-20261220`  
+**Research file commit:** `fdd6c06c6fa4ef4540a25825fa84d547674bdc7a`
+
+### Completed
+- Added `data/forgotten-shareholders/research/mca-open-identity-datasets-integration.md`.
+- Recorded the MCA CDM catalogue dated 2026-11-20: Company Master Dataset (CAT-1, catalogue count 5,825,126, page 2) and Name Reservation & Name Change Dataset (CAT-1, catalogue count 3,047,988, page 3).
+- Explicitly separated catalogue approximate volumes from verified VARTA record coverage.
+- Documented a CIN-keyed, dated, provenance-preserving name-change model and quality gates; proposed names remain distinct from approved/effective changes.
+- Reaffirmed IEPF-1, IEPF-2, IEPF-4 and IEPF-5 CAT-3 catalogue boundaries. No restricted investor-wise rows or personal data are proposed for public ingestion.
+- Recorded CDM portal CAPTCHA limitation: no bypass; permitted public export/API route and terms must be confirmed before ingestion.
+
+### Source provenance
+- MCA CDM, *Data Framework Datasets for upload*, catalogue date 2026-11-20, https://www.mcacdm.nic.in/docs/Data_Framework_Datasets_ocr-20261120.pdf; pages 1–3; retrieved 2026-12-20.
+- MCA CDM Company Master portal, https://www.mcacdm.nic.in/company-master-details; retrieved 2026-12-20. Export currently presents CAPTCHA; actual export completeness and schema not verified.
+
+### Next actions
+1. Validate PR for the new research file and this handoff.
+2. Obtain permitted CAT-1 export/metadata, hash it, and inspect actual columns/vintage before coding a production importer.
+3. Implement a synthetic CIN/name-event adapter with duplicate, missing-CIN, conflicting-effective-date and proposed-vs-effective tests.
+4. Reconcile legal identity separately from security lifecycle and successor mapping.
+5. Keep restricted IEPF investor data out of public repository.
+
+**Completion status:** research specification only. No CAT-1 dataset export has been ingested and national historical issuer coverage is not complete.
