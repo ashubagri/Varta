@@ -153,3 +153,42 @@ Use only explicit, evidence-backed states:
 ---
 
 **Maintenance rule:** Update this file after each substantive VARTA batch. Keep dated detailed evidence in the relevant research file and dated execution handoff; this master file should remain concise enough to resume the whole project from either device.
+
+
+## 9. Verified Case Intelligence checkpoint — 19 December 2026
+
+**Latest inspected `main` SHA at checkpoint:** `04cc58b2a83a12ae6edc3c20c37e121d0c406a08`  
+**Commit:** https://github.com/ashubagri/Varta/commit/04cc58b2a83a12ae6edc3c20c37e121d0c406a08  
+**Case Intelligence foundation PR:** [#99 — merged](https://github.com/ashubagri/Varta/pull/99)  
+**Merged commit:** `04cc58b2a83a12ae6edc3c20c37e121d0c406a08`
+
+### Completed and verified in this batch
+- Added `data/forgotten-shareholders/case-intelligence/README.md` (workflow and privacy boundary).
+- Added `data/forgotten-shareholders/case-intelligence/case-record.schema.json` (case, evidence, issuer links, holding/dividend events, objections, authority routes and controlled actions).
+- Added `data/forgotten-shareholders/case-intelligence/evidence-ledger-template.csv`.
+- Added `tools/case_intelligence.py` and two synthetic test modules.
+- PR #99 merged after latest-head CI success: 117 Python tests; 173 HTML files and local links checked; 162 unique sitemap URLs validated; 87 responsive page/viewport checks across 29 pages and three widths; nine recovery-journey smoke checks.
+- No client identifiers, certificates, folios, addresses, signatures, bank details, private correspondence or investor-wise IEPF schedules were committed.
+
+### Current workflow state at this checkpoint
+- Main-branch VARTA site-check run **50466420618**: queued at last inspection; this is a post-merge push check, not yet a pass.
+- GitLab mirror run **50466420646**: in progress at last inspection.
+- CodeQL run **50466420777**: queued at last inspection.
+- Live GitHub Pages verification: **not verified**. Direct page opens failed in the available web retrieval; do not infer deployment from merge or CI.
+- Open PR **#98** remains open and must be reviewed separately; do not assume it was merged.
+- Existing MCA OGD state remains a completed 70-name checkpoint/no-op, not a fresh national import. Preserve the source vintage limitation already recorded above.
+
+### In-flight files and boundaries
+- Case Intelligence files listed above are merged on `main`; no unmerged Case Intelligence code remains from PR #99.
+- Private client case records and source documents remain outside the public repository.
+- Case B ₹17,019 remains **unidentified** until its original company-wise source/issuer identifier is supplied and verified. Do not attribute it to another issuer by name or address similarity.
+- Case A and Case B remain anonymised acceptance scenarios only in public code.
+
+### Next actions
+1. Re-check main-branch site-check, GitLab mirror and CodeQL runs for the merged SHA; record final conclusions.
+2. Verify the live Pages homepage and case-intelligence URLs independently once deployment is complete.
+3. Review open PR #98 and merge only after its evidence and latest CI are checked.
+4. Continue implementation from the schema into private storage/security architecture, OCR with human review, provenance, audit/retention and dossier generation. Do not accept live client uploads before security controls are built and reviewed.
+5. Continue issuer identity and IEPF work only with primary issuer-level evidence; retain unresolved states.
+
+**Cross-device resume instruction:** fetch the newest `main` SHA first, read this section and the dated handoff `data/forgotten-shareholders/handoffs/2026-12-19-case-intelligence-foundation.md`, then continue from the first unfinished action. The SHA above is the verified checkpoint for this update, not a permanent substitute for fetching `main`.
