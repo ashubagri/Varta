@@ -19,7 +19,7 @@ class DossierValidationError(ValueError):
 _TOKEN = re.compile(r"^[A-Z0-9][A-Z0-9_.:-]{0,63}$")
 _STATUSES = {"verified", "partial", "unverified", "conflicting", "restricted", "not_checked"}
 _ISSUER = {"identified", "provisional", "unidentified", "conflicting"}
-_QSTATUS = {"verified", "partial", "unresolved", "conflicting", "calculated_only", "not_verified"}
+_QSTATUS = {"verified", "partial", "unresolved", "conflicting", "calculated_only", "not_verified", "issuer_confirmed", "depository_confirmed"}
 _AUTHORITY = {"issuer", "rta", "iepfa", "exchange", "depository", "other", "unresolved"}
 
 
