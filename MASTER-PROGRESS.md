@@ -260,3 +260,37 @@ PR #98, #90, #89, #83, #81, #80, #79, #78, #77, #76, #40 and #41 remain open alo
 4. Recreate a fresh handoff from the latest main SHA after the next validated merge.
 
 **Privacy:** no client records, investor rows, personal identifiers or private source documents are included in this batch.
+
+
+## 11. 22:06 IST automation checkpoint — 19 December 2026
+
+**Latest main SHA:** `df8b7e41de2f7ba600e4310d624e38aae80f55cf`  
+**Merged PR #108:** [Harden Case Intelligence dossier output privacy](https://github.com/ashubagri/Varta/pull/108)  
+**Merge commit:** [`df8b7e41de2f7ba600e4310d624e38aae80f55cf`](https://github.com/ashubagri/Varta/commit/df8b7e41de2f7ba600e4310d624e38aae80f55cf)
+
+### Work verified in this run
+- Fresh MCA CDM catalogue search reconfirmed IEPF-2, IEPF-1, IEPF-4 and IEPF-5 are listed CAT-3 Restricted Access in the catalogue dated 20-Nov-2026. IEPF-4 description includes investor identity and securities holding fields. Public portal: https://www.mcacdm.nic.in/company-master-details ; catalogue: https://mcacdm.nic.in/docs/Data_Framework_Datasets_ocr-20261120.pdf (PDF pages 1–5; catalogue date 20-Nov-2026; retrieved 19-Dec-2026).
+- The same catalogue lists Company Master Dataset as CAT-1 Open Access and Strike-off/Restoration Dataset as CAT-1; use public/accessible master and lifecycle sources where permitted, not restricted investor datasets.
+- Main push workflow listing for prior main SHA `511d37876ba3f5b3e0548106f7b23b762289e3cc`: VARTA site checks run **50505733425** success; GitLab mirror runs **50505733432**, **50505745550**, **50505803155** success.
+- PR #108 site-check **50505779224** completed successfully before merge.
+- PR #109 site-check **50505810934** completed successfully on its head, but PR #109 is now one commit behind and diverged after PR #108 merged. Do not merge stale PR #109. Its only changed file is `MASTER-PROGRESS.md`; supersede with a fresh handoff from current main.
+
+### PR #108 implementation
+- `tools/case_dossier.py`: 140 lines; allowlisted Markdown renderer; does not render arbitrary free-text fields, OCR text, claimant names, addresses, folios, vault references or objection narratives; keeps unidentified issuer status and calculated-only entitlement distinct from verified allotment.
+- `tools/test_case_dossier.py`: 83 lines; six synthetic tests for draft/approval, unidentified issuer, calculated-only entitlement, invalid privacy class, private-field/free-text omission and unsafe token injection.
+- PR #108 merged with squash commit above. The six tests were added and the PR site-check passed; a dedicated test command/result was not separately exposed in the workflow summary, so do not report six Python tests as independently executed unless confirmed by logs.
+
+### Current open/in-flight state
+- PR #109 is stale/diverged; supersede with this handoff.
+- PR #105 is stale/diverged and superseded by merged PR #108.
+- PR #106 is stale/diverged and superseded by this handoff.
+- Older research PRs #98, #90, #89, #83, #81, #80, #79, #78, #77, #76 and dependency PRs #40/#41 remain open and require individual base/evidence/CI reconciliation.
+
+### Next actions
+1. Verify main-push site-check, GitLab mirror, CodeQL and Pages deployment for `df8b7e41de2f7ba600e4310d624e38aae80f55cf`; the fresh push-run query returned mirror successes and site-check success for prior SHA `511d378...`, but no run yet for `df8b7e41de2f7ba600e4310d624e38aae80f55cf` at inspection time.
+2. Build synthetic Case A and Case B acceptance fixtures/tests against the renderer and evidence schema, including three separate amount leads and no issuer attribution for an incomplete amount.
+3. Integrate renderer with validated evidence ledger; do not output private free text or OCR content.
+4. Build primary-evidence issuer identity and corporate-action reconciliation; keep source vintage and lifecycle event types distinct.
+5. Keep real client storage disabled until authentication, encryption/key management, tenant/case isolation, audit, retention/deletion and security review are implemented.
+
+**Privacy:** no client names, folios, certificate/distinctive-number identifiers, addresses, signatures, bank details, personal correspondence, investor-wise IEPF rows or OCR content are included.
