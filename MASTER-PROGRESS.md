@@ -260,3 +260,38 @@ PR #98, #90, #89, #83, #81, #80, #79, #78, #77, #76, #40 and #41 remain open alo
 4. Recreate a fresh handoff from the latest main SHA after the next validated merge.
 
 **Privacy:** no client records, investor rows, personal identifiers or private source documents are included in this batch.
+
+
+## 12. Hourly Case Intelligence execution checkpoint — 19 December 2026, 21:05 IST
+
+**Latest main SHA at start and before handoff edit:** `511d37876ba3f5b3e0548106f7b23b762289e3cc`  
+**Merged this run:** PR #107, commit `511d37876ba3f5b3e0548106f7b23b762289e3cc`.  
+**PR #107 site check:** run **50499579300**, completed successfully.
+
+### Official source re-check
+- Re-checked MCA Corporate Data Framework catalogue dated 20-Nov-2026: IEPF-2, IEPF-1 and IEPF-4 datasets are listed CAT-3 restricted. IEPF-4 description includes investor personal and holding data. This is a catalogue access classification, not an entitlement to access and not proof that all public issuer filings are unavailable.
+- Re-checked MCA IEPF FAQ: IEPF-1, 1A, 2, 4 and 5 purposes remain distinct; investor-wise attachments are required for relevant V3 filings and validated against form figures.
+- Re-checked MCA nodal-officer lookup disclaimer: results are based on latest company IEPF-2 submission and must be verified with the concerned company before legal reliance.
+- Sources: https://www.mcacdm.nic.in/docs/Data_Framework_Datasets_ocr-20261120.pdf (p.1 rows 1–3); https://www.mca.gov.in/content/mca/global/en/help-faq/faqs/iepf-website.html; https://www.mca.gov.in/content/mca/global/en/mca/iepf-related-services/details-of-nodal-officer-and-deputy-nodal-officer.html. Retrieved 2026-12-19.
+
+### Dossier renderer reconciliation
+- Previous PR #105 remains open but diverged (2 ahead / 1 behind) and must not be merged. Its original 5-test PR site-check **50493415477** passed against an older base only.
+- Recreated renderer and tests in PR #108 from latest main `511d37876ba3f5b3e0548106f7b23b762289e3cc`: `tools/case_dossier.py` (140 lines) and `tools/test_case_dossier.py` (83 lines), two commits, head `ead02c00e47abeec316adcba037a90e4f1b0658e`.
+- Security change: no arbitrary free-text fields are rendered. Only bounded tokens, enumerated statuses and numeric quantities are allowed; private names, folios, vault refs, OCR and objection narratives are omitted. Six synthetic tests cover human approval, unidentified leads, calculated-only entitlements, invalid privacy class, private/free-text omission and token injection.
+- PR #108 is 2 ahead / 0 behind and mergeable. Its site-check run **50505779224** was queued at this checkpoint. Do not merge until it completes successfully and code/test integration is reviewed.
+
+### PRs and workflow state
+- PR #107 merged; PR #108 open and queued.
+- PR #105 old renderer branch: do not merge; retain only for comparison until PR #108 validated, then close as superseded.
+- PR #106 old handoff branch is 1 ahead / 1 behind (diverged); do not merge. This checkpoint supersedes its stale handoff.
+- PR #98, #90, #89, #83, #81, #80, #79, #78, #77, #76, #40, #41 remain open; reconcile individually against main before merge.
+- Main push workflow listing at checkpoint returned GitLab mirror run **50499546278** success; no other push runs were returned in that query. Re-check after subsequent merge.
+
+### Next actions
+1. Wait for PR #108 run **50505779224**; inspect full CI result and merge only if green.
+2. Add synthetic Case A registrar ledger reconciliation and Case B three-independent-lead tests; never guess the ₹17,019 issuer.
+3. Integrate dossier generation with the validated case schema/evidence ledger and retain page/row provenance privately.
+4. Continue issuer-level public research only from lawful, public primary sources; do not scrape/index CAT-3 investor datasets.
+5. Implement private storage only after authentication, encryption, access control, audit and retention are enforceable. No real uploads in public Git.
+
+**Privacy:** no claimant identifiers, client correspondence, investor-wise IEPF rows, private source files or case-specific personal information are included in this checkpoint.
