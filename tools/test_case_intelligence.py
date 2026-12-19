@@ -4,6 +4,7 @@ from case_intelligence import (
     leads_must_remain_separate,
     validate_evidence_item,
     validate_lead,
+    validate_case_record,
 )
 
 
@@ -47,7 +48,7 @@ class CaseIntelligenceTests(unittest.TestCase):
         }
         self.assertIn(
             "identity:unidentified_lead_cannot_have_issuer_entity_ref",
-            __import__("case_intelligence").validate_case_record(record),
+            validate_case_record(record),
         )
 
     def test_public_case_document_is_rejected(self):
