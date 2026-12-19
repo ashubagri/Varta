@@ -48,13 +48,20 @@ def normalize_name(value: str) -> str:
 
 
 def parse_iso_date(value: str) -> str:
+    """Parse only complete, explicitly supported date representations.
+
+    Supported input formats are ISO YYYY-MM-DD, DD-MM-YYYY and DD/MM/YYYY.
+    Do not silently accept trailing text or reinterpret ambiguous dates.
+    """
     raw = (value or "").strip()
     if not raw:
         return ""
-    try:
-        return date.fromisoformat(raw[:10]).isoformat()
-    except ValueError:
-        return ""
+    for fmt in ("%Y-%m-%d", "%d-%m-%Y", "%d/%m/%Y"):
+        try:
+            return datetime.strptime(raw, fmt).date().isoformat()
+        except ValueError:
+            continue
+    return ""
 
 
 def normalize_rows(rows: list[dict[str, Any]], *, source_sha256: str,
