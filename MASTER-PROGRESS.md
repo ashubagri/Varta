@@ -294,3 +294,38 @@ PR #98, #90, #89, #83, #81, #80, #79, #78, #77, #76, #40 and #41 remain open alo
 5. Keep real client storage disabled until authentication, encryption/key management, tenant/case isolation, audit, retention/deletion and security review are implemented.
 
 **Privacy:** no client names, folios, certificate/distinctive-number identifiers, addresses, signatures, bank details, personal correspondence, investor-wise IEPF rows or OCR content are included.
+
+
+## 11. 23:06 IST Case Intelligence execution checkpoint — 19 December 2026
+
+**Verified main before this batch:** `fae896a75d7ecffc9099e71dc41ca074f208f88a`  
+**PR #110:** merged; exact merge commit `fae896a75d7ecffc9099e71dc41ca074f208f88a`. Its VARTA site-check run **50512100671** passed.  
+**PR #108:** merged hardened dossier renderer; its site-check run **50505779224** passed.  
+
+### New synthetic acceptance tests — PR #111
+- Branch: `test/synthetic-case-a-b-acceptance-20261219`.
+- Head: `8c1949bab224d7cebe8df57823ad09016eb0dfbd`.
+- Files: `tools/test_case_pilot_acceptance.py` (121 lines) and `tools/case_dossier.py` (one-line status allowlist correction).
+- Three tests cover Case A registrar objection/missing dividend acknowledgement/calculated versus confirmed allotment; Case B three separate leads with one unidentified; and duplicate lead ID rejection.
+- The renderer status allowlist was corrected to preserve `issuer_confirmed` and `depository_confirmed` rather than silently displaying them as `not_verified`.
+- PR #111 is one branch with three commits, ahead of main by 3 and behind by 0. Latest site-check run **50518355811** was in progress at last inspection. Do not merge until it completes successfully and the tests are confirmed by the CI job.
+
+### New IEPFA Portal 2.0 status research — PR #112
+- Branch: `research/iepfa-portal-2-status-20261219`.
+- Head: `92b8a1f90b23507e741e74466db09ccc9342981a`.
+- New file: `data/forgotten-shareholders/research/iepfa-portal-2-0-status-2026-12-19.md` (36 lines).
+- PIB release dated 7-Aug-2026 described Portal 2.0 features and a November 2026 target; Business Standard report dated 17-Nov-2026 quoted IEPFA CEO's likely rollout by March 2027. Keep the existing MCA V3/integrated portal as operational baseline until official launch and live features are verified.
+- Sources: https://www.pib.gov.in/PressReleasePage.aspx?PRID=2296238&lang=1&reg=48 ; https://www.business-standard.com/industry/news/iepfa-to-upgrade-investor-claims-portal-targets-200-crore-in-disbursals-126111701349_1.html ; current MCA FAQ https://www.mca.gov.in/content/mca/global/en/help-faq/faqs/iepf-website.html . Retrieval date 19-Dec-2026. PIB roadmap status = verified as published; March 2027 target = partial/reported, not an official launch confirmation.
+- PR #112 was one commit ahead/zero behind and mergeable; no workflow run had appeared at last inspection.
+
+### Latest public source finding
+The 17-Nov-2026 report indicates Portal 2.0's likely rollout moved to March 2027, after the earlier November target. Do not tell claimants that Portal 2.0 is already live. The current MCA FAQ still lists IEPF-1, IEPF-1A, IEPF-2, IEPF-4 and IEPF-5 purposes. Keep investor-level restricted datasets out of public VARTA.
+
+### Next actions
+1. Wait for PR #111 run **50518355811**, verify its Python tests and merge only if successful.
+2. Validate PR #112 and merge after successful site checks.
+3. Rebase/recreate any further work from latest main; close or supersede stale duplicate handoff branches #106/#109 and the obsolete pre-hardening generator PR #105 after confirming they are no longer needed.
+4. Implement evidence-led issuer identity graph edges and corporate-action reconciliation with primary-source requirements; then connect the evidence ledger to dossier output.
+5. Keep actual private storage, OCR, authentication and access controls out of production until the security gates are implemented and independently reviewed.
+
+**Case B:** ₹17,019 remains unidentified; no issuer match is claimed. Preserve all amount leads separately. No personal client records have been committed.
