@@ -32,3 +32,21 @@
 ## Next integration action
 
 Implement source-aware parsers that retain the above form distinctions and provenance fields, then validate them against synthetic fixtures. Keep all real investor rows and uploaded source files in a separately secured private store.
+
+
+## Additional MCA data-framework classification — retrieved 2026-12-19
+
+| Source ID | Publisher / title | Document date | URL | Page / section | Finding | Status |
+|---|---|---|---|---|---|---|
+| MCA-DATA-FRAMEWORK-20261120 | MCA Corporate Data Management Portal, Data Framework Datasets for upload | PDF filename dated 2026-11-20; retrieved 2026-12-19 | https://www.mcacdm.nic.in/docs/Data_Framework_Datasets_ocr-20261120.pdf | p.1, dataset rows 1–3 | The document classifies Corporate Entity and Compliance Master (IEPF-2), Financial Transaction and Remittance Details (IEPF-1), and Share Transaction Details (IEPF-4) as Restricted Access (CAT-3). The IEPF-4 dataset description includes investor-wise names, addresses, PAN/Aadhaar/passport details, folio/DP identifiers and accrued benefits. | verified for the published dataset catalogue's classification; does not grant access or establish that a particular filing/row is obtainable |
+
+### Access and privacy consequence
+
+- Do not design public scraping, indexing or search around investor-wise IEPF-4 rows or restricted IEPF transaction datasets.
+- Public VARTA research may retain issuer-level filing metadata and publicly disclosed aggregate information where lawfully accessible, with source and vintage limitations.
+- Any investor-level material supplied by a claimant or lawfully accessed for an authorised case must remain in an independently secured private environment, with purpose limitation, access controls, audit and retention policy. The public Git repository is not that environment.
+- Treat CAT-3 as a source-access classification in the MCA catalogue, not as a claim that VARTA has access or that all historical filings are unavailable publicly.
+
+## Additional current IEPF workflow reference
+
+MCA's claimant FAQ for IEPF-5 describes online filing, SRN generation, communication to the company/bank, dispatch of physical documents and subsequent postal-receipt entry in the claimant dashboard. Record this as the current published workflow reference, but re-check the relevant instruction kit and current portal before any client action: https://www.mca.gov.in/content/mca/global/en/help-faq/faqs/iepf-website/iepf-5-Claimant.html (retrieved 2026-12-19; no separate publication date displayed).
