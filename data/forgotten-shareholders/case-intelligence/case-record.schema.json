@@ -1,0 +1,605 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ashubagri.github.io/Varta/schemas/case-record.schema.json",
+  "title": "VARTA private case record",
+  "description": "Data contract only. Production records containing claimant data must live in a separate secured private service, never in this public repository.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "case_ref",
+    "case_type",
+    "case_status",
+    "created_at",
+    "privacy_class",
+    "leads",
+    "evidence",
+    "actions"
+  ],
+  "properties": {
+    "case_ref": {
+      "type": "string",
+      "pattern": "^CASE-[A-Z0-9-]{4,40}$",
+      "description": "Opaque identifier; never encode a person's name, folio or other personal data."
+    },
+    "case_type": {
+      "enum": [
+        "ownership_reconstruction",
+        "unidentified_amount",
+        "dividend_iepf",
+        "registrar_objection",
+        "combined_recovery"
+      ]
+    },
+    "case_status": {
+      "enum": [
+        "intake",
+        "evidence_collection",
+        "identity_resolution",
+        "ownership_reconstruction",
+        "dividend_iepf_review",
+        "authority_routing",
+        "drafting",
+        "awaiting_authority",
+        "resolved",
+        "closed_unresolved"
+      ]
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "updated_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "privacy_class": {
+      "const": "private_client_case"
+    },
+    "consent_reference": {
+      "type": "string",
+      "description": "Reference to private consent/authority evidence; do not store the document in public Git."
+    },
+    "claimant_vault_ref": {
+      "type": "string",
+      "description": "Opaque reference to encrypted identity data in private storage; no claimant details here."
+    },
+    "leads": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/lead"
+      }
+    },
+    "evidence": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/evidence"
+      }
+    },
+    "issuer_links": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/issuerLink"
+      }
+    },
+    "holding_events": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/holdingEvent"
+      }
+    },
+    "dividend_events": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/dividendEvent"
+      }
+    },
+    "objections": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/objection"
+      }
+    },
+    "actions": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/action"
+      }
+    },
+    "authority_route": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "authority_type": {
+          "enum": [
+            "issuer",
+            "rta",
+            "iepfa",
+            "exchange",
+            "court_or_tribunal",
+            "other",
+            "unresolved"
+          ]
+        },
+        "organisation_name": {
+          "type": "string"
+        },
+        "official_source_evidence_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "verified_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "status": {
+          "enum": [
+            "verified",
+            "partial",
+            "unverified",
+            "conflicting",
+            "restricted",
+            "not_checked"
+          ]
+        }
+      }
+    }
+  },
+  "$defs": {
+    "lead": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "lead_id",
+        "lead_type",
+        "amount_status",
+        "issuer_status",
+        "evidence_ids"
+      ],
+      "properties": {
+        "lead_id": {
+          "type": "string"
+        },
+        "lead_type": {
+          "enum": [
+            "mca_amount",
+            "unpaid_dividend",
+            "share_transfer",
+            "certificate",
+            "other"
+          ]
+        },
+        "amount": {
+          "type": "number",
+          "minimum": 0
+        },
+        "currency": {
+          "type": "string",
+          "default": "INR"
+        },
+        "amount_status": {
+          "enum": [
+            "reported",
+            "reconciled",
+            "disputed",
+            "not_verified"
+          ]
+        },
+        "issuer_status": {
+          "enum": [
+            "identified",
+            "probable",
+            "unidentified",
+            "conflicting"
+          ]
+        },
+        "issuer_entity_ref": {
+          "type": "string"
+        },
+        "folio_vault_ref": {
+          "type": "string",
+          "description": "Opaque private-vault reference only."
+        },
+        "evidence_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "separate_from_lead_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "resolution_note": {
+          "type": "string"
+        }
+      }
+    },
+    "evidence": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "evidence_id",
+        "document_vault_ref",
+        "document_sha256",
+        "document_type",
+        "source_class",
+        "received_at",
+        "verification_status",
+        "access_scope"
+      ],
+      "properties": {
+        "evidence_id": {
+          "type": "string"
+        },
+        "document_vault_ref": {
+          "type": "string"
+        },
+        "document_sha256": {
+          "type": "string",
+          "pattern": "^[a-fA-F0-9]{64}$"
+        },
+        "document_type": {
+          "enum": [
+            "share_certificate",
+            "issuer_letter",
+            "annual_report",
+            "mca_filing",
+            "iepfa_filing",
+            "rta_letter",
+            "bank_verification",
+            "identity_document",
+            "address_document",
+            "dividend_record",
+            "exchange_notice",
+            "other"
+          ]
+        },
+        "source_class": {
+          "enum": [
+            "primary_issuer",
+            "mca",
+            "iepfa",
+            "exchange",
+            "depository",
+            "rta",
+            "bank",
+            "claimant_supplied",
+            "secondary",
+            "other"
+          ]
+        },
+        "source_title": {
+          "type": "string"
+        },
+        "source_url": {
+          "type": "string",
+          "format": "uri"
+        },
+        "publication_date": {
+          "type": "string",
+          "format": "date"
+        },
+        "received_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "page_or_row": {
+          "type": "string"
+        },
+        "extraction_status": {
+          "enum": [
+            "not_started",
+            "machine_extracted",
+            "human_reviewed",
+            "rejected"
+          ]
+        },
+        "verification_status": {
+          "enum": [
+            "verified",
+            "partial",
+            "unverified",
+            "conflicting",
+            "restricted",
+            "not_checked"
+          ]
+        },
+        "verification_note": {
+          "type": "string"
+        },
+        "access_scope": {
+          "const": "private"
+        },
+        "contains_personal_data": {
+          "const": true
+        },
+        "retention_class": {
+          "enum": [
+            "case_active",
+            "retain_per_policy",
+            "eligible_for_deletion"
+          ]
+        }
+      }
+    },
+    "issuerLink": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "from_entity_ref",
+        "relationship",
+        "to_entity_ref",
+        "evidence_ids",
+        "status"
+      ],
+      "properties": {
+        "from_entity_ref": {
+          "type": "string"
+        },
+        "relationship": {
+          "enum": [
+            "former_name_of",
+            "merged_into",
+            "demerged_into",
+            "successor_issuer",
+            "listed_on",
+            "security_issued_by",
+            "rta_for",
+            "other"
+          ]
+        },
+        "to_entity_ref": {
+          "type": "string"
+        },
+        "effective_date": {
+          "type": "string",
+          "format": "date"
+        },
+        "evidence_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "status": {
+          "enum": [
+            "verified",
+            "partial",
+            "unverified",
+            "conflicting",
+            "restricted",
+            "not_checked"
+          ]
+        }
+      }
+    },
+    "holdingEvent": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "event_id",
+        "event_type",
+        "event_date",
+        "quantity_status",
+        "evidence_ids"
+      ],
+      "properties": {
+        "event_id": {
+          "type": "string"
+        },
+        "event_type": {
+          "enum": [
+            "original_allotment",
+            "bonus",
+            "split",
+            "consolidation",
+            "rights",
+            "merger",
+            "demerger",
+            "capital_reduction",
+            "buyback",
+            "iepfa_transfer",
+            "successor_allotment",
+            "other"
+          ]
+        },
+        "event_date": {
+          "type": "string",
+          "format": "date"
+        },
+        "quantity_before": {
+          "type": "number"
+        },
+        "ratio_numerator": {
+          "type": "number"
+        },
+        "ratio_denominator": {
+          "type": "number"
+        },
+        "calculated_quantity": {
+          "type": "number"
+        },
+        "confirmed_allotted_quantity": {
+          "type": "number"
+        },
+        "quantity_status": {
+          "enum": [
+            "calculated_only",
+            "issuer_confirmed",
+            "depository_confirmed",
+            "conflicting",
+            "not_verified"
+          ]
+        },
+        "calculation_method": {
+          "type": "string"
+        },
+        "evidence_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "dividendEvent": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "financial_year",
+        "status",
+        "evidence_ids"
+      ],
+      "properties": {
+        "financial_year": {
+          "type": "string"
+        },
+        "declared_amount": {
+          "type": "number"
+        },
+        "due_date": {
+          "type": "string",
+          "format": "date"
+        },
+        "paid_amount": {
+          "type": "number"
+        },
+        "unpaid_amount": {
+          "type": "number"
+        },
+        "transfer_date": {
+          "type": "string",
+          "format": "date"
+        },
+        "status": {
+          "enum": [
+            "declared",
+            "due",
+            "paid",
+            "unpaid",
+            "transferred_to_iepfa",
+            "partially_paid",
+            "not_verified",
+            "conflicting"
+          ]
+        },
+        "filing_reference": {
+          "type": "string"
+        },
+        "evidence_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "objection": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "objection_id",
+        "authority_ref",
+        "objection_text_vault_ref",
+        "status",
+        "evidence_ids",
+        "next_action"
+      ],
+      "properties": {
+        "objection_id": {
+          "type": "string"
+        },
+        "authority_ref": {
+          "type": "string"
+        },
+        "objection_text_vault_ref": {
+          "type": "string"
+        },
+        "requirement_reference": {
+          "type": "string"
+        },
+        "status": {
+          "enum": [
+            "open",
+            "evidence_supplied",
+            "clarification_requested",
+            "accepted",
+            "rejected",
+            "withdrawn",
+            "unresolved"
+          ]
+        },
+        "evidence_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "deficiency_note": {
+          "type": "string"
+        },
+        "next_action": {
+          "type": "string"
+        }
+      }
+    },
+    "action": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "action_id",
+        "action_type",
+        "status",
+        "created_at",
+        "human_approval_required"
+      ],
+      "properties": {
+        "action_id": {
+          "type": "string"
+        },
+        "action_type": {
+          "enum": [
+            "research",
+            "document_request",
+            "reconciliation",
+            "draft_letter",
+            "send_letter",
+            "follow_up",
+            "filing",
+            "other"
+          ]
+        },
+        "status": {
+          "enum": [
+            "pending",
+            "in_progress",
+            "awaiting_user",
+            "completed",
+            "blocked"
+          ]
+        },
+        "created_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "due_date": {
+          "type": "string",
+          "format": "date"
+        },
+        "human_approval_required": {
+          "type": "boolean"
+        },
+        "approval_reference": {
+          "type": "string"
+        },
+        "result_note": {
+          "type": "string"
+        }
+      }
+    }
+  }
+}
