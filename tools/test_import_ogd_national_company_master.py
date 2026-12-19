@@ -44,7 +44,7 @@ class NationalMCAImporterTests(unittest.TestCase):
             manifest = {
                 "resource_id": mod.RESOURCE_ID,
                 "page_size": 1000,
-                "pages": [{"file": page.name, "sha256": hashlib.sha256(b"fixture").hexdigest()}],
+                "pages": [{"file": page.name, "csv_gzip_sha256": hashlib.sha256(b"fixture").hexdigest()}],
                 "next_offset": 1,
                 "status": "in_progress",
             }
@@ -56,6 +56,26 @@ class NationalMCAImporterTests(unittest.TestCase):
             page.write_bytes(b"tampered")
             with self.assertRaises(mod.ImportErrorSafe):
                 mod.load_manifest(path, pages, 1000)
+
+
+    def test_resume_accepts_legacy_sha256_manifest_key(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            pages = root / "pages"
+            pages.mkdir()
+            page = pages / "page-000000000000.csv.gz"
+            page.write_bytes(b"legacy-fixture")
+            import hashlib
+            manifest = {
+                "resource_id": mod.RESOURCE_ID,
+                "page_size": 1000,
+                "pages": [{"file": page.name, "sha256": hashlib.sha256(b"legacy-fixture").hexdigest()}],
+                "next_offset": 1,
+                "status": "in_progress",
+            }
+            path = root / "manifest.json"
+            mod.atomic_json(path, manifest)
+            self.assertEqual(mod.load_manifest(path, pages, 1000)["next_offset"], 1)
 
     def test_incomplete_http_read_is_retried(self):
         payload = {"status": "ok", "records": [{"CIN": "U1", "CompanyName": "EXAMPLE"}]}
