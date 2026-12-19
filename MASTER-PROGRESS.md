@@ -392,3 +392,33 @@ PR #114 is stale/diverged (2 ahead / 1 behind, mergeable false). Its research wa
 6. Preserve Case B's ₹17,019 amount as unidentified until the original company-wise filing or another primary issuer identifier is supplied. Do not match on name/address similarity.
 
 **Privacy:** no claimant names, folios, certificate/distinctive-number identifiers, addresses, signatures, bank details, personal correspondence or investor-wise IEPF rows are included in this public handoff.
+
+
+## 20 December 2026 — 03:06 IST scheduled execution checkpoint
+
+**Main SHA before this batch:** `49b795161dda08cd264ec04360071feae2846404` (PR #117 squash merge).  
+**Merged handoff:** PR #117, merge commit `49b795161dda08cd264ec04360071feae2846404`; its site-check `50537300899` passed and GitLab mirror `50537293172` succeeded.
+
+### New Case Intelligence validation defect found and corrected in PR #118
+- Existing `validate_lead()` enforced that an `unidentified` lead cannot carry an issuer reference and an `identified` lead must carry an issuer reference.
+- The top-level `validate_case_record()` did not call `validate_lead()`, so an invalid lead could pass the complete case-record validation path. This was a real integration gap despite unit tests of the helper.
+- PR #118 integrates per-lead validation into the case validator and adds a synthetic regression test proving that a case containing an unidentified lead with an unsupported issuer reference is rejected.
+- Files: `tools/case_intelligence.py`; `tools/test_case_intelligence.py`.
+- PR #118 branch: `fix/validate-leads-in-case-record-20261220`; latest branch commit after test cleanup: `ae9f7e918a1157e5bac2e4392dc7122f4e1878a3`.
+- PR #118 is two commits ahead / zero behind main. No CI run was returned at inspection; do not merge until Python unit discovery and site checks pass.
+- No real client data, personal identifiers or restricted investor records were used.
+
+### Current public MCA source re-check
+- MCA CDM catalogue dated 20-Nov-2026 lists Name Reservation & Name Change as CAT-1 Open, Registered Office & Address Movement as CAT-1 Open, Company Conversion/Status Change as CAT-1 Open, Share Capital Alteration as CAT-1 Open; Merger/Amalgamation/Arrangement as CAT-2 Registered; Securities Allotment and Shareholding & Members as CAT-3 Restricted. Source: https://www.mcacdm.nic.in/docs/Data_Framework_Datasets_ocr-20261120.pdf (pages 3–5); retrieved 20-Dec-2026.
+- OGD Company Master Data resource is labelled Open and updated 13-Oct-2026, but its resource note says data is only up to 03-Nov-2023. This is a stale-vintage limitation, not a current national denominator: https://data.gov.in/resource/registrars-companies-roc-wise-company-master-data.
+- MCA CDM Company Master Details interface currently exposes CAPTCHA before export: https://mcacdm.nic.in/company-master-details. No CAPTCHA bypass attempted.
+- Catalogue counts are not downloaded row counts or VARTA coverage.
+
+### Next actions
+1. Validate PR #118 through full Python unittest discovery and VARTA site checks; fix any regression before merge.
+2. Keep the evidence-ledger lead identity guard integrated at top-level validation.
+3. Obtain an officially permitted CAT-1 export or documented API response; record exact schema, source vintage, retrieval date and file hash before normalizing.
+4. Connect issuer name events to security lifecycle only through separate primary-evidence edges.
+5. Preserve Case B amount as unidentified until original company-wise source evidence exists.
+
+**Privacy:** no client data or restricted investor-level IEPF data is present in this batch.
