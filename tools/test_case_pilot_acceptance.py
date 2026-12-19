@@ -66,6 +66,8 @@ class SyntheticPilotAcceptanceTests(unittest.TestCase):
         self.assertEqual(validate_case_record(record), [])
         draft = render_dossier(record)
         self.assertIn("calculated entitlement is not proof", draft)
+        self.assertIn("Event HOLD-ALLOTMENT: status issuer_confirmed", draft)
+        self.assertIn("independently confirmed allotment 24", draft)
         self.assertIn("status OPEN", draft)
         self.assertIn("NOT_PERFORMED", draft)
         self.assertNotIn("dividend acknowledgement received", draft.lower())
