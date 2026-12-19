@@ -229,7 +229,8 @@
         "source_class",
         "received_at",
         "verification_status",
-        "access_scope"
+        "access_scope",
+        "contains_personal_data"
       ],
       "properties": {
         "evidence_id": {
@@ -315,7 +316,8 @@
           "const": "private"
         },
         "contains_personal_data": {
-          "const": true
+          "type": "boolean",
+          "description": "Classification flag. Evidence may or may not contain personal data; all case evidence remains private."
         },
         "retention_class": {
           "enum": [
