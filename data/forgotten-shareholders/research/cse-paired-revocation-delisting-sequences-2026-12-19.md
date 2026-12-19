@@ -102,5 +102,5 @@ Archive retrieved 2026-12-19: https://www.cse-india.com/cse_notice/notice
 - File owner: exchange-lifecycle research.
 - Completed: four issuer-level paired lifecycle sequences with eight original CSE PDFs.
 - In flight: PR review and CI.
-- Next: CIN/ISIN resolution and primary corporate-action evidence for these three issuers.
+- Next: CIN/ISIN resolution and primary corporate-action evidence for these four issuers.
 - Base main SHA at PR creation: 24c3cb8960ef3b5078800e030ebd2638a44e1df1. Initial commit: c9b066296420c940bb55aac07ba0e02a9d467bc1; latest amended commit SHA recorded in PR #91. No local-only copy is authoritative.
