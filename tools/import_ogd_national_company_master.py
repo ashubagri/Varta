@@ -124,7 +124,12 @@ def load_manifest(path: Path, page_dir: Path, expected_page_size: int) -> dict:
             raise ImportErrorSafe("This snapshot is already complete; choose a new output directory.")
         for page in manifest.get("pages", []):
             f = page_dir / page["file"]
-            if not f.is_file() or hashlib.sha256(f.read_bytes()).hexdigest() != page["sha256"]:
+            # Current snapshots write csv_gzip_sha256. Accept the earlier
+            # sha256 key as a backward-compatible alias for existing manifests.
+            expected_sha = page.get("csv_gzip_sha256") or page.get("sha256")
+            if not expected_sha:
+                raise ImportErrorSafe(f"Resume manifest has no page hash: {page['file']}")
+            if not f.is_file() or hashlib.sha256(f.read_bytes()).hexdigest() != expected_sha:
                 raise ImportErrorSafe(f"Verified page is missing or has a hash mismatch: {page['file']}")
         return manifest
     return {
