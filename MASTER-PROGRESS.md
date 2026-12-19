@@ -392,3 +392,15 @@ PR #114 is stale/diverged (2 ahead / 1 behind, mergeable false). Its research wa
 6. Preserve Case B's ₹17,019 amount as unidentified until the original company-wise filing or another primary issuer identifier is supplied. Do not match on name/address similarity.
 
 **Privacy:** no claimant names, folios, certificate/distinctive-number identifiers, addresses, signatures, bank details, personal correspondence or investor-wise IEPF rows are included in this public handoff.
+
+
+## Case-level lead validation reconciliation — 20 December 2026 04:00 IST
+
+- Latest main fetched before branch creation: `be0e6230cbab7b00bd079f9df1918e0eb14ba4f1` (MCA OGD candidate refresh).
+- Previous PR #118 was based on `49b795161dda08cd264ec04360071feae2846404` and diverged from current main by one commit. Its site-check run `50542840349` passed HTML/mobile checks and Python compilation, but that workflow did **not** run unittest discovery. The old PR is not merged.
+- Recreated the narrowly scoped fix on branch `fix/case-lead-validation-on-latest-main-20261220` from latest main. Changed only `tools/case_intelligence.py` and `tools/test_case_intelligence.py`; the change calls `validate_lead()` for each lead inside `validate_case_record()` and adds a synthetic regression test that rejects an unidentified lead carrying an issuer entity reference.
+- No client data or restricted investor records are included.
+- Targeted Python unittest execution remains required; site-check/compile alone is not proof of test execution. Run the full suite before merge.
+- Official MCA catalogue lookup on 20-Dec-2026 reconfirmed Name Reservation & Name Change (CAT-1), Share Capital Alteration (CAT-1), Merger/Amalgamation/Arrangement (CAT-2), and IEPF-1/2/4/5 (CAT-3). Source: https://www.mcacdm.nic.in/docs/Data_Framework_Datasets_ocr-20261120.pdf, retrieved 20-Dec-2026; see pages 1, 3–5. MCA Company Master CDM export UI displays CAPTCHA; no bypass attempted: https://mcacdm.nic.in/company-master-details.
+- OGD Company Master resource page says updated 13-Oct-2026 but data only up to 03-Nov-2023; treat as stale baseline, not current national coverage: https://data.gov.in/resource/registrars-companies-roc-wise-company-master-data (retrieved 20-Dec-2026).
+- Next: run Python unit discovery on this branch, add an explicit CI step if needed, then reconcile/merge only after tests pass. Preserve the three independent synthetic amount leads and keep the ₹17,019 real lead unidentified pending primary issuer evidence.
