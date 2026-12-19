@@ -22,7 +22,8 @@ def validate_evidence_item(item: dict[str, Any]) -> list[str]:
         "verification_status", "access_scope", "contains_personal_data",
     )
     for key in required:
-        if not item.get(key):
+        value = item.get(key)
+        if key not in item or value is None or (isinstance(value, str) and not value.strip()):
             errors.append(f"missing:{key}")
     digest = str(item.get("document_sha256", ""))
     if digest and (len(digest) != 64 or any(c not in "0123456789abcdefABCDEF" for c in digest)):
