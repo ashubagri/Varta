@@ -192,3 +192,39 @@ Use only explicit, evidence-backed states:
 5. Continue issuer identity and IEPF work only with primary issuer-level evidence; retain unresolved states.
 
 **Cross-device resume instruction:** fetch the newest `main` SHA first, read this section and the dated handoff `data/forgotten-shareholders/handoffs/2026-12-19-case-intelligence-foundation.md`, then continue from the first unfinished action. The SHA above is the verified checkpoint for this update, not a permanent substitute for fetching `main`.
+
+
+## 10. Case dossier template checkpoint — 19 December 2026 17:50 IST
+
+**Latest inspected main SHA before this handoff:** `0bdb0a78ae2049c06e020427a431e2f8fa66da06`  
+**PR #102:** [merged](https://github.com/ashubagri/Varta/pull/102)  
+**Merge commit:** [`0bdb0a78ae2049c06e020427a431e2f8fa66da06`](https://github.com/ashubagri/Varta/commit/0bdb0a78ae2049c06e020427a431e2f8fa66da06)
+
+### Completed in this batch
+- Added `data/forgotten-shareholders/case-intelligence/claim-dossier-template.md` (120 lines; blank controlled template only).
+- Covers chronology, issuer/security identity, page/row evidence index and SHA-256, ownership/corporate-action calculations versus independently verified allotment, FY dividend/IEPF ledger, registrar objections, unidentified amounts, authority routing, discrepancies, document checklist, draft representation, human approval and provenance limitations.
+- PR #102 site-check run **50482073229** completed successfully before merge.
+- PR #102 was one commit ahead and zero behind `main` at review; patch inspected; no client data included.
+
+### Current repository checkpoint
+- Latest main commit at this handoff: `0bdb0a78ae2049c06e020427a431e2f8fa66da06`.
+- PR #101 security architecture is merged; PR #102 dossier template is merged.
+- Main push workflow results for the immediately preceding main SHA `2ab912a4832ab21dbfef849b8459e9df1c7ce28c`: VARTA site checks **50482035573** success; GitLab mirror **50482035596** success; duplicate mirror run **50482065656** cancelled.
+- PR #102 validation: site-check **50482073229** success.
+- A fresh push-run listing for merge commit `0bdb0a78ae2049c06e020427a431e2f8fa66da06` returned no runs at the time of this handoff; re-check after merge. Do not infer post-merge deployment from the PR check.
+
+### Open research PRs requiring reconciliation
+- PR #98 Nexome dividend approval: open; verify latest base and fresh CI before merge.
+- PR #90 CSE 2026 issuer lifecycle batch: open; inspect source evidence and base.
+- PR #89 Kabra Steel identity reconciliation: open; inspect source evidence and base.
+- PRs #83, #81, #80, #79, #78, #77 and #76: open CSE evidence batches; reconcile each against current main before any merge.
+- PRs #40 and #41 are Dependabot workflow dependency updates; review separately.
+
+### Product status and next actions
+1. Re-check workflows for merge commit `0bdb0a78ae2049c06e020427a431e2f8fa66da06`, including site checks, Pages deployment and mirror; independently open live URLs when possible.
+2. Implement a dossier generator that consumes validated evidence-ledger records and refuses unsupported issuer attribution, missing provenance, or unverified allotment claims.
+3. Add synthetic tests for Case A registrar-ledger reconciliation and Case B's three independent amount leads; preserve explicit unidentified status until primary issuer evidence exists.
+4. Continue private storage/OCR design only behind authentication, encryption, access, audit and retention gates. No real client uploads in public Git or an unreviewed live feature.
+5. Refresh this file from latest main before each subsequent update; this section is a checkpoint, not a substitute for fetching main.
+
+**Privacy:** no client names, folios, certificate/distinctive-number identifiers, addresses, signatures, bank details, personal correspondence or investor-wise IEPF records are present in this handoff.
