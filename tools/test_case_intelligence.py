@@ -36,6 +36,20 @@ class CaseIntelligenceTests(unittest.TestCase):
         }
         self.assertEqual(validate_evidence_item(item), [])
 
+    def test_case_record_rejects_unidentified_lead_with_issuer_reference(self):
+        record = {
+            "privacy_class": "private_client_case",
+            "leads": [{"lead_id": "LEAD-UNIDENTIFIED", "lead_type": "mca_amount",
+                       "amount_status": "reported", "issuer_status": "unidentified",
+                       "issuer_entity_ref": "ISSUER-UNSUPPORTED", "evidence_ids": []}],
+            "evidence": [], "issuer_links": [], "holding_events": [],
+            "dividend_events": [], "objections": [], "actions": [],
+        }
+        self.assertIn(
+            "identity:unidentified_lead_cannot_have_issuer_entity_ref",
+            __import__("case_intelligence").validate_case_record(record),
+        )
+
     def test_public_case_document_is_rejected(self):
         item = {
             "evidence_id": "EVD-TEST-02",
