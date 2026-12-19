@@ -228,3 +228,35 @@ Use only explicit, evidence-backed states:
 5. Refresh this file from latest main before each subsequent update; this section is a checkpoint, not a substitute for fetching main.
 
 **Privacy:** no client names, folios, certificate/distinctive-number identifiers, addresses, signatures, bank details, personal correspondence or investor-wise IEPF records are present in this handoff.
+
+
+## 11. MCA access classification and generator reconciliation — 19 December 2026, 20:03 IST
+
+**Latest main inspected at run start and before edits:** `8bcb077076d4d3eb862a8394e30054ca7942c8d1` (MCA OGD candidate refresh / sync status). This batch is based on that exact commit; no force-push or overwrite.
+
+### New official source finding
+- Added the MCA Corporate Data Management Portal's 20-Nov-2026 Data Framework Datasets catalogue to `data/forgotten-shareholders/research/official-mca-iepf-source-register.md`.
+- The catalogue labels the IEPF-2 Corporate Entity and Compliance Master, IEPF-1 Financial Transaction and Remittance Details, and IEPF-4 Share Transaction Details as **Restricted Access (CAT-3)**.
+- The IEPF-4 dataset description includes investor personal identifiers and holding/benefit details. This reinforces the public/private boundary: do not build public investor-row scraping or indexing. CAT-3 is a catalogue access classification; it does not imply VARTA has access or that all historical public issuer-level records are unavailable.
+- Added the current MCA IEPF-5 claimant FAQ as a workflow reference: online form, SRN, company/bank intimation, physical document dispatch and postal receipt step. Re-verify live portal instructions before any client action.
+
+### Dossier generator PR #105 — do not merge as-is
+- PR #105 head: `71c8895469b5eef604b3a7b5d8674fca9aaa1e85`; files `tools/case_dossier.py` (130 lines) and `tools/test_case_dossier.py` (87 lines).
+- Its PR site-check run **50493415477** passed.
+- Since the latest main moved to `8bcb077076d4d3eb862a8394e30054ca7942c8d1`, comparison reports PR #105 **2 commits ahead / 1 behind (diverged)**. The OGD refresh is a newer main commit. Rebase/recreate the implementation on latest main, rerun tests and CI; do not merge stale branch based on old green CI alone.
+- Code-review caution: the initial renderer emits selected free-text fields such as lead missing-link and objection next-action. Before production use, apply strict output allowlists and sanitisation so private claimant text cannot leak into a generated public artifact. Renderer remains a draft-only library, not secure storage or an operational client service.
+
+### Handoff PR #106
+- Head `7da6d1e32eaa560160d2af399d1a4343aeea28bf`; its site-check **50493441073** passed.
+- PR #106 is also 1 commit ahead / 1 behind after the OGD refresh. Its handoff is stale; replace with a fresh checkpoint based on latest main rather than merging stale handoff text.
+
+### Open queue observed
+PR #98, #90, #89, #83, #81, #80, #79, #78, #77, #76, #40 and #41 remain open alongside #105 and #106. Inspect each against latest main before merging; no conclusions about their current checks are inferred from old results.
+
+### Next actions
+1. Recreate PR #105 on latest main, harden output allowlists, and run its five synthetic tests plus full VARTA CI.
+2. Add synthetic Case A tests for registrar ledger reconciliation and historical allotment evidence; add Case B tests preserving three independent amount leads and explicit unidentified issuer.
+3. Keep investor-level MCA records out of public Git and public search; integrate only lawful issuer-level data and source metadata.
+4. Recreate a fresh handoff from the latest main SHA after the next validated merge.
+
+**Privacy:** no client records, investor rows, personal identifiers or private source documents are included in this batch.
