@@ -1,0 +1,155 @@
+# VARTA — Master Progress & Cross-Device Handover
+
+**Last verified snapshot:** 19 December 2026  
+**Repository:** https://github.com/ashubagri/Varta  
+**Live site:** https://ashubagri.github.io/Varta  
+**Canonical branch:** `main`  
+**Purpose:** One durable, source-backed project status record for work across ChatGPT on Android and Windows.
+
+> This file is a coordination and status snapshot. It is not proof that every feature, issuer identity, filing, or deployment is complete. Update it only from inspected repository state and verifiable evidence.
+
+## 1. Non-disturbance rule for ChatGPT conversations
+
+- Existing ChatGPT conversations on Android and Windows are outside this document and must remain untouched.
+- Do not move, delete, rename, archive, merge, rewrite, or reorganise any ChatGPT conversation as part of VARTA handover.
+- This file is a separate GitHub artifact. Creating or updating it does not modify ChatGPT chat history.
+- Continue using existing conversations as the user prefers. This file provides a common handover point when a new or different conversation is used.
+
+## 2. Source-of-truth hierarchy
+
+1. **GitHub `main`:** committed website code, datasets, research evidence, tests and this progress record.
+2. **Evidence files and registers:** source-backed details, provenance, statuses and limitations.
+3. **ChatGPT conversations and Project:** working discussions and instructions; not a substitute for committed repository state.
+4. **Live website and CI:** deployment and runtime state must be checked independently; a successful commit does not itself prove deployment.
+
+## 3. Latest repository checkpoint
+
+- Latest inspected commit before this document was created: `8023256476a0c5c2366ef5cbb15744fe9c44bbb6`.
+- Commit message: **Add eight primary CSE May–June 2026 lifecycle events**.
+- Commit: https://github.com/ashubagri/Varta/commit/8023256476a0c5c2366ef5cbb15744fe9c44bbb6
+- Latest repository tree was inspected on `main`; this document is a new additive file. No existing source file is being replaced.
+- After this file is committed, record the new commit SHA here at the next status refresh.
+
+## 4. Current project status — evidence-based snapshot
+
+### 4.1 Forgotten Shareholders research
+
+**Latest evidence batch:** `data/forgotten-shareholders/research/cse-may-june-2026-delisting-events-2026-12-19.md`
+
+- Eight one-page primary CSE notices were reviewed: seven voluntary-delisting events and one suspension-revocation/admission event.
+- These verify the exchange events stated in the notices only. They do not by themselves establish issuer CIN, ISIN continuity, successor securities, corporate actions, IEPF status, RTA, claim route or individual entitlement.
+- The CSE notice header CIN belongs to the exchange, not the issuer; it must not be assigned to issuer identity records.
+
+### 4.2 Annual-report workqueue
+
+Source: `data/forgotten-shareholders/issuer-year-coverage.csv`
+
+Latest direct CSV recount:
+- Total issuer-year rows: **352**
+- Reviewed: **16**
+- Restricted / login or paid access required: **5**
+- Not yet checked: **331**
+
+The queue contains 352 rows, not the originally planned 350, because additional period-specific rows were retained. Do not silently remove or merge the extra rows. A row counts as reviewed only where the actual report was retrieved and reviewed under `ANNUAL-REPORT-IEPF-REVIEW-PROTOCOL.md`.
+
+### 4.3 IEPF workqueue
+
+Source: `data/forgotten-shareholders/iepf-issuer-filing-index.csv`
+
+- Total issuer/form rows: **140**
+- Rows with an issuer-specific original IEPF-2/IEPF-4 filing captured and verified in this register: **0**
+- All 140 currently state that the original issuer-specific filing is not verified/captured.
+
+A public issuer disclosure is not automatically an original MCA filing. A failed search is not proof that no filing exists. Never copy investor-wise IEPF-4 data or personal shareholder information into this public repository.
+
+### 4.4 MCA Company Master / OGD importer
+
+Source: `data/forgotten-shareholders/ogd-sync-status.json`
+
+Latest recorded scheduled run:
+- Run ID: `50424913580`
+- Outcome: `success_noop_all_issuers_checkpointed`
+- Existing candidate cohort: **70 names**
+- Issuer rows processed in that run: **0**
+- All 70 input candidates already had completed checkpoints; no API issuer query was made in that run.
+- Scope is the 70-name SEBI 1999 starter cohort, **not** the full historical BSE/NSE universe.
+- The OGD resource states underlying data through **3 November 2023**. Catalogue metadata updated on 13 October 2026 is not a new underlying-data cutoff.
+
+This is a successful no-op against the existing checkpoint, not national ingestion. Do not describe it as a full national MCA sync.
+
+### 4.5 Identity, exchange lifecycle and successor mapping
+
+- Keep the original 70-name SEBI cohort distinct from the separate CSE 217-company notice population and other exchange research leads.
+- Candidate identity rows and name matches are not automatically verified legal identities.
+- Resolve CIN and legal-name history with primary MCA/issuer evidence before attributing filings.
+- Keep suspension, revocation/restoration, voluntary delisting, compulsory delisting, dissolution and insolvency as separate dated events.
+- Do not infer ISIN continuity, a successor issuer, corporate-action entitlement or a claim route from similar names or exchange labels alone.
+
+### 4.6 Website, CI and deployment
+
+At the time of the last checkpoint inspection for commit `8023256476a0c5c2366ef5cbb15744fe9c44bbb6`:
+- GitLab mirror run **50449655806**: completed successfully.
+- VARTA site-check run **50449629421**: in progress.
+- No deployment or live-site success is claimed from an in-progress check.
+- Re-check the workflow against the latest commit after this file is committed, then verify GitHub Pages/live URLs separately.
+
+Existing repository pages and tools include the main knowledge sections and shareholder research interfaces such as the company history tracker, corporate-action calculator, certificate decoder, claim assistance and IEPF filing index. Their presence in the repository does not by itself certify feature completeness, production readiness or data completeness.
+
+## 5. Priority work — next actions
+
+1. **Validate the latest commit:** inspect site-check and GitLab mirror runs for the new commit; wait for completion; investigate any failure.
+2. **Verify deployment:** confirm GitHub Pages deployment and open the live homepage plus key shareholder pages. Record exact URLs and test results.
+3. **Continue legal identity resolution:** use primary MCA, exchange and issuer evidence; preserve conflicts; do not auto-merge names.
+4. **Annual reports:** continue the 352-row register using the actual report and page-level evidence. Keep restricted and unchecked rows distinct.
+5. **IEPF:** continue the 140 issuer/form checks only after identity gates; distinguish original filings from issuer disclosures and inaccessible portal data.
+6. **National MCA expansion:** establish lawful, documented national data coverage and reconcile source vintage, resource IDs, API pagination, checkpoints and duplicates. The 70-name candidate checkpoint is not the national result.
+7. **Corporate actions and successor securities:** require primary scheme, exchange, issuer, RTA or depository evidence before linking securities or calculating shareholder wealth history.
+8. **Product features:** validate each public tool with tests, data provenance, privacy review and clear limitations before marking it complete.
+
+## 6. Cross-device handover protocol
+
+Use the same protocol from Android and Windows:
+
+### Before starting
+1. Open https://github.com/ashubagri/Varta and select `main`.
+2. Refresh and inspect the latest commit; never rely on an old SHA.
+3. Read this file and the latest relevant dated handoff under `data/forgotten-shareholders/handoffs/`.
+4. Check GitHub Actions for any in-progress run or failure.
+5. Select a workstream and use disjoint files or a separate branch if another stream may be editing.
+
+### Before committing
+1. Fetch/inspect `main` again and reconcile newer changes.
+2. Preserve other work; do not force-push.
+3. Run relevant tests and source/evidence checks.
+4. Commit the evidence/code and a dated handoff in the same coherent batch.
+5. Update this master file with exact counts, evidence links, test results and the new commit SHA.
+6. Verify the resulting commit and workflow state.
+
+### Session handover prompt
+Use this text in any existing or new VARTA conversation when resuming work:
+
+> Read `MASTER-PROGRESS.md` from the latest GitHub `main`, then inspect the latest relevant handoff and current repository commit. Continue only from the next verified pending action. Do not repeat completed work, do not claim unverified results, do not disturb or reorganise any ChatGPT conversations, and update the repository handoff after substantive work.
+
+## 7. Evidence and privacy controls
+
+- Prefer official MCA, IEPFA, SEBI, BSE, NSE, NSDL, CDSL, issuer/RTA, court, NCLT and IBBI sources.
+- Record source title, exact URL, publication/effective date, retrieval date, page/row and evidence class.
+- Preserve conflicts and source limitations. Do not turn missing search results into a negative legal conclusion.
+- Keep investor names, joint-holder/family details, addresses, PIN-linked identities, PAN, Aadhaar, folios, DP/client IDs, bank details, signatures, certificate images, OTPs and credentials out of the public repository.
+- Do not bypass CAPTCHAs, access controls, paid portals or private RTA systems.
+- Never promise recovery or individual entitlement based only on a historic listing, delisting, name match, aggregate IEPF disclosure or successor-company hypothesis.
+
+## 8. Status vocabulary
+
+Use only explicit, evidence-backed states:
+- **Completed / verified:** the specified artifact or test was inspected and passed.
+- **In progress:** work or a workflow is actively running.
+- **Pending:** not yet performed.
+- **Blocked / restricted:** access, source or permission prevents completion.
+- **Conflicting:** primary or credible records disagree and the conflict remains open.
+- **Not applicable:** supported by dated legal evidence.
+- **Not verified:** insufficient evidence; do not imply success or failure.
+
+---
+
+**Maintenance rule:** Update this file after each substantive VARTA batch. Keep dated detailed evidence in the relevant research file and dated execution handoff; this master file should remain concise enough to resume the whole project from either device.
