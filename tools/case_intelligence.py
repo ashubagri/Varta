@@ -137,6 +137,8 @@ def validate_case_record(record: dict[str, Any]) -> list[str]:
     errors.extend(leads_must_remain_separate(leads))
     for item in evidence:
         errors.extend(validate_evidence_item(item))
+    for item in leads:
+        errors.extend(validate_lead(item))
     known = set(evidence_ids)
     collections = (
         ("leads", "evidence_ids"),
