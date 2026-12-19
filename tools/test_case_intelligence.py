@@ -22,6 +22,20 @@ class CaseIntelligenceTests(unittest.TestCase):
         }
         self.assertEqual(validate_evidence_item(item), [])
 
+    def test_public_source_document_can_be_non_personal_but_case_stored_privately(self):
+        item = {
+            "evidence_id": "EVD-TEST-03",
+            "document_vault_ref": "vault://synthetic/public-issuer-report",
+            "document_sha256": "c" * 64,
+            "document_type": "annual_report",
+            "source_class": "primary_issuer",
+            "received_at": "2026-12-19T00:00:00Z",
+            "verification_status": "verified",
+            "access_scope": "private",
+            "contains_personal_data": False,
+        }
+        self.assertEqual(validate_evidence_item(item), [])
+
     def test_public_case_document_is_rejected(self):
         item = {
             "evidence_id": "EVD-TEST-02",
@@ -61,7 +75,7 @@ class CaseIntelligenceTests(unittest.TestCase):
         }
         self.assertIn("identity:identified_lead_requires_issuer_entity_ref", validate_lead(lead))
 
-    def test_similar_claimant_details_do_not_merge_distinct_amount_leads(self):
+    def test_distinct_lead_ids_are_preserved_as_separate_records(self):
         leads = [
             {"lead_id": "LEAD-SYN-03", "issuer_status": "unidentified"},
             {"lead_id": "LEAD-SYN-04", "issuer_status": "identified"},
