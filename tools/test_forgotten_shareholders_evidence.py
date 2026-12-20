@@ -741,6 +741,8 @@ class ForgottenShareholdersEvidenceTests(unittest.TestCase):
         self.assertIn("dated public issuer disclosure(s) shown.", page)
         self.assertIn("<h2>Public issuer disclosure history</h2>", page)
         self.assertNotIn("<h2>Public annual-report disclosure history</h2>", page)
+        self.assertIn("annual report or shareholder notice", page)
+        self.assertIn("unless the original filing record is captured", page)
 
     def test_iepf_index_counts_are_derived_from_live_csv_and_page_is_keyboard_accessible(self):
         page = (ROOT / "iepf-filing-index.html").read_text(encoding="utf-8")
