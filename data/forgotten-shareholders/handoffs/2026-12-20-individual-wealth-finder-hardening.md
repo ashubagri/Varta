@@ -94,3 +94,20 @@ Re-fetch main, confirm this branch is still based on the latest main with zero c
 ## Next action
 
 Treat Individual Wealth Finder as the sole active VARTA priority. Maintain only its source freshness, link validity, privacy and accessibility until the user accepts this release. Do not resume unrelated VARTA work without explicit direction.
+
+
+## Final Hindi blocker closure — 20 December 2026
+
+- Re-fetched and reconciled the current `main` before merge: base SHA `ecf8fb2e2612dab745cf2eb193f9dd01b1c2853a`; PR #127 head `73c9fcf4d49d54136b4d145e704fbb1adb8694da` was exactly 1 commit ahead / 0 behind.
+- PR #127 changed only `individual-wealth-finder.html`, adding the Hindi-script transliteration “अभिषेक सीमेंट्स लिमिटेड” beside “Abhishek Cements Limited”.
+- PR-head GitHub Actions site-check run [50597530223](https://github.com/ashubagri/Varta/actions/runs/50597530223) completed successfully. All listed steps passed: Python maintenance compilation, HTML/local-link validation, sitemap validation, responsive shareholder-page tests and Individual Wealth Finder privacy/failure-state browser tests.
+- PR #127 was squash-merged with expected head SHA. Merge commit: `d97d87a40dae5cfef4e337d883635d892933f7c0`.
+- Re-fetched `main` after merge and compared it with the merge commit: identical, 0 ahead / 0 behind. This is the current main checkpoint before this handoff update.
+- Main Finder HTML was re-fetched and contains the Hindi transliteration; Forgotten Shareholders entry page and the existing completion report were also re-fetched successfully from main.
+- Prior release acceptance evidence remains: 161 Python tests, 87 site-wide responsive checks across 29 pages/3 widths, Finder Playwright at 360/390/768/1280/1366 px, 39 register loads, privacy/no-result/partial-source/unsafe-URL/accessibility checks, and successful Pages deployment [50585283236](https://github.com/ashubagri/Varta/actions/runs/50585283236).
+- The Pages deployment run above predates PR #127. A separate post-merge Pages deployment for `d97d87a` was not yet returned by GitHub Actions at this checkpoint. Live URL retrieval via the available web fetch returned an accessibility error, so post-merge live content is not independently certified here. Do not represent the Hindi correction as live until a deployment for the post-merge main revision is successful and the deployed page is checked.
+- No unrelated VARTA feature, case study, research stream or automation was advanced.
+
+### Exact next action
+
+Wait for the GitHub Pages deployment triggered by the main update, verify its build and deploy jobs succeed, then fetch the live Finder and Forgotten Shareholders pages and confirm the Hindi string and entry link. If GitHub Pages does not trigger on the main update, use the repository's normal Pages deployment control in GitHub Actions. Keep the Individual Wealth Finder as the sole active priority.
