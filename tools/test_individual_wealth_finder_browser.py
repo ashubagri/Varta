@@ -179,12 +179,12 @@ def main():
                 page.set_viewport_size({"width": width, "height": 844})
                 response = page.goto(f"{base}/iepf-filing-index.html", wait_until="domcontentloaded")
                 assert response and response.status == 200
-                page.wait_for_function("document.querySelector('#issuerRows').textContent.trim() === '158'", timeout=30000)
-                assert page.locator("#issuerCount").inner_text() == "79"
-                assert page.locator("#issuerRowsText").inner_text() == "158"
-                assert page.locator("#iepf2ChecksText").inner_text() == "79"
+                page.wait_for_function("document.querySelector('#issuerRows').textContent.trim() === '164'", timeout=30000)
+                assert page.locator("#issuerCount").inner_text() == "82"
+                assert page.locator("#issuerRowsText").inner_text() == "164"
+                assert page.locator("#iepf2ChecksText").inner_text() == "82"
                 assert page.locator("#verifiedForms").inner_text() == "0"
-                assert "20 dated public issuer disclosure(s) shown." in page.locator("#disclosureCount").inner_text()
+                assert "23 dated public issuer disclosure(s) shown." in page.locator("#disclosureCount").inner_text()
                 assert page.locator("#count").get_attribute("role") == "status"
                 assert page.locator("table caption").inner_text() == "Issuer-level IEPF filing research workqueue"
                 assert page.get_by_role("navigation", name="Primary navigation").count() == 1
