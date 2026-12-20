@@ -89,6 +89,7 @@ class IndividualWealthFinderPrivacyTests(unittest.TestCase):
             "regional-exchange-register.csv",
             "national-source-coverage-register.csv",
             "official-data-access-register.csv",
+            "rta-directory.csv",
         )
         for filename in expected:
             self.assertIn(filename, self.html)
@@ -97,7 +98,7 @@ class IndividualWealthFinderPrivacyTests(unittest.TestCase):
             with path.open(encoding="utf-8-sig", newline="") as handle:
                 rows = list(csv.DictReader(handle))
             self.assertTrue(rows, filename)
-        self.assertEqual(self.html.count('file:"data/forgotten-shareholders/'), 38)
+        self.assertEqual(self.html.count('file:"data/forgotten-shareholders/'), 39)
 
     def test_official_personal_search_handoffs_are_present(self):
         for url in (
