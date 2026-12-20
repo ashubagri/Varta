@@ -157,7 +157,7 @@ The three entries have corresponding issuer-level IEPF-2 / IEPF-4 workqueue rows
 ## Latest issuer disclosure and test correction — 20 December 2026
 
 - Added Cohance Lifesciences' 17-Dec-2026 notice to shareholders: shares associated with the FY2019-20 interim dividend are liable to transfer to IEPF after 19-Mar-2027. The source is a newspaper reproduction hosted on the official IREDA site. It is a future-transfer notice, not a completed transfer; no shareholder list was copied. Added as DIV-0040 and IEPF-0015.
-- Dividend disclosure register now contains 41 unique record IDs across 24 issuer names. The IEPF issuer workqueue remains 158 rows across 79 master IDs. The IEPF public-evidence register now has 16 unique evidence records.
+- Dividend disclosure register now contains 43 unique record IDs across 24 issuer names. The IEPF issuer workqueue remains 158 rows across 79 master IDs. The IEPF public-evidence register now has 18 unique evidence records.
 - The Finder now searches five fixed public CSV sources, including the issuer alias evidence register. Historical alias matching is tested with Suven/Cohance and a provisional Interactive Financial Services/Ideaum relationship. Result links use the neutral label “Open supporting source”.
 - The IEPF page now has a styled keyboard skip link, visible focus, reduced-motion handling, screen-reader table caption, live result status and counts derived from CSV. Browser tests check 79 issuers, 158 rows, 79 IEPF-2 workqueue issuers and 0 original MCA form rows verified, plus mobile overflow and keyboard activation.
 - The privacy unit test's fixed-source count was updated from four to five after adding the alias register. A prior CI failure was solely that stale expected count; re-run the latest head before merge.
@@ -169,3 +169,12 @@ The three entries have corresponding issuer-level IEPF-2 / IEPF-4 workqueue rows
 - Primary source: https://nsearchives.nseindia.com/annual_reports/AR_29774_BLUESTARCO_2025_2026_A_16432255_13072026232241.pdf#page=183 (printed page 164).
 - Added DIV-0041 and IEPF-0016, refreshed Blue Star's IEPF workqueue source, and updated its CIN identity/security evidence to include the latest annual report. Amount, transfer share count and IEPF-held balance remain separate aggregate metrics.
 - Current disclosure register: 41 unique records across 24 issuer names. IEPF public evidence register: 16 unique records. IEPF workqueue: 158 rows across 79 issuer IDs.
+
+
+## UltraTech Cement FY2025-26 follow-up — 20 December 2026
+
+- Added FY2025-26 Integrated and Sustainability Report evidence: ₹1.25 crore unpaid dividend for FY2017-18 transferred to IEPF. The cited passage says corresponding shares were credited to IEPF but does not state a share quantity.
+- Added a separate issuer shareholder notice filed with BSE/NSE in May 2026: FY2017-18 shares had already been transferred; FY2018-19 dividend and corresponding shares were liable for transfer on or before 24-Aug-2026 if not claimed. The deadline has passed, but this notice is not proof that the FY2018-19 transfer was completed.
+- Primary report: https://www.cms.adityabirla.com/uploads/ultratech_annual_reports_fy2025_26_5b24d29358.pdf#page=198 . Primary issuer notice: https://www.ultratechcement.com/content/dam/ultratechcementwebsite/pdf/stock-exchange-communication/letter-to-shareholder-transfer-of-dividend-and-corresponding-shares-to-iepf.pdf#page=2 .
+- Added DIV-0042 / DIV-0043 and IEPF-0017 / IEPF-0018, refreshed UltraTech source pointers and CIN evidence. Amount, shares and future-notice status are kept separate.
+- Current disclosure register: 43 unique records across 24 issuer names. Public IEPF evidence register: 18 unique records. IEPF workqueue: 158 rows across 79 issuer IDs.
