@@ -67,7 +67,26 @@ class IndividualWealthFinderPrivacyTests(unittest.TestCase):
             "issuer-year-coverage.csv",
             "issuer-rta-contact-directory.csv",
             "issuer-rta-contacts.csv",
+            "issuer-rta-evidence.csv",
             "issuer-verification-register.csv",
+            "bse-2017-delisting-55.csv",
+            "bse-2023-compulsory-delisting-73.csv",
+            "bse-delisting-status-corrections.csv",
+            "cse-2023-rule21b-delist.csv",
+            "cse-217-issuer-research-queue.csv",
+            "cse-217-ogd-company-master-candidates.csv",
+            "nse-70-cohort-index-crosscheck-2026-12-11.csv",
+            "nse-delisting-committee-order-index.csv",
+            "nse-delisting-committee-orders-2016-2018.csv",
+            "nse-delisting-committee-orders-2020.csv",
+            "nse-scheme-document-index-sample.csv",
+            "sebi-capital-market-debarment-1999.csv",
+            "sebi-debarred-companies-1999.csv",
+            "sebi-vanishing-notice-1999.csv",
+            "ogd-company-master-candidates.csv",
+            "lok-sabha-2000-142-company-status-crosswalk.csv",
+            "lok-sabha-2000-not-traceable-24-crosswalk.csv",
+            "regional-exchange-register.csv",
             "national-source-coverage-register.csv",
             "official-data-access-register.csv",
         )
@@ -78,7 +97,7 @@ class IndividualWealthFinderPrivacyTests(unittest.TestCase):
             with path.open(encoding="utf-8-sig", newline="") as handle:
                 rows = list(csv.DictReader(handle))
             self.assertTrue(rows, filename)
-        self.assertEqual(self.html.count('file:"data/forgotten-shareholders/'), 19)
+        self.assertEqual(self.html.count('file:"data/forgotten-shareholders/'), 38)
 
     def test_official_personal_search_handoffs_are_present(self):
         for url in (
@@ -109,6 +128,8 @@ class IndividualWealthFinderPrivacyTests(unittest.TestCase):
         self.assertIn("All distinctive company-name terms match", self.html)
         self.assertNotIn("nameMatches(company,candidates)", self.html)
         self.assertIn("function coreTokens(value)", self.html)
+        self.assertIn("Confidence / identity assessment:", self.html)
+        self.assertIn("Next verification:", self.html)
 
     def test_external_evidence_links_require_https(self):
         self.assertIn("function safeExternalUrl(value)", self.html)
