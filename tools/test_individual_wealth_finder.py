@@ -154,6 +154,7 @@ class IndividualWealthFinderPrivacyTests(unittest.TestCase):
     def test_external_evidence_links_require_https(self):
         self.assertIn("function safeExternalUrl(value)", self.html)
         self.assertIn("function classifyEvidenceStatus(raw)", self.html)
+        self.assertIn('if(s.includes("UNVERIFIED"))return "Unresolved"', self.html)
         for status in ("Verified", "Partial", "Unresolved", "Conflicting", "Restricted / inaccessible", "Not checked"):
             self.assertIn(status, self.html)
         self.assertIn('url.protocol!=="https:"', self.html)
