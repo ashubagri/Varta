@@ -39,6 +39,10 @@ def main():
                 response = page.goto(f"{base}/{PAGE}", wait_until="domcontentloaded")
                 assert response and response.status == 200, f"Finder failed at {width}px"
                 assert page.locator("h1").inner_text().strip() == "Individual Wealth Finder"
+                assert page.locator("#language-guidance [lang='hi']").count() == 1, "Hindi Finder guidance missing"
+                assert page.locator("#language-guidance [lang='mwr']").count() == 1, "Marwari Finder guidance missing"
+                assert "अभिषेक" in page.locator("#language-guidance [lang='hi']").inner_text(), "Hindi Radico historical-name guidance missing"
+                assert "Abhishek Cements Limited" in page.locator("#language-guidance [lang='mwr']").inner_text(), "Marwari Radico historical-name guidance missing"
                 dimensions = page.evaluate("""() => ({
                   viewport: document.documentElement.clientWidth,
                   document: document.documentElement.scrollWidth,
