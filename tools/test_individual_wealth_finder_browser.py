@@ -164,7 +164,7 @@ def main():
 
             # TBZ and Akme issuer notices are discoverable without importing personal rows.
             for company, expected, source_title in [
-                ("Tribhovandas Bhimji Zaveri Limited", "06-aug-2025", "Tribhovandas Bhimji Zaveri Limited — Notice Regarding Transfer"),
+                ("Tribhovandas Bhimji Zaveri Limited", "6-aug-2025", "Tribhovandas Bhimji Zaveri Limited — Notice Regarding Transfer"),
                 ("Akme Fintrade (India) Limited", "₹8,866", "Akme Fintrade (India) Limited — Notice of Due Date"),
             ]:
                 page.locator("#company").fill(company)
