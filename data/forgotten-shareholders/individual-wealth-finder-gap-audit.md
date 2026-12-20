@@ -53,3 +53,15 @@ An individual wants to discover possible forgotten shares or unclaimed dividends
 - MCA21 online help documents investor-wise search fields: Investor Name, Father/Husband Name, Folio Number and DP ID–Client ID–Account Number; documented combinations include Investor Name + Father/Husband Name or Folio Number.
 - The finder now directs users to this official MCA search and instructs them to enter personal identifiers only on MCA, not VARTA. The IEPFA and issuer/RTA routes remain supplementary.
 - Primary sources checked: MCA IEPF-related services page; MCA21 Application Online Help, Investor Services section; MCA public-interest search-facility notice.
+
+## Measured public-register coverage on 20 December 2026
+Counts are the repository snapshot inspected on this date; they are not a national coverage claim.
+
+| Public register | Rows | Distinct issuer/name entries | Evidence note |
+|---|---:|---:|---|
+| Unpaid-dividend disclosures | 30 | 15 issuer names | Mix of primary exchange/issuer disclosures and annual-report evidence; each row has its own evidence class and review note. |
+| Corporate-action history | 7 | 6 issuer names | Small curated sample; some actions still require additional old-ISIN/holder-level verification. |
+| Company-name/successor events | 2 | 2 old legal names | Both are identity leads; legal/effective-date or ISIN continuity caveats remain on the rows. |
+| IEPF issuer filing workqueue | 140 | 70 issuer names | Exactly two form rows per starter issuer (IEPF-2 and IEPF-4); all 140 currently state no issuer-specific original filing captured / not verified. |
+
+The current indexed public sample therefore covers 15 issuer names in dividend disclosures, 6 in corporate actions, 2 old-name events and 70 in the IEPF starter workqueue (overlap between sets is not deduplicated here). This is a small research sample, not nationwide individual-wealth discovery. The IEPF-2/IEPF-4 workqueue is not evidence that those companies have a verified filing or any named claimant record.
