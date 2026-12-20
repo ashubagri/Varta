@@ -1021,6 +1021,19 @@ class ForgottenShareholdersEvidenceTests(unittest.TestCase):
         self.assertIn("no amounts", transfer[0]["verification_note"].lower())
 
 
+    def test_cohance_pretransfer_notice_is_in_public_iepf_evidence_register(self):
+        rows = read_rows(DATA / "issuer-iepfevidence-register.csv")
+        matches = [row for row in rows if row["record_id"] == "IEPF-0015"]
+        self.assertEqual(len(matches), 1)
+        row = matches[0]
+        self.assertEqual(row["issuer_name"], "COHANCE LIFESCIENCES LIMITED")
+        self.assertEqual(row["form_or_evidence_type"], "Pre-transfer IEPF notice")
+        self.assertIn("after 19-Mar-2027", row["public_evidence_description"])
+        self.assertIn("not a completed transfer", row["public_evidence_description"])
+        self.assertIn("Primary issuer notice", row["evidence_status"])
+        self.assertTrue(row["source_url"].startswith("https://"))
+        self.assertIn("No holder names", row["personal_data_policy"])
+
     def test_supplemental_eastern_general_and_alps_lifecycle_events_keep_conflicts_unresolved(self):
         feed = json.loads((DATA / "exchange-lifecycle-events.json").read_text(encoding="utf-8"))
         egil = [e for e in feed["events"] if e["issuer_id"] == "SUP-EGIL-001"]
