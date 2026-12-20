@@ -754,8 +754,8 @@ class ForgottenShareholdersEvidenceTests(unittest.TestCase):
 
     def test_iepf_public_disclosure_page_contains_new_issuer_sources_and_notices(self):
         rows = read_rows(DATA / "iepf-public-disclosures.csv")
-        self.assertEqual(len(rows), 23)
-        expected_ids = {f"VFS-{n:04d}" for n in range(125, 137)}
+        self.assertEqual(len(rows), 25)
+        expected_ids = {f"VFS-{n:04d}" for n in range(125, 139)}
         self.assertTrue(expected_ids.issubset({row["varta_id"] for row in rows}))
         self.assertTrue(all(row["source_url"].startswith("https://") for row in rows))
         cohance = [row for row in rows if "Cohance Lifesciences Limited — Notice" in row["source_title"]]
@@ -904,7 +904,7 @@ class ForgottenShareholdersEvidenceTests(unittest.TestCase):
             self.assertIn("No holder names", row["review_note"])
         ids = [row["record_id"] for row in rows]
         self.assertEqual(len(ids), len(set(ids)))
-        self.assertEqual(len(rows), 46)
+        self.assertEqual(len(rows), 48)
 
     def test_new_issuer_disclosures_are_primary_sourced_and_aggregate_only(self):
         rows = read_rows(DATA / "issuer-dividend-disclosures.csv")
@@ -986,7 +986,7 @@ class ForgottenShareholdersEvidenceTests(unittest.TestCase):
             self.assertTrue(all(r["disclosure_source_url"].startswith("https://") for r in matching))
 
     def test_supplemental_iepf_issuers_have_unique_master_ids_and_identity_evidence(self):
-        ids = {f"VFS-{n:04d}" for n in range(125, 134)}
+        ids = {f"VFS-{n:04d}" for n in range(125, 139)}
         master = read_rows(DATA / "issuer-verification-register.csv")
         master_ids = [row["varta_id"] for row in master]
         self.assertEqual(len(master_ids), len(set(master_ids)))
@@ -996,9 +996,9 @@ class ForgottenShareholdersEvidenceTests(unittest.TestCase):
         security = read_rows(DATA / "issuer-security-history.csv")
         self.assertTrue(ids.issubset({row["varta_id"] for row in security}))
         index = read_rows(DATA / "iepf-issuer-filing-index.csv")
-        self.assertEqual(len(index), 164)
+        self.assertEqual(len(index), 168)
         index_ids = {row["varta_id"] for row in index}
-        self.assertEqual(len(index_ids), 82)
+        self.assertEqual(len(index_ids), 84)
         self.assertTrue(index_ids.issubset(set(master_ids)))
         for varta_id in index_ids:
             forms = {row["form_type"] for row in index if row["varta_id"] == varta_id}
@@ -1083,6 +1083,30 @@ class ForgottenShareholdersEvidenceTests(unittest.TestCase):
         self.assertIn("not proof", notice[0]["security_or_share_note"].lower())
         self.assertIn("ultratech_annual_reports_fy2025_26_5b24d29358", annual[0]["source_url"])
         self.assertIn("letter-to-shareholder-transfer-of-dividend", notice[0]["source_url"])
+
+    def test_tbz_and_akme_notices_are_aggregate_only_and_keep_identity_conflicts_visible(self):
+        rows = read_rows(DATA / "issuer-dividend-disclosures.csv")
+        by_id = {row["record_id"]: row for row in rows}
+        tbz = by_id["DIV-0047"]
+        self.assertEqual(tbz["issuer_name"], "TRIBHOVANDAS BHIMJI ZAVERI LIMITED")
+        self.assertIn("not proof", tbz["security_or_share_note"].lower())
+        akme = by_id["DIV-0048"]
+        self.assertEqual(akme["unpaid_amount"], "8866")
+        self.assertIn("10 listed cases", akme["security_or_share_note"])
+        self.assertIn("05-Jan-2027", akme["security_or_share_note"])
+        self.assertIn("No personal data", akme["security_or_share_note"])
+        public_text = (DATA / "issuer-dividend-disclosures.csv").read_text(encoding="utf-8")
+        for personal_marker in ("Pooja Jain", "Sohanlal Rupchand Jain", "0001099", "0001119"):
+            self.assertNotIn(personal_marker, public_text)
+        evidence = read_rows(DATA / "issuer-iepfevidence-register.csv")
+        akme_evidence = [row for row in evidence if row["record_id"] == "IEPF-0002"]
+        self.assertEqual(len(akme_evidence), 1)
+        self.assertIn("10 cases", akme_evidence[0]["public_evidence_description"])
+        self.assertIn("No shareholder names", akme_evidence[0]["personal_data_policy"])
+        master = {row["varta_id"]: row for row in read_rows(DATA / "issuer-verification-register.csv")}
+        self.assertEqual(master["VFS-0138"]["candidate_CIN"], "L67120RJ1996PLC011509")
+        self.assertIn("U67120RJ1996PLC011509", master["VFS-0138"]["identifier_or_status_conflict"])
+        self.assertIn("L65910GJ1995PLC026064", master["VFS-0138"]["identifier_or_status_conflict"])
 
     def test_acc_birla_infosys_issuer_disclosures_preserve_evidence_boundaries(self):
         rows = read_rows(DATA / "issuer-dividend-disclosures.csv")
