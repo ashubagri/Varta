@@ -184,6 +184,7 @@ def main():
                 assert page.locator("#issuerRowsText").inner_text() == "158"
                 assert page.locator("#iepf2ChecksText").inner_text() == "79"
                 assert page.locator("#verifiedForms").inner_text() == "0"
+                assert "20 dated public issuer disclosure(s) shown." in page.locator("#disclosureCount").inner_text()
                 assert page.locator("#count").get_attribute("role") == "status"
                 assert page.locator("table caption").inner_text() == "Issuer-level IEPF filing research workqueue"
                 assert page.get_by_role("navigation", name="Primary navigation").count() == 1
