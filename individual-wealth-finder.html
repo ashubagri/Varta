@@ -140,7 +140,7 @@
   function safeExternalUrl(value){
     try{
       const raw=String(value||"").trim();
-      const first=raw.match(/https:\\/\\/[^\\s;,|]+/i);
+      const first=raw.match(/https:\/\/[^\s;,|]+/i);
       const url=new URL(first?first[0]:raw);
       if(url.protocol!=="https:"||!url.hostname||url.username||url.password||(url.port&&url.port!=="443"))return "";
       if(url.hostname==="localhost"||url.hostname.endsWith(".localhost")||url.hostname==="127.0.0.1")return "";
@@ -151,7 +151,7 @@
     const fields=item.source.labelFields||[];
     const labels=new Set(item.rows.flatMap(row=>fields.map(field=>row[field])).filter(Boolean).map(normaliseName));
     const dateFields=["last_reviewed","last_checked","checked_on","retrieved_at","retrieval_date","disclosure_date","announcement_date","publication_date","public_evidence_date"];
-    const dates=item.rows.flatMap(row=>dateFields.map(field=>row[field]||"")).filter(v=>/^\\d{4}-\\d{2}-\\d{2}$/.test(v)).sort();
+    const dates=item.rows.flatMap(row=>dateFields.map(field=>row[field]||"")).filter(v=>/^\d{4}-\d{2}-\d{2}$/.test(v)).sort();
     return {kind:item.source.kind,rows:item.rows.length,issuers:labels.size,latest:dates.length?dates[dates.length-1]:"Not recorded",status:item.error?"Unavailable":"Loaded",error:item.error};
   }
   function renderCoverage(loaded){
