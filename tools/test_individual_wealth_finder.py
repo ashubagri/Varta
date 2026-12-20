@@ -74,6 +74,10 @@ class IndividualWealthFinderPrivacyTests(unittest.TestCase):
         ):
             self.assertIn(url, self.html)
         self.assertIn("official mca/iepfa services", self.html.lower())
+        self.assertIn("Search Unclaimed / Unpaid Amount and Shares", self.html)
+        self.assertIn("Father/Husband Name", self.html)
+        self.assertIn("Folio Number", self.html)
+        self.assertIn("exact folio number printed on it", self.html.lower())
 
     def test_links_do_not_embed_user_search_values(self):
         parser = LinkCollector()
