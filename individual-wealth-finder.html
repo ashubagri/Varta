@@ -7,7 +7,7 @@
 <link rel="canonical" href="https://ashubagri.github.io/Varta/individual-wealth-finder.html">
 <meta name="robots" content="index,follow"><link rel="stylesheet" href="css/style.css">
 <style>
-.iwf{max-width:1080px;margin:auto;padding:28px 18px}.iwf p,.iwf li{line-height:1.7;color:#475569}.iwf .panel{border:1px solid #dbe3ec;border-radius:14px;padding:18px;margin:16px 0;background:#fff}.iwf .notice{padding:14px 16px;border-left:4px solid #b45309;background:#fff7ed;border-radius:8px;line-height:1.7}.iwf .safe{padding:14px 16px;border-left:4px solid #0f766e;background:#f0fdfa;border-radius:8px;line-height:1.7}.iwf .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.iwf label{display:block;font-weight:650;margin:10px 0 4px}.iwf input,.iwf select{width:100%;padding:11px;border:1px solid #94a3b8;border-radius:8px;font:inherit}.iwf button{padding:11px 16px;border:0;border-radius:8px;background:#174b8c;color:#fff;font-weight:650;cursor:pointer;margin:8px 8px 0 0}.iwf button.secondary{background:#475569}.iwf .results{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.iwf .result{border:1px solid #dbe3ec;border-radius:10px;padding:14px}.iwf .muted{font-size:.92rem;color:#64748b}.iwf .tag{display:inline-block;background:#e2e8f0;color:#334155;border-radius:999px;padding:3px 8px;font-size:.82rem;margin:2px}.iwf a{overflow-wrap:anywhere}.iwf a:focus-visible,.iwf button:focus-visible,.iwf input:focus-visible,.iwf select:focus-visible{outline:3px solid #b45309;outline-offset:3px}.skip-link{position:absolute;left:-9999px;top:8px;background:#fff;color:#0f172a;padding:10px 14px;z-index:1000}.skip-link:focus{left:12px}.skip-link:focus-visible{outline:3px solid #b45309;outline-offset:3px}.iwf button:disabled{opacity:.65;cursor:wait}@media(prefers-reduced-motion:reduce){.iwf *{scroll-behavior:auto!important;transition:none!important;animation:none!important}}.iwf [hidden]{display:none!important}@media(max-width:700px){.iwf .grid,.iwf .results{grid-template-columns:1fr}.iwf{padding:20px 13px}.iwf button{width:100%}}
+.iwf{max-width:1080px;margin:auto;padding:28px 18px}.iwf p,.iwf li{line-height:1.7;color:#475569}.iwf .panel{border:1px solid #dbe3ec;border-radius:14px;padding:18px;margin:16px 0;background:#fff}.iwf .notice{padding:14px 16px;border-left:4px solid #b45309;background:#fff7ed;border-radius:8px;line-height:1.7}.iwf .safe{padding:14px 16px;border-left:4px solid #0f766e;background:#f0fdfa;border-radius:8px;line-height:1.7}.iwf .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.iwf label{display:block;font-weight:650;margin:10px 0 4px}.iwf input,.iwf select{width:100%;padding:11px;border:1px solid #94a3b8;border-radius:8px;font:inherit}.iwf button{padding:11px 16px;border:0;border-radius:8px;background:#174b8c;color:#fff;font-weight:650;cursor:pointer;margin:8px 8px 0 0}.iwf button.secondary{background:#475569}.iwf .results{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.iwf .result{border:1px solid #dbe3ec;border-radius:10px;padding:14px}.iwf .muted{font-size:.92rem;color:#64748b}.iwf .tag{display:inline-block;background:#e2e8f0;color:#334155;border-radius:999px;padding:3px 8px;font-size:.82rem;margin:2px}.iwf a{overflow-wrap:anywhere}.iwf .coverage-table{border-collapse:collapse;width:100%;min-width:620px}.iwf .coverage-table th,.iwf .coverage-table td{border-bottom:1px solid #e2e8f0;padding:9px;text-align:left;vertical-align:top}.iwf .coverage-table th{background:#f1f5f9}.iwf a:focus-visible,.iwf button:focus-visible,.iwf input:focus-visible,.iwf select:focus-visible{outline:3px solid #b45309;outline-offset:3px}.skip-link{position:absolute;left:-9999px;top:8px;background:#fff;color:#0f172a;padding:10px 14px;z-index:1000}.skip-link:focus{left:12px}.skip-link:focus-visible{outline:3px solid #b45309;outline-offset:3px}.iwf button:disabled{opacity:.65;cursor:wait}@media(prefers-reduced-motion:reduce){.iwf *{scroll-behavior:auto!important;transition:none!important;animation:none!important}}.iwf [hidden]{display:none!important}@media(max-width:700px){.iwf .grid,.iwf .results{grid-template-columns:1fr}.iwf{padding:20px 13px}.iwf button{width:100%}}
 </style>
 </head>
 <body>
@@ -40,6 +40,12 @@
 <div id="results" class="results" aria-label="Public issuer evidence results"></div>
 <p id="noResults" class="notice" hidden>No public issuer record matched the company clue in the currently loaded VARTA registers. This does not mean that shares or dividends do not exist. Try the exact old legal name, a former name, or check directly with the issuer/RTA and official portals.</p>
 </section>
+<section class="panel" id="coveragePanel" hidden>
+<h2>Public evidence coverage loaded for this search</h2>
+<p id="coverageSummary" class="muted" role="status" aria-live="polite"></p>
+<div style="overflow-x:auto"><table class="coverage-table"><caption>VARTA public issuer registers loaded for this search</caption><thead><tr><th scope="col">Register</th><th scope="col">Rows loaded</th><th scope="col">Issuer labels</th><th scope="col">Latest source/review date</th></tr></thead><tbody id="coverageRows"></tbody></table></div>
+<p class="muted">Coverage denominator: not available. These are the records currently held in VARTA's five public issuer-level registers, not a count or percentage of all Indian companies, investors, folios or securities. Restricted investor-wise filings are not searched.</p>
+</section>
 <section class="panel">
 <h2>3. Complete the personal investor search on official services</h2>
 <p><strong>For unpaid dividends and IEPF-related personal records, start with MCA's official “Search Unclaimed / Unpaid Amount and Shares” service.</strong> MCA's own help describes investor-wise search fields: Investor Name, Father/Husband Name, Folio Number and DP ID–Client ID–Account Number. The documented search combinations include Investor Name plus Father/Husband Name, or the exact Folio Number from the certificate. Enter these details only on the official MCA portal, never in VARTA.</p>
@@ -70,53 +76,91 @@
   const byId=id=>document.getElementById(id);
   const fields=["holderName","familyName","oldAddress","company","holdingType","holderStatus"];
   const sources=[
-    {file:"data/forgotten-shareholders/issuer-dividend-disclosures.csv",kind:"Dividend disclosure",name:"issuer_name",detail:"record_type",date:"disclosure_date",status:"evidence_status",url:"source_url"},
-    {file:"data/forgotten-shareholders/corporate-action-history.csv",kind:"Corporate action",name:"issuer_name",detail:"action_type",date:"effective_date",status:"evidence_status",url:"source_url"},
-    {file:"data/forgotten-shareholders/company-name-successor-events.csv",kind:"Company name / successor",name:"old_legal_name",detail:"new_legal_name",date:"effective_date",status:"evidence_status",url:"source_url"},
-    {file:"data/forgotten-shareholders/iepf-issuer-filing-index.csv",kind:"IEPF issuer workqueue",name:"notice_company_name",detail:"form_type",date:"financial_year",status:"issuer_filing_status",url:"official_service_url"},
-    {file:"data/forgotten-shareholders/issuer-alias-evidence-register.csv",kind:"Historical / related issuer name",name:"alias_or_related_name",detail:"notice_name",date:"relationship_type",status:"evidence_status",url:"source_url"}
+    {file:"data/forgotten-shareholders/issuer-dividend-disclosures.csv",kind:"Issuer unpaid-dividend disclosure",name:"issuer_name",matchFields:["issuer_name"],detail:"record_type",date:"disclosure_date",status:"evidence_status",url:"source_url"},
+    {file:"data/forgotten-shareholders/corporate-action-history.csv",kind:"Corporate action / security event",name:"issuer_name",matchFields:["issuer_name"],detail:"action_type",date:"effective_date",status:"evidence_status",url:"source_url"},
+    {file:"data/forgotten-shareholders/company-name-successor-events.csv",kind:"Historical legal name / successor event",name:"old_legal_name",matchFields:["old_legal_name","new_legal_name"],detail:"new_legal_name",date:"effective_date",status:"evidence_status",url:"source_url"},
+    {file:"data/forgotten-shareholders/iepf-issuer-filing-index.csv",kind:"IEPF issuer/form workqueue",name:"notice_company_name",matchFields:["notice_company_name"],detail:"form_type",date:"financial_year",status:"issuer_filing_status",url:"official_service_url"},
+    {file:"data/forgotten-shareholders/issuer-alias-evidence-register.csv",kind:"Historical / related issuer alias",name:"alias_or_related_name",matchFields:["alias_or_related_name","notice_name","issuer_name","current_issuer_name"],detail:"notice_name",date:"relationship_type",status:"evidence_status",url:"source_url"}
   ];
   function parseCSV(s){const rows=[];let row=[],field="",quoted=false;for(let i=0;i<s.length;i++){const c=s[i],n=s[i+1];if(quoted){if(c==='"'&&n==='"'){field+='"';i++;}else if(c==='"')quoted=false;else field+=c;}else if(c==='"')quoted=true;else if(c===","){row.push(field);field="";}else if(c==="\n"){row.push(field);rows.push(row);row=[];field="";}else if(c!=="\r")field+=c;}if(field||row.length){row.push(field);rows.push(row);}const headers=rows.shift()||[];return rows.filter(r=>r.some(v=>v!=="")).map(r=>Object.fromEntries(headers.map((h,i)=>[h,r[i]||""])));}
   async function load(src){const response=await fetch(src.file,{cache:"no-store"});if(!response.ok)throw new Error("Could not load "+src.file);return parseCSV(await response.text());}
   function esc(v){return String(v||"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
   function normaliseName(value){
-    return String(value||"").normalize("NFKD").replace(/[\u0300-\u036f]/g,"").toUpperCase()
-      .replace(/&/g," AND ").replace(/\bLIMITED\b/g," LTD ")
-      .replace(/[^A-Z0-9]+/g," ").trim().replace(/\s+/g," ");
+    return String(value||"").normalize("NFKD").replace(/[\\u0300-\\u036f]/g,"").toUpperCase()
+      .replace(/&/g," AND ").replace(/[^A-Z0-9]+/g," ").trim().replace(/\\s+/g," ");
   }
-  function nameMatches(query,values){
-    const q=normaliseName(query);if(!q)return false;
-    return values.some(value=>{
-      const candidate=normaliseName(value);if(!candidate)return false;
-      if((q.endsWith(" LTD")||q.endsWith(" LIMITED"))&&q.includes(" PRIVATE")!==candidate.includes(" PRIVATE"))return false;
-      if(candidate===q||candidate.includes(q))return true;
-      const tokens=q.split(" ").filter(Boolean),available=new Set(candidate.split(" ").filter(Boolean));
-      return tokens.length>=2&&tokens.every(token=>available.has(token));
-    });
+  function coreTokens(value){
+    return normaliseName(value).split(" ").filter(token=>token&&!["THE","LIMITED","LTD","PRIVATE","PVT","COMPANY","CO","INDIA"].includes(token));
   }
-  function renderCard(src,row){
-    const name=row[src.name]||row.new_legal_name||"Issuer not stated";
+  function matchIssuerName(query,row,source){
+    const q=normaliseName(query);if(!q)return null;
+    const queryPrivate=/\\b(PRIVATE|PVT)\\b/i.test(query);
+    const candidates=(source.matchFields||[source.name]).map(field=>({field,value:row[field]})).filter(x=>x.value);
+    for(const item of candidates){
+      const candidate=normaliseName(item.value);
+      const candidatePrivate=/\\b(PRIVATE|PVT)\\b/i.test(item.value);
+      if(queryPrivate!==candidatePrivate)continue;
+      if(candidate===q)return {field:item.field,value:item.value,reason:"Exact issuer-name match"};
+      const qt=coreTokens(query),ct=coreTokens(item.value);
+      if(qt.length&&qt.join(" ")===ct.join(" "))return {field:item.field,value:item.value,reason:"Legal-suffix / punctuation-normalised issuer-name match"};
+      if(qt.length>=2&&qt.every(token=>ct.includes(token))&&ct.length-qt.length<=1)
+        return {field:item.field,value:item.value,reason:"All distinctive company-name terms match; confirm legal identity from the linked primary source"};
+    }
+    return null;
+  }
+  function safeExternalUrl(value){
+    try{
+      const url=new URL(String(value||"").trim());
+      if(url.protocol!=="https:"||!url.hostname||url.username||url.password||(url.port&&url.port!=="443"))return "";
+      if(url.hostname==="localhost"||url.hostname.endsWith(".localhost")||url.hostname==="127.0.0.1")return "";
+      return url.href;
+    }catch(_){return "";}
+  }
+  function sourceCoverage(item){
+    const labels=new Set(item.rows.map(row=>row.issuer_name||row.notice_company_name||row.old_legal_name||row.alias_or_related_name||row.current_issuer_name||row.new_legal_name).filter(Boolean).map(normaliseName));
+    const dates=item.rows.map(row=>row.last_reviewed||row.retrieved_at||row.retrieval_date||row.disclosure_date||row.announcement_date||"").filter(v=>/^\\d{4}-\\d{2}-\\d{2}$/.test(v)).sort();
+    return {kind:item.source.kind,rows:item.rows.length,issuers:labels.size,latest:dates.length?dates[dates.length-1]:"Not recorded"};
+  }
+  function renderCoverage(loaded){
+    const stats=loaded.map(sourceCoverage);
+    byId("coverageRows").innerHTML=stats.map(x=>"<tr><th scope=\\\"row\\\">"+esc(x.kind)+"</th><td>"+x.rows+"</td><td>"+x.issuers+"</td><td>"+esc(x.latest)+"</td></tr>").join("");
+    const total=stats.reduce((sum,x)=>sum+x.rows,0);
+    const issuers=new Set(loaded.flatMap(x=>x.rows.map(r=>r.issuer_name||r.notice_company_name||r.old_legal_name||r.alias_or_related_name||r.current_issuer_name||r.new_legal_name).filter(Boolean).map(normaliseName)));
+    byId("coverageSummary").textContent=stats.length+" of "+sources.length+" registers loaded; "+total+" issuer-level rows across "+issuers.size+" distinct issuer labels. These labels are not a national coverage denominator.";
+    byId("coveragePanel").hidden=false;
+  }
+  function renderCard(src,row,match,sourceRow){
+    const name=row[src.name]||row.new_legal_name||row.issuer_name||"Issuer not stated";
     const detail=row[src.detail]||"Public record";
     const date=row[src.date]||"Date not stated";
     const status=row[src.status]||"Not stated";
-    const url=row.disclosure_source_url||row[src.url]||"";
+    const rawUrl=row.disclosure_source_url||row[src.url]||"";
+    const url=safeExternalUrl(rawUrl);
     const sourceTitle=row.source_title||row.disclosure_source_title||"";
+    const publisher=row.source_publisher||row.publisher||row.issuer_source||row.disclosure_evidence_class||"Publisher not separately recorded";
     const recordType=row.record_type||row.relationship_type||row.event_type||"";
-    let amount=row.unpaid_amount||"";
+    const amountValue=row.unpaid_amount||"";
+    let amount=amountValue;
     if(amount&&amount.toLowerCase()!=="not stated"){
       if(row.amount_unit==="INR"&&Number.isFinite(Number(amount)))amount="₹"+Number(amount).toLocaleString("en-IN",{maximumFractionDigits:2});
       else if(row.amount_unit&&row.amount_unit!=="Not stated")amount+=" "+row.amount_unit;
     }else amount="";
     const note=row.security_or_share_note||row.public_disclosure_note||row.review_note||row.what_this_supports||"";
     const limitation=row.what_it_does_not_prove||"";
+    const published=row.publication_date||row.published_at||row.disclosure_date||row.announcement_date||"Not separately recorded";
+    const retrieved=row.retrieved_at||row.retrieval_date||row.last_reviewed||"Not recorded";
+    const locator=row.page_or_row||row.page_or_clause_note||row.source_page||"Not recorded";
+    const vintage=row.source_vintage||row.financial_year||row.disclosure_financial_year||"Not recorded";
+    const evidenceClass=row.evidence_class||row.disclosure_evidence_class||row.source_type||"Issuer-level public evidence";
     return '<article class="result"><span class="tag">'+esc(src.kind)+'</span><h3>'+esc(name)+'</h3><p>'+esc(detail)+'</p>'
+      +(match?'<p><strong>Why this appeared:</strong> '+esc(match.reason)+' <span class="muted">(matched field: '+esc(match.field)+')</span></p>':"")
       +(recordType?'<p class="muted">Record: '+esc(recordType)+'</p>':"")
       +(amount?'<p><strong>Reported aggregate amount:</strong> '+esc(amount)+'</p>':"")
-      +'<p class="muted">Date / period: '+esc(date)+'<br>Evidence status: '+esc(status)+'</p>'
+      +'<p class="muted">Date / period: '+esc(date)+'<br>Evidence status: '+esc(status)+'<br>Publisher / evidence class: '+esc(publisher)+' / '+esc(evidenceClass)+'<br>Publication date: '+esc(published)+'<br>Source vintage: '+esc(vintage)+'<br>Retrieved / last reviewed: '+esc(retrieved)+'<br>Source page / row: '+esc(locator)+'<br>VARTA source row: '+sourceRow+'</p>'
       +(note?'<p>'+esc(note)+'</p>':"")
       +(limitation?'<p class="muted">'+esc(limitation)+'</p>':"")
-      +(url?'<p><a href="'+esc(url)+'" target="_blank" rel="noopener noreferrer">Open supporting source'+(sourceTitle?": "+esc(sourceTitle):"")+"</a></p>": "")
-      +'<p class="muted">Issuer-level evidence only; personal ownership is not established.</p></article>';
+      +(url?'<p><a href="'+esc(url)+'" target="_blank" rel="noopener noreferrer">Open supporting source'+(sourceTitle?": "+esc(sourceTitle):"")+'</a></p>':(rawUrl?'<p class="muted">Source link withheld because it is not a valid HTTPS URL.</p>':'<p class="muted">No direct source URL is recorded; use the issuer/official route to verify.</p>'))
+      +'<p class="muted">Issuer-level evidence only; personal ownership and individual entitlement are not established.</p></article>';
   }
   byId("find").addEventListener("click",async()=>{
     byId("find").disabled=true;byId("find").setAttribute("aria-busy","true");
@@ -130,14 +174,20 @@
     byId("resultSummary").textContent="Searching VARTA's public issuer-level registers for the company clue. Personal name and family-name clues are not sent to these datasets or matched against investor records.";
     try{
       const loaded=await Promise.all(sources.map(async s=>({source:s,rows:await load(s)})));
+      renderCoverage(loaded);
       const found=[];
-      for(const item of loaded){for(const row of item.rows){const candidates=[row[item.source.name],row[item.source.detail],row.new_legal_name,row.old_legal_name,row.issuer_name,row.notice_company_name];if(nameMatches(company,candidates))found.push({source:item.source,row});}}
-      byId("resultSummary").textContent=found.length+" public issuer-level record(s) matched the company clue across "+loaded.length+" VARTA registers. "+(holder||family||address?"Your personal clues were not transmitted or used for matching.":"");
-      byId("results").innerHTML=found.slice(0,40).map(x=>renderCard(x.source,x.row)).join("");
+      for(const item of loaded){
+        for(let index=0;index<item.rows.length;index++){
+          const row=item.rows[index],match=matchIssuerName(company,row,item.source);
+          if(match)found.push({source:item.source,row,match,sourceRow:index+2});
+        }
+      }
+      byId("resultSummary").textContent=found.length+" public issuer-level record(s) matched the company-name fields across "+loaded.length+" VARTA registers. "+(holder||family||address?"Your personal clues were not transmitted or used for matching.":"")+" A company-name match is a lead only.";
+      byId("results").innerHTML=found.slice(0,40).map(x=>renderCard(x.source,x.row,x.match,x.sourceRow)).join("");
       byId("noResults").hidden=found.length>0;
-    }catch(e){byId("resultSummary").textContent="The public evidence registers could not all be loaded. Please retry later or use the official search links below. No personal clue was sent.";byId("noResults").hidden=false;}finally{byId("find").disabled=false;byId("find").removeAttribute("aria-busy");}
+    }catch(e){byId("resultSummary").textContent="The public evidence registers could not all be loaded. Please retry later or use the official search links below. No personal clue was sent.";byId("noResults").hidden=false;byId("coveragePanel").hidden=false;byId("coverageSummary").textContent="Coverage unavailable: one or more public registers failed to load. No absence-of-holding conclusion is possible.";byId("coverageRows").innerHTML="<tr><td colspan=\\\"4\\\">Source register unavailable; retry later.</td></tr>";}finally{byId("find").disabled=false;byId("find").removeAttribute("aria-busy");}
   });
-  byId("clear").addEventListener("click",()=>{fields.forEach(id=>{if(byId(id).tagName==="SELECT")byId(id).selectedIndex=0;else byId(id).value="";});byId("resultsPanel").hidden=true;byId("results").innerHTML="";byId("privacyStatus").textContent="Clues cleared from this page. Nothing was saved."});
+  byId("clear").addEventListener("click",()=>{fields.forEach(id=>{if(byId(id).tagName==="SELECT")byId(id).selectedIndex=0;else byId(id).value="";});byId("resultsPanel").hidden=true;byId("coveragePanel").hidden=true;byId("coverageRows").innerHTML="";byId("results").innerHTML="";byId("privacyStatus").textContent="Clues cleared from this page. Nothing was saved."});
 })();
 </script>
 </body></html>
