@@ -140,6 +140,14 @@ def main():
             page.wait_for_function("document.querySelector('#resultSummary').textContent.includes('record(s) matched')", timeout=30000)
             assert "cohance lifesciences" in page.locator("#results").inner_text().lower()
 
+            # Historical aliases from the separate evidence register must be searchable and remain source-labelled.
+            page.locator("#company").fill("Interactive Financial Services Limited")
+            page.locator("#find").click()
+            page.wait_for_function("document.querySelector('#resultSummary').textContent.includes('record(s) matched')", timeout=30000)
+            alias_result = page.locator("#results").inner_text().lower()
+            assert "ideaum technologies limited" in alias_result
+            assert "provisional" in alias_result
+
             # IEPF workqueue results should expose the issuer's primary annual report, not only the MCA portal.
             page.locator("#company").fill("Apollo Hospitals Enterprise Limited")
             page.locator("#find").click()
