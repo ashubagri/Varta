@@ -39,3 +39,10 @@ The requested personal discovery journey did not exist on main. Existing tools s
 8. Update this handoff with exact commit SHA, test results, workflow IDs and deployment URLs. Do not call the feature complete until every acceptance criterion in the active automation passes.
 
 No real shareholder/client personal data was added. No claim, email, registrar contact or external submission was made.
+
+## Current branch / review checkpoint
+- Draft PR: https://github.com/ashubagri/Varta/pull/122
+- Added static privacy/routing test file: `tools/test_individual_wealth_finder.py` (7 test cases; CI execution still required).
+- Latest known branch commit after the test addition: `2b756bcc01264661e0086163328ff574d52122fb`.
+- Added the new page to `sitemap.xml` so the existing site checker can validate the canonical URL.
+- CI / Pages status is not yet confirmed; do not describe this branch as deployed or test-passed.
