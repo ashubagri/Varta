@@ -138,3 +138,37 @@ Personal investor searches must be completed by the individual through the offic
 
 ### Next action
 Reconcile the official IEPF search/filing guidance into the Finder's help/official-link directory only after checking the relevant existing file and current main again; then run source-link, privacy, accessibility and full acceptance tests. Obtain a separate live desktop/mobile interaction verification if the browser execution facility is available. Keep investor-wise filing attachments and personal investor records out of public GitHub. Hindi/Marwari guidance remains outstanding.
+
+
+## 20 December 2026 — active Radico Khaitan acceptance scenario and latest verification
+
+**Main checkpoint before this report update:** `c5401a108bd277bccca47e11fb7fec909fad0e07`. The completion report blob was re-fetched immediately before this update; no concurrent main change was observed.
+
+### Live page verification
+- Fresh public content fetch succeeded for both [Forgotten Shareholders](https://ashubagri.github.io/Varta/forgotten-shareholders.html) and [Individual Wealth Finder](https://ashubagri.github.io/Varta/individual-wealth-finder.html) on 20 December 2026. The landing page contains the Individual Wealth Finder entry point; the Finder contains the private-clue flow, public issuer evidence search, coverage disclosure, official investor-search hand-off and recovery classifications.
+- This is a live content fetch, not an interactive browser session. A separate live interaction attempt remains blocked because the connected browser wallet balance is **-$0.424**. No payment or automatic reload was initiated.
+- Current main-head GitHub Actions runs for `c5401a108bd277bccca47e11fb7fec909fad0e07`: VARTA site checks [50592102062](https://github.com/ashubagri/Varta/actions/runs/50592102062) — success; GitLab mirror [50592102078](https://github.com/ashubagri/Varta/actions/runs/50592102078) — success. The site-check job completed HTML/local-link validation, sitemap validation, mobile/tablet rendering and the Individual Wealth Finder browser privacy/failure-state test step. No new Pages deployment run was associated with this documentation-only checkpoint; prior Pages deployment evidence remains historical.
+
+### Active real-world scenario: Radico Khaitan / historical Abhishek Cement name
+- This scenario is being used only to test the Finder's public issuer discovery and official-verification hand-off. No holder name, folio, certificate number, distinctive-number range, signature, address or other personal identifier is included in this public report or test data.
+- Repository search found the public Radico restructuring dossier and the synthetic Finder browser test, but did not find Radico Khaitan or Abhishek Cement Industries in the four core company-name/successor, issuer-dividend, public-IEPF and corporate-action CSV registers checked for this scenario. The public restructuring dossier is not currently itself a Finder search register.
+- The Finder's existing Playwright test uses the company clue `RADICO KHAITAN` with synthetic private-clue sentinels to verify that personal fields are not transmitted. It also uses Radico as a network-failure test to confirm partial coverage. It does **not** assert a positive Radico issuer-register match or test the historical Abhishek Cement alias as a positive Finder result.
+- **Scenario result:** not yet accepted. On the current integrated public-register evidence, the Finder cannot yet demonstrate a positive Radico/Abhishek company-history result from its own loaded search registers. This is a feature-coverage gap, not evidence that the holder has no shares or dividends. Holder-level ownership, merger allotment, current balance and IEPF entitlement remain official issuer/RTA/IEPFA verification questions.
+- The next Finder-only implementation step is to add a primary-source-backed, issuer-level Radico / historical Abhishek Cement identity and corporate-action record to the public registers consumed by the Finder, with source citations and explicit holder-level limitations, then add a synthetic positive-match browser regression test. Do not copy any personal claim data from the private case into public files.
+
+### Independent interaction and language blockers
+- Live desktop/mobile interaction is not independently verified in this run because the metered browser wallet is below zero. The existing CI Playwright test remains successful historical/current-main automated evidence, not a substitute for the requested live interactive session.
+- Hindi and Marwari user guidance are still not implemented in the live Finder.
+- User acceptance is still pending; no user acceptance is claimed.
+
+### Acceptance status after this run
+- Live content and navigation fetch: **passed**.
+- Main-head site checks and mirror: **passed**.
+- Current public-register positive Radico/Abhishek case match: **not passed / coverage gap**.
+- Independent live interaction: **blocked by wallet balance**.
+- Hindi/Marwari guidance: **outstanding**.
+- Fresh Pages deployment on this report checkpoint: **not verified**.
+- Final acceptance: **not complete**.
+
+### Priority control
+Keep Individual Wealth Finder as the sole active VARTA development priority. Do not merge or advance unrelated open PRs, Case A/B dossier work, national issuer research, hydrogen archive, SEO/analytics, other automations or cosmetic changes. The Radico scenario may be used only as a privacy-safe acceptance test for the Finder; do not expand the separate case dossier in this workstream.
