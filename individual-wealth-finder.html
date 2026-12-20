@@ -43,7 +43,7 @@
 <section class="panel" id="coveragePanel" hidden>
 <h2>Public evidence coverage loaded for this search</h2>
 <p id="coverageSummary" class="muted" role="status" aria-live="polite"></p>
-<div style="overflow-x:auto"><table class="coverage-table"><caption>VARTA public issuer registers loaded for this search</caption><thead><tr><th scope="col">Register</th><th scope="col">Rows loaded</th><th scope="col">Issuer labels</th><th scope="col">Latest source/review date</th></tr></thead><tbody id="coverageRows"></tbody></table></div>
+<div style="overflow-x:auto"><table class="coverage-table"><caption>VARTA public issuer registers loaded for this search</caption><thead><tr><th scope="col">Register</th><th scope="col">Rows loaded</th><th scope="col">Issuer labels</th><th scope="col">Latest source/review date</th><th scope="col">Load status</th></tr></thead><tbody id="coverageRows"></tbody></table></div>
 <p class="muted">Coverage denominator: not available. These are the records currently held in VARTA's five public issuer-level registers, not a count or percentage of all Indian companies, investors, folios or securities. Restricted investor-wise filings are not searched.</p>
 </section>
 <section class="panel">
@@ -83,14 +83,36 @@
   const byId=id=>document.getElementById(id);
   const fields=["holderName","familyName","oldAddress","company","holdingType","holderStatus"];
   const sources=[
-    {file:"data/forgotten-shareholders/issuer-dividend-disclosures.csv",kind:"Issuer unpaid-dividend disclosure",name:"issuer_name",matchFields:["issuer_name"],detail:"record_type",date:"disclosure_date",status:"evidence_status",url:"source_url"},
-    {file:"data/forgotten-shareholders/corporate-action-history.csv",kind:"Corporate action / security event",name:"issuer_name",matchFields:["issuer_name"],detail:"action_type",date:"effective_date",status:"evidence_status",url:"source_url"},
-    {file:"data/forgotten-shareholders/company-name-successor-events.csv",kind:"Historical legal name / successor event",name:"old_legal_name",matchFields:["old_legal_name","new_legal_name"],detail:"new_legal_name",date:"effective_date",status:"evidence_status",url:"source_url"},
-    {file:"data/forgotten-shareholders/iepf-issuer-filing-index.csv",kind:"IEPF issuer/form workqueue",name:"notice_company_name",matchFields:["notice_company_name"],detail:"form_type",date:"financial_year",status:"issuer_filing_status",url:"official_service_url"},
-    {file:"data/forgotten-shareholders/issuer-alias-evidence-register.csv",kind:"Historical / related issuer alias",name:"alias_or_related_name",matchFields:["alias_or_related_name","notice_name","issuer_name","current_issuer_name"],detail:"notice_name",date:"relationship_type",status:"evidence_status",url:"source_url"}
+    {file:"data/forgotten-shareholders/issuer-dividend-disclosures.csv",kind:"Issuer unpaid-dividend disclosure",scope:"issuer",labelFields:["issuer_name"],matchFields:["issuer_name"],name:"issuer_name",detail:"record_type",date:"disclosure_date",status:"evidence_status",url:"source_url"},
+    {file:"data/forgotten-shareholders/iepf-public-disclosures.csv",kind:"Public IEPF issuer disclosure",scope:"issuer",labelFields:["issuer_name"],matchFields:["issuer_name"],name:"issuer_name",detail:"disclosure_type",date:"publication_date",status:"evidence_class",url:"source_url"},
+    {file:"data/forgotten-shareholders/corporate-action-history.csv",kind:"Corporate action / security event",scope:"issuer",labelFields:["issuer_name"],matchFields:["issuer_name"],name:"issuer_name",detail:"action_type",date:"effective_date",status:"evidence_status",url:"source_url"},
+    {file:"data/forgotten-shareholders/company-name-successor-events.csv",kind:"Historical legal name / successor event",scope:"issuer",labelFields:["old_legal_name","new_legal_name"],matchFields:["old_legal_name","new_legal_name"],name:"old_legal_name",detail:"new_legal_name",date:"effective_date",status:"evidence_status",url:"source_url"},
+    {file:"data/forgotten-shareholders/company-history-events.csv",kind:"Company legal-history event",scope:"issuer",labelFields:["old_legal_name","new_legal_name"],matchFields:["old_legal_name","new_legal_name"],name:"old_legal_name",detail:"event_type",date:"effective_date",status:"verification_status",url:"source_url"},
+    {file:"data/forgotten-shareholders/company-identity-aliases.csv",kind:"Candidate company identity alias",scope:"issuer",labelFields:["canonical_issuer_label","alias_or_variant"],matchFields:["alias_or_variant","canonical_issuer_label"],name:"alias_or_variant",detail:"alias_type",date:"effective_date",status:"identity_status",url:""},
+    {file:"data/forgotten-shareholders/issuer-alias-evidence-register.csv",kind:"Primary-source historical issuer alias",scope:"issuer",labelFields:["alias_or_related_name","issuer_name"],matchFields:["alias_or_related_name","notice_name","issuer_name","current_issuer_name"],name:"alias_or_related_name",detail:"notice_name",date:"relationship_type",status:"evidence_status",url:"source_url"},
+    {file:"data/forgotten-shareholders/issuer-identity-evidence.csv",kind:"Issuer identity candidate evidence",scope:"issuer",labelFields:["notice_name","candidate_entity_name"],matchFields:["notice_name","candidate_entity_name"],name:"notice_name",detail:"source_class",date:"",status:"identity_assessment",url:"source_url"},
+    {file:"data/forgotten-shareholders/issuer-security-history.csv",kind:"Issuer / security identity history",scope:"issuer",labelFields:["issuer_name"],matchFields:["issuer_name"],name:"issuer_name",detail:"identifier_type",date:"effective_or_observed_date",status:"record_status",url:"source_url"},
+    {file:"data/forgotten-shareholders/historical-listing-evidence.csv",kind:"Historical exchange listing evidence",scope:"issuer",labelFields:["historical_issuer_name","later_legal_name"],matchFields:["historical_issuer_name","later_legal_name"],name:"historical_issuer_name",detail:"exchange_name",date:"listing_or_admission_date",status:"verification_status",url:"source_url"},
+    {file:"data/forgotten-shareholders/delisting-evidence-register.csv",kind:"Exchange delisting / lifecycle evidence",scope:"issuer",labelFields:["issuer_name"],matchFields:["issuer_name"],name:"issuer_name",detail:"event_type",date:"reported_effective_date",status:"evidence_status",url:"source_url"},
+    {file:"data/forgotten-shareholders/iepf-issuer-filing-index.csv",kind:"IEPF issuer/form workqueue",scope:"issuer",labelFields:["notice_company_name"],matchFields:["notice_company_name"],name:"notice_company_name",detail:"form_type",date:"financial_year",status:"issuer_filing_status",url:"official_service_url"},
+    {file:"data/forgotten-shareholders/issuer-iepfevidence-register.csv",kind:"Issuer IEPF evidence / public file index",scope:"issuer",labelFields:["issuer_name"],matchFields:["issuer_name"],name:"issuer_name",detail:"form_or_evidence_type",date:"public_evidence_date",status:"evidence_status",url:"source_url"},
+    {file:"data/forgotten-shareholders/issuer-year-coverage.csv",kind:"Issuer-year disclosure coverage",scope:"issuer",labelFields:["issuer_name"],matchFields:["issuer_name"],name:"issuer_name",detail:"financial_year",date:"last_checked",status:"annual_report_status",url:"document_url"},
+    {file:"data/forgotten-shareholders/issuer-rta-contact-directory.csv",kind:"Issuer / RTA routing research",scope:"issuer",labelFields:["historical_notice_name","current_issuer_name"],matchFields:["historical_notice_name","current_issuer_name"],name:"current_issuer_name",detail:"rta_name",date:"checked_on",status:"verification_status",url:"evidence_source_url"},
+    {file:"data/forgotten-shareholders/issuer-rta-contacts.csv",kind:"Issuer-published RTA service route",scope:"issuer",labelFields:["issuer_name"],matchFields:["issuer_name"],name:"issuer_name",detail:"RTA_name",date:"last_checked_date",status:"evidence_status",url:"issuer_investor_url"},
+    {file:"data/forgotten-shareholders/issuer-verification-register.csv",kind:"Issuer identity verification register",scope:"issuer",labelFields:["notice_name","candidate_entity_name"],matchFields:["notice_name","candidate_entity_name"],name:"notice_name",detail:"identity_evidence_status",date:"",status:"identity_evidence_status",url:"primary_source_urls"},
+    {file:"data/forgotten-shareholders/national-source-coverage-register.csv",kind:"National public-source coverage register",scope:"meta",labelFields:[],matchFields:[],name:"source_name",detail:"coverage_observed",date:"",status:"ingestion_status",url:"official_url"},
+    {file:"data/forgotten-shareholders/official-data-access-register.csv",kind:"Official dataset access / restriction register",scope:"meta",labelFields:[],matchFields:[],name:"dataset_or_service",detail:"access_classification",date:"reviewed_on",status:"access_classification",url:"official_source"}
   ];
   function parseCSV(s){const rows=[];let row=[],field="",quoted=false;for(let i=0;i<s.length;i++){const c=s[i],n=s[i+1];if(quoted){if(c==='"'&&n==='"'){field+='"';i++;}else if(c==='"')quoted=false;else field+=c;}else if(c==='"')quoted=true;else if(c===","){row.push(field);field="";}else if(c==="\n"){row.push(field);rows.push(row);row=[];field="";}else if(c!=="\r")field+=c;}if(field||row.length){row.push(field);rows.push(row);}const headers=rows.shift()||[];return rows.filter(r=>r.some(v=>v!=="")).map(r=>Object.fromEntries(headers.map((h,i)=>[h,r[i]||""])));}
-  async function load(src){const response=await fetch(src.file,{cache:"no-store"});if(!response.ok)throw new Error("Could not load "+src.file);return parseCSV(await response.text());}
+  async function load(src){
+    try{
+      const response=await fetch(src.file,{cache:"no-store"});
+      if(!response.ok)throw new Error("HTTP "+response.status);
+      return {source:src,rows:parseCSV(await response.text()),error:""};
+    }catch(error){
+      return {source:src,rows:[],error:String(error&&error.message||"Source unavailable")};
+    }
+  }
   function esc(v){return String(v||"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
   function normaliseName(value){
     return String(value||"").normalize("NFKD").replace(/[\u0300-\u036f]/g,"").toUpperCase()
@@ -117,34 +139,41 @@
   }
   function safeExternalUrl(value){
     try{
-      const url=new URL(String(value||"").trim());
+      const raw=String(value||"").trim();
+      const first=raw.match(/https:\\/\\/[^\\s;,|]+/i);
+      const url=new URL(first?first[0]:raw);
       if(url.protocol!=="https:"||!url.hostname||url.username||url.password||(url.port&&url.port!=="443"))return "";
       if(url.hostname==="localhost"||url.hostname.endsWith(".localhost")||url.hostname==="127.0.0.1")return "";
       return url.href;
     }catch(_){return "";}
   }
   function sourceCoverage(item){
-    const labels=new Set(item.rows.map(row=>row.issuer_name||row.notice_company_name||row.old_legal_name||row.alias_or_related_name||row.current_issuer_name||row.new_legal_name).filter(Boolean).map(normaliseName));
-    const dates=item.rows.map(row=>row.last_reviewed||row.retrieved_at||row.retrieval_date||row.disclosure_date||row.announcement_date||"").filter(v=>/^\d{4}-\d{2}-\d{2}$/.test(v)).sort();
-    return {kind:item.source.kind,rows:item.rows.length,issuers:labels.size,latest:dates.length?dates[dates.length-1]:"Not recorded"};
+    const fields=item.source.labelFields||[];
+    const labels=new Set(item.rows.flatMap(row=>fields.map(field=>row[field])).filter(Boolean).map(normaliseName));
+    const dateFields=["last_reviewed","last_checked","checked_on","retrieved_at","retrieval_date","disclosure_date","announcement_date","publication_date","public_evidence_date"];
+    const dates=item.rows.flatMap(row=>dateFields.map(field=>row[field]||"")).filter(v=>/^\\d{4}-\\d{2}-\\d{2}$/.test(v)).sort();
+    return {kind:item.source.kind,rows:item.rows.length,issuers:labels.size,latest:dates.length?dates[dates.length-1]:"Not recorded",status:item.error?"Unavailable":"Loaded",error:item.error};
   }
   function renderCoverage(loaded){
     const stats=loaded.map(sourceCoverage);
-    byId("coverageRows").innerHTML=stats.map(x=>"<tr><th scope='row'>"+esc(x.kind)+"</th><td>"+x.rows+"</td><td>"+x.issuers+"</td><td>"+esc(x.latest)+"</td></tr>").join("");
-    const total=stats.reduce((sum,x)=>sum+x.rows,0);
-    const issuers=new Set(loaded.flatMap(x=>x.rows.map(r=>r.issuer_name||r.notice_company_name||r.old_legal_name||r.alias_or_related_name||r.current_issuer_name||r.new_legal_name).filter(Boolean).map(normaliseName)));
-    byId("coverageSummary").textContent=stats.length+" of "+sources.length+" registers loaded; "+total+" issuer-level rows across "+issuers.size+" distinct issuer labels. These labels are not a national coverage denominator.";
+    byId("coverageRows").innerHTML=stats.map(x=>"<tr><th scope='row'>"+esc(x.kind)+"</th><td>"+x.rows+"</td><td>"+x.issuers+"</td><td>"+esc(x.latest)+"</td><td>"+esc(x.status)+(x.error?" — "+esc(x.error):"")+"</td></tr>").join("");
+    const issuerSets=loaded.filter(x=>x.source.scope!=="meta").flatMap(x=>x.rows.flatMap(row=>(x.source.labelFields||[]).map(field=>row[field])).filter(Boolean).map(normaliseName));
+    const issuerRows=stats.filter(x=>loaded.find(item=>item.source.kind===x.kind)?.source.scope!=="meta").reduce((sum,x)=>sum+x.rows,0);
+    const metaRows=stats.filter(x=>loaded.find(item=>item.source.kind===x.kind)?.source.scope==="meta").reduce((sum,x)=>sum+x.rows,0);
+    const available=stats.filter(x=>x.status==="Loaded").length;
+    const unavailable=stats.length-available;
+    byId("coverageSummary").textContent=available+" of "+sources.length+" public registers loaded; "+issuerRows+" issuer evidence/workqueue rows across "+new Set(issuerSets).size+" distinct issuer labels; "+metaRows+" source-access/coverage rows. "+(unavailable?unavailable+" register(s) unavailable; coverage is partial. ":"")+"No nationwide company/investor denominator is available.";
     byId("coveragePanel").hidden=false;
   }
   function renderCard(src,row,match,sourceRow){
-    const name=row[src.name]||row.new_legal_name||row.issuer_name||"Issuer not stated";
+    const name=row[src.name]||row.new_legal_name||row.issuer_name||row.current_issuer_name||row.canonical_issuer_label||row.candidate_entity_name||row.historical_issuer_name||row.notice_name||row.historical_notice_name||"Issuer not stated";
     const detail=row[src.detail]||"Public record";
     const date=row[src.date]||"Date not stated";
-    const status=row[src.status]||"Not stated";
-    const rawUrl=row.disclosure_source_url||row[src.url]||"";
+    const status=row[src.status]||row.evidence_status||row.verification_status||row.identity_status||row.record_status||"Not stated";
+    const rawUrl=row.disclosure_source_url||row[src.url]||row.primary_source_urls||row.other_source_urls||"";
     const url=safeExternalUrl(rawUrl);
-    const sourceTitle=row.source_title||row.disclosure_source_title||"";
-    const publisher=row.source_publisher||row.publisher||row.issuer_source||row.disclosure_evidence_class||"Publisher not separately recorded";
+    const sourceTitle=row.source_title||row.disclosure_source_title||row.evidence_source||row.source_authority||row.source_name||row.dataset_or_service||"";
+    const publisher=row.source_publisher||row.publisher||row.issuer_source||row.source_authority||row.authority||row.source_class||row.disclosure_evidence_class||"Publisher not separately recorded";
     const recordType=row.record_type||row.relationship_type||row.event_type||"";
     const amountValue=row.unpaid_amount||"";
     let amount=amountValue;
@@ -152,13 +181,13 @@
       if(row.amount_unit==="INR"&&Number.isFinite(Number(amount)))amount="₹"+Number(amount).toLocaleString("en-IN",{maximumFractionDigits:2});
       else if(row.amount_unit&&row.amount_unit!=="Not stated")amount+=" "+row.amount_unit;
     }else amount="";
-    const note=row.security_or_share_note||row.public_disclosure_note||row.review_note||row.what_this_supports||"";
+    const note=row.security_or_share_note||row.public_disclosure_note||row.review_note||row.review_notes||row.scope_note||row.scope_notes||row.identity_assessment||row.next_verification||row.what_this_supports||row.what_it_does_not_prove||row.verification_note||row.research_note||row.source_assessment||row.disclosure_note||"";
     const limitation=row.what_it_does_not_prove||"";
-    const published=row.publication_date||row.published_at||row.disclosure_date||row.announcement_date||"Not separately recorded";
-    const retrieved=row.retrieved_at||row.retrieval_date||row.last_reviewed||"Not recorded";
-    const locator=row.page_or_row||row.page_or_clause_note||row.source_page||"Not recorded";
-    const vintage=row.source_vintage||row.financial_year||row.disclosure_financial_year||"Not recorded";
-    const evidenceClass=row.evidence_class||row.disclosure_evidence_class||row.source_type||"Issuer-level public evidence";
+    const published=row.publication_date||row.published_at||row.disclosure_date||row.announcement_date||row.exchange_notice_date||row.public_evidence_date||"Not separately recorded";
+    const retrieved=row.retrieved_at||row.retrieval_date||row.last_reviewed||row.last_checked||row.checked_on||"Not recorded";
+    const locator=row.page_or_row||row.page_or_clause_note||row.source_page||row.source_page_or_clause||"Not recorded";
+    const vintage=row.source_vintage||row.financial_year||row.financial_year_or_period||row.disclosure_financial_year||"Not recorded";
+    const evidenceClass=row.evidence_class||row.disclosure_evidence_class||row.source_type||row.source_class||"Issuer-level public evidence";
     return '<article class="result"><span class="tag">'+esc(src.kind)+'</span><h3>'+esc(name)+'</h3><p>'+esc(detail)+'</p>'
       +(match?'<p><strong>Why this appeared:</strong> '+esc(match.reason)+' <span class="muted">(matched field: '+esc(match.field)+')</span></p>':"")
       +(recordType?'<p class="muted">Record: '+esc(recordType)+'</p>':"")
@@ -180,16 +209,17 @@
     }
     byId("resultSummary").textContent="Searching VARTA's public issuer-level registers for the company clue. Personal name and family-name clues are not sent to these datasets or matched against investor records.";
     try{
-      const loaded=await Promise.all(sources.map(async s=>({source:s,rows:await load(s)})));
+      const loaded=await Promise.all(sources.map(load));
       renderCoverage(loaded);
+      const available=loaded.filter(item=>!item.error);
       const found=[];
-      for(const item of loaded){
+      for(const item of available){
         for(let index=0;index<item.rows.length;index++){
           const row=item.rows[index],match=matchIssuerName(company,row,item.source);
           if(match)found.push({source:item.source,row,match,sourceRow:index+2});
         }
       }
-      byId("resultSummary").textContent=found.length+" public issuer-level record(s) matched the company-name fields across "+loaded.length+" VARTA registers. "+(holder||family||address?"Your personal clues were not transmitted or used for matching.":"")+" A company-name match is a lead only.";
+      byId("resultSummary").textContent=found.length+" public issuer-level record(s) matched the company-name fields across "+available.length+" of "+loaded.length+" registers. "+(loaded.length-available.length? (loaded.length-available.length)+" register(s) were unavailable; coverage is partial. ":"")+(holder||family||address?"Your personal clues were not transmitted or used for matching. ":"")+"A company-name match is a lead only.";
       byId("results").innerHTML=found.slice(0,40).map(x=>renderCard(x.source,x.row,x.match,x.sourceRow)).join("");
       byId("noResults").hidden=found.length>0;
     }catch(e){byId("resultSummary").textContent="The public evidence registers could not all be loaded. Please retry later or use the official search links below. No personal clue was sent.";byId("noResults").hidden=false;byId("coveragePanel").hidden=false;byId("coverageSummary").textContent="Coverage unavailable: one or more public registers failed to load. No absence-of-holding conclusion is possible.";byId("coverageRows").innerHTML="<tr><td colspan='4'>Source register unavailable; retry later.</td></tr>";}finally{byId("find").disabled=false;byId("find").removeAttribute("aria-busy");}
