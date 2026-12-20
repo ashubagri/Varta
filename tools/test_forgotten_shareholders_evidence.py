@@ -837,7 +837,32 @@ class ForgottenShareholdersEvidenceTests(unittest.TestCase):
             self.assertIn("No holder names", row["review_note"])
         ids = [row["record_id"] for row in rows]
         self.assertEqual(len(ids), len(set(ids)))
-        self.assertEqual(len(rows), 30)
+        self.assertEqual(len(rows), 33)
+
+    def test_new_issuer_disclosures_are_primary_sourced_and_aggregate_only(self):
+        rows = read_rows(DATA / "issuer-dividend-disclosures.csv")
+        by_id = {row["record_id"]: row for row in rows}
+        expected = {
+            "DIV-0031": ("BLUE STAR LIMITED", "6357862.50"),
+            "DIV-0032": ("ULTRATECH CEMENT LIMITED", "16623660"),
+            "DIV-0033": ("AKSHAR SPINTEX LIMITED", "36333.59"),
+        }
+        for record_id, (issuer, amount) in expected.items():
+            self.assertIn(record_id, by_id)
+            row = by_id[record_id]
+            self.assertEqual(row["issuer_name"], issuer)
+            self.assertEqual(row["unpaid_amount"], amount)
+            self.assertTrue(row["source_url"].startswith("https://"))
+            self.assertIn("Primary", row["evidence_status"])
+            self.assertTrue(row["review_note"])
+        akshar = by_id["DIV-0033"]
+        self.assertIn("not a completed transfer", akshar["security_or_share_note"].lower())
+        index_rows = read_rows(DATA / "iepf-issuer-filing-index.csv")
+        for issuer in ("BLUE STAR LIMITED", "ULTRATECH CEMENT LIMITED", "AKSHAR SPINTEX LIMITED"):
+            matching = [r for r in index_rows if r["notice_company_name"] == issuer]
+            self.assertEqual({r["form_type"] for r in matching}, {"IEPF-2", "IEPF-4"})
+            self.assertTrue(all(r["disclosure_source_url"].startswith("https://") for r in matching))
+            self.assertTrue(all("not verified" in r["issuer_filing_status"].lower() for r in matching))
 
     def test_mca_national_source_register_enforces_dataset_access_and_privacy_classes(self):
         register = json.loads((DATA / "mca-national-issuer-source-register.json").read_text(encoding="utf-8"))
