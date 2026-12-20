@@ -163,15 +163,18 @@ def main():
                 assert current_name.lower() in results_text, f"Historical name did not resolve: {old_name}"
 
             # The latest supplemental issuers must resolve from the public issuer evidence.
-            for company, expected in [
-                ("ACC Limited", "seven dividend periods"),
-                ("Birla Corporation Limited", "34,14,704.55"),
-                ("Infosys Limited", "14,35,117 Infosys shares held by IEPF"),
+            for company, expected, source_title in [
+                ("ACC Limited", "seven dividend periods", "ACC Limited Annual Report 2025-26"),
+                ("Birla Corporation Limited", "34,14,704.55", "Birla Corporation Limited Annual Report 2025-26"),
+                ("Infosys Limited", "14,35,117 Infosys shares held by IEPF", "Infosys Limited Integrated Annual Report 2025-26"),
             ]:
                 page.locator("#company").fill(company)
                 page.locator("#find").click()
                 page.wait_for_function("document.querySelector('#resultSummary').textContent.includes('record(s) matched')", timeout=30000)
-                assert expected in page.locator("#results").inner_text().lower(), f"Missing expected evidence for {company}"
+                results_text = page.locator("#results").inner_text().lower()
+                assert expected in results_text, f"Missing expected evidence for {company}"
+                assert source_title.lower() in results_text, f"Missing source title for {company}"
+                assert "open supporting source" in results_text, f"Missing source link for {company}"
 
             # IEPF workqueue results should expose the issuer's primary annual report, not only the MCA portal.
             page.locator("#company").fill("Apollo Hospitals Enterprise Limited")
