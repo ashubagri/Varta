@@ -1035,7 +1035,7 @@ class ForgottenShareholdersEvidenceTests(unittest.TestCase):
         self.assertIn("does not state the share quantity", annual[0]["security_or_share_note"])
         self.assertEqual(notice[0]["transfer_due_date"], "On or before 2026-08-24")
         self.assertIn("not proof", notice[0]["security_or_share_note"].lower())
-        self.assertIn("AR_2025_26_5b24d29358", annual[0]["source_url"])
+        self.assertIn("ultratech_annual_reports_fy2025_26_5b24d29358", annual[0]["source_url"])
         self.assertIn("letter-to-shareholder-transfer-of-dividend", notice[0]["source_url"])
 
     def test_blue_star_fy2025_26_iepf_transfer_keeps_amount_and_shares_separate(self):
