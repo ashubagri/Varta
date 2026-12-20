@@ -30,7 +30,7 @@ jobs:
           python-version: "3.12"
       - name: Compile Python maintenance tools
         run: |
-          python -m py_compile tools/check_site.py tools/check_mobile_pages.py tools/import_ogd_company_master.py
+          python -m py_compile tools/check_site.py tools/check_mobile_pages.py tools/import_ogd_company_master.py tools/test_individual_wealth_finder_browser.py
           python tools/import_ogd_company_master.py --help
           python -m unittest discover -s tools -p 'test_*.py'
       - name: Check HTML files and local links
@@ -59,3 +59,5 @@ jobs:
           python -m playwright install --with-deps chromium
       - name: Test shareholder pages at mobile and tablet widths
         run: python tools/check_mobile_pages.py
+      - name: Test Individual Wealth Finder privacy and failure states
+        run: python tools/test_individual_wealth_finder_browser.py
