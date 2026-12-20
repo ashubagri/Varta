@@ -113,3 +113,28 @@ Personal investor searches must be completed by the individual through the offic
 - Feature merge SHA: `0bb75fb6f8b5db26901d9afce972a4fbfe2ab500`.
 - Completion report and post-merge handoff are committed to `main` in the subsequent report commit; see repository history for its exact SHA.
 - Sole development priority remains Individual Wealth Finder: source freshness, source-link validity, privacy, accessibility and user-facing verification guidance. No unrelated VARTA work should resume until the user accepts this release.
+
+
+## 20 December 2026 — 12:07 IST scheduled source and repository re-verification
+
+**Repository checkpoint observed before this update:** `main` latest commit `49b795161dda08cd264ec04360071feae2846404` (Record 20 Dec overnight VARTA handoff, PR #117). The earlier conversational checkpoint SHA `0905bf009facc60b145973601f1fb9a0837ef86d` is not the current main head and must not be used as the cross-device checkpoint. The current head at this inspection is the SHA above.
+
+### Current official-source review (retrieved 20 December 2026)
+- MCA IEPF Related Services lists IEPF-1, IEPF-1A, IEPF-2 (unclaimed/unpaid amounts), IEPF-4 (shares transferred and unclaimed/unpaid amounts not transferred), IEPF-5 (claim), the Search Unclaimed/Unpaid Amount and Shares service, and nodal-officer details: https://www.mca.gov.in/content/mca/global/en/mca/iepf-related-services.html.
+- MCA's current IEPF FAQ distinguishes the forms and describes investor-wise Excel attachments as mandatory with IEPF-2 and IEPF-4 filings. This reinforces the privacy boundary: company filing metadata may be public, but investor-wise attachments must not be assumed public or harvested: https://www.mca.gov.in/content/mca/global/en/help-faq/faqs/iepf-website.html.
+- MCA's IEPF services instruction-kit page lists the current IEPF-5, IEPF-5 EVR, IEPF-4, IEPF-1A and IEPF-1 kits, with upload date 07-Oct-2025: https://www.mca.gov.in/content/mca/global/en/help-faq/e-filing-help-kits/company-efilings/iepf-services.html.
+- MCA's nodal-officer search page states that results are based on the latest IEPF-2 submitted and should be verified with the concerned company's nodal officer; it is not legal proof: https://www.mca.gov.in/content/mca/global/en/mca/iepf-related-services/details-of-nodal-officer-and-deputy-nodal-officer.html.
+- CDSL's investor corner describes the IEPF transfer and refund process and provides an ISIN search route; its shareholder corner publishes annual unpaid/unclaimed dividend and IEPF-liable-share information. These are issuer/depository guidance and issuer-level records, not a substitute for the holder's own demat statement: https://www.cdslindia.com/eservices/Investors/InvestorCorner and https://www.cdslindia.com/InvestorRels/ShareholderCorner.html.
+- NSDL investor education material confirms that investors should use the IEPFA and issuer sources for unclaimed-share/dividend discovery: https://nsdl.co.in/downloadables/pdf/Presentation_on_Know_Your_Demat_Account.pdf.
+
+### Live verification boundary
+- The public web search returned current MCA/CDSL/NSDL source descriptions and the repository's latest commit/workflow metadata.
+- Direct page-open requests for the two GitHub Pages URLs and several official portal URLs returned an access error in this verification channel. This is not evidence that the pages are down. No independent interactive browser session was completed in this run; automated Playwright coverage remains the prior evidence for dynamic interaction and viewport behaviour.
+- Main-head push workflows associated with `49b795161dda08cd264ec04360071feae2846404` were reported successful: VARTA site checks run `50542780859`, GitLab mirror runs `50542780820` and `50542806706`. These are not a fresh Pages deployment run for the Finder release; the earlier Pages deployment evidence remains the recorded run `50585283236` from the release report and should be treated as historical evidence, not a new deployment on this head.
+
+### Queue / priority control
+- The repository search showed open PRs #121 (IEPF-5 claimant workflow note), #120 (corporate-action engine), #118 (case validation), and older unrelated evidence/maintenance PRs. They were inspected but not merged or otherwise advanced in this run. Their existence means unrelated queued work remains open; this run did not create or advance any of it.
+- No unrelated VARTA feature, case dossier, research batch, automation, SEO or cosmetic change was started in this run.
+
+### Next action
+Reconcile the official IEPF search/filing guidance into the Finder's help/official-link directory only after checking the relevant existing file and current main again; then run source-link, privacy, accessibility and full acceptance tests. Obtain a separate live desktop/mobile interaction verification if the browser execution facility is available. Keep investor-wise filing attachments and personal investor records out of public GitHub. Hindi/Marwari guidance remains outstanding.
