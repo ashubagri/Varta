@@ -59,3 +59,53 @@ The existing completion report records 39 public registers, mixed-row coverage, 
 Fetch latest main again. Inspect the new commit, PR queue and workflows. Run the full acceptance suite and the live Finder test on the exact current SHA. Fix only Finder-owned files, re-fetch main before every edit, reconcile concurrent changes and preserve all unrelated PRs untouched. Publish an acceptance decision only when every criterion is supported by current evidence; otherwise record each remaining blocker and exact next step.
 
 No email, registrar contact, claim submission or representation was made in this run.
+
+## 6. Scheduled verification refresh — 21 December 2026, 01:00 IST
+
+**Main SHA fetched at start of this run:** `ee2c29ce82380a4558c0cb3b8783d93b51486cbf`  
+**Latest commit:** `Update master handoff for Individual Wealth Finder acceptance`  
+**No newer main commit was present when this run began.**
+
+### Exact-SHA workflow results
+
+All four relevant workflows completed successfully against `ee2c29ce82380a4558c0cb3b8783d93b51486cbf`:
+
+- [Individual Wealth Finder live acceptance — run 50664555560](https://github.com/ashubagri/Varta/actions/runs/50664555560): success. The `live-browser-acceptance` job checked out the exact pushed commit, waited for its Pages deployment, and completed the published Finder journey test.
+- [GitHub Pages deployment — run 50664554190](https://github.com/ashubagri/Varta/actions/runs/50664554190): success. Build, deploy and report-build-status jobs succeeded.
+- [VARTA site checks — run 50664555503](https://github.com/ashubagri/Varta/actions/runs/50664555503): success. HTML/local-link and sitemap checks, responsive shareholder-page tests, and Finder privacy/failure-state tests all passed.
+- [GitLab mirror — run 50664555563](https://github.com/ashubagri/Varta/actions/runs/50664555563): success.
+
+The prior exact-SHA live Finder failure on `140596489bb8bcd306072227e0e420d0fe785449` was followed by a newer main commit and a successful deployment-gated live run on `ee2c29ce82380a4558c0cb3b8783d93b51486cbf`. The earlier failure remains in history; it is not the latest result.
+
+### Repository / PR inspection
+
+- Main remained at the SHA above during initial inspection.
+- Open PRs inspected: #120, #118, #98, #90, #89, #83, #81, #80, #79, #78, #77, #76, #41 and #40. They were not modified or merged in this run. Several are unrelated research/feature work and remain paused under the Individual Wealth Finder priority rule.
+- No new VARTA feature, case study, research batch, automation or cosmetic work was started.
+
+### Current public-source research refresh
+
+Official sources rechecked on 21-Dec-2026:
+
+- [MCA IEPF related services](https://www.mca.gov.in/content/mca/global/en/mca/iepf-related-services.html) lists company filing services IEPF-1, IEPF-1A, IEPF-2, IEPF-4 and IEPF-5 separately from the investor-facing “Search Unclaimed/Unpaid Amount and Shares” service.
+- [MCA IEPF FAQ](https://www.mca.gov.in/content/mca/global/en/help-faq/faqs/iepf-website.html) describes IEPF-2 as the statement of unclaimed/unpaid amounts and IEPF-4 as the statement of shares transferred plus information about unclaimed/unpaid dividends not transferred. These are company filing workflows; the investor-wise attachments must not be scraped or republished.
+- [MCA IEPF services help](https://www.mca.gov.in/content/mca/global/en/help-faq/e-filing-help-kits/company-efilings/iepf-services.html) lists the IEPF form instruction kits and showed upload date 07-Oct-2025 for the listed kits at retrieval.
+- [PIB government guidance, published 26-Dec-2025](https://www.pib.gov.in/PressNoteDetails.aspx?ModuleId=3&NoteId=156739&id=156739&lang=1&reg=6) confirms the IEPFA personal search route and the seven-year context for transfers. It says no fee for filing an IEPFA claim and no specific time limit for claiming transferred amounts; any public UI statement about fees should retain this source date and be rechecked before publication.
+- [Legacy MCA user help](https://www.mca.gov.in/MCA21/dca/WebHelp/Help_MCA21_English.pdf#page=45) describes older investor-name and father/husband-name search fields and combinations. Treat this as legacy guidance, not proof of the current portal's exact fields.
+
+### Acceptance decision — still not complete
+
+The successful CI/deployment/browser run verifies the current click-through and tested privacy/responsive path. It does **not** by itself prove every acceptance criterion or every requested synthetic scenario.
+
+Outstanding blockers remain:
+
+1. The live browser test uses a small synthetic smoke path (holder/family/address clues plus one company clue). The full required synthetic scenario matrix—joint holders, common-name collisions, historical merger, physical folio, IEPF transfer, issuer-held dividend, demat hand-off, restricted/missing data, false-positive candidate and deceased/legal-heir route—has not been independently demonstrated as a complete fixture-by-fixture test set in the current acceptance evidence.
+2. Public register coverage is currently stated as 39 fixed issuer/source CSV registers, but there is no validated nationwide issuer denominator. The 2,821 mixed rows and 70-name OGD cohort are not national coverage denominators. Do not claim exhaustive nationwide discovery.
+3. The Finder does not automatically compare personal name/family/address clues with private investor-wise records. These are local notes only; the only VARTA matching clue is the public company name. Official personal search/issuer/RTA/depository hand-offs remain necessary.
+4. Historical issuer/successor/security links still require primary evidence per relationship and visible conflict handling; no complete nationwide security-lineage proof is claimed.
+5. The static design has a documented privacy threat model, but no server-side personal-data feature is enabled. Future backend use remains prohibited until all additional security, consent, encryption, access-control, retention/deletion, audit and independent-review controls are implemented.
+6. No user acceptance has been given. The feature must not be labelled finally accepted.
+
+### Next action
+
+Continue only on Finder-owned code, fixtures, evidence documentation and tests. First inventory the existing synthetic fixtures and acceptance tests, then implement/verify the missing scenario matrix and coverage accounting. Re-fetch `main` before every edit, reconcile concurrent changes, and preserve all unrelated PRs. Re-run exact-SHA tests and Pages deployment after changes. Do not resume unrelated VARTA work.
