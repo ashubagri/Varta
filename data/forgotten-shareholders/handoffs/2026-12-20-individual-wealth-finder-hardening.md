@@ -43,7 +43,7 @@ This batch advances only the Individual Wealth Finder acceptance criteria. No un
 
 ## Validation state
 - Existing main push checks at base SHA `26fbc9b875f91f9831d1fde2ba8b5fa272523ddc`: VARTA site checks and GitLab mirror completed successfully.
-- New branch changes: not yet run in GitHub Actions at time of writing.
+- First browser run: Python suite passed (159 tests), site/link/sitemap checks passed, and 87 responsive checks across 29 pages passed. Finder browser suite exposed a test synchronization race: it asserted the no-result state while the async search was still pending. The test now waits for the completed zero-result summary; this is a test correction, not a relaxation of the expected no-match behavior. The updated branch run is pending.
 - Required next checks: full `python -m unittest discover -s tools -p 'test_*.py'`, site/link/sitemap validation, Playwright browser suite, 360/390/768/1280/1366px mobile, tablet and desktop responsive checks, privacy network inspection, then Pages deployment and live URL verification.
 - No completion claim is made until all checks pass.
 
