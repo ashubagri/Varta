@@ -162,6 +162,21 @@ def main():
                 results_text = page.locator("#results").inner_text().lower()
                 assert current_name.lower() in results_text, f"Historical name did not resolve: {old_name}"
 
+            # TBZ and Akme issuer notices are discoverable without importing personal rows.
+            for company, expected, source_title in [
+                ("Tribhovandas Bhimji Zaveri Limited", "06-aug-2025", "Tribhovandas Bhimji Zaveri Limited — Notice Regarding Transfer"),
+                ("Akme Fintrade (India) Limited", "₹8,866", "Akme Fintrade (India) Limited — Notice of Due Date"),
+            ]:
+                page.locator("#company").fill(company)
+                page.locator("#find").click()
+                page.wait_for_function("(needle) => document.querySelector('#results').innerText.toLowerCase().includes(needle)", arg=expected.lower(), timeout=30000)
+                results_text = page.locator("#results").inner_text().lower()
+                assert source_title.lower() in results_text, f"Missing source title for {company}"
+                assert "open supporting source" in results_text, f"Missing source link for {company}"
+            akme_results = page.locator("#results").inner_text().lower()
+            assert "10 listed cases" in akme_results
+            assert "05-jan-2027" in akme_results
+
             # The latest supplemental issuers must resolve from the public issuer evidence.
             for company, expected, source_title in [
                 ("ACC Limited", "seven dividend periods", "ACC Limited Annual Report 2025-26"),
@@ -206,12 +221,12 @@ def main():
                 page.set_viewport_size({"width": width, "height": 844})
                 response = page.goto(f"{base}/iepf-filing-index.html", wait_until="domcontentloaded")
                 assert response and response.status == 200
-                page.wait_for_function("document.querySelector('#issuerRows').textContent.trim() === '164'", timeout=30000)
-                assert page.locator("#issuerCount").inner_text() == "82"
-                assert page.locator("#issuerRowsText").inner_text() == "164"
+                page.wait_for_function("document.querySelector('#issuerRows').textContent.trim() === '168'", timeout=30000)
+                assert page.locator("#issuerCount").inner_text() == "84"
+                assert page.locator("#issuerRowsText").inner_text() == "168"
                 assert page.locator("#iepf2ChecksText").inner_text() == "82"
                 assert page.locator("#verifiedForms").inner_text() == "0"
-                assert "23 dated public issuer disclosure(s) shown." in page.locator("#disclosureCount").inner_text()
+                assert "25 dated public issuer disclosure(s) shown." in page.locator("#disclosureCount").inner_text()
                 assert page.locator("#count").get_attribute("role") == "status"
                 assert page.locator("table caption").inner_text() == "Issuer-level IEPF filing research workqueue"
                 assert page.get_by_role("navigation", name="Primary navigation").count() == 1
