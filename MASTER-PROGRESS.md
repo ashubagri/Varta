@@ -431,3 +431,18 @@ The deployed public-source Finder and official-verification guide are implemente
 Individual Wealth Finder remains the only active VARTA development priority. Fourteen unrelated open PRs were left untouched; no other feature, case dossier, research batch, automation or cosmetic work was advanced. Fetch latest main, inspect PRs/workflows, run exact-head tests and live verification, and update the handoff with the resulting SHA and blockers. No registrar contact, email, claim submission or representation was made.
 
 **Privacy:** no real holder identifiers, private investor rows, folios, certificate numbers, addresses, signatures, bank details or private documents were added.
+
+## 10. Individual Wealth Finder — sole active priority (21 December 2026)
+
+**Main SHA before this master update:** 8bf09bb56a41126f57cf60614e4240350488313e
+**Latest exact-SHA verification:** [live Finder acceptance run 50664555560](https://github.com/ashubagri/Varta/actions/runs/50664555560), [Pages deployment 50664554190](https://github.com/ashubagri/Varta/actions/runs/50664554190), [site checks 50664555503](https://github.com/ashubagri/Varta/actions/runs/50664555503), and [GitLab mirror 50664555563](https://github.com/ashubagri/Varta/actions/runs/50664555563) all succeeded against ee2c29ce82380a4558c0cb3b8783d93b51486cbf.
+
+The Finder is the only permitted VARTA development workstream until all acceptance criteria pass. Do not advance unrelated PRs, cases, research, SEO/analytics, automation or cosmetic work.
+
+**Current implementation boundary:** static browser-only private clue notes; public issuer/source CSV discovery by company clue; explicit official personal-verification hand-offs; no server-side personal data. Public source count is 39 fixed registers, not a national issuer denominator. The 2,821 mixed rows and 70-name OGD cohort must not be described as exhaustive national coverage.
+
+**Outstanding acceptance blockers:** full required synthetic scenario matrix not yet demonstrated fixture-by-fixture; no validated national coverage denominator; personal name/family/address clues are not matched to private investor records; primary-evidence reconciliation for all historical issuer/successor/security links remains incomplete; no user acceptance recorded. Do not mark complete.
+
+**Detailed current handoff:** [data/forgotten-shareholders/handoffs/2026-12-21-individual-wealth-finder-acceptance.md](data/forgotten-shareholders/handoffs/2026-12-21-individual-wealth-finder-acceptance.md). Official MCA/IEPFA source refresh and exact-SHA run details are recorded there.
+
+**Next action:** inventory and close the missing Finder synthetic scenarios and coverage accounting. Re-fetch main before every edit, preserve concurrent work and unrelated PRs, rerun exact-SHA CI/Pages/live acceptance, and only then reassess completion. No other VARTA work may resume before acceptance.
