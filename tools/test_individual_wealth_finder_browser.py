@@ -165,11 +165,32 @@ def main():
             page.locator("#find").click()
             page.wait_for_function("document.querySelector('#resultSummary').textContent.includes('could not all be loaded')", timeout=30000)
             assert "official search links below" in page.locator("#resultSummary").inner_text()
+            # The IEPF index page must expose live counts, a keyboard skip link and a named data table.
+            for width in (360, 768):
+                page.set_viewport_size({"width": width, "height": 844})
+                response = page.goto(f"{base}/iepf-filing-index.html", wait_until="domcontentloaded")
+                assert response and response.status == 200
+                page.wait_for_function("document.querySelector('#issuerRows').textContent.trim() === '158'", timeout=30000)
+                assert page.locator("#issuerCount").inner_text() == "79"
+                assert page.locator("#issuerRowsText").inner_text() == "158"
+                assert page.locator("#iepf2ChecksText").inner_text() == "79"
+                assert page.locator("#verifiedForms").inner_text() == "0"
+                assert page.locator("#count").get_attribute("role") == "status"
+                assert page.locator("table caption").inner_text() == "Issuer-level IEPF filing research workqueue"
+                assert page.get_by_role("navigation", name="Primary navigation").count() == 1
+                dimensions = page.evaluate("({viewport:document.documentElement.clientWidth,document:document.documentElement.scrollWidth})")
+                assert dimensions["document"] <= dimensions["viewport"] + 2, f"IEPF index horizontal overflow at {width}px: {dimensions}"
+                page.keyboard.press("Tab")
+                assert page.evaluate("document.activeElement.classList.contains('skip-link')"), "IEPF index skip link is not first keyboard stop"
+                focus = page.locator(".skip-link").evaluate("(el) => ({outline:getComputedStyle(el).outlineStyle,width:getComputedStyle(el).outlineWidth})")
+                assert focus["outline"] != "none" and focus["width"] != "0px", f"IEPF index skip link focus indicator missing: {focus}"
+                page.keyboard.press("Enter")
+                assert page.evaluate("document.activeElement.id") == "main-content", "IEPF index skip link does not reach main content"
             browser.close()
     finally:
         server.shutdown()
 
-    print("PASS: Individual Wealth Finder browser privacy, 3 responsive widths, fixed-source requests, no-result, clear, error and keyboard/contrast accessibility checks.")
+    print("PASS: Individual Wealth Finder browser privacy, 3 responsive widths, fixed-source requests, no-result, clear, error and keyboard/contrast accessibility checks on both finder and IEPF index.")
     return 0
 
 
