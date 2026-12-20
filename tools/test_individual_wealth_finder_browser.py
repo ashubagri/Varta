@@ -188,6 +188,35 @@ def main():
             page.wait_for_function("document.querySelector('#noResults').hidden === false", timeout=30000)
             assert "akshar spintex" not in page.locator("#results").inner_text().lower()
 
+            # Live coverage disclosure is generated from the five registers actually loaded.
+            assert page.locator("#coveragePanel").is_visible(), "Coverage panel did not appear after a successful search"
+            assert page.locator("#coverageRows tr").count() == 5, "Coverage must report each of the five loaded registers"
+            assert "coverage denominator: not available" in page.locator("#coveragePanel").inner_text().lower()
+            assert "not a national coverage denominator" in page.locator("#coverageSummary").inner_text().lower()
+
+            # Non-issuer fields such as action type must not be treated as company-name matches.
+            page.locator("#company").fill("Bonus Issue")
+            page.locator("#find").click()
+            page.wait_for_function("document.querySelector('#coveragePanel').hidden === false", timeout=30000)
+            assert page.locator("#noResults").is_visible(), "A corporate-action label was incorrectly treated as an issuer name"
+
+            # A hostile javascript: source URL in a synthetic issuer CSV must be withheld.
+            malicious_csv = (
+                "record_id,issuer_name,record_type,financial_year,disclosure_date,dividend_year_or_period,"
+                "unpaid_amount,amount_unit,transfer_due_date,security_or_share_note,evidence_status,"
+                "source_title,source_url,review_note\\n"
+                "SYN-URL-01,Synthetic Link Safety Limited,Pre-transfer notice,2026-27,2026-12-20,,,,,"
+                "Synthetic issuer notice,Partial,Synthetic URL safety fixture,javascript:alert(1),Synthetic-only test\\n"
+            )
+            page.route("**/issuer-dividend-disclosures.csv", lambda route: route.fulfill(
+                status=200, content_type="text/csv", body=malicious_csv
+            ))
+            page.locator("#company").fill("Synthetic Link Safety Limited")
+            page.locator("#find").click()
+            page.wait_for_function("document.querySelector('#results').innerText.includes('Synthetic Link Safety Limited')", timeout=30000)
+            assert page.locator('#results a[href^="javascript:"]').count() == 0, "Unsafe javascript: evidence URL was rendered as a link"
+            assert "not a valid HTTPS URL" in page.locator("#results").inner_text(), "Unsafe source URL was not explicitly withheld"
+
             # Clear removes all clue values and closes the results panel.
             page.locator("#clear").click()
             for field in sentinel_values:
