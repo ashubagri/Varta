@@ -1,7 +1,7 @@
 """Real-browser privacy and functional acceptance tests for Individual Wealth Finder.
 
 Uses synthetic sentinel values only. Verifies browser-local handling, fixed public
-CSV requests, no URL/storage leakage, clear/no-result/error states and basic labels.
+CSV requests, no URL/storage leakage, clear/no-result/error states and keyboard navigation, landmarks, live status, contrast and labels.
 """
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
@@ -54,6 +54,40 @@ def main():
             assert page.get_by_role("button", name="Find public company evidence and next steps").count() == 1
             assert page.get_by_role("button", name="Clear clues").count() == 1
 
+            # Keyboard navigation, landmarks, live status and contrast checks.
+            assert page.locator("a.skip-link").inner_text() == "Skip to main content"
+            assert page.locator("main#main-content").count() == 1
+            assert page.locator('nav[aria-label="Primary navigation"]').count() == 1
+            page.keyboard.press("Tab")
+            assert page.evaluate("document.activeElement.classList.contains('skip-link')"), "Skip link is not first in keyboard order"
+            focus = page.locator(".skip-link").evaluate("(el) => ({outline:getComputedStyle(el).outlineStyle, width:getComputedStyle(el).outlineWidth})")
+            assert focus["outline"] != "none" and focus["width"] != "0px", f"Skip link focus indicator missing: {focus}"
+            page.keyboard.press("Enter")
+            assert page.evaluate("document.activeElement.id") == "main-content", "Skip link does not reach main content"
+            assert page.locator("#privacyStatus").get_attribute("aria-live") == "polite"
+            assert page.locator("#resultSummary").get_attribute("aria-live") == "polite"
+            contrast = page.evaluate("""() => {
+              const ratio = (a,b) => {
+                const rgb = s => s.match(/[\\d.]+/g).slice(0,3).map(Number).map(v => {
+                  v/=255; return v<=0.04045 ? v/12.92 : ((v+0.055)/1.055)**2.4;
+                });
+                const [r1,g1,b1]=rgb(a),[r2,g2,b2]=rgb(b);
+                const l1=.2126*r1+.7152*g1+.0722*b1,l2=.2126*r2+.7152*g2+.0722*b2;
+                return (Math.max(l1,l2)+.05)/(Math.min(l1,l2)+.05);
+              };
+              const style = selector => getComputedStyle(document.querySelector(selector));
+              const text=style(".iwf p"), muted=style(".iwf .muted"), button=style("#find");
+              return {
+                bodyText:ratio(text.color,"rgb(255, 255, 255)"),
+                mutedText:ratio(muted.color,"rgb(255, 255, 255)"),
+                buttonText:ratio(button.color,button.backgroundColor)
+              };
+            }""")
+            assert contrast["bodyText"] >= 4.5, f"Body text contrast below WCAG AA: {contrast}"
+            assert contrast["mutedText"] >= 4.5, f"Muted text contrast below WCAG AA: {contrast}"
+            assert contrast["buttonText"] >= 4.5, f"Button contrast below WCAG AA: {contrast}"
+
+
             sentinel_values = {
                 "holderName": "SYNTHETIC HOLDER PRIVACY 839201",
                 "familyName": "SYNTHETIC FAMILY PRIVACY 839202",
@@ -100,6 +134,12 @@ def main():
             page.wait_for_function("document.querySelector('#resultSummary').textContent.includes('record(s) matched')", timeout=30000)
             assert "akshar spintex" in page.locator("#results").inner_text().lower()
 
+            # Former legal name must find the issuer's successor record.
+            page.locator("#company").fill("Suven Pharmaceuticals Limited")
+            page.locator("#find").click()
+            page.wait_for_function("document.querySelector('#resultSummary').textContent.includes('record(s) matched')", timeout=30000)
+            assert "cohance lifesciences" in page.locator("#results").inner_text().lower()
+
             # A full legal suffix must not collapse a private company into a public-company name.
             page.locator("#company").fill("Akshar Spintex Private Limited")
             page.locator("#find").click()
@@ -123,7 +163,7 @@ def main():
     finally:
         server.shutdown()
 
-    print("PASS: Individual Wealth Finder browser privacy, 3 responsive widths, fixed-source requests, no-result, clear, error and basic accessibility checks.")
+    print("PASS: Individual Wealth Finder browser privacy, 3 responsive widths, fixed-source requests, no-result, clear, error and keyboard/contrast accessibility checks.")
     return 0
 
 
