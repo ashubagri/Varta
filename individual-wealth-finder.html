@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Individual Wealth Finder | VARTA</title>
+<meta name="description" content="Privacy-first guide to discovering possible forgotten Indian shares and unclaimed dividends through public issuer evidence and official investor search services.">
+<link rel="canonical" href="https://ashubagri.github.io/Varta/individual-wealth-finder.html">
+<meta name="robots" content="index,follow"><link rel="stylesheet" href="css/style.css">
+<style>
+.iwf{max-width:1080px;margin:auto;padding:28px 18px}.iwf p,.iwf li{line-height:1.7;color:#475569}.iwf .panel{border:1px solid #dbe3ec;border-radius:14px;padding:18px;margin:16px 0;background:#fff}.iwf .notice{padding:14px 16px;border-left:4px solid #b45309;background:#fff7ed;border-radius:8px;line-height:1.7}.iwf .safe{padding:14px 16px;border-left:4px solid #0f766e;background:#f0fdfa;border-radius:8px;line-height:1.7}.iwf .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.iwf label{display:block;font-weight:650;margin:10px 0 4px}.iwf input,.iwf select{width:100%;padding:11px;border:1px solid #94a3b8;border-radius:8px;font:inherit}.iwf button{padding:11px 16px;border:0;border-radius:8px;background:#174b8c;color:#fff;font-weight:650;cursor:pointer;margin:8px 8px 0 0}.iwf button.secondary{background:#475569}.iwf .results{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.iwf .result{border:1px solid #dbe3ec;border-radius:10px;padding:14px}.iwf .muted{font-size:.92rem;color:#64748b}.iwf .tag{display:inline-block;background:#e2e8f0;color:#334155;border-radius:999px;padding:3px 8px;font-size:.82rem;margin:2px}.iwf a{overflow-wrap:anywhere}.iwf [hidden]{display:none!important}@media(max-width:700px){.iwf .grid,.iwf .results{grid-template-columns:1fr}.iwf{padding:20px 13px}.iwf button{width:100%}}
+</style>
+</head>
+<body>
+<header class="site-header"><div class="container header-wrap"><a href="index.html" class="brand">VARTA</a><nav class="main-nav"><a href="forgotten-shareholders.html">Forgotten Shareholders</a><a href="company-history-tracker.html">Company History</a><a href="iepf-filing-index.html">IEPF Database</a></nav></div></header>
+<main class="iwf">
+<p><a href="forgotten-shareholders.html">← Forgotten Shareholders</a></p>
+<h1>Individual Wealth Finder</h1>
+<p>Start with the clues a family may have—an old company name, a former address, a share certificate, a folio reference or an old dividend record. VARTA connects those clues to public issuer evidence and guides the holder to the official personal-search services.</p>
+<div class="safe"><strong>Privacy design:</strong> The identity clues on this page are processed only in this browser tab. They are not saved, sent to VARTA, placed in the URL or added to analytics. This page does not ask for PAN, Aadhaar, OTP, bank details, signatures, full folio/DP IDs or certificate uploads. Close the tab to clear the entered clues.</div>
+<div class="notice"><strong>Important limitation:</strong> VARTA's current public datasets contain issuer-level company disclosures—not a complete nationwide register of named investors. Therefore, a person's name or father's/husband's name cannot yet be automatically matched against every Indian company's private folio or IEPF investor-wise records. Personal name-based checks must be completed on the official MCA/IEPFA services or with the issuer/RTA. A company-name match is only a research lead; it does not prove personal ownership and is not proof of ownership. Use official MCA/IEPFA services for personal investor-level verification.</div>
+<section class="panel">
+<h2>1. Organise the clues you already have</h2>
+<p>Enter only what is useful to you. These fields stay in this tab and are not used to query VARTA servers.</p>
+<div class="grid">
+<div><label for="holderName">Shareholder name / spelling variant (optional)</label><input id="holderName" maxlength="120" autocomplete="off" placeholder="Use your own private notes"></div>
+<div><label for="familyName">Father's / husband's name (optional)</label><input id="familyName" maxlength="120" autocomplete="off" placeholder="For official search cross-check"></div>
+<div><label for="oldAddress">Former city or address clue (optional)</label><input id="oldAddress" maxlength="160" autocomplete="off" placeholder="City or old locality only"></div>
+<div><label for="company">Company name—current or historical (recommended)</label><input id="company" maxlength="180" autocomplete="off" placeholder="Name printed on certificate or dividend record"></div>
+<div><label for="holdingType">What might exist?</label><select id="holdingType"><option value="unknown">Not sure</option><option value="physical">Old physical share certificate</option><option value="demat">Demat shares</option><option value="dividend">Unpaid dividend</option><option value="iepf">Shares / dividend transferred to IEPF</option><option value="suspense">Suspense / unclaimed account</option></select></div>
+<div><label for="holderStatus">Original holder's status</label><select id="holderStatus"><option value="alive">Alive</option><option value="deceased">Deceased / legal heir search</option><option value="joint">Joint holding</option><option value="unknown">Not known</option></select></div>
+</div>
+<button id="find" type="button">Find public company evidence and next steps</button>
+<button id="clear" class="secondary" type="button">Clear clues</button>
+<p id="privacyStatus" class="muted" aria-live="polite">No personal details are transmitted or stored by this page.</p>
+</section>
+<section class="panel" id="resultsPanel" hidden>
+<h2>2. Public evidence results</h2>
+<p id="resultSummary" aria-live="polite"></p>
+<div id="results" class="results"></div>
+<p id="noResults" class="notice" hidden>No public issuer record matched the company clue in the currently loaded VARTA registers. This does not mean that shares or dividends do not exist. Try the exact old legal name, a former name, or check directly with the issuer/RTA and official portals.</p>
+</section>
+<section class="panel">
+<h2>3. Complete the personal investor search on official services</h2>
+<p><strong>For unpaid dividends and IEPF-related personal records, start with MCA's official “Search Unclaimed / Unpaid Amount and Shares” service.</strong> MCA's own help describes investor-wise search fields: Investor Name, Father/Husband Name, Folio Number and DP ID–Client ID–Account Number. The documented search combinations include Investor Name plus Father/Husband Name, or the exact Folio Number from the certificate. Enter these details only on the official MCA portal, never in VARTA.</p>
+<ol>
+<li>Open MCA IEPF-related services and select “Search Unclaimed / Unpaid Amount and Shares”. Search using the exact holder name and, where applicable, the father/husband name recorded by the company. Try spelling variants separately.</li>
+<li>If you have a physical certificate, use the exact folio number printed on it. If you have demat details, use the official field format shown by MCA; do not paste account credentials into VARTA.</li>
+<li>Use the company name to narrow the official search where the portal offers that filter. A result is a lead; confirm the issuer, folio/security and holder identity with the company/RTA before claiming.</li>
+<li>Use MCA's IEPF-related services for unclaimed/unpaid amounts and shares and its company-filed IEPF information.</li>
+<li>If the company or folio is known, contact the current issuer/RTA and ask for the folio status, dividend ledger, corporate-action history and any IEPF transfer details.</li>
+<li>For demat holdings, check the holder's own statements through their Depository Participant, NSDL or CDSL. VARTA does not access private demat accounts.</li>
+<li>Keep every possible match separate until the exact issuer, folio/security and holder identity are verified.</li>
+</ol>
+<p><a href="https://www.mca.gov.in/content/mca/global/en/mca/iepf-related-services.html" target="_blank" rel="noopener noreferrer">Open MCA investor-wise search (official)</a> · <a href="https://www.iepf.gov.in/" target="_blank" rel="noopener noreferrer">IEPFA official website</a> · <a href="https://www.mca.gov.in/content/mca/global/en/mca/iepf-related-services.html" target="_blank" rel="noopener noreferrer">MCA IEPF-related services and search</a> · <a href="https://www.bseindia.com/" target="_blank" rel="noopener noreferrer">BSE</a> · <a href="https://www.nseindia.com/" target="_blank" rel="noopener noreferrer">NSE</a> · <a href="https://nsdl.co.in/" target="_blank" rel="noopener noreferrer">NSDL</a> · <a href="https://www.cdslindia.com/" target="_blank" rel="noopener noreferrer">CDSL</a></p>
+</section>
+<section class="panel">
+<h2>4. What each result means</h2>
+<ul>
+<li><strong>Public issuer evidence:</strong> A company has published an unpaid-dividend notice, IEPF statement, corporate action or historical identity record. It is not an individual ownership match.</li>
+<li><strong>Official personal search required:</strong> The holder's name/folio-level status must be checked on the official portal or by the issuer/RTA.</li>
+<li><strong>Verified holding:</strong> Only after the issuer, RTA, depository or IEPFA confirms the exact holder and security.</li>
+<li><strong>Verified entitlement:</strong> Only after record-date eligibility, allotment and payment/transfer records are reconciled.</li>
+</ul>
+<p class="muted">VARTA is an independent research and education platform, not MCA, IEPFA, a stock exchange, depository, RTA, law firm or claim agent. No recovery or claim approval is guaranteed.</p>
+</section>
+</main>
+<script>
+(function(){
+  const byId=id=>document.getElementById(id);
+  const fields=["holderName","familyName","oldAddress","company","holdingType","holderStatus"];
+  const sources=[
+    {file:"data/forgotten-shareholders/issuer-dividend-disclosures.csv",kind:"Dividend disclosure",name:"issuer_name",detail:"record_type",date:"disclosure_date",status:"evidence_status",url:"source_url"},
+    {file:"data/forgotten-shareholders/corporate-action-history.csv",kind:"Corporate action",name:"issuer_name",detail:"action_type",date:"effective_date",status:"evidence_status",url:"source_url"},
+    {file:"data/forgotten-shareholders/company-name-successor-events.csv",kind:"Company name / successor",name:"old_legal_name",detail:"new_legal_name",date:"effective_date",status:"evidence_status",url:"source_url"},
+    {file:"data/forgotten-shareholders/iepf-issuer-filing-index.csv",kind:"IEPF issuer workqueue",name:"notice_company_name",detail:"form_type",date:"financial_year",status:"issuer_filing_status",url:"official_service_url"}
+  ];
+  function parseCSV(s){const rows=[];let row=[],field="",quoted=false;for(let i=0;i<s.length;i++){const c=s[i],n=s[i+1];if(quoted){if(c==='"'&&n==='"'){field+='"';i++;}else if(c==='"')quoted=false;else field+=c;}else if(c==='"')quoted=true;else if(c===","){row.push(field);field="";}else if(c==="\n"){row.push(field);rows.push(row);row=[];field="";}else if(c!=="\r")field+=c;}if(field||row.length){row.push(field);rows.push(row);}const headers=rows.shift()||[];return rows.filter(r=>r.some(v=>v!=="")).map(r=>Object.fromEntries(headers.map((h,i)=>[h,r[i]||""])));}
+  async function load(src){const response=await fetch(src.file,{cache:"no-store"});if(!response.ok)throw new Error("Could not load "+src.file);return parseCSV(await response.text());}
+  function esc(v){return String(v||"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+  function renderCard(src,row){const name=row[src.name]||row.new_legal_name||"Issuer not stated";const detail=row[src.detail]||"Public record";const date=row[src.date]||"Date not stated";const status=row[src.status]||"Not stated";const url=row[src.url]||"";return '<article class="result"><span class="tag">'+esc(src.kind)+'</span><h3>'+esc(name)+'</h3><p>'+esc(detail)+'</p><p class="muted">Date / period: '+esc(date)+'<br>Evidence status: '+esc(status)+'</p>'+(url?'<p><a href="'+esc(url)+'" target="_blank" rel="noopener noreferrer">Open source / official service</a></p>':"")+'<p class="muted">Issuer-level evidence only; personal ownership is not established.</p></article>';}
+  byId("find").addEventListener("click",async()=>{
+    const company=byId("company").value.trim().toLowerCase();
+    const holder=byId("holderName").value.trim(),family=byId("familyName").value.trim(),address=byId("oldAddress").value.trim();
+    byId("resultsPanel").hidden=false;byId("results").innerHTML="";byId("noResults").hidden=true;
+    if(!company){
+      byId("resultSummary").textContent="No company clue entered. VARTA cannot perform a private nationwide investor-name search. Use the official personal-search links below; your name clues remain only in this tab.";
+      byId("noResults").hidden=false;return;
+    }
+    byId("resultSummary").textContent="Searching VARTA's public issuer-level registers for the company clue. Personal name and family-name clues are not sent to these datasets or matched against investor records.";
+    try{
+      const loaded=await Promise.all(sources.map(async s=>({source:s,rows:await load(s)})));
+      const found=[];
+      for(const item of loaded){for(const row of item.rows){const text=[row[item.source.name],row.new_legal_name,row.old_legal_name,row.issuer_name,row.notice_company_name].filter(Boolean).join(" ").toLowerCase();if(text.includes(company))found.push({source:item.source,row});}}
+      byId("resultSummary").textContent=found.length+" public issuer-level record(s) matched the company clue across "+loaded.length+" VARTA registers. "+(holder||family||address?"Your personal clues were not transmitted or used for matching.":"");
+      byId("results").innerHTML=found.slice(0,40).map(x=>renderCard(x.source,x.row)).join("");
+      byId("noResults").hidden=found.length>0;
+    }catch(e){byId("resultSummary").textContent="The public evidence registers could not all be loaded. Please retry later or use the official search links below. No personal clue was sent.";byId("noResults").hidden=false;}
+  });
+  byId("clear").addEventListener("click",()=>{fields.forEach(id=>{if(byId(id).tagName==="SELECT")byId(id).selectedIndex=0;else byId(id).value="";});byId("resultsPanel").hidden=true;byId("results").innerHTML="";byId("privacyStatus").textContent="Clues cleared from this page. Nothing was saved."});
+})();
+</script>
+</body></html>

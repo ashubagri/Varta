@@ -1,0 +1,98 @@
+"""Privacy and routing tests for the Individual Wealth Finder.
+
+The tests use only synthetic clues and public issuer-level CSV files. They do
+not access investor-level records or submit personal data to any service.
+"""
+import csv
+import re
+import unittest
+from html.parser import HTMLParser
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+PAGE = ROOT / "individual-wealth-finder.html"
+
+
+class LinkCollector(HTMLParser):
+    def __init__(self):
+        super().__init__()
+        self.links = []
+    def handle_starttag(self, tag, attrs):
+        if tag == "a":
+            self.links.append(dict(attrs).get("href", ""))
+
+
+class IndividualWealthFinderPrivacyTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.html = PAGE.read_text(encoding="utf-8")
+    
+    def test_page_is_linked_from_forgotten_shareholders(self):
+        landing = (ROOT / "forgotten-shareholders.html").read_text(encoding="utf-8")
+        self.assertIn('href="individual-wealth-finder.html"', landing)
+        self.assertIn("Individual Wealth Finder", landing)
+        sitemap = (ROOT / "sitemap.xml").read_text(encoding="utf-8")
+        self.assertIn("https://ashubagri.github.io/Varta/individual-wealth-finder.html", sitemap)
+
+    def test_personal_clue_fields_are_optional_and_not_sensitive_identifiers(self):
+        for field in ("holderName", "familyName", "oldAddress", "company", "holdingType", "holderStatus"):
+            self.assertIn(f'id="{field}"', self.html)
+        for forbidden in ('id="pan"', 'id="aadhaar"', 'id="otp"', 'id="bankAccount"',
+                          'id="folio"', 'id="dpClientId"', 'type="file"'):
+            self.assertNotIn(forbidden, self.html.lower())
+
+    def test_personal_clues_are_not_persisted_or_sent(self):
+        for forbidden in ("localStorage", "sessionStorage", "indexedDB", "sendBeacon",
+                          "URLSearchParams", "location.search", "navigator.sendBeacon"):
+            self.assertNotIn(forbidden.lower(), self.html.lower())
+        self.assertNotRegex(self.html, r"fetch\s*\([^)]*(holderName|familyName|oldAddress)")
+        self.assertIn("fetch(src.file", self.html)
+        self.assertIn("Personal name and family-name clues are not sent", self.html)
+
+    def test_only_fixed_public_issuer_csv_sources_are_fetched(self):
+        expected = (
+            "issuer-dividend-disclosures.csv",
+            "corporate-action-history.csv",
+            "company-name-successor-events.csv",
+            "iepf-issuer-filing-index.csv",
+        )
+        for filename in expected:
+            self.assertIn(filename, self.html)
+            path = ROOT / "data" / "forgotten-shareholders" / filename
+            self.assertTrue(path.is_file(), filename)
+            with path.open(encoding="utf-8-sig", newline="") as handle:
+                rows = list(csv.DictReader(handle))
+            self.assertTrue(rows, filename)
+        self.assertEqual(self.html.count('file:"data/forgotten-shareholders/'), 4)
+
+    def test_official_personal_search_handoffs_are_present(self):
+        for url in (
+            "https://www.iepf.gov.in/",
+            "https://www.mca.gov.in/content/mca/global/en/mca/iepf-related-services.html",
+            "https://nsdl.co.in/",
+            "https://www.cdslindia.com/",
+        ):
+            self.assertIn(url, self.html)
+        self.assertIn("official mca/iepfa services", self.html.lower())
+        self.assertIn("Search Unclaimed / Unpaid Amount and Shares", self.html)
+        self.assertIn("Father/Husband Name", self.html)
+        self.assertIn("Folio Number", self.html)
+        self.assertIn("exact folio number printed on it", self.html.lower())
+
+    def test_links_do_not_embed_user_search_values(self):
+        parser = LinkCollector()
+        parser.feed(self.html)
+        for href in parser.links:
+            self.assertNotIn("holderName", href)
+            self.assertNotIn("familyName", href)
+            self.assertNotIn("oldAddress", href)
+            self.assertNotIn("company=", href.lower())
+
+    def test_results_are_explicitly_not_proof_of_ownership(self):
+        for phrase in ("not proof of ownership", "does not prove personal ownership",
+                       "verified holding", "verified entitlement", "no recovery or claim approval is guaranteed"):
+            self.assertIn(phrase, self.html.lower())
+
+
+if __name__ == "__main__":
+    unittest.main()

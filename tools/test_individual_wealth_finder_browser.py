@@ -1,0 +1,119 @@
+"""Real-browser privacy and functional acceptance tests for Individual Wealth Finder.
+
+Uses synthetic sentinel values only. Verifies browser-local handling, fixed public
+CSV requests, no URL/storage leakage, clear/no-result/error states and basic labels.
+"""
+from functools import partial
+from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
+from pathlib import Path
+from threading import Thread
+
+
+ROOT = Path(__file__).resolve().parents[1]
+PAGE = "individual-wealth-finder.html"
+
+
+class QuietHandler(SimpleHTTPRequestHandler):
+    def log_message(self, *_args):
+        pass
+
+
+def main():
+    # Imported at runtime because unittest discovers this file before the
+    # workflow installs Playwright; only the dedicated browser step needs it.
+    from playwright.sync_api import sync_playwright
+
+    server = ThreadingHTTPServer(("127.0.0.1", 0), partial(QuietHandler, directory=str(ROOT)))
+    Thread(target=server.serve_forever, daemon=True).start()
+    base = f"http://127.0.0.1:{server.server_port}"
+    try:
+        with sync_playwright() as p:
+            browser = p.chromium.launch()
+            page = browser.new_page(viewport={"width": 390, "height": 844})
+            requests = []
+            page.on("request", lambda req: requests.append({
+                "method": req.method, "url": req.url, "body": req.post_data or ""
+            }))
+            for width, height in [(360, 800), (390, 844), (768, 1024)]:
+                page.set_viewport_size({"width": width, "height": height})
+                response = page.goto(f"{base}/{PAGE}", wait_until="domcontentloaded")
+                assert response and response.status == 200, f"Finder failed at {width}px"
+                assert page.locator("h1").inner_text().strip() == "Individual Wealth Finder"
+                dimensions = page.evaluate("""() => ({
+                  viewport: document.documentElement.clientWidth,
+                  document: document.documentElement.scrollWidth,
+                  body: document.body.scrollWidth
+                })""")
+                assert dimensions["document"] <= dimensions["viewport"] + 2, f"Horizontal overflow at {width}px: {dimensions}"
+                assert dimensions["body"] <= dimensions["viewport"] + 2, f"Body overflow at {width}px: {dimensions}"
+
+            # Basic accessible structure: every form control has an associated label,
+            # and primary actions expose readable names.
+            for control in ["holderName", "familyName", "oldAddress", "company", "holdingType", "holderStatus"]:
+                assert page.locator(f'label[for="{control}"]').count() == 1, f"Missing label for {control}"
+            assert page.get_by_role("button", name="Find public company evidence and next steps").count() == 1
+            assert page.get_by_role("button", name="Clear clues").count() == 1
+
+            sentinel_values = {
+                "holderName": "SYNTHETIC HOLDER PRIVACY 839201",
+                "familyName": "SYNTHETIC FAMILY PRIVACY 839202",
+                "oldAddress": "SYNTHETIC ADDRESS PRIVACY 839203",
+                "company": "RADICO KHAITAN",
+            }
+            for field, value in sentinel_values.items():
+                page.locator(f"#{field}").fill(value)
+            page.locator("#find").click()
+            page.wait_for_function("document.querySelector('#resultSummary').textContent.includes('record(s) matched') || document.querySelector('#resultSummary').textContent.includes('could not all be loaded')", timeout=30000)
+            assert not page.locator("#resultsPanel").is_hidden()
+            assert "not transmitted or used for matching" in page.locator("#resultSummary").inner_text().lower()
+
+            state = page.evaluate("""() => ({
+              url: location.href,
+              local: Object.keys(localStorage),
+              session: Object.keys(sessionStorage),
+              cookies: document.cookie
+            })""")
+            assert state["url"] == f"{base}/{PAGE}", f"Search values altered URL: {state['url']}"
+            assert state["local"] == [] and state["session"] == [], f"Unexpected browser storage: {state}"
+            assert not state["cookies"], f"Unexpected cookies: {state['cookies']}"
+            all_requests = requests[:]
+            for request in all_requests:
+                assert request["method"] in ("GET", "HEAD"), f"Non-read request: {request}"
+                assert not request["body"], f"Request body transmitted: {request}"
+                for sentinel in sentinel_values.values():
+                    assert sentinel.lower() not in request["url"].lower(), f"Private clue leaked in URL: {request}"
+                    assert sentinel.lower() not in request["body"].lower(), f"Private clue leaked in body: {request}"
+                assert "?" not in request["url"], f"Unexpected query string in request: {request['url']}"
+            csv_requests = [r for r in all_requests if ".csv" in r["url"]]
+            assert csv_requests, "No fixed public CSV sources were requested"
+            assert all("/data/forgotten-shareholders/" in r["url"] for r in csv_requests), csv_requests
+
+            # A deliberately impossible company name must produce an honest no-match state.
+            page.locator("#company").fill("NO SUCH SYNTHETIC ISSUER 839204")
+            page.locator("#find").click()
+            page.wait_for_function("document.querySelector('#noResults').hidden === false", timeout=30000)
+            assert "does not mean that shares or dividends do not exist" in page.locator("#noResults").inner_text()
+
+            # Clear removes all clue values and closes the results panel.
+            page.locator("#clear").click()
+            for field in sentinel_values:
+                assert page.locator(f"#{field}").input_value() == "", f"Clear did not clear {field}"
+            assert page.locator("#resultsPanel").is_hidden()
+            assert page.locator("#privacyStatus").inner_text().startswith("Clues cleared")
+
+            # Network failure must produce a usable message, not a blank or false success.
+            page.route("**/issuer-dividend-disclosures.csv", lambda route: route.abort())
+            page.locator("#company").fill("RADICO KHAITAN")
+            page.locator("#find").click()
+            page.wait_for_function("document.querySelector('#resultSummary').textContent.includes('could not all be loaded')", timeout=30000)
+            assert "official search links below" in page.locator("#resultSummary").inner_text()
+            browser.close()
+    finally:
+        server.shutdown()
+
+    print("PASS: Individual Wealth Finder browser privacy, 3 responsive widths, fixed-source requests, no-result, clear, error and basic accessibility checks.")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
