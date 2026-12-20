@@ -69,3 +69,16 @@ Add one entry after each coherent committed batch:
 6. Commit validated work to `main` (or a dedicated branch followed by a reviewed merge); then update the handoff in the same coherent batch.
 
 This file is a coordination aid, not evidence of project completion or of any issuer-level fact.
+
+
+## Individual Wealth Finder priority handoff — 2026-12-20 22:07 Asia/Kolkata
+
+- Priority: Individual Wealth Finder only. Other VARTA feature, case-study, issuer-research, hydrogen-archive, SEO and cosmetic work is paused pending acceptance.
+- Main SHA fetched before this handoff edit: `f1dee1309cac63fc1be3c13ff275a45647ffb895`.
+- Official-source register update: added the IEPFA Investor Search Facility as an official personal-search hand-off. The row records the documented search modes (PAN; basic information such as name/DOB; company plus demat ID/folio), makes clear that the service is not a bulk public dataset, and prohibits VARTA from collecting credentials/identifiers or mirroring investor results. Source URLs and review date 2026-12-20 are included in `official-data-access-register.csv`.
+- The Forgotten Shareholders page links directly to `individual-wealth-finder.html`; the Finder page's public register adapters fetch issuer-level CSVs only. Personal clues remain browser-tab-only and are not placed in URLs or analytics.
+- GitHub state at review: 12 open PRs; unrelated PRs left untouched. Latest main prior to this batch was `da392af38ff8df94579937ee68c9ab2c6bdfd899`.
+- Prior Pages deployment for that main SHA: run 50631476782, build and deploy jobs successful. The new source-register commit did not yet have an associated push workflow run when checked. Live Pages requests could not be independently retrieved in this run (web fetch returned inaccessible; container DNS lookup failed). Do not claim fresh live mobile/desktop verification.
+- ChatGPT automations paused: IEPF Filing Watch and Hydrogen Archive Updates. Individual Wealth Finder remains enabled. Other already-paused automations remain paused.
+- Files changed in this batch: `data/forgotten-shareholders/official-data-access-register.csv` (new official IEPFA search row); this handoff file (this entry).
+- Next action: verify the new main push and site-check/Pages runs; then independently verify the live Forgotten Shareholders → Individual Wealth Finder path on mobile and desktop and close any remaining acceptance gaps. Do not resume unrelated work before all ten acceptance criteria pass.
