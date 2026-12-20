@@ -120,3 +120,14 @@ Do not describe nationwide individual search coverage as complete until a lawful
 - Added a former-name record for Suven Pharmaceuticals Limited → Cohance Lifesciences Limited, explicitly leaving effective date and old ISIN unresolved pending MCA/depository primary evidence.
 - New source links: Sandesh https://nsearchives.nseindia.com/annual_reports/AR_32231_SANDESH_2025_2026_A_6493975_27102026192359.pdf#page=75 ; Cohance https://nsearchives.nseindia.com/annual_reports/AR_30685_COHANCE_2025_2026_A_19070825_26082026195427.pdf#page=151 ; Allied Blenders https://nsearchives.nseindia.com/annual_reports/AR_29386_ABDL_2025_2026_A_12967305_12062026224123.pdf#page=116 .
 - IEPF workqueue adds Sandesh and Cohance issuer-level evidence rows, but original MCA IEPF-2/IEPF-4 receipts are not independently captured. These rows remain explicitly not verified as original MCA filings.
+
+
+## Additional verified-source batch — PR #123 (20 December 2026)
+
+Three further issuer annual reports were checked against their published tables and added as aggregate-only evidence:
+
+- Mahindra & Mahindra Financial Services Limited (CIN L65921MH1991PLC059642): FY2017-18 dividend ₹12,43,340 remitted to IEPF on 4-Sep-2025; separately, 5,921 shares transferred during FY2025-26 across eligible years. A further ₹5,89,099.50 on shares already held by IEPF is a distinct remittance and is not combined with the FY2017-18 dividend. Source: https://nsearchives.nseindia.com/annual_reports/AR_29455_M%26MFIN_2025_2026_A_14497256_25062026233609.pdf#page=139 (corporate governance section, printed pages 206-207).
+- Apollo Hospitals Enterprise Limited (CIN L85110TN1979PLC008035): FY2017-18 dividend ₹26,10,000 and 38,137 shares transferred during FY2025-26. Source: https://nsearchives.nseindia.com/annual_reports/AR_30122_APOLLOHOSP_2025_2026_A_16882027_01082026125310.pdf#page=7 (annual report table, notice page 2).
+- Ponni Sugars (Erode) Limited (CIN L15422TN1996PLC037200): FY2017-18 unpaid dividend ₹1,83,000 for 2,400 shareholders transferred 4-Sep-2025; separately 6,652 shares relating to 114 holders transferred 29-Sep-2025. Source: https://nsearchives.nseindia.com/annual_reports/AR_29281_PONNIERODE_2025_2026_A_5972534_27052026120531.pdf#page=63 (printed annual report page 63).
+
+The three entries have corresponding issuer-level IEPF-2 / IEPF-4 workqueue rows, but the original MCA filing receipts were not independently captured. They are not labelled as verified MCA form filings and contain no investor-level names. All amounts and share quantities remain separate units.
