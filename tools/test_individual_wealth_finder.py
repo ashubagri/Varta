@@ -133,6 +133,8 @@ class IndividualWealthFinderPrivacyTests(unittest.TestCase):
         self.assertIn("Next verification:", self.html)
         self.assertIn("Source title / reference:", self.html)
         self.assertIn("Issuer-year coverage:", self.html)
+        self.assertIn("Identifiers in source:", self.html)
+        self.assertIn("Multiple distinct issuer identities appear", self.html)
 
     def test_external_evidence_links_require_https(self):
         self.assertIn("function safeExternalUrl(value)", self.html)
