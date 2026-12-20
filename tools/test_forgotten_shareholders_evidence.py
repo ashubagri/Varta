@@ -734,6 +734,8 @@ class ForgottenShareholdersEvidenceTests(unittest.TestCase):
         self.assertIn("@media(prefers-reduced-motion:reduce)", page)
         self.assertIn('role="status" aria-live="polite" aria-atomic="true"', page)
         self.assertIn('<caption class="sr-only">Issuer-level IEPF filing research workqueue</caption>', page)
+        self.assertIn("<th>Issuer name in source register</th>", page)
+        self.assertNotIn("Issuer name in SEBI notice", page)
         for element_id in ("issuerCount", "issuerRows", "verifiedForms", "issuerCountText", "issuerRowsText", "iepf2ChecksText"):
             self.assertIn(f'id="{element_id}"', page)
         self.assertIn("new Set(data.map(x=>x[0]).filter(Boolean))", page)
