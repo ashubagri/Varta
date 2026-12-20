@@ -132,19 +132,19 @@ def main():
             # Normalised company-name matching accepts punctuation and legal-suffix variants.
             page.locator("#company").fill("Akshar-Spintex Limited")
             page.locator("#find").click()
-            page.wait_for_function("document.querySelector('#resultSummary').textContent.includes('record(s) matched')", timeout=30000)
+            page.wait_for_function("(needle) => document.querySelector('#results').innerText.toLowerCase().includes(needle)", arg="akshar spintex", timeout=30000)
             assert "akshar spintex" in page.locator("#results").inner_text().lower()
 
             # Former legal name must find the issuer's successor record.
             page.locator("#company").fill("Suven Pharmaceuticals Limited")
             page.locator("#find").click()
-            page.wait_for_function("document.querySelector('#resultSummary').textContent.includes('record(s) matched')", timeout=30000)
+            page.wait_for_function("(needle) => document.querySelector('#results').innerText.toLowerCase().includes(needle)", arg="cohance lifesciences", timeout=30000)
             assert "cohance lifesciences" in page.locator("#results").inner_text().lower()
 
             # Historical aliases from the separate evidence register must be searchable and remain source-labelled.
             page.locator("#company").fill("Interactive Financial Services Limited")
             page.locator("#find").click()
-            page.wait_for_function("document.querySelector('#resultSummary').textContent.includes('record(s) matched')", timeout=30000)
+            page.wait_for_function("(needle) => document.querySelector('#results').innerText.toLowerCase().includes(needle)", arg="ideaum technologies limited", timeout=30000)
             alias_result = page.locator("#results").inner_text().lower()
             assert "ideaum technologies limited" in alias_result
             assert "provisional" in alias_result
@@ -158,7 +158,7 @@ def main():
             ]:
                 page.locator("#company").fill(old_name)
                 page.locator("#find").click()
-                page.wait_for_function("document.querySelector('#resultSummary').textContent.includes('record(s) matched')", timeout=30000)
+                page.wait_for_function("(needle) => document.querySelector('#results').innerText.toLowerCase().includes(needle)", arg=current_name.lower(), timeout=30000)
                 results_text = page.locator("#results").inner_text().lower()
                 assert current_name.lower() in results_text, f"Historical name did not resolve: {old_name}"
 
@@ -170,7 +170,7 @@ def main():
             ]:
                 page.locator("#company").fill(company)
                 page.locator("#find").click()
-                page.wait_for_function("document.querySelector('#resultSummary').textContent.includes('record(s) matched')", timeout=30000)
+                page.wait_for_function("(needle) => document.querySelector('#results').innerText.toLowerCase().includes(needle)", arg=expected.lower(), timeout=30000)
                 results_text = page.locator("#results").inner_text().lower()
                 assert expected in results_text, f"Missing expected evidence for {company}"
                 assert source_title.lower() in results_text, f"Missing source title for {company}"
@@ -179,7 +179,7 @@ def main():
             # IEPF workqueue results should expose the issuer's primary annual report, not only the MCA portal.
             page.locator("#company").fill("Apollo Hospitals Enterprise Limited")
             page.locator("#find").click()
-            page.wait_for_function("document.querySelector('#resultSummary').textContent.includes('record(s) matched')", timeout=30000)
+            page.wait_for_function("document.querySelector('#results a[href*=\"AR_30122_APOLLOHOSP\"]') !== null", timeout=30000)
             assert page.locator('#results a[href*="AR_30122_APOLLOHOSP"]').count() >= 1, "Primary Apollo annual report link missing from IEPF results"
 
             # A full legal suffix must not collapse a private company into a public-company name.
