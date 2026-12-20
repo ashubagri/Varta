@@ -221,13 +221,13 @@ def main():
             duplicate_csv = (
                 "record_id,issuer_name,record_type,financial_year,disclosure_date,dividend_year_or_period,"
                 "unpaid_amount,amount_unit,transfer_due_date,security_or_share_note,evidence_status,"
-                "source_title,source_url,review_note,cin\\n"
+                "source_title,source_url,review_note,cin\n"
                 "SYN-DUP-01,Synthetic Duplicate Issuer 839205 Limited,Unpaid dividend notice,2025-26,2026-05-31,"
                 "2025-26,1000,INR,2026-09-30,Issuer record A,Partial,Synthetic notice A,https://example.com/a,"
-                "Separate synthetic legal entity A,L12345MH2020PLC000001\\n"
+                "Separate synthetic legal entity A,L12345MH2020PLC000001\n"
                 "SYN-DUP-02,Synthetic Duplicate Issuer 839205 Limited,IEPF transfer notice,2025-26,2026-06-30,"
                 "2025-26,2000,INR,2026-10-31,Issuer record B,Conflicting,Synthetic notice B,https://example.com/b,"
-                "Separate synthetic legal entity B,L54321DL2021PLC000002\\n"
+                "Separate synthetic legal entity B,L54321DL2021PLC000002\n"
             )
             page.route("**/issuer-dividend-disclosures.csv", lambda route: route.fulfill(
                 status=200, content_type="text/csv", body=duplicate_csv
