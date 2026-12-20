@@ -88,6 +88,31 @@ class IndividualWealthFinderPrivacyTests(unittest.TestCase):
             self.assertNotIn("oldAddress", href)
             self.assertNotIn("company=", href.lower())
 
+    def test_company_matcher_is_scoped_to_issuer_name_fields(self):
+        self.assertIn("function matchIssuerName(query,row,source)", self.html)
+        self.assertIn("matchFields:", self.html)
+        self.assertIn("All distinctive company-name terms match", self.html)
+        self.assertNotIn("nameMatches(company,candidates)", self.html)
+        self.assertIn("function coreTokens(value)", self.html)
+
+    def test_external_evidence_links_require_https(self):
+        self.assertIn("function safeExternalUrl(value)", self.html)
+        self.assertIn('url.protocol!=="https:"', self.html)
+        self.assertIn("url.username||url.password", self.html)
+        self.assertIn("Source link withheld because it is not a valid HTTPS URL", self.html)
+
+    def test_live_coverage_is_explicitly_not_nationwide(self):
+        self.assertIn('id="coveragePanel"', self.html)
+        self.assertIn('id="coverageRows"', self.html)
+        self.assertIn("coverage denominator: not available", self.html.lower())
+        self.assertIn("not a national coverage denominator", self.html.lower())
+        self.assertIn("Coverage unavailable", self.html)
+
+    def test_current_official_and_legacy_search_routes_are_distinguished(self):
+        self.assertIn("iepf-5-Claimant.html", self.html)
+        self.assertIn("MCA legacy investor-search help", self.html)
+        self.assertIn("IEPFA's personal search is a separate official service", self.html)
+
     def test_results_are_explicitly_not_proof_of_ownership(self):
         for phrase in ("not proof of ownership", "does not prove personal ownership",
                        "verified holding", "verified entitlement", "no recovery or claim approval is guaranteed"):
