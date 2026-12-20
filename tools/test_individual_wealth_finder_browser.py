@@ -250,7 +250,8 @@ def main():
             # Clear removes all clue values and closes the results panel.
             page.locator("#clear").click()
             for field in sentinel_values:
-                assert page.locator(f"#{field}").input_value() == "", f"Clear did not clear {field}"
+                expected_value = "unknown" if field == "familyRelation" else ""
+                assert page.locator(f"#{field}").input_value() == expected_value, f"Clear did not reset {field}"
             assert page.locator("#resultsPanel").is_hidden()
             assert page.locator("#privacyStatus").inner_text().startswith("Clues cleared")
 
