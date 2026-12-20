@@ -96,3 +96,17 @@ Release 1 is a deployed privacy-first discovery guide plus local company-clue se
 6. Re-run all browser/privacy tests and the live deployment verification after every material change.
 
 Do not describe nationwide individual search coverage as complete until a lawful source, coverage denominator, privacy review and tested end-to-end investor-level workflow actually exist. Continue Individual Wealth Finder as the sole VARTA priority.
+
+
+## Release 2 candidate — evidence expansion and accessibility (20 December 2026, IST)
+
+- PR #123: https://github.com/ashubagri/Varta/pull/123 (open; do not describe as merged or deployed until CI and live verification pass).
+- Branch: `feature/iwf-verified-issuer-accessibility-20261220`; latest observed head: `51607713ce06bb223855a60f938224766b71cd9c`.
+- Added three issuer-level primary annual-report disclosures: Blue Star Limited (₹63,57,862.50 FY2016-17 unpaid dividend transferred to IEPF during FY2024-25); UltraTech Cement Limited (₹1,66,23,660 FY2016-17 unpaid dividend transferred during FY2024-25); Akshar Spintex Limited (₹36,333.59 FY2023-24 unclaimed dividend, with annual report stating IEPF-2 filed and the seven-year period not elapsed; not a completed IEPF transfer).
+- Primary source links: Blue Star BSE filing https://www.bseindia.com/xml-data/corpfiling/AttachHis/9e3eb47f-875f-4aa8-9db9-22dd8c73a23a.pdf#page=176 ; UltraTech BSE filing https://www.bseindia.com/xml-data/corpfiling/AttachHis/d7e47648-aef8-427b-b56e-b442f5e5ac3d.pdf#page=148 ; Akshar Spintex NSE annual report https://nsearchives.nseindia.com/annual_reports/AR_32267_AKSHAR_2025_2026_U_8680774_04122026141108.pdf#page=61 .
+- Added matching rows in the IEPF issuer workqueue with CINs, review date, source URLs and careful filing status. Original MCA IEPF-2 filing receipts are not independently retrieved for Blue Star or UltraTech; Akshar's report explicitly says IEPF-2 was filed but its original MCA receipt has not been retrieved. No IEPF-4 personal investor data was copied.
+- Company clue matching now normalises Unicode accents, punctuation and common legal suffixes and supports token-based match. This is a discovery aid, not legal identity resolution; ambiguous/common-name matches must be manually confirmed.
+- Accessibility updates: skip-to-main link is first keyboard stop; visible focus; labelled primary navigation; main landmark; result/privacy live status; reduced-motion handling; search button busy/disabled state; keyboard and normalised matching assertions added to browser tests.
+- Measured data after the additions (recompute from committed CSVs at PR head): dividend disclosure records and distinct issuers: 33 / 16; IEPF workqueue rows and distinct issuer names: 146 / 71. These remain curated issuer-level evidence, not a national investor register.
+- PR checks observed at handoff: site checks run 50569543300 queued; CodeQL run 50569540259 queued; GitLab mirror run 50569533905 queued. Re-fetch statuses before any merge decision.
+- Next actions: resolve all CI failures; add more primary-source issuer coverage with denominator and freshness metadata; verify CIN and historical-name/ISIN continuity from MCA/SEBI/exchange/depository records; conduct keyboard/screen-reader/contrast audit; then merge, deploy and verify live site. Keep nationwide investor-name matching on official authenticated services unless a lawful, public and technically supported interface is documented.
