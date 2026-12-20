@@ -184,3 +184,23 @@ The three entries have corresponding issuer-level IEPF-2 / IEPF-4 workqueue rows
 
 - The IEPF index page's dated-disclosure history is now synchronized with the supplemental issuer evidence: `iepf-public-disclosures.csv` contains 20 public issuer disclosure rows, including the nine supplemental issuers, Blue Star and UltraTech FY2025-26 updates, and Cohance/UltraTech pre-transfer notices.
 - The page now labels these as issuer disclosures (not annual reports only) and retains source titles/links and scope notes. Browser acceptance checks the 20-row history count along with 79 issuers, 158 form-workqueue rows and zero original MCA form rows independently verified.
+
+
+## Release 2 merge and live deployment verification — 20 December 2026
+
+- PR #123 merged by squash: https://github.com/ashubagri/Varta/pull/123
+- Merge commit: `e526505540c656fe014208047d97aa7e98d3d3a3`.
+- GitHub Pages deployment: run 50572520665 — success. Live URLs: https://ashubagri.github.io/Varta/individual-wealth-finder.html and https://ashubagri.github.io/Varta/iepf-filing-index.html.
+- Main-branch site checks: run 50572522062 — success, including Python/unit tests, HTML/local-link validation, sitemap, responsive checks and browser privacy/accessibility acceptance.
+- Main CodeQL: run 50572521585 — all three analyses (Actions, Python, JavaScript/TypeScript) succeeded.
+- GitLab mirror: run 50572522085 — success.
+- Live TinyFish page fetch confirms both pages return the expected titles, canonical URLs and indexable metadata. Direct live CSV fetch confirms: IEPF workqueue 158 rows; public IEPF history 20 rows; issuer dividend disclosures 43 rows; issuer alias evidence 6 rows. These are public aggregate issuer-level records, not person-wise holdings.
+- A separate interactive live-browser run was not started because the connected TinyFish wallet was below its minimum balance. The CI Playwright browser suite did pass on the PR head and the live CSV assets were fetched directly. Do not claim the separate live browser session ran.
+
+### Remaining acceptance work (not complete)
+
+1. Capture and independently verify original MCA IEPF-2/IEPF-4 filing records for each issuer before changing any workqueue row to original-form verified. Current 158 rows are research rows; original MCA form verification count remains 0.
+2. Expand primary issuer evidence beyond the current 24 issuer names in the dividend disclosure register and 79 issuer IDs in the workqueue, with clear coverage denominator, source date and evidence class.
+3. Complete CIN/name history and exchange/depository ISIN lifecycle crosswalks, especially former-name and successor relationships; do not infer old physical certificate continuity from a name match alone.
+4. Continue accessibility review with real assistive technology and contrast testing across the remaining shareholder pages; current automated browser checks cover the Finder and IEPF index pages.
+5. Keep the Individual Wealth Finder as the sole VARTA development priority until these gates are addressed. Never claim nationwide person-wise coverage or a confirmed personal holding based on issuer-level evidence.
