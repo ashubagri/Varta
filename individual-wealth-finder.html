@@ -7,7 +7,7 @@
 <link rel="canonical" href="https://ashubagri.github.io/Varta/individual-wealth-finder.html">
 <meta name="robots" content="index,follow"><link rel="stylesheet" href="css/style.css">
 <style>
-.iwf{max-width:1080px;margin:auto;padding:28px 18px}.iwf p,.iwf li{line-height:1.7;color:#475569}.iwf .panel{border:1px solid #dbe3ec;border-radius:14px;padding:18px;margin:16px 0;background:#fff}.iwf .notice{padding:14px 16px;border-left:4px solid #b45309;background:#fff7ed;border-radius:8px;line-height:1.7}.iwf .safe{padding:14px 16px;border-left:4px solid #0f766e;background:#f0fdfa;border-radius:8px;line-height:1.7}.iwf .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.iwf label{display:block;font-weight:650;margin:10px 0 4px}.iwf input,.iwf select{width:100%;padding:11px;border:1px solid #94a3b8;border-radius:8px;font:inherit}.iwf button{padding:11px 16px;border:0;border-radius:8px;background:#174b8c;color:#fff;font-weight:650;cursor:pointer;margin:8px 8px 0 0}.iwf button.secondary{background:#475569}.iwf .results{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.iwf .result{border:1px solid #dbe3ec;border-radius:10px;padding:14px}.iwf .muted{font-size:.92rem;color:#64748b}.iwf .tag{display:inline-block;background:#e2e8f0;color:#334155;border-radius:999px;padding:3px 8px;font-size:.82rem;margin:2px}.iwf a{overflow-wrap:anywhere}.iwf a:focus-visible,.iwf button:focus-visible,.iwf input:focus-visible,.iwf select:focus-visible{outline:3px solid #b45309;outline-offset:3px}.iwf .skip-link{position:absolute;left:-9999px;top:8px;background:#fff;color:#0f172a;padding:10px 14px;z-index:1000}.iwf .skip-link:focus{left:12px}.iwf button:disabled{opacity:.65;cursor:wait}@media(prefers-reduced-motion:reduce){.iwf *{scroll-behavior:auto!important;transition:none!important;animation:none!important}}.iwf [hidden]{display:none!important}@media(max-width:700px){.iwf .grid,.iwf .results{grid-template-columns:1fr}.iwf{padding:20px 13px}.iwf button{width:100%}}
+.iwf{max-width:1080px;margin:auto;padding:28px 18px}.iwf p,.iwf li{line-height:1.7;color:#475569}.iwf .panel{border:1px solid #dbe3ec;border-radius:14px;padding:18px;margin:16px 0;background:#fff}.iwf .notice{padding:14px 16px;border-left:4px solid #b45309;background:#fff7ed;border-radius:8px;line-height:1.7}.iwf .safe{padding:14px 16px;border-left:4px solid #0f766e;background:#f0fdfa;border-radius:8px;line-height:1.7}.iwf .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.iwf label{display:block;font-weight:650;margin:10px 0 4px}.iwf input,.iwf select{width:100%;padding:11px;border:1px solid #94a3b8;border-radius:8px;font:inherit}.iwf button{padding:11px 16px;border:0;border-radius:8px;background:#174b8c;color:#fff;font-weight:650;cursor:pointer;margin:8px 8px 0 0}.iwf button.secondary{background:#475569}.iwf .results{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.iwf .result{border:1px solid #dbe3ec;border-radius:10px;padding:14px}.iwf .muted{font-size:.92rem;color:#64748b}.iwf .tag{display:inline-block;background:#e2e8f0;color:#334155;border-radius:999px;padding:3px 8px;font-size:.82rem;margin:2px}.iwf a{overflow-wrap:anywhere}.iwf a:focus-visible,.iwf button:focus-visible,.iwf input:focus-visible,.iwf select:focus-visible{outline:3px solid #b45309;outline-offset:3px}.iwf .skip-link{position:absolute;left:-9999px;top:8px;background:#fff;color:#0f172a;padding:10px 14px;z-index:1000}.iwf .skip-link:focus{left:12px}.skip-link:focus-visible{outline:3px solid #b45309;outline-offset:3px}.iwf button:disabled{opacity:.65;cursor:wait}@media(prefers-reduced-motion:reduce){.iwf *{scroll-behavior:auto!important;transition:none!important;animation:none!important}}.iwf [hidden]{display:none!important}@media(max-width:700px){.iwf .grid,.iwf .results{grid-template-columns:1fr}.iwf{padding:20px 13px}.iwf button{width:100%}}
 </style>
 </head>
 <body>
@@ -79,9 +79,9 @@
   async function load(src){const response=await fetch(src.file,{cache:"no-store"});if(!response.ok)throw new Error("Could not load "+src.file);return parseCSV(await response.text());}
   function esc(v){return String(v||"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
   function normaliseName(value){
-    return String(value||"").normalize("NFKD").replace(/[\\u0300-\\u036f]/g,"").toUpperCase()
-      .replace(/&/g," AND ").replace(/\\bPRIVATE\\b/g,"")
-      .replace(/\\bLIMITED\\b/g," LTD ").replace(/[^A-Z0-9]+/g," ").trim().replace(/\\s+/g," ");
+    return String(value||"").normalize("NFKD").replace(/[\u0300-\u036f]/g,"").toUpperCase()
+      .replace(/&/g," AND ").replace(/\bPRIVATE\b/g,"")
+      .replace(/\bLIMITED\b/g," LTD ").replace(/[^A-Z0-9]+/g," ").trim().replace(/\s+/g," ");
   }
   function nameMatches(query,values){
     const q=normaliseName(query);if(!q)return false;
@@ -100,7 +100,7 @@
     byId("resultsPanel").hidden=false;byId("results").innerHTML="";byId("noResults").hidden=true;
     if(!company){
       byId("resultSummary").textContent="No company clue entered. VARTA cannot perform a private nationwide investor-name search. Use the official personal-search links below; your name clues remain only in this tab.";
-      byId("noResults").hidden=false;return;
+      byId("noResults").hidden=false;byId("find").disabled=false;byId("find").removeAttribute("aria-busy");return;
     }
     byId("resultSummary").textContent="Searching VARTA's public issuer-level registers for the company clue. Personal name and family-name clues are not sent to these datasets or matched against investor records.";
     try{
