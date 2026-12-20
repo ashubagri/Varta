@@ -49,6 +49,15 @@ class IndividualWealthFinderPrivacyTests(unittest.TestCase):
         self.assertIn("fetch(src.file", self.html)
         self.assertIn("Personal name and family-name clues are not sent", self.html)
 
+    def test_name_variations_and_family_relation_are_local_only_fields(self):
+        self.assertIn('id="nameVariants"', self.html)
+        self.assertIn('id="familyRelation"', self.html)
+        self.assertIn('value="father">Father\'s name', self.html)
+        self.assertIn('value="husband">Husband\'s name', self.html)
+        self.assertIn('id="certificateClue"', self.html)
+        self.assertIn("Do not enter PAN, Aadhaar, OTP, bank details", self.html)
+        self.assertIn("nameVariants", self.html[self.html.index('const fields='):self.html.index('const sources=')])
+
     def test_only_fixed_public_issuer_csv_sources_are_fetched(self):
         expected = (
             "issuer-dividend-disclosures.csv",
