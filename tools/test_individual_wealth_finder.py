@@ -124,7 +124,11 @@ class IndividualWealthFinderPrivacyTests(unittest.TestCase):
         ):
             self.assertIn(url, self.html)
         self.assertIn("official mca/iepfa services", self.html.lower())
+        self.assertIn("https://www.unclaimedassetsportal.in", self.html)
+        self.assertIn("https://iepfa.gov.in/login", self.html)
+        self.assertIn("29 May 2026", self.html)
         self.assertIn("Search Unclaimed / Unpaid Amount and Shares", self.html)
+        self.assertIn("historical guidance only", self.html)
         self.assertIn("Father/Husband Name", self.html)
         self.assertIn("Folio Number", self.html)
         self.assertIn("exact folio number printed on it", self.html.lower())
