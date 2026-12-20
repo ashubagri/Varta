@@ -56,9 +56,9 @@ The queue contains 352 rows, not the originally planned 350, because additional 
 
 Source: `data/forgotten-shareholders/iepf-issuer-filing-index.csv`
 
-- Total issuer/form rows: **140**
+- Total issuer/form rows: **150**
 - Rows with an issuer-specific original IEPF-2/IEPF-4 filing captured and verified in this register: **0**
-- All 140 currently state that the original issuer-specific filing is not verified/captured.
+- All 150 currently state that the original issuer-specific filing is not verified/captured.
 
 A public issuer disclosure is not automatically an original MCA filing. A failed search is not proof that no filing exists. Never copy investor-wise IEPF-4 data or personal shareholder information into this public repository.
 
@@ -101,7 +101,7 @@ Existing repository pages and tools include the main knowledge sections and shar
 2. **Verify deployment:** confirm GitHub Pages deployment and open the live homepage plus key shareholder pages. Record exact URLs and test results.
 3. **Continue legal identity resolution:** use primary MCA, exchange and issuer evidence; preserve conflicts; do not auto-merge names.
 4. **Annual reports:** continue the 352-row register using the actual report and page-level evidence. Keep restricted and unchecked rows distinct.
-5. **IEPF:** continue the 140 issuer/form checks only after identity gates; distinguish original filings from issuer disclosures and inaccessible portal data.
+5. **IEPF:** continue the 150 issuer/form checks only after identity gates; distinguish original filings from issuer disclosures and inaccessible portal data.
 6. **National MCA expansion:** establish lawful, documented national data coverage and reconcile source vintage, resource IDs, API pagination, checkpoints and duplicates. The 70-name candidate checkpoint is not the national result.
 7. **Corporate actions and successor securities:** require primary scheme, exchange, issuer, RTA or depository evidence before linking securities or calculating shareholder wealth history.
 8. **Product features:** validate each public tool with tests, data provenance, privacy review and clear limitations before marking it complete.
@@ -308,7 +308,7 @@ PR #98, #90, #89, #83, #81, #80, #79, #78, #77, #76, #40 and #41 remain open alo
 - Candidate outcomes: 19 exact-name candidate rows; 100 alias-variant candidate rows; 109 no-match rows. All require further legal-identity verification; none of these counts is a verified identity total.
 - Issuer verification register: 124 rows; security-history register: 102 rows.
 - Annual-report workqueue: 352 rows; 16 reviewed; 5 restricted; 331 not yet checked.
-- IEPF issuer/form index: 140 rows; zero original issuer-specific filings currently captured/verified in that index. This is not proof that companies have not filed.
+- IEPF issuer/form index: 150 rows; zero original issuer-specific filings currently captured/verified in that index. This is not proof that companies have not filed.
 
 ### Deployment and automation checkpoint
 - GitHub Pages deployment for main SHA `259773bfe8b737aec2896431dd39714ff756f1cd`: run 50522963852 success.
