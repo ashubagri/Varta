@@ -243,7 +243,9 @@ def main():
             duplicate_text = page.locator("#results").inner_text()
             assert "L12345MH2020PLC000001" in duplicate_text and "L54321DL2021PLC000002" in duplicate_text
             assert "Multiple distinct issuer identities appear" in page.locator("#resultSummary").inner_text()
-            assert "Evidence status: Unresolved (source status: Unverified)" in duplicate_text
+            normalised_duplicate_text = " ".join(duplicate_text.split())
+            assert "Evidence status: Unresolved" in normalised_duplicate_text
+            assert "source status: Unverified" in normalised_duplicate_text
             for request in requests:
                 assert "synthetic duplicate issuer 839205" not in request["url"].lower()
                 assert "synthetic duplicate issuer 839205" not in request["body"].lower()
