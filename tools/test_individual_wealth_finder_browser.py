@@ -166,7 +166,7 @@ def main():
             for company, expected, source_title in [
                 ("ACC Limited", "seven dividend periods", "ACC Limited Annual Report 2025-26"),
                 ("Birla Corporation Limited", "34,14,704.55", "Birla Corporation Limited Annual Report 2025-26"),
-                ("Infosys Limited", "14,35,117 Infosys shares held by IEPF", "Infosys Limited Integrated Annual Report 2025-26"),
+                ("Infosys Limited", "14,35,117 shares held by IEPF", "Infosys Limited Integrated Annual Report 2025-26"),
             ]:
                 page.locator("#company").fill(company)
                 page.locator("#find").click()
