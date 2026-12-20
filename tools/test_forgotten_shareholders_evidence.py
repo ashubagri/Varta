@@ -942,7 +942,11 @@ class ForgottenShareholdersEvidenceTests(unittest.TestCase):
         security = read_rows(DATA / "issuer-security-history.csv")
         self.assertTrue(ids.issubset({row["varta_id"] for row in security}))
         index = read_rows(DATA / "iepf-issuer-filing-index.csv")
-        for varta_id in ids:
+        self.assertEqual(len(index), 158)
+        index_ids = {row["varta_id"] for row in index}
+        self.assertEqual(len(index_ids), 79)
+        self.assertTrue(index_ids.issubset(set(master_ids)))
+        for varta_id in index_ids:
             forms = {row["form_type"] for row in index if row["varta_id"] == varta_id}
             self.assertEqual(forms, {"IEPF-2", "IEPF-4"})
         self.assertNotIn("VFS-0076", {row["varta_id"] for row in index})
