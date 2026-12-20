@@ -23,13 +23,17 @@
 <h2>1. Organise the clues you already have</h2>
 <p>Enter only what is useful to you. These fields stay in this tab and are not used to query VARTA servers.</p>
 <div class="grid" role="group" aria-label="Private discovery clues">
-<div><label for="holderName">Shareholder name / spelling variant (optional)</label><input id="holderName" maxlength="120" autocomplete="off" placeholder="Use your own private notes"></div>
-<div><label for="familyName">Father's / husband's name (optional)</label><input id="familyName" maxlength="120" autocomplete="off" placeholder="For official search cross-check"></div>
+<div><label for="holderName">Shareholder name / one spelling (optional)</label><input id="holderName" maxlength="120" autocomplete="off" placeholder="Keep your own private note"></div>
+<div><label for="nameVariants">Other spellings / previous names (optional)</label><textarea id="nameVariants" maxlength="400" rows="2" autocomplete="off" placeholder="One variation per line; use only your private notes"></textarea></div>
+<div><label for="familyRelation">Family-name relationship</label><select id="familyRelation"><option value="unknown">Not sure</option><option value="father">Father's name</option><option value="husband">Husband's name</option></select></div>
+<div><label for="familyName">Father's or husband's name (optional)</label><input id="familyName" maxlength="120" autocomplete="off" placeholder="Keep the relationship selected above"></div>
 <div><label for="oldAddress">Former city or address clue (optional)</label><input id="oldAddress" maxlength="160" autocomplete="off" placeholder="City or old locality only"></div>
 <div><label for="company">Company name—current or historical (recommended)</label><input id="company" maxlength="180" autocomplete="off" placeholder="Name printed on certificate or dividend record"></div>
+<div><label for="certificateClue">Non-identifying certificate clue (optional)</label><input id="certificateClue" maxlength="160" autocomplete="off" placeholder="Approx. year / face value only; no numbers"></div>
 <div><label for="holdingType">What might exist?</label><select id="holdingType"><option value="unknown">Not sure</option><option value="physical">Old physical share certificate</option><option value="demat">Demat shares</option><option value="dividend">Unpaid dividend</option><option value="iepf">Shares / dividend transferred to IEPF</option><option value="suspense">Suspense / unclaimed account</option></select></div>
 <div><label for="holderStatus">Original holder's status</label><select id="holderStatus"><option value="alive">Alive</option><option value="deceased">Deceased / legal heir search</option><option value="joint">Joint holding</option><option value="unknown">Not known</option></select></div>
 </div>
+<p class="muted">Do not enter PAN, Aadhaar, OTP, bank details, signatures, full folio/DP/client IDs, certificate numbers or distinctive-number ranges. These clues stay in this tab; VARTA does not search private investor records.</p>
 <button id="find" type="button">Find public company evidence and next steps</button>
 <button id="clear" class="secondary" type="button">Clear clues</button>
 <p id="privacyStatus" class="muted" role="status" aria-live="polite" aria-atomic="true">No personal details are transmitted or stored by this page.</p>
@@ -81,7 +85,7 @@
 <script>
 (function(){
   const byId=id=>document.getElementById(id);
-  const fields=["holderName","familyName","oldAddress","company","holdingType","holderStatus"];
+  const fields=["holderName","nameVariants","familyRelation","familyName","oldAddress","company","certificateClue","holdingType","holderStatus"];
   const sources=[
     {file:"data/forgotten-shareholders/issuer-dividend-disclosures.csv",kind:"Issuer unpaid-dividend disclosure",scope:"issuer",labelFields:["issuer_name"],matchFields:["issuer_name"],name:"issuer_name",detail:"record_type",date:"disclosure_date",status:"evidence_status",url:"source_url"},
     {file:"data/forgotten-shareholders/iepf-public-disclosures.csv",kind:"Public IEPF issuer disclosure",scope:"issuer",labelFields:["issuer_name"],matchFields:["issuer_name"],name:"issuer_name",detail:"disclosure_type",date:"publication_date",status:"evidence_class",url:"source_url"},
@@ -231,7 +235,7 @@
   byId("find").addEventListener("click",async()=>{
     byId("find").disabled=true;byId("find").setAttribute("aria-busy","true");
     const company=byId("company").value.trim().toLowerCase();
-    const holder=byId("holderName").value.trim(),family=byId("familyName").value.trim(),address=byId("oldAddress").value.trim();
+    const holder=byId("holderName").value.trim(),variants=byId("nameVariants").value.trim(),family=byId("familyName").value.trim(),familyRelation=byId("familyRelation").value,address=byId("oldAddress").value.trim(),certificateClue=byId("certificateClue").value.trim();
     byId("resultsPanel").hidden=false;byId("results").innerHTML="";byId("noResults").hidden=true;
     if(!company){
       byId("resultSummary").textContent="No company clue entered. VARTA cannot perform a private nationwide investor-name search. Use the official personal-search links below; your name clues remain only in this tab.";
@@ -251,7 +255,7 @@
       }
       const distinctIssuerKeys=new Set(found.map(x=>x.row.cin||x.row.CIN||x.row.candidate_CIN||x.row.candidate_cin||x.row.issuer_id||x.row.varta_id||"").filter(Boolean));
       const duplicateWarning=distinctIssuerKeys.size>1?" Multiple distinct issuer identities appear in these results; keep them separate and verify each source.":"";
-      byId("resultSummary").textContent=found.length+" public issuer-level record(s) matched the company-name fields across "+available.length+" of "+loaded.length+" registers. "+(loaded.length-available.length? (loaded.length-available.length)+" register(s) were unavailable; coverage is partial. ":"")+(holder||family||address?"Your personal clues were not transmitted or used for matching. ":"")+"A company-name match is a lead only."+duplicateWarning;
+      byId("resultSummary").textContent=found.length+" public issuer-level record(s) matched the company-name fields across "+available.length+" of "+loaded.length+" registers. "+(loaded.length-available.length? (loaded.length-available.length)+" register(s) were unavailable; coverage is partial. ":"")+(holder||variants||family||familyRelation!=="unknown"||address||certificateClue?"Your personal clues were not transmitted or used for matching. ":"")+"A company-name match is a lead only."+duplicateWarning;
       byId("results").innerHTML=found.slice(0,40).map(x=>renderCard(x.source,x.row,x.match,x.sourceRow)).join("");
       byId("noResults").hidden=found.length>0;
     }catch(e){byId("resultSummary").textContent="The public evidence registers could not all be loaded. Please retry later or use the official search links below. No personal clue was sent.";byId("noResults").hidden=false;byId("coveragePanel").hidden=false;byId("coverageSummary").textContent="Coverage unavailable: one or more public registers failed to load. No absence-of-holding conclusion is possible.";byId("coverageRows").innerHTML="<tr><td colspan='4'>Source register unavailable; retry later.</td></tr>";}finally{byId("find").disabled=false;byId("find").removeAttribute("aria-busy");}
