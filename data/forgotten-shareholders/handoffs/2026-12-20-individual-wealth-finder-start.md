@@ -131,3 +131,14 @@ Three further issuer annual reports were checked against their published tables 
 - Ponni Sugars (Erode) Limited (CIN L15422TN1996PLC037200): FY2017-18 unpaid dividend ₹1,83,000 for 2,400 shareholders transferred 4-Sep-2025; separately 6,652 shares relating to 114 holders transferred 29-Sep-2025. Source: https://nsearchives.nseindia.com/annual_reports/AR_29281_PONNIERODE_2025_2026_A_5972534_27052026120531.pdf#page=63 (printed annual report page 63).
 
 The three entries have corresponding issuer-level IEPF-2 / IEPF-4 workqueue rows, but the original MCA filing receipts were not independently captured. They are not labelled as verified MCA form filings and contain no investor-level names. All amounts and share quantities remain separate units.
+
+
+## Latest candidate snapshot and expanded accessibility gate — 20 December 2026
+
+- Candidate branch head after evidence additions and test updates: `b08f3632108c08dcf4c4ec6fae23f86b0ba23978`.
+- Dividend disclosure CSV now contains 39 unique records across 24 issuer names (record IDs unique). This is a curated disclosure register, not a comprehensive list of all issuers.
+- IEPF issuer workqueue contains 156 rows across 78 issuer names (IEPF-2 and IEPF-4 workqueue rows). These are not 156 verified original MCA filings. Original MCA filing receipts for newly added issuers remain explicitly unverified.
+- Additional primary annual-report sources checked and added: Mahindra & Mahindra Financial Services Limited, Apollo Hospitals Enterprise Limited and Ponni Sugars (Erode) Limited. The reported dividend amounts, transfer dates and share counts are kept separate and not treated as investor-specific amounts.
+- Browser acceptance suite now explicitly tests first keyboard stop and skip-link activation, focus visibility, main/navigation landmarks, live result/privacy status, 4.5:1 contrast for body/muted/button text, historical former-name matching (Suven Pharmaceuticals → Cohance Lifesciences), punctuation/legal-suffix matching, and rejection of a Private Limited false-positive, alongside privacy/network, no-result, clear, error and responsive tests.
+- CI failures observed on earlier commits were traced to stale row-count assertions and the new issuer workqueue status text; the test count was corrected to 39 and all six VFS-0076–0078 form rows were corrected to say original MCA receipts are not verified. Recheck CI on this latest head before merge.
+- Do not merge until all unit, browser, responsive, sitemap, link and CodeQL checks pass on the final PR head. Then deploy and verify the live page.
