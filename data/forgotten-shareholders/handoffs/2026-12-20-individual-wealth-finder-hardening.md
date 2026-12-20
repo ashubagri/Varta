@@ -9,6 +9,9 @@
 ## Sole scope
 This batch advances only the Individual Wealth Finder acceptance criteria. No unrelated VARTA feature, case study, research stream, automation or cosmetic work is part of this batch.
 
+## Public issuer/source registers included
+At the base-main snapshot, the Finder now loads 19 fixed CSV registers containing 1,470 rows in total (row counts: 46 dividend disclosures; 23 public IEPF disclosures; 7 corporate-action records; 10 company-name/successor events; 32 company-history events; 84 company-identity alias candidates; 13 primary-source alias evidence records; 115 issuer identity evidence rows; 114 issuer/security identity rows; 63 historical listing rows; 155 delisting/lifecycle rows; 164 IEPF issuer/form workqueue rows; 18 issuer IEPF evidence rows; 352 issuer-year coverage rows; 71 RTA routing research rows; 5 issuer/RTA service-route rows; 136 issuer verification rows; 10 national source coverage rows; 52 official data-access rows). These are mixed issuer-level evidence, candidate aliases, workqueue and source-access rows—not 1,470 verified issuers, investor records or claims. The two meta-registers are displayed in coverage but are not used for company-name matching. The live UI computes counts from the actual loaded files and marks each register Loaded or Unavailable.
+
 ## Files changed
 1. `individual-wealth-finder.html`
    - Replaced broad substring/token matching over action labels and detail fields with issuer-name-only matching.
@@ -42,7 +45,9 @@ This batch advances only the Individual Wealth Finder acceptance criteria. No un
 - NSDL guide: https://nsdl.com/an-investors-guide-to-claim-unclaimed-shares-and-dividends (retrieved 2026-12-20).
 
 ## Validation state
-- Existing main push checks at base SHA `26fbc9b875f91f9831d1fde2ba8b5fa272523ddc`: VARTA site checks and GitLab mirror completed successfully.
+- First browser run on the initial PR head: 159 Python unit tests passed; HTML/local-link and sitemap checks passed; 87 responsive checks across 29 pages and 3 widths passed. The first Finder browser run exposed an asynchronous test race while asserting a no-result state; the test now waits for the completed zero-result summary. The product search logic was not relaxed. A later browser test also exposed a five-register assumption; the Finder now includes 19 relevant public issuer/source registers and partial-source loading is explicitly tested.
+
+Existing main push checks at base SHA `26fbc9b875f91f9831d1fde2ba8b5fa272523ddc`: VARTA site checks and GitLab mirror completed successfully.
 - First browser run: Python suite passed (159 tests), site/link/sitemap checks passed, and 87 responsive checks across 29 pages passed. Finder browser suite exposed a test synchronization race: it asserted the no-result state while the async search was still pending. The test now waits for the completed zero-result summary; this is a test correction, not a relaxation of the expected no-match behavior. The updated branch run is pending.
 - Required next checks: full `python -m unittest discover -s tools -p 'test_*.py'`, site/link/sitemap validation, Playwright browser suite, 360/390/768/1280/1366px mobile, tablet and desktop responsive checks, privacy network inspection, then Pages deployment and live URL verification.
 - No completion claim is made until all checks pass.
