@@ -20,7 +20,8 @@ A public, source-linked research database for issuer-level unpaid dividend discl
 | issuer-dividend-disclosures.csv | One issuer disclosure / dividend period | Source, period, amount/unit, due or transfer date, evidence status |
 | issuer-iepfevidence-register.csv | One public issuer-level IEPF evidence item | Form/evidence type, date, source, public-data boundary |
 | delisting-evidence-register.csv | One listing/suspension/delisting event | Exchange, event type, effective date, primary order or explicit provisional status |
-| issuer-identity-evidence.csv | One notice-name to legal-entity candidate | CIN/name evidence and explicit match assessment |
+| issuer-verification-register.csv | One issuer candidate/legal-identity review record | Unique VARTA ID, candidate CIN, evidence status, primary sources, explicit unresolved fields |
+| issuer-identity-evidence.csv | One issuer-name to legal-entity candidate evidence record | CIN/name evidence and explicit match assessment |
 | company-name-successor-events.csv | One rename, merger or successor event | Old/new name, CIN/ISIN, effective date, primary filing |
 | corporate-action-history.csv | One corporate action per security/event | Action type, ratio, record/ex-date/effective date, source |
 | quantity-reconstruction-rules.csv | One calculation rule / linked event chain | Original holding date/quantity, verified events only, rounding rule |
@@ -72,3 +73,7 @@ Every imported record must include source URL, source date, retrieval/check date
 - `sebi-pr291-1999-annexure-b-cross-reference.md` records the 49 issuer names in SEBI Press Release PR 291/99 dated 17-Dec-1999. SEBI stated that these 49 companies were debarred from the capital market for five years after failing to respond to the 20-Sep-1999 show-cause notice.
 - Cross-reference to the 70-company starter cohort: 44 exact normalized name matches, four spelling/spacing variants held for manual review, and one Annexure B issuer (Caldyn Aircon Ltd.) not safely mapped to the cohort's Caldyn A Ltd. Do not auto-merge variants.
 - The order is historical. This record does not imply a current restriction, delisting, liquidation, CIN, ISIN, ownership or IEPF entitlement.
+
+
+### Supplemental listed-issuer records (VFS-0125–VFS-0133)
+These nine records are current listed-issuer annual-report evidence, separate from the historical SEBI/vanishing-company cohort. CIN/name association is supported by primary issuer annual reports; complete exchange/security history, ISIN lifecycle and holder-level entitlement are not inferred. The IEPF issuer workqueue has two form research rows per issuer, but these are not proof that original MCA IEPF-2/IEPF-4 filings have been retrieved. The annual-report disclosures are aggregate only.
