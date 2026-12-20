@@ -4,7 +4,7 @@
 - Repository: `ashubagri/Varta`
 - Main SHA at branch creation and last pre-edit re-fetch: `26fbc9b875f91f9831d1fde2ba8b5fa272523ddc`
 - Branch: `iwf-completion-hardening-20261220-1015`
-- Current branch head: `c0d73db5f7b6d6958a8ac83da6daaf01194dbb7b`.
+- Current branch head before this checkpoint update: `43a3f44d8aa4c469dc5014166fc17b65a39e6dc7`.
 - No force-push; no main files overwritten.
 
 ## Sole scope
@@ -55,10 +55,16 @@ Existing main push checks at base SHA `26fbc9b875f91f9831d1fde2ba8b5fa272523ddc`
 - No completion claim is made until all checks pass.
 
 ## Latest file and workflow checkpoint
-- Latest changed files: `individual-wealth-finder.html`, `tools/test_individual_wealth_finder.py`, `tools/test_individual_wealth_finder_browser.py`, and this handoff.
-- Latest-head site-check run: [50583500416](https://github.com/ashubagri/Varta/actions/runs/50583500416). Python test/compile, HTML/local-link and sitemap steps passed; browser dependencies were installing when this checkpoint was refreshed. Responsive and Finder browser steps remain pending.
-- GitLab mirror and CodeQL checks are tracked separately in PR #126.
+- Latest changed files: `individual-wealth-finder.html`, `tools/test_individual_wealth_finder.py`, `tools/test_individual_wealth_finder_browser.py`, `data/forgotten-shareholders/research/individual-wealth-finder-privacy-model.md`, and this handoff.
+- Latest-head site-check run: [50584027994](https://github.com/ashubagri/Varta/actions/runs/50584027994) — success.
+- Python unittest discovery: **161 tests passed**.
+- HTML/local-link validation and XML sitemap validation: passed.
+- Site-wide responsive smoke: **87 page/viewport checks across 29 pages and 3 widths**; nine recovery journeys smoke-tested.
+- Individual Wealth Finder Playwright: passed at **360, 390, 768, 1280 and 1366 px**; all **39 source registers loaded**; duplicate-name/CIN separation, HTTPS-only URL safety, hostile `javascript:` rejection, partial-source failure, no-result, clear, local-only personal clues, keyboard navigation, labels and WCAG AA contrast checks passed.
+- PR/CodeQL workflow [50584024469](https://github.com/ashubagri/Varta/actions/runs/50584024469): success.
+- GitLab mirror [50584024235](https://github.com/ashubagri/Varta/actions/runs/50584024235): success.
 - No client or personal investor data was added.
+- Remaining release gate: merge PR #126, wait for GitHub Pages deployment, and independently verify the deployed Finder and Forgotten Shareholders pages.
 
 ## Next action
-Open a PR from this branch to `main`, inspect all changed files, wait for GitHub Actions, fix failures on this same branch after re-fetching main, and merge only when required checks pass. Then verify live Finder and Forgotten Shareholders URLs and commit a final acceptance report with exact main SHA and tested source coverage counts.
+Re-fetch main, confirm this branch is still based on the latest main with zero commits behind, inspect the final PR diff, and squash-merge PR #126 using the expected head SHA. Then wait for the Pages deployment and independently verify the live Finder and Forgotten Shareholders URLs on desktop and mobile. Commit a final acceptance report with the post-merge main SHA, tested source coverage counts and any remaining lawful-access limitations.
