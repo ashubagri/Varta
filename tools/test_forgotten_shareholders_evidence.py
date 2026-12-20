@@ -748,7 +748,7 @@ class ForgottenShareholdersEvidenceTests(unittest.TestCase):
             if row["alias_id"] in {f"ALIAS-{n:04d}" for n in range(7, 14)}:
                 self.assertTrue(row["source_url"].startswith("https://"))
                 self.assertIn("Supported", row["evidence_status"])
-                self.assertIn("ISIN continuity", row["what_this_does_not_prove"])
+                self.assertIn("ISIN continuity", row["what_it_does_not_prove"])
         self.assertTrue(all(row["CIN"] for row in events if row["event_id"] in {f"NAME-{n:04d}" for n in range(4, 11)}))
         self.assertTrue(all(row["source_url"].startswith("https://") for row in events if row["event_id"] in {f"NAME-{n:04d}" for n in range(4, 11)}))
 
