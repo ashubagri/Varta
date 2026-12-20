@@ -38,7 +38,7 @@ def main():
                 assert page.locator('nav[aria-label="Primary navigation"]').count() == 1
                 assert page.locator("#language-guidance [lang='hi']").count() == 1
                 assert page.locator("#language-guidance [lang='mwr']").count() == 1
-                assert "not saved, sent to VARTA" in page.locator(".safe").inner_text().lower()
+                assert "not saved, sent to varta" in page.locator(".safe").inner_text().lower()
                 assert page.locator('a[href="forgotten-shareholders.html"]').count() >= 1
                 dimensions = page.evaluate("""() => ({
                     viewport: document.documentElement.clientWidth,
