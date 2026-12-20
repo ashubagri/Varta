@@ -250,6 +250,21 @@ def main():
                 assert "synthetic duplicate issuer 839205" not in request["url"].lower()
                 assert "synthetic duplicate issuer 839205" not in request["body"].lower()
 
+            # Primary-source-backed Radico / Abhishek historical-name lineage must be discoverable.
+            for old_name, expected_name in [
+                ("Abhishek Cements Private Limited", "Abhishek Cements Limited"),
+                ("Abhishek Cements Limited", "Radico Khaitan Limited"),
+                ("Radico Khaitan Limited", "Abhishek Cements Limited"),
+            ]:
+                page.locator("#company").fill(old_name)
+                page.locator("#find").click()
+                page.wait_for_function("(needle) => document.querySelector('#results').innerText.toLowerCase().includes(needle)", arg=expected_name.lower(), timeout=30000)
+                result_text = page.locator("#results").inner_text().lower()
+                assert expected_name.lower() in result_text, f"Radico historical name link missing: {old_name}"
+                assert "roc certificate" in result_text or "bifr" in result_text, f"Primary source description missing for {old_name}"
+                assert "open supporting source" in result_text, f"Primary source link missing for {old_name}"
+            # No private holder details are part of this public-company regression fixture.
+
             # Clear removes all clue values and closes the results panel.
             page.locator("#clear").click()
             for field in sentinel_values:
