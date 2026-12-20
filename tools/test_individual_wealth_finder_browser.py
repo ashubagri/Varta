@@ -34,7 +34,7 @@ def main():
             page.on("request", lambda req: requests.append({
                 "method": req.method, "url": req.url, "body": req.post_data or ""
             }))
-            for width, height in [(360, 800), (390, 844), (768, 1024)]:
+            for width, height in [(360, 800), (390, 844), (768, 1024), (1280, 900), (1366, 900)]:
                 page.set_viewport_size({"width": width, "height": height})
                 response = page.goto(f"{base}/{PAGE}", wait_until="domcontentloaded")
                 assert response and response.status == 200, f"Finder failed at {width}px"
