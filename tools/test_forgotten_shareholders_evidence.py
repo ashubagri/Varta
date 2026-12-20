@@ -1094,7 +1094,7 @@ class ForgottenShareholdersEvidenceTests(unittest.TestCase):
         self.assertEqual(akme["unpaid_amount"], "8866")
         self.assertIn("10 listed cases", akme["security_or_share_note"])
         self.assertIn("05-Jan-2027", akme["security_or_share_note"])
-        self.assertIn("No personal data", akme["security_or_share_note"])
+        self.assertIn("does not copy names", akme["security_or_share_note"])
         public_text = (DATA / "issuer-dividend-disclosures.csv").read_text(encoding="utf-8")
         for personal_marker in ("Pooja Jain", "Sohanlal Rupchand Jain", "0001099", "0001119"):
             self.assertNotIn(personal_marker, public_text)
