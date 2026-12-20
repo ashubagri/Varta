@@ -1,0 +1,51 @@
+# Individual Wealth Finder completion hardening — 20 December 2026
+
+## Authoritative repository checkpoint
+- Repository: `ashubagri/Varta`
+- Main SHA at branch creation and last pre-edit re-fetch: `26fbc9b875f91f9831d1fde2ba8b5fa272523ddc`
+- Branch: `iwf-completion-hardening-20261220-1015`
+- No force-push; no main files overwritten.
+
+## Sole scope
+This batch advances only the Individual Wealth Finder acceptance criteria. No unrelated VARTA feature, case study, research stream, automation or cosmetic work is part of this batch.
+
+## Files changed
+1. `individual-wealth-finder.html`
+   - Replaced broad substring/token matching over action labels and detail fields with issuer-name-only matching.
+   - Preserves Private Limited vs Limited boundary.
+   - Returns a human-readable match rationale (exact, normalized, or distinctive-token match).
+   - Rejects unsafe external evidence URLs: HTTPS only, no embedded credentials, no non-standard port, and no localhost target.
+   - Adds per-register live row counts, distinct issuer-label counts and latest available source/review date.
+   - States explicitly that no nationwide denominator is available and restricted investor-wise data is not searched.
+   - Shows source publisher/evidence class, publication date, source vintage, retrieval/review date, source locator and VARTA row number when available.
+   - Clarifies official MCA/IEPFA route separation, legacy MCA search help, Nodal Officer directory, current IEPF-5 claimant guide, and distinct physical/issuer-dividend/IEPF/suspense/demat/joint/deceased paths.
+2. `tools/test_individual_wealth_finder.py`
+   - Adds static acceptance tests for issuer-only match scope, HTTPS source URL validation, live coverage disclosure and official route distinctions.
+3. `tools/test_individual_wealth_finder_browser.py`
+   - Adds browser tests for five-register coverage display, non-issuer action-label false-positive prevention and rejection of a synthetic `javascript:` source URL.
+4. This handoff document.
+
+## Privacy invariants
+- Personal clues remain browser-tab-only and are not transmitted, persisted, placed in URLs, or added to analytics.
+- Public CSVs remain issuer-level only.
+- No PAN, Aadhaar, OTP, bank data, folios, DP/client IDs, certificate images, signatures or investor-wise restricted filing rows are added.
+- No CAPTCHA, login or access-control bypass is attempted.
+- A missing public match is not evidence that a holding does not exist.
+
+## Official-source refresh for route guidance
+- MCA IEPF related services: https://www.mca.gov.in/content/mca/global/en/mca/iepf-related-services.html (retrieved 2026-12-20).
+- MCA IEPF FAQ: https://www.mca.gov.in/content/mca/global/en/help-faq/faqs/iepf-website.html (retrieved 2026-12-20).
+- MCA IEPF-5 claimant FAQ: https://www.mca.gov.in/content/mca/global/en/help-faq/faqs/iepf-website/iepf-5-Claimant.html (retrieved 2026-12-20).
+- MCA legacy investor search help: https://www.mca.gov.in/MCA21/dca/WebHelp/Help_MCA21_English.pdf#page=45 (retrieved 2026-12-20; explicitly labelled legacy, not assumed to be current UI).
+- MCA Nodal Officer directory: https://www.mca.gov.in/content/mca/global/en/mca/iepf-related-services/details-of-nodal-officer-and-deputy-nodal-officer.html (retrieved 2026-12-20).
+- IEPFA portal: https://www.iepf.gov.in/content/iepf/global/master/Home/Home.html (retrieved 2026-12-20).
+- NSDL guide: https://nsdl.com/an-investors-guide-to-claim-unclaimed-shares-and-dividends (retrieved 2026-12-20).
+
+## Validation state
+- Existing main push checks at base SHA `26fbc9b875f91f9831d1fde2ba8b5fa272523ddc`: VARTA site checks and GitLab mirror completed successfully.
+- New branch changes: not yet run in GitHub Actions at time of writing.
+- Required next checks: full `python -m unittest discover -s tools -p 'test_*.py'`, site/link/sitemap validation, Playwright browser suite, 360/390/768px responsive checks, privacy network inspection, then Pages deployment and live URL verification.
+- No completion claim is made until all checks pass.
+
+## Next action
+Open a PR from this branch to `main`, inspect all changed files, wait for GitHub Actions, fix failures on this same branch after re-fetching main, and merge only when required checks pass. Then verify live Finder and Forgotten Shareholders URLs and commit a final acceptance report with exact main SHA and tested source coverage counts.
