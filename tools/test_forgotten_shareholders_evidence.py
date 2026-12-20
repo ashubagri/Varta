@@ -857,7 +857,7 @@ class ForgottenShareholdersEvidenceTests(unittest.TestCase):
             self.assertIn("No holder names", row["review_note"])
         ids = [row["record_id"] for row in rows]
         self.assertEqual(len(ids), len(set(ids)))
-        self.assertEqual(len(rows), 40)
+        self.assertEqual(len(rows), 41)
 
     def test_new_issuer_disclosures_are_primary_sourced_and_aggregate_only(self):
         rows = read_rows(DATA / "issuer-dividend-disclosures.csv")
@@ -1023,6 +1023,18 @@ class ForgottenShareholdersEvidenceTests(unittest.TestCase):
         self.assertIn("no amounts", transfer[0]["verification_note"].lower())
 
 
+    def test_blue_star_fy2025_26_iepf_transfer_keeps_amount_and_shares_separate(self):
+        rows = read_rows(DATA / "issuer-dividend-disclosures.csv")
+        matches = [row for row in rows if row["record_id"] == "DIV-0041"]
+        self.assertEqual(len(matches), 1)
+        row = matches[0]
+        self.assertEqual(row["issuer_name"], "BLUE STAR LIMITED")
+        self.assertEqual(row["dividend_year_or_period"], "FY2017-18")
+        self.assertEqual(row["unpaid_amount"], "6072740")
+        self.assertIn("41,478 shares", row["security_or_share_note"])
+        self.assertIn("separate aggregate measures", row["review_note"])
+        self.assertIn("AR_29774_BLUESTARCO_2025_2026", row["source_url"])
+
     def test_cohance_pretransfer_notice_is_in_public_iepf_evidence_register(self):
         rows = read_rows(DATA / "issuer-iepfevidence-register.csv")
         matches = [row for row in rows if row["record_id"] == "IEPF-0015"]
@@ -1035,6 +1047,17 @@ class ForgottenShareholdersEvidenceTests(unittest.TestCase):
         self.assertIn("Primary issuer notice", row["evidence_status"])
         self.assertTrue(row["source_url"].startswith("https://"))
         self.assertIn("No holder names", row["personal_data_policy"])
+
+    def test_blue_star_annual_report_is_in_public_iepf_evidence_register(self):
+        rows = read_rows(DATA / "issuer-iepfevidence-register.csv")
+        matches = [row for row in rows if row["record_id"] == "IEPF-0016"]
+        self.assertEqual(len(matches), 1)
+        row = matches[0]
+        self.assertEqual(row["issuer_name"], "BLUE STAR LIMITED")
+        self.assertIn("₹60,72,740", row["public_evidence_description"])
+        self.assertIn("41,478 shares", row["public_evidence_description"])
+        self.assertIn("No holder names", row["personal_data_policy"])
+        self.assertIn("not independently captured", row["verification_note"].lower())
 
     def test_supplemental_eastern_general_and_alps_lifecycle_events_keep_conflicts_unresolved(self):
         feed = json.loads((DATA / "exchange-lifecycle-events.json").read_text(encoding="utf-8"))
