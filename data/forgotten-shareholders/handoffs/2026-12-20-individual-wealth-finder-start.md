@@ -178,3 +178,9 @@ The three entries have corresponding issuer-level IEPF-2 / IEPF-4 workqueue rows
 - Primary report: https://www.cms.adityabirla.com/uploads/ultratech_annual_reports_fy2025_26_5b24d29358.pdf#page=198 . Primary issuer notice: https://www.ultratechcement.com/content/dam/ultratechcementwebsite/pdf/stock-exchange-communication/letter-to-shareholder-transfer-of-dividend-and-corresponding-shares-to-iepf.pdf#page=2 .
 - Added DIV-0042 / DIV-0043 and IEPF-0017 / IEPF-0018, refreshed UltraTech source pointers and CIN evidence. Amount, shares and future-notice status are kept separate.
 - Current disclosure register: 43 unique records across 24 issuer names. Public IEPF evidence register: 18 unique records. IEPF workqueue: 158 rows across 79 issuer IDs.
+
+
+## Public IEPF index synchronization — 20 December 2026
+
+- The IEPF index page's dated-disclosure history is now synchronized with the supplemental issuer evidence: `iepf-public-disclosures.csv` contains 20 public issuer disclosure rows, including the nine supplemental issuers, Blue Star and UltraTech FY2025-26 updates, and Cohance/UltraTech pre-transfer notices.
+- The page now labels these as issuer disclosures (not annual reports only) and retains source titles/links and scope notes. Browser acceptance checks the 20-row history count along with 79 issuers, 158 form-workqueue rows and zero original MCA form rows independently verified.
