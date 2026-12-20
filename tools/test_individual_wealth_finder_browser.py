@@ -197,7 +197,7 @@ def main():
             # Non-issuer fields such as action type must not be treated as company-name matches.
             page.locator("#company").fill("Bonus Issue")
             page.locator("#find").click()
-            page.wait_for_function("document.querySelector('#coveragePanel').hidden === false", timeout=30000)
+            page.wait_for_function("document.querySelector('#resultSummary').textContent.startsWith('0 public issuer-level record(s)')", timeout=30000)
             assert page.locator("#noResults").is_visible(), "A corporate-action label was incorrectly treated as an issuer name"
 
             # A hostile javascript: source URL in a synthetic issuer CSV must be withheld.
