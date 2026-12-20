@@ -193,6 +193,7 @@ def main():
             assert page.locator("#coverageRows tr").count() == 39, "Coverage must report each of the 39 loaded registers"
             assert "coverage denominator: not available" in page.locator("#coveragePanel").inner_text().lower()
             assert "no nationwide company/investor denominator is available" in page.locator("#coverageSummary").inner_text().lower()
+            assert "39 of 39 public registers loaded" in page.locator("#coverageSummary").inner_text().lower(), "Not all public source registers loaded"
 
             # Non-issuer fields such as action type must not be treated as company-name matches.
             page.locator("#company").fill("Bonus Issue")
@@ -255,6 +256,7 @@ def main():
             page.locator("#find").click()
             page.wait_for_function("document.querySelector('#resultSummary').textContent.includes('register(s) were unavailable')", timeout=30000)
             assert "coverage is partial" in page.locator("#resultSummary").inner_text().lower()
+            assert "38 of 39 public registers loaded" in page.locator("#coverageSummary").inner_text().lower()
             assert page.locator("#coveragePanel").is_visible()
             assert "unavailable" in page.locator("#coverageRows").inner_text().lower()
             # The IEPF index page must expose live counts, a keyboard skip link and a named data table.
