@@ -110,3 +110,13 @@ Do not describe nationwide individual search coverage as complete until a lawful
 - Measured data after the additions (recompute from committed CSVs at PR head): dividend disclosure records and distinct issuers: 33 / 16; IEPF workqueue rows and distinct issuer names: 146 / 71. These remain curated issuer-level evidence, not a national investor register.
 - PR checks observed at handoff: site checks run 50569543300 queued; CodeQL run 50569540259 queued; GitLab mirror run 50569533905 queued. Re-fetch statuses before any merge decision.
 - Next actions: resolve all CI failures; add more primary-source issuer coverage with denominator and freshness metadata; verify CIN and historical-name/ISIN continuity from MCA/SEBI/exchange/depository records; conduct keyboard/screen-reader/contrast audit; then merge, deploy and verify live site. Keep nationwide investor-name matching on official authenticated services unless a lawful, public and technically supported interface is documented.
+
+
+## Additional primary issuer evidence batch — PR #123 update (20 December 2026)
+
+- Added The Sandesh Limited: FY2017-18 unpaid dividend ₹1,54,285 and 6,194 shares reported transferred to IEPF in FY2025-26, from its NSE-filed Annual Report 2025-26, printed page 75.
+- Added Cohance Lifesciences Limited: FY2018-19 unpaid dividend ₹6,19,168 and 72,367 shares reported transferred to IEPF in FY2025-26, from its NSE-filed Annual Report 2025-26. The report identifies Cohance as formerly Suven Pharmaceuticals Limited and provides current CIN L24299MH2018PLC422236 and ISIN INE03QK01018. Historical ISIN continuity and legal effective date remain unverified.
+- Added Allied Blenders and Distillers Limited: FY2025-26 annual report reports ₹43,901.40 in unpaid dividend account and says no amount/shares were required to be transferred to IEPF during that year. This is not a statement about all historical years or any holder.
+- Added a former-name record for Suven Pharmaceuticals Limited → Cohance Lifesciences Limited, explicitly leaving effective date and old ISIN unresolved pending MCA/depository primary evidence.
+- New source links: Sandesh https://nsearchives.nseindia.com/annual_reports/AR_32231_SANDESH_2025_2026_A_6493975_27102026192359.pdf#page=75 ; Cohance https://nsearchives.nseindia.com/annual_reports/AR_30685_COHANCE_2025_2026_A_19070825_26082026195427.pdf#page=151 ; Allied Blenders https://nsearchives.nseindia.com/annual_reports/AR_29386_ABDL_2025_2026_A_12967305_12062026224123.pdf#page=116 .
+- IEPF workqueue adds Sandesh and Cohance issuer-level evidence rows, but original MCA IEPF-2/IEPF-4 receipts are not independently captured. These rows remain explicitly not verified as original MCA filings.
