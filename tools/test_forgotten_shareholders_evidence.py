@@ -725,6 +725,21 @@ class ForgottenShareholdersEvidenceTests(unittest.TestCase):
         self.assertIn("interpretation_limits", schema["required"])
         self.assertIn("source", schema["required"])
 
+    def test_iepf_public_disclosure_page_contains_new_issuer_sources_and_notices(self):
+        rows = read_rows(DATA / "iepf-public-disclosures.csv")
+        self.assertEqual(len(rows), 20)
+        expected_ids = {f"VFS-{n:04d}" for n in range(125, 134)}
+        self.assertTrue(expected_ids.issubset({row["varta_id"] for row in rows}))
+        self.assertTrue(all(row["source_url"].startswith("https://") for row in rows))
+        cohance = [row for row in rows if "Cohance Lifesciences Limited — Notice" in row["source_title"]]
+        self.assertEqual(len(cohance), 1)
+        self.assertIn("future notice", cohance[0]["scope_note"].lower())
+        ultra_notice = [row for row in rows if "Letter to Shareholders" in row["source_title"]]
+        self.assertEqual(len(ultra_notice), 1)
+        self.assertIn("not proof", ultra_notice[0]["scope_note"].lower())
+        page = (ROOT / "iepf-filing-index.html").read_text(encoding="utf-8")
+        self.assertIn("dated public issuer disclosure(s) shown.", page)
+
     def test_iepf_index_counts_are_derived_from_live_csv_and_page_is_keyboard_accessible(self):
         page = (ROOT / "iepf-filing-index.html").read_text(encoding="utf-8")
         self.assertIn('class="skip-link" href="#main-content"', page)
