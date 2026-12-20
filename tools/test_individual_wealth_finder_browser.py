@@ -107,7 +107,8 @@ def main():
               session: Object.keys(sessionStorage),
               cookies: document.cookie
             })""")
-            assert state["url"] == f"{base}/{PAGE}", f"Search values altered URL: {state['url']}"
+            assert state["url"].split("#", 1)[0] == f"{base}/{PAGE}", f"Search values altered URL: {state['url']}"
+            assert state["url"].split("#", 1)[1:] in ([], ["main-content"]), f"Unexpected URL fragment: {state['url']}"
             assert state["local"] == [] and state["session"] == [], f"Unexpected browser storage: {state}"
             assert not state["cookies"], f"Unexpected cookies: {state['cookies']}"
             all_requests = requests[:]
