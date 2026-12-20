@@ -120,7 +120,7 @@ class IndividualWealthFinderPrivacyTests(unittest.TestCase):
         self.assertIn('id="coveragePanel"', self.html)
         self.assertIn('id="coverageRows"', self.html)
         self.assertIn("coverage denominator: not available", self.html.lower())
-        self.assertIn("not a national coverage denominator", self.html.lower())
+        self.assertIn("no nationwide company/investor denominator is available", self.html.lower())
         self.assertIn("Coverage unavailable", self.html)
 
     def test_current_official_and_legacy_search_routes_are_distinguished(self):
