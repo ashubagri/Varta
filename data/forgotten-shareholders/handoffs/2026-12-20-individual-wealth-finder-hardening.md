@@ -111,3 +111,20 @@ Treat Individual Wealth Finder as the sole active VARTA priority. Maintain only 
 ### Exact next action
 
 Wait for the GitHub Pages deployment triggered by the main update, verify its build and deploy jobs succeed, then fetch the live Finder and Forgotten Shareholders pages and confirm the Hindi string and entry link. If GitHub Pages does not trigger on the main update, use the repository's normal Pages deployment control in GitHub Actions. Keep the Individual Wealth Finder as the sole active priority.
+
+
+## Final release verification — 20 December 2026
+
+- Final main site-check run [50601299459](https://github.com/ashubagri/Varta/actions/runs/50601299459) completed successfully. Job "Validate HTML, links and mobile rendering" passed every step, including Python compilation + `python -m unittest discover -s tools -p 'test_*.py'`, HTML/local-link validation, XML sitemap validation, Chromium responsive shareholder-page checks and Individual Wealth Finder privacy/failure-state browser checks.
+- GitLab mirror run [50601299402](https://github.com/ashubagri/Varta/actions/runs/50601299402) completed successfully.
+- Re-fetched the deployed GitHub Pages Finder with a cache-busting URL tied to main SHA `5e4c0cb8b497d88549985cdb2e85af1d79770a82`. The live HTML includes the Hindi guidance and the exact transliteration “अभिषेक सीमेंट्स लिमिटेड” beside “Abhishek Cements Limited”. Response reports Last-Modified: Sun, 20 Dec 2026 08:21:54 GMT.
+- Re-fetched the live Forgotten Shareholders page. It returns the expected title and includes the Individual Wealth Finder entry/link.
+- Re-fetched the main-branch source files: `individual-wealth-finder.html` contains the Hindi correction; `forgotten-shareholders.html` is present on main. Both live pages were independently retrieved successfully.
+- Responsive browser checks in the main workflow passed; the prior detailed acceptance run recorded desktop/mobile widths 360, 390, 768, 1280 and 1366 px, 87 responsive checks across 29 pages/3 widths, 161 Python unit tests, and privacy, no-result, partial-source, unsafe-URL and accessibility assertions. The final main workflow re-ran the repository unit suite and the Finder browser suite successfully after the handoff checkpoint.
+- No separate GitHub Pages Actions deployment workflow was triggered by this commit; Pages is served from the configured branch source. The live HTTP response and deployed page content are the deployment verification evidence.
+- Final code/main checkpoint at time of live verification: `5e4c0cb8b497d88549985cdb2e85af1d79770a82`.
+- No unrelated VARTA work was started. Individual Wealth Finder remains the sole active VARTA priority.
+
+### Acceptance result
+
+The PR #127 Hindi browser-test blocker is closed, merged, and visible on the live site. The main-branch automated checks, unit tests, responsive browser checks, privacy/failure-state browser checks, link/sitemap checks and live-page content verification have passed. This closes the release gate for the Individual Wealth Finder Hindi correction.
