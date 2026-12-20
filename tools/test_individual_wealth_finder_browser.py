@@ -149,6 +149,19 @@ def main():
             assert "ideaum technologies limited" in alias_result
             assert "provisional" in alias_result
 
+            # Primary-source historical legal names must resolve to the current issuer.
+            for old_name, current_name in [
+                ("The Associated Cement Companies Limited", "ACC Limited"),
+                ("The Birla Jute Manufacturing Company Limited", "Birla Corporation Limited"),
+                ("Infosys Technologies Limited", "Infosys Limited"),
+                ("Infosys Consultants Private Limited", "Infosys Limited"),
+            ]:
+                page.locator("#company").fill(old_name)
+                page.locator("#find").click()
+                page.wait_for_function("document.querySelector('#resultSummary').textContent.includes('record(s) matched')", timeout=30000)
+                results_text = page.locator("#results").inner_text().lower()
+                assert current_name.lower() in results_text, f"Historical name did not resolve: {old_name}"
+
             # The latest supplemental issuers must resolve from the public issuer evidence.
             for company, expected in [
                 ("ACC Limited", "seven dividend periods"),
