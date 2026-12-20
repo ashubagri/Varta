@@ -211,12 +211,14 @@
     const locator=row.page_or_row||row.page_or_clause_note||row.source_page||row.source_page_or_clause||row.notice_source_page||"Not recorded";
     const vintage=row.source_vintage||row.financial_year||row.financial_year_or_period||row.disclosure_financial_year||row.source_data_cutoff_as_published||"Not recorded";
     const coverageStatus=[["Annual report",row.annual_report_status],["IEPF-2",row.iepf2_status],["IEPF-4",row.iepf4_status],["Suspense notice",row.unclaimed_suspense_notice_status],["RTA",row.rta_status]].filter(x=>x[1]);
+    const identifiers=[["CIN",row.cin||row.CIN||row.candidate_CIN||row.candidate_cin||row.later_cin||row.new_cin||row.cin_before||row.cin_after],["ISIN",row.isin||row.ISIN||row.old_isin||row.new_isin||row.later_isin],["BSE scrip",row.bse_scrip_code||row.bse_scrip||row.candidate_exchange_code],["NSE symbol",row.nse_symbol||row.NSE_symbol],["CSE scrip",row.cse_scrip_code]].filter(x=>x[1]);
     const evidenceClass=row.evidence_class||row.disclosure_evidence_class||row.source_type||row.source_class||"Issuer-level public evidence";
     return '<article class="result"><span class="tag">'+esc(src.kind)+'</span><h3>'+esc(name)+'</h3><p>'+esc(detail)+'</p>'
       +(match?'<p><strong>Why this appeared:</strong> '+esc(match.reason)+' <span class="muted">(matched field: '+esc(match.field)+'; value: '+esc(match.value)+')</span></p>':"")
       +(recordType?'<p class="muted">Record: '+esc(recordType)+'</p>':"")
       +(sourceTitle?'<p><strong>Source title / reference:</strong> '+esc(sourceTitle)+'</p>':"")
       +(coverageStatus.length?'<p class="muted"><strong>Issuer-year coverage:</strong> '+coverageStatus.map(x=>esc(x[0]+": "+x[1])).join(" · ")+'</p>':"")
+      +(identifiers.length?'<p><strong>Identifiers in source:</strong> '+identifiers.map(x=>esc(x[0]+": "+x[1])).join(" · ")+'</p>':"")
       +(amount?'<p><strong>Reported aggregate amount:</strong> '+esc(amount)+'</p>':"")
       +'<p class="muted">Date / period: '+esc(date)+'<br>Evidence status: '+esc(status)+'<br>Publisher / evidence class: '+esc(publisher)+' / '+esc(evidenceClass)+'<br>Confidence / identity assessment: '+esc(confidence)+'<br>Publication date: '+esc(published)+'<br>Source vintage: '+esc(vintage)+'<br>Retrieved / last reviewed: '+esc(retrieved)+'<br>Source page / row: '+esc(locator)+'<br>VARTA source row: '+sourceRow+'</p>'
       +(note?'<p>'+esc(note)+'</p>':"")
@@ -247,7 +249,9 @@
           if(match)found.push({source:item.source,row,match,sourceRow:index+2});
         }
       }
-      byId("resultSummary").textContent=found.length+" public issuer-level record(s) matched the company-name fields across "+available.length+" of "+loaded.length+" registers. "+(loaded.length-available.length? (loaded.length-available.length)+" register(s) were unavailable; coverage is partial. ":"")+(holder||family||address?"Your personal clues were not transmitted or used for matching. ":"")+"A company-name match is a lead only.";
+      const distinctIssuerKeys=new Set(found.map(x=>x.row.cin||x.row.CIN||x.row.candidate_CIN||x.row.candidate_cin||x.row.issuer_id||x.row.varta_id||"").filter(Boolean));
+      const duplicateWarning=distinctIssuerKeys.size>1?" Multiple distinct issuer identities appear in these results; keep them separate and verify each source.":"";
+      byId("resultSummary").textContent=found.length+" public issuer-level record(s) matched the company-name fields across "+available.length+" of "+loaded.length+" registers. "+(loaded.length-available.length? (loaded.length-available.length)+" register(s) were unavailable; coverage is partial. ":"")+(holder||family||address?"Your personal clues were not transmitted or used for matching. ":"")+"A company-name match is a lead only."+duplicateWarning;
       byId("results").innerHTML=found.slice(0,40).map(x=>renderCard(x.source,x.row,x.match,x.sourceRow)).join("");
       byId("noResults").hidden=found.length>0;
     }catch(e){byId("resultSummary").textContent="The public evidence registers could not all be loaded. Please retry later or use the official search links below. No personal clue was sent.";byId("noResults").hidden=false;byId("coveragePanel").hidden=false;byId("coverageSummary").textContent="Coverage unavailable: one or more public registers failed to load. No absence-of-holding conclusion is possible.";byId("coverageRows").innerHTML="<tr><td colspan='4'>Source register unavailable; retry later.</td></tr>";}finally{byId("find").disabled=false;byId("find").removeAttribute("aria-busy");}
