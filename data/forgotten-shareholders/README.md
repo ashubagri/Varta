@@ -257,3 +257,8 @@ The Supreme Court's judgment in *Sucheta Dalal v. Union of India & Ors.*, W.P. (
 
 
 Live-register correction (17-Dec-2026): 13/350 annual reports are marked reviewed; 5 are access-restricted; 332 remain not yet checked. The 150-row IEPF-2/IEPF-4 original filing queue remains entirely unverified (75 rows per form). See `research-completion-audit-2026-12-17.md` for the reconciled counts and evidence boundary.
+
+
+## Supplemental listed-issuer evidence — 20 December 2026
+
+VFS-0125 to VFS-0133 are supplemental current listed-issuer records added from FY2024-25/FY2025-26 exchange-filed annual reports. They are **not additions to the historical SEBI/vanishing-company starter cohort** and must not be counted as such. Their CIN/legal-name evidence is recorded in the issuer verification and identity registers; their IEPF entries are aggregate issuer disclosures or research-workqueue rows only. Original MCA IEPF-2/IEPF-4 receipts have not been captured for these issuers, and no investor-wise data is stored. The Cohance/Suven former-name link is source-backed but old ISIN continuity remains unverified.
