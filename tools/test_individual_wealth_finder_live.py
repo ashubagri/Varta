@@ -4,7 +4,6 @@ Runs only against the published GitHub Pages site, after the Pages deployment
 workflow succeeds. Uses synthetic clues only and never submits personal data.
 """
 import os
-from playwright.sync_api import sync_playwright
 
 BASE = os.environ.get("VARTA_BASE_URL", "https://ashubagri.github.io/Varta").rstrip("/")
 ENTRY = f"{BASE}/forgotten-shareholders.html"
@@ -12,6 +11,9 @@ FINDER = f"{BASE}/individual-wealth-finder.html"
 
 
 def main():
+    # unittest discovery imports every test_*.py before Playwright is installed.
+    from playwright.sync_api import sync_playwright
+
     with sync_playwright() as p:
         browser = p.chromium.launch()
         page = browser.new_page()
