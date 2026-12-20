@@ -80,13 +80,14 @@
   function esc(v){return String(v||"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
   function normaliseName(value){
     return String(value||"").normalize("NFKD").replace(/[\u0300-\u036f]/g,"").toUpperCase()
-      .replace(/&/g," AND ").replace(/\bPRIVATE\b/g,"")
-      .replace(/\bLIMITED\b/g," LTD ").replace(/[^A-Z0-9]+/g," ").trim().replace(/\s+/g," ");
+      .replace(/&/g," AND ").replace(/\bLIMITED\b/g," LTD ")
+      .replace(/[^A-Z0-9]+/g," ").trim().replace(/\s+/g," ");
   }
   function nameMatches(query,values){
     const q=normaliseName(query);if(!q)return false;
     return values.some(value=>{
       const candidate=normaliseName(value);if(!candidate)return false;
+      if((q.endsWith(" LTD")||q.endsWith(" LIMITED"))&&q.includes(" PRIVATE")!==candidate.includes(" PRIVATE"))return false;
       if(candidate===q||candidate.includes(q)||q.includes(candidate))return true;
       const tokens=q.split(" ").filter(Boolean),available=new Set(candidate.split(" ").filter(Boolean));
       return tokens.length>=2&&tokens.every(token=>available.has(token));
