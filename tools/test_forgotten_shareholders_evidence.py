@@ -1057,6 +1057,18 @@ class ForgottenShareholdersEvidenceTests(unittest.TestCase):
         self.assertIn("ultratech_annual_reports_fy2025_26_5b24d29358", annual[0]["source_url"])
         self.assertIn("letter-to-shareholder-transfer-of-dividend", notice[0]["source_url"])
 
+    def test_acc_birla_infosys_issuer_disclosures_preserve_evidence_boundaries(self):
+        rows = read_rows(DATA / "issuer-dividend-disclosures.csv")
+        by_id = {row["record_id"]: row for row in rows}
+        self.assertEqual(by_id["DIV-0044"]["issuer_name"], "ACC LIMITED")
+        self.assertIn("not evidence", by_id["DIV-0044"]["security_or_share_note"].lower())
+        self.assertEqual(by_id["DIV-0045"]["unpaid_amount"], "3414704.55")
+        self.assertIn("shares transferred are reported separately", by_id["DIV-0045"]["security_or_share_note"])
+        self.assertEqual(by_id["DIV-0046"]["issuer_name"], "INFOSYS LIMITED")
+        self.assertIn("14,35,117 shares held by IEPF", by_id["DIV-0046"]["security_or_share_note"])
+        self.assertIn("not the number transferred", by_id["DIV-0046"]["security_or_share_note"])
+        self.assertTrue(all(by_id[k]["source_url"].startswith("https://") for k in ("DIV-0044", "DIV-0045", "DIV-0046")))
+
     def test_blue_star_fy2025_26_iepf_transfer_keeps_amount_and_shares_separate(self):
         rows = read_rows(DATA / "issuer-dividend-disclosures.csv")
         matches = [row for row in rows if row["record_id"] == "DIV-0041"]
