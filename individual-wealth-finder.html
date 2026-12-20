@@ -86,19 +86,19 @@
   async function load(src){const response=await fetch(src.file,{cache:"no-store"});if(!response.ok)throw new Error("Could not load "+src.file);return parseCSV(await response.text());}
   function esc(v){return String(v||"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
   function normaliseName(value){
-    return String(value||"").normalize("NFKD").replace(/[\\u0300-\\u036f]/g,"").toUpperCase()
-      .replace(/&/g," AND ").replace(/[^A-Z0-9]+/g," ").trim().replace(/\\s+/g," ");
+    return String(value||"").normalize("NFKD").replace(/[\u0300-\u036f]/g,"").toUpperCase()
+      .replace(/&/g," AND ").replace(/[^A-Z0-9]+/g," ").trim().replace(/\s+/g," ");
   }
   function coreTokens(value){
     return normaliseName(value).split(" ").filter(token=>token&&!["THE","LIMITED","LTD","PRIVATE","PVT","COMPANY","CO","INDIA"].includes(token));
   }
   function matchIssuerName(query,row,source){
     const q=normaliseName(query);if(!q)return null;
-    const queryPrivate=/\\b(PRIVATE|PVT)\\b/i.test(query);
+    const queryPrivate=/\b(PRIVATE|PVT)\b/i.test(query);
     const candidates=(source.matchFields||[source.name]).map(field=>({field,value:row[field]})).filter(x=>x.value);
     for(const item of candidates){
       const candidate=normaliseName(item.value);
-      const candidatePrivate=/\\b(PRIVATE|PVT)\\b/i.test(item.value);
+      const candidatePrivate=/\b(PRIVATE|PVT)\b/i.test(item.value);
       if(queryPrivate!==candidatePrivate)continue;
       if(candidate===q)return {field:item.field,value:item.value,reason:"Exact issuer-name match"};
       const qt=coreTokens(query),ct=coreTokens(item.value);
@@ -118,12 +118,12 @@
   }
   function sourceCoverage(item){
     const labels=new Set(item.rows.map(row=>row.issuer_name||row.notice_company_name||row.old_legal_name||row.alias_or_related_name||row.current_issuer_name||row.new_legal_name).filter(Boolean).map(normaliseName));
-    const dates=item.rows.map(row=>row.last_reviewed||row.retrieved_at||row.retrieval_date||row.disclosure_date||row.announcement_date||"").filter(v=>/^\\d{4}-\\d{2}-\\d{2}$/.test(v)).sort();
+    const dates=item.rows.map(row=>row.last_reviewed||row.retrieved_at||row.retrieval_date||row.disclosure_date||row.announcement_date||"").filter(v=>/^\d{4}-\d{2}-\d{2}$/.test(v)).sort();
     return {kind:item.source.kind,rows:item.rows.length,issuers:labels.size,latest:dates.length?dates[dates.length-1]:"Not recorded"};
   }
   function renderCoverage(loaded){
     const stats=loaded.map(sourceCoverage);
-    byId("coverageRows").innerHTML=stats.map(x=>"<tr><th scope=\\\"row\\\">"+esc(x.kind)+"</th><td>"+x.rows+"</td><td>"+x.issuers+"</td><td>"+esc(x.latest)+"</td></tr>").join("");
+    byId("coverageRows").innerHTML=stats.map(x=>"<tr><th scope='row'>"+esc(x.kind)+"</th><td>"+x.rows+"</td><td>"+x.issuers+"</td><td>"+esc(x.latest)+"</td></tr>").join("");
     const total=stats.reduce((sum,x)=>sum+x.rows,0);
     const issuers=new Set(loaded.flatMap(x=>x.rows.map(r=>r.issuer_name||r.notice_company_name||r.old_legal_name||r.alias_or_related_name||r.current_issuer_name||r.new_legal_name).filter(Boolean).map(normaliseName)));
     byId("coverageSummary").textContent=stats.length+" of "+sources.length+" registers loaded; "+total+" issuer-level rows across "+issuers.size+" distinct issuer labels. These labels are not a national coverage denominator.";
@@ -185,7 +185,7 @@
       byId("resultSummary").textContent=found.length+" public issuer-level record(s) matched the company-name fields across "+loaded.length+" VARTA registers. "+(holder||family||address?"Your personal clues were not transmitted or used for matching.":"")+" A company-name match is a lead only.";
       byId("results").innerHTML=found.slice(0,40).map(x=>renderCard(x.source,x.row,x.match,x.sourceRow)).join("");
       byId("noResults").hidden=found.length>0;
-    }catch(e){byId("resultSummary").textContent="The public evidence registers could not all be loaded. Please retry later or use the official search links below. No personal clue was sent.";byId("noResults").hidden=false;byId("coveragePanel").hidden=false;byId("coverageSummary").textContent="Coverage unavailable: one or more public registers failed to load. No absence-of-holding conclusion is possible.";byId("coverageRows").innerHTML="<tr><td colspan=\\\"4\\\">Source register unavailable; retry later.</td></tr>";}finally{byId("find").disabled=false;byId("find").removeAttribute("aria-busy");}
+    }catch(e){byId("resultSummary").textContent="The public evidence registers could not all be loaded. Please retry later or use the official search links below. No personal clue was sent.";byId("noResults").hidden=false;byId("coveragePanel").hidden=false;byId("coverageSummary").textContent="Coverage unavailable: one or more public registers failed to load. No absence-of-holding conclusion is possible.";byId("coverageRows").innerHTML="<tr><td colspan='4'>Source register unavailable; retry later.</td></tr>";}finally{byId("find").disabled=false;byId("find").removeAttribute("aria-busy");}
   });
   byId("clear").addEventListener("click",()=>{fields.forEach(id=>{if(byId(id).tagName==="SELECT")byId(id).selectedIndex=0;else byId(id).value="";});byId("resultsPanel").hidden=true;byId("coveragePanel").hidden=true;byId("coverageRows").innerHTML="";byId("results").innerHTML="";byId("privacyStatus").textContent="Clues cleared from this page. Nothing was saved."});
 })();
