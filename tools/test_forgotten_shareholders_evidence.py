@@ -855,7 +855,7 @@ class ForgottenShareholdersEvidenceTests(unittest.TestCase):
             self.assertIn("No holder names", row["review_note"])
         ids = [row["record_id"] for row in rows]
         self.assertEqual(len(ids), len(set(ids)))
-        self.assertEqual(len(rows), 39)
+        self.assertEqual(len(rows), 40)
 
     def test_new_issuer_disclosures_are_primary_sourced_and_aggregate_only(self):
         rows = read_rows(DATA / "issuer-dividend-disclosures.csv")
@@ -962,6 +962,19 @@ class ForgottenShareholdersEvidenceTests(unittest.TestCase):
         self.assertEqual(suven[0]["varta_id"], "VFS-0129")
         self.assertEqual(suven[0]["alias_or_related_name"], "SUVEN PHARMACEUTICALS LIMITED")
         self.assertIn("old ISIN continuity", suven[0]["what_it_does_not_prove"])
+
+    def test_cohance_future_iepf_notice_is_not_mislabelled_as_completed_transfer(self):
+        rows = read_rows(DATA / "issuer-dividend-disclosures.csv")
+        matches = [row for row in rows if row["record_id"] == "DIV-0040"]
+        self.assertEqual(len(matches), 1)
+        row = matches[0]
+        self.assertEqual(row["issuer_name"], "COHANCE LIFESCIENCES LIMITED")
+        self.assertEqual(row["dividend_year_or_period"], "FY2019-20 Interim")
+        self.assertEqual(row["transfer_due_date"], "After 2027-03-19")
+        self.assertIn("pre-transfer notice", row["security_or_share_note"])
+        self.assertNotIn("completed transfer", row["record_type"].lower())
+        self.assertTrue(row["source_url"].startswith("https://"))
+        self.assertIn("Primary issuer notice", row["evidence_status"])
 
     def test_mca_national_source_register_enforces_dataset_access_and_privacy_classes(self):
         register = json.loads((DATA / "mca-national-issuer-source-register.json").read_text(encoding="utf-8"))
