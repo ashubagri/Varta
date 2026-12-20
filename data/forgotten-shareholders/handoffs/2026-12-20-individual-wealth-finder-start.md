@@ -157,7 +157,15 @@ The three entries have corresponding issuer-level IEPF-2 / IEPF-4 workqueue rows
 ## Latest issuer disclosure and test correction — 20 December 2026
 
 - Added Cohance Lifesciences' 17-Dec-2026 notice to shareholders: shares associated with the FY2019-20 interim dividend are liable to transfer to IEPF after 19-Mar-2027. The source is a newspaper reproduction hosted on the official IREDA site. It is a future-transfer notice, not a completed transfer; no shareholder list was copied. Added as DIV-0040 and IEPF-0015.
-- Dividend disclosure register now contains 40 unique record IDs across 24 issuer names. The IEPF issuer workqueue remains 158 rows across 79 master IDs. The IEPF public-evidence register now has 15 unique evidence records.
+- Dividend disclosure register now contains 41 unique record IDs across 24 issuer names. The IEPF issuer workqueue remains 158 rows across 79 master IDs. The IEPF public-evidence register now has 16 unique evidence records.
 - The Finder now searches five fixed public CSV sources, including the issuer alias evidence register. Historical alias matching is tested with Suven/Cohance and a provisional Interactive Financial Services/Ideaum relationship. Result links use the neutral label “Open supporting source”.
 - The IEPF page now has a styled keyboard skip link, visible focus, reduced-motion handling, screen-reader table caption, live result status and counts derived from CSV. Browser tests check 79 issuers, 158 rows, 79 IEPF-2 workqueue issuers and 0 original MCA form rows verified, plus mobile overflow and keyboard activation.
 - The privacy unit test's fixed-source count was updated from four to five after adding the alias register. A prior CI failure was solely that stale expected count; re-run the latest head before merge.
+
+
+## Blue Star FY2025-26 follow-up — 20 December 2026
+
+- Added the FY2025-26 Blue Star annual-report transfer statement: ₹60,72,740 unpaid dividend for FY2017-18 credited to IEPF, and separately 41,478 corresponding shares transferred. The report also states IEPF held 9,99,960 Blue Star shares at 31-Mar-2026; this is an issuer-wide balance, not any person's entitlement.
+- Primary source: https://nsearchives.nseindia.com/annual_reports/AR_29774_BLUESTARCO_2025_2026_A_16432255_13072026232241.pdf#page=183 (printed page 164).
+- Added DIV-0041 and IEPF-0016, refreshed Blue Star's IEPF workqueue source, and updated its CIN identity/security evidence to include the latest annual report. Amount, transfer share count and IEPF-held balance remain separate aggregate metrics.
+- Current disclosure register: 41 unique records across 24 issuer names. IEPF public evidence register: 16 unique records. IEPF workqueue: 158 rows across 79 issuer IDs.
