@@ -94,7 +94,29 @@
       return tokens.length>=2&&tokens.every(token=>available.has(token));
     });
   }
-  function renderCard(src,row){const name=row[src.name]||row.new_legal_name||"Issuer not stated";const detail=row[src.detail]||"Public record";const date=row[src.date]||"Date not stated";const status=row[src.status]||"Not stated";const url=row.disclosure_source_url||row[src.url]||"";return '<article class="result"><span class="tag">'+esc(src.kind)+'</span><h3>'+esc(name)+'</h3><p>'+esc(detail)+'</p><p class="muted">Date / period: '+esc(date)+'<br>Evidence status: '+esc(status)+'</p>'+(url?'<p><a href="'+esc(url)+'" target="_blank" rel="noopener noreferrer">Open supporting source</a></p>':"")+'<p class="muted">Issuer-level evidence only; personal ownership is not established.</p></article>';}
+  function renderCard(src,row){
+    const name=row[src.name]||row.new_legal_name||"Issuer not stated";
+    const detail=row[src.detail]||"Public record";
+    const date=row[src.date]||"Date not stated";
+    const status=row[src.status]||"Not stated";
+    const url=row.disclosure_source_url||row[src.url]||"";
+    const recordType=row.record_type||row.relationship_type||row.event_type||"";
+    let amount=row.unpaid_amount||"";
+    if(amount&&amount.toLowerCase()!=="not stated"){
+      if(row.amount_unit==="INR"&&Number.isFinite(Number(amount)))amount="₹"+Number(amount).toLocaleString("en-IN",{maximumFractionDigits:2});
+      else if(row.amount_unit&&row.amount_unit!=="Not stated")amount+=" "+row.amount_unit;
+    }else amount="";
+    const note=row.security_or_share_note||row.public_disclosure_note||row.review_note||row.what_this_supports||"";
+    const limitation=row.what_it_does_not_prove||"";
+    return '<article class="result"><span class="tag">'+esc(src.kind)+'</span><h3>'+esc(name)+'</h3><p>'+esc(detail)+'</p>'
+      +(recordType?'<p class="muted">Record: '+esc(recordType)+'</p>':"")
+      +(amount?'<p><strong>Reported aggregate amount:</strong> '+esc(amount)+'</p>':"")
+      +'<p class="muted">Date / period: '+esc(date)+'<br>Evidence status: '+esc(status)+'</p>'
+      +(note?'<p>'+esc(note)+'</p>':"")
+      +(limitation?'<p class="muted">'+esc(limitation)+'</p>':"")
+      +(url?'<p><a href="'+esc(url)+'" target="_blank" rel="noopener noreferrer">Open supporting source</a></p>':"")
+      +'<p class="muted">Issuer-level evidence only; personal ownership is not established.</p></article>';
+  }
   byId("find").addEventListener("click",async()=>{
     byId("find").disabled=true;byId("find").setAttribute("aria-busy","true");
     const company=byId("company").value.trim().toLowerCase();
