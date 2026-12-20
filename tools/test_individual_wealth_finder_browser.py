@@ -49,7 +49,7 @@ def main():
 
             # Basic accessible structure: every form control has an associated label,
             # and primary actions expose readable names.
-            for control in ["holderName", "familyName", "oldAddress", "company", "holdingType", "holderStatus"]:
+            for control in ["holderName", "nameVariants", "familyRelation", "familyName", "oldAddress", "company", "certificateClue", "holdingType", "holderStatus"]:
                 assert page.locator(f'label[for="{control}"]').count() == 1, f"Missing label for {control}"
             assert page.get_by_role("button", name="Find public company evidence and next steps").count() == 1
             assert page.get_by_role("button", name="Clear clues").count() == 1
@@ -90,12 +90,16 @@ def main():
 
             sentinel_values = {
                 "holderName": "SYNTHETIC HOLDER PRIVACY 839201",
+                "nameVariants": "SYNTHETIC HOLDER VARIANT 839205",
                 "familyName": "SYNTHETIC FAMILY PRIVACY 839202",
                 "oldAddress": "SYNTHETIC ADDRESS PRIVACY 839203",
                 "company": "RADICO KHAITAN",
+                "certificateClue": "SYNTHETIC CERTIFICATE DESCRIPTION 839206",
             }
             for field, value in sentinel_values.items():
                 page.locator(f"#{field}").fill(value)
+            page.locator("#familyRelation").select_option("father")
+            sentinel_values["familyRelation"] = "father"
             page.locator("#find").click()
             page.wait_for_function("document.querySelector('#resultSummary').textContent.includes('record(s) matched') || document.querySelector('#resultSummary').textContent.includes('could not all be loaded')", timeout=30000)
             assert not page.locator("#resultsPanel").is_hidden()
