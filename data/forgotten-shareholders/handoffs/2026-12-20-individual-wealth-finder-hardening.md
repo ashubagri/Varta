@@ -27,10 +27,11 @@ At the base-main snapshot, the Finder now loads 39 fixed CSV registers containin
    - Adds static acceptance tests for issuer-only match scope, HTTPS source URL validation, live coverage disclosure and official route distinctions.
 3. `tools/test_individual_wealth_finder_browser.py`
    - Adds browser tests for five-register coverage display, non-issuer action-label false-positive prevention and rejection of a synthetic `javascript:` source URL.
-4. This handoff document.
+4. `data/forgotten-shareholders/research/individual-wealth-finder-privacy-model.md` — static-browser privacy threat model, data minimisation, consent, encryption/access-control requirements, retention/deletion and audit safeguards.
+5. This handoff document.
 
 ## Privacy invariants
-- Personal clues remain browser-tab-only and are not transmitted, persisted, placed in URLs, or added to analytics.
+- Personal clues remain browser-tab-only and are not transmitted, persisted, placed in URLs, or added to analytics. The UI includes optional name variants, an explicit father/husband relationship selector, and a non-identifying certificate description; full folio/DP/certificate/distinctive-number identifiers are not requested.
 - Public CSVs remain issuer-level only.
 - No PAN, Aadhaar, OTP, bank data, folios, DP/client IDs, certificate images, signatures or investor-wise restricted filing rows are added.
 - No CAPTCHA, login or access-control bypass is attempted.
