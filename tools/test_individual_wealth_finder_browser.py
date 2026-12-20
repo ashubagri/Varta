@@ -23,7 +23,6 @@ def main():
     server = ThreadingHTTPServer(("127.0.0.1", 0), partial(QuietHandler, directory=str(ROOT)))
     Thread(target=server.serve_forever, daemon=True).start()
     base = f"http://127.0.0.1:{server.server_port}"
-    failures = []
     try:
         with sync_playwright() as p:
             browser = p.chromium.launch()
@@ -32,9 +31,18 @@ def main():
             page.on("request", lambda req: requests.append({
                 "method": req.method, "url": req.url, "body": req.post_data or ""
             }))
-            response = page.goto(f"{base}/{PAGE}", wait_until="domcontentloaded")
-            assert response and response.status == 200, "Finder page did not load"
-            assert page.locator("h1").inner_text().strip() == "Individual Wealth Finder"
+            for width, height in [(360, 800), (390, 844), (768, 1024)]:
+                page.set_viewport_size({"width": width, "height": height})
+                response = page.goto(f"{base}/{PAGE}", wait_until="domcontentloaded")
+                assert response and response.status == 200, f"Finder failed at {width}px"
+                assert page.locator("h1").inner_text().strip() == "Individual Wealth Finder"
+                dimensions = page.evaluate("""() => ({
+                  viewport: document.documentElement.clientWidth,
+                  document: document.documentElement.scrollWidth,
+                  body: document.body.scrollWidth
+                })""")
+                assert dimensions["document"] <= dimensions["viewport"] + 2, f"Horizontal overflow at {width}px: {dimensions}"
+                assert dimensions["body"] <= dimensions["viewport"] + 2, f"Body overflow at {width}px: {dimensions}"
 
             # Basic accessible structure: every form control has an associated label,
             # and primary actions expose readable names.
@@ -60,8 +68,7 @@ def main():
               url: location.href,
               local: Object.keys(localStorage),
               session: Object.keys(sessionStorage),
-              cookies: document.cookie,
-              indexedDB: !!window.indexedDB && indexedDB.databases ? null : 'unsupported'
+              cookies: document.cookie
             })""")
             assert state["url"] == f"{base}/{PAGE}", f"Search values altered URL: {state['url']}"
             assert state["local"] == [] and state["session"] == [], f"Unexpected browser storage: {state}"
@@ -101,7 +108,7 @@ def main():
     finally:
         server.shutdown()
 
-    print("PASS: Individual Wealth Finder browser privacy, fixed-source requests, no-result, clear, error and basic accessibility checks.")
+    print("PASS: Individual Wealth Finder browser privacy, 3 responsive widths, fixed-source requests, no-result, clear, error and basic accessibility checks.")
     return 0
 
 
