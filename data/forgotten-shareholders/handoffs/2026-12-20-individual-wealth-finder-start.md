@@ -253,3 +253,13 @@ The three entries have corresponding issuer-level IEPF-2 / IEPF-4 workqueue rows
 3. Complete CIN/name history and exchange/depository ISIN lifecycle crosswalks, especially former-name and successor relationships; do not infer old ISIN continuity from legal-name matches alone.
 4. Continue accessibility review with real assistive technology and contrast testing across remaining shareholder pages; automated checks currently cover the Finder and IEPF index pages.
 5. Keep Individual Wealth Finder as the sole VARTA development priority until these acceptance gates are addressed. Do not claim nationwide person-wise coverage or a confirmed personal holding based on issuer-level evidence.
+
+
+## TBZ and Akme issuer evidence batch — 20 December 2026
+
+- Added VFS-0137 Tribhovandas Bhimji Zaveri Limited (CIN L27205MH2007PLC172598) and VFS-0138 Akme Fintrade (India) Limited (current NSE CIN L67120RJ1996PLC011509).
+- TBZ: official issuer notice dated 29-Apr-2025 states FY2017-18 dividend and corresponding shares were liable for transfer after 06-Aug-2025 if not claimed by 15-Jul-2025. Both dates have passed; the notice is not proof of completed transfer. The previous IEPF-Details.pdf link returned 404, so the evidence register now points to the current official TBZ investor IEPF resource page.
+- Akme: NSE-filed notice dated 06-Oct-2026 encloses a 05-Oct-2026 notice with a 05-Jan-2027 claim deadline and 10 listed cases totalling ₹8,866. The PDF contains holder-level names/folios/addresses; VARTA records only the aggregate count and amount. No names, folios, addresses, DP IDs, bank details or signatures are copied.
+- Akme CIN discrepancy is preserved: current NSE annual report/notice show L67120RJ1996PLC011509; a third-party LEI record shows U67120RJ1996PLC011509; a similar-name profile shows L65910GJ1995PLC026064. These are not merged without authoritative MCA identity history.
+- Added DIV-0047 and DIV-0048, two public IEPF history rows, four issuer/form workqueue rows, two issuer master/identity records and two CIN-only security-history observations. Existing IEPF evidence records IEPF-0001 and IEPF-0002 were refreshed; no duplicate evidence rows added.
+- Candidate branch counts: 48 issuer dividend disclosure records across 24 issuer names; 25 public IEPF history rows; 168 IEPF workqueue rows across 84 issuer IDs; 138 unique master issuer IDs; 18 IEPF evidence records; 13 alias evidence rows and 10 name-history events. Original MCA form rows independently verified remain 0.
