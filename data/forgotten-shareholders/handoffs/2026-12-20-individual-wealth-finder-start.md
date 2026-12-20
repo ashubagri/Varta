@@ -234,3 +234,22 @@ The three entries have corresponding issuer-level IEPF-2 / IEPF-4 workqueue rows
 - Infosys: Infosys Consultants Private Limited → Infosys Technologies Private Limited (Apr-1992) → Infosys Technologies Limited (Jun-1992) → Infosys Limited (effective 16-Jun-2011).
 - Finder already loads the alias evidence register and successor events as fixed public CSV sources; browser tests now exercise these former names.
 - Exact dates are left partial where the source gives only month/year. No old/new ISIN continuity or physical-certificate conversion is inferred; those require exchange/depository lifecycle records.
+
+
+## Release 3 merge and live deployment verification — 20 December 2026
+
+- PR #124 merged by squash: https://github.com/ashubagri/Varta/pull/124
+- Merge commit: `30cfd2c98ac3128538b86bc7436daeb2effd6ffa`.
+- GitHub Pages deployment: run 50574711476 — success. Live pages: https://ashubagri.github.io/Varta/individual-wealth-finder.html and https://ashubagri.github.io/Varta/iepf-filing-index.html.
+- Main-branch site checks: run 50574712791 — success, including unit tests, HTML/local-link validation, sitemap, responsive and Finder browser privacy/search acceptance.
+- Main CodeQL: run 50574713711 — Actions, Python and JavaScript/TypeScript analyses succeeded.
+- GitLab mirror: run 50574712714 — success.
+- Live public CSV fetch after deployment confirmed: IEPF workqueue 164 rows; public IEPF disclosure history 23 rows; issuer dividend disclosures 46 rows; issuer alias evidence 13 rows; company-name successor events 10 rows. These are issuer-level public records, not person-wise holdings.
+- Finder search result cards now show aggregate amounts where reported, record type, period/date, evidence status, supporting note/limitations, and source title/link.
+
+### Remaining work after release 3
+1. Capture and independently verify original MCA IEPF-2/IEPF-4 filing records for each issuer before changing any workqueue row to original-form verified. Current 164 rows are research rows; original MCA form verification count remains 0.
+2. Expand primary issuer evidence beyond the current 24 issuer names in the dividend disclosure register and 82 issuer IDs in the workqueue, with a clear coverage denominator, source date and evidence class.
+3. Complete CIN/name history and exchange/depository ISIN lifecycle crosswalks, especially former-name and successor relationships; do not infer old ISIN continuity from legal-name matches alone.
+4. Continue accessibility review with real assistive technology and contrast testing across remaining shareholder pages; automated checks currently cover the Finder and IEPF index pages.
+5. Keep Individual Wealth Finder as the sole VARTA development priority until these acceptance gates are addressed. Do not claim nationwide person-wise coverage or a confirmed personal holding based on issuer-level evidence.
