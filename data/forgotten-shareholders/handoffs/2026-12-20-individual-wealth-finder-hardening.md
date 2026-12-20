@@ -4,6 +4,7 @@
 - Repository: `ashubagri/Varta`
 - Main SHA at branch creation and last pre-edit re-fetch: `26fbc9b875f91f9831d1fde2ba8b5fa272523ddc`
 - Branch: `iwf-completion-hardening-20261220-1015`
+- Current branch head: `c0d73db5f7b6d6958a8ac83da6daaf01194dbb7b`.
 - No force-push; no main files overwritten.
 
 ## Sole scope
@@ -51,6 +52,12 @@ Existing main push checks at base SHA `26fbc9b875f91f9831d1fde2ba8b5fa272523ddc`
 - First browser run: Python suite passed (159 tests), site/link/sitemap checks passed, and 87 responsive checks across 29 pages passed. Finder browser suite exposed a test synchronization race: it asserted the no-result state while the async search was still pending. The test now waits for the completed zero-result summary; this is a test correction, not a relaxation of the expected no-match behavior. The updated branch run is pending.
 - Required next checks: full `python -m unittest discover -s tools -p 'test_*.py'`, site/link/sitemap validation, Playwright browser suite, 360/390/768/1280/1366px mobile, tablet and desktop responsive checks, privacy network inspection, then Pages deployment and live URL verification.
 - No completion claim is made until all checks pass.
+
+## Latest file and workflow checkpoint
+- Latest changed files: `individual-wealth-finder.html`, `tools/test_individual_wealth_finder.py`, `tools/test_individual_wealth_finder_browser.py`, and this handoff.
+- Latest-head site-check run: [50583500416](https://github.com/ashubagri/Varta/actions/runs/50583500416). Python test/compile, HTML/local-link and sitemap steps passed; browser dependencies were installing when this checkpoint was refreshed. Responsive and Finder browser steps remain pending.
+- GitLab mirror and CodeQL checks are tracked separately in PR #126.
+- No client or personal investor data was added.
 
 ## Next action
 Open a PR from this branch to `main`, inspect all changed files, wait for GitHub Actions, fix failures on this same branch after re-fetching main, and merge only when required checks pass. Then verify live Finder and Forgotten Shareholders URLs and commit a final acceptance report with exact main SHA and tested source coverage counts.
