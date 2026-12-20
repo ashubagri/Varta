@@ -7,12 +7,13 @@
 <link rel="canonical" href="https://ashubagri.github.io/Varta/individual-wealth-finder.html">
 <meta name="robots" content="index,follow"><link rel="stylesheet" href="css/style.css">
 <style>
-.iwf{max-width:1080px;margin:auto;padding:28px 18px}.iwf p,.iwf li{line-height:1.7;color:#475569}.iwf .panel{border:1px solid #dbe3ec;border-radius:14px;padding:18px;margin:16px 0;background:#fff}.iwf .notice{padding:14px 16px;border-left:4px solid #b45309;background:#fff7ed;border-radius:8px;line-height:1.7}.iwf .safe{padding:14px 16px;border-left:4px solid #0f766e;background:#f0fdfa;border-radius:8px;line-height:1.7}.iwf .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.iwf label{display:block;font-weight:650;margin:10px 0 4px}.iwf input,.iwf select{width:100%;padding:11px;border:1px solid #94a3b8;border-radius:8px;font:inherit}.iwf button{padding:11px 16px;border:0;border-radius:8px;background:#174b8c;color:#fff;font-weight:650;cursor:pointer;margin:8px 8px 0 0}.iwf button.secondary{background:#475569}.iwf .results{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.iwf .result{border:1px solid #dbe3ec;border-radius:10px;padding:14px}.iwf .muted{font-size:.92rem;color:#64748b}.iwf .tag{display:inline-block;background:#e2e8f0;color:#334155;border-radius:999px;padding:3px 8px;font-size:.82rem;margin:2px}.iwf a{overflow-wrap:anywhere}.iwf [hidden]{display:none!important}@media(max-width:700px){.iwf .grid,.iwf .results{grid-template-columns:1fr}.iwf{padding:20px 13px}.iwf button{width:100%}}
+.iwf{max-width:1080px;margin:auto;padding:28px 18px}.iwf p,.iwf li{line-height:1.7;color:#475569}.iwf .panel{border:1px solid #dbe3ec;border-radius:14px;padding:18px;margin:16px 0;background:#fff}.iwf .notice{padding:14px 16px;border-left:4px solid #b45309;background:#fff7ed;border-radius:8px;line-height:1.7}.iwf .safe{padding:14px 16px;border-left:4px solid #0f766e;background:#f0fdfa;border-radius:8px;line-height:1.7}.iwf .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.iwf label{display:block;font-weight:650;margin:10px 0 4px}.iwf input,.iwf select{width:100%;padding:11px;border:1px solid #94a3b8;border-radius:8px;font:inherit}.iwf button{padding:11px 16px;border:0;border-radius:8px;background:#174b8c;color:#fff;font-weight:650;cursor:pointer;margin:8px 8px 0 0}.iwf button.secondary{background:#475569}.iwf .results{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.iwf .result{border:1px solid #dbe3ec;border-radius:10px;padding:14px}.iwf .muted{font-size:.92rem;color:#64748b}.iwf .tag{display:inline-block;background:#e2e8f0;color:#334155;border-radius:999px;padding:3px 8px;font-size:.82rem;margin:2px}.iwf a{overflow-wrap:anywhere}.iwf a:focus-visible,.iwf button:focus-visible,.iwf input:focus-visible,.iwf select:focus-visible{outline:3px solid #b45309;outline-offset:3px}.skip-link{position:absolute;left:-9999px;top:8px;background:#fff;color:#0f172a;padding:10px 14px;z-index:1000}.skip-link:focus{left:12px}.skip-link:focus-visible{outline:3px solid #b45309;outline-offset:3px}.iwf button:disabled{opacity:.65;cursor:wait}@media(prefers-reduced-motion:reduce){.iwf *{scroll-behavior:auto!important;transition:none!important;animation:none!important}}.iwf [hidden]{display:none!important}@media(max-width:700px){.iwf .grid,.iwf .results{grid-template-columns:1fr}.iwf{padding:20px 13px}.iwf button{width:100%}}
 </style>
 </head>
 <body>
-<header class="site-header"><div class="container header-wrap"><a href="index.html" class="brand">VARTA</a><nav class="main-nav"><a href="forgotten-shareholders.html">Forgotten Shareholders</a><a href="company-history-tracker.html">Company History</a><a href="iepf-filing-index.html">IEPF Database</a></nav></div></header>
-<main class="iwf">
+<a class="skip-link" href="#main-content">Skip to main content</a>
+<header class="site-header"><div class="container header-wrap"><a href="index.html" class="brand">VARTA</a><nav class="main-nav" aria-label="Primary navigation"><a href="forgotten-shareholders.html">Forgotten Shareholders</a><a href="company-history-tracker.html">Company History</a><a href="iepf-filing-index.html">IEPF Database</a></nav></div></header>
+<main class="iwf" id="main-content" tabindex="-1">
 <p><a href="forgotten-shareholders.html">← Forgotten Shareholders</a></p>
 <h1>Individual Wealth Finder</h1>
 <p>Start with the clues a family may have—an old company name, a former address, a share certificate, a folio reference or an old dividend record. VARTA connects those clues to public issuer evidence and guides the holder to the official personal-search services.</p>
@@ -21,7 +22,7 @@
 <section class="panel">
 <h2>1. Organise the clues you already have</h2>
 <p>Enter only what is useful to you. These fields stay in this tab and are not used to query VARTA servers.</p>
-<div class="grid">
+<div class="grid" role="group" aria-label="Private discovery clues">
 <div><label for="holderName">Shareholder name / spelling variant (optional)</label><input id="holderName" maxlength="120" autocomplete="off" placeholder="Use your own private notes"></div>
 <div><label for="familyName">Father's / husband's name (optional)</label><input id="familyName" maxlength="120" autocomplete="off" placeholder="For official search cross-check"></div>
 <div><label for="oldAddress">Former city or address clue (optional)</label><input id="oldAddress" maxlength="160" autocomplete="off" placeholder="City or old locality only"></div>
@@ -31,12 +32,12 @@
 </div>
 <button id="find" type="button">Find public company evidence and next steps</button>
 <button id="clear" class="secondary" type="button">Clear clues</button>
-<p id="privacyStatus" class="muted" aria-live="polite">No personal details are transmitted or stored by this page.</p>
+<p id="privacyStatus" class="muted" role="status" aria-live="polite" aria-atomic="true">No personal details are transmitted or stored by this page.</p>
 </section>
 <section class="panel" id="resultsPanel" hidden>
 <h2>2. Public evidence results</h2>
-<p id="resultSummary" aria-live="polite"></p>
-<div id="results" class="results"></div>
+<p id="resultSummary" role="status" aria-live="polite" aria-atomic="true"></p>
+<div id="results" class="results" aria-label="Public issuer evidence results"></div>
 <p id="noResults" class="notice" hidden>No public issuer record matched the company clue in the currently loaded VARTA registers. This does not mean that shares or dividends do not exist. Try the exact old legal name, a former name, or check directly with the issuer/RTA and official portals.</p>
 </section>
 <section class="panel">
@@ -72,29 +73,46 @@
     {file:"data/forgotten-shareholders/issuer-dividend-disclosures.csv",kind:"Dividend disclosure",name:"issuer_name",detail:"record_type",date:"disclosure_date",status:"evidence_status",url:"source_url"},
     {file:"data/forgotten-shareholders/corporate-action-history.csv",kind:"Corporate action",name:"issuer_name",detail:"action_type",date:"effective_date",status:"evidence_status",url:"source_url"},
     {file:"data/forgotten-shareholders/company-name-successor-events.csv",kind:"Company name / successor",name:"old_legal_name",detail:"new_legal_name",date:"effective_date",status:"evidence_status",url:"source_url"},
-    {file:"data/forgotten-shareholders/iepf-issuer-filing-index.csv",kind:"IEPF issuer workqueue",name:"notice_company_name",detail:"form_type",date:"financial_year",status:"issuer_filing_status",url:"official_service_url"}
+    {file:"data/forgotten-shareholders/iepf-issuer-filing-index.csv",kind:"IEPF issuer workqueue",name:"notice_company_name",detail:"form_type",date:"financial_year",status:"issuer_filing_status",url:"official_service_url"},
+    {file:"data/forgotten-shareholders/issuer-alias-evidence-register.csv",kind:"Historical / related issuer name",name:"alias_or_related_name",detail:"notice_name",date:"relationship_type",status:"evidence_status",url:"source_url"}
   ];
   function parseCSV(s){const rows=[];let row=[],field="",quoted=false;for(let i=0;i<s.length;i++){const c=s[i],n=s[i+1];if(quoted){if(c==='"'&&n==='"'){field+='"';i++;}else if(c==='"')quoted=false;else field+=c;}else if(c==='"')quoted=true;else if(c===","){row.push(field);field="";}else if(c==="\n"){row.push(field);rows.push(row);row=[];field="";}else if(c!=="\r")field+=c;}if(field||row.length){row.push(field);rows.push(row);}const headers=rows.shift()||[];return rows.filter(r=>r.some(v=>v!=="")).map(r=>Object.fromEntries(headers.map((h,i)=>[h,r[i]||""])));}
   async function load(src){const response=await fetch(src.file,{cache:"no-store"});if(!response.ok)throw new Error("Could not load "+src.file);return parseCSV(await response.text());}
   function esc(v){return String(v||"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
-  function renderCard(src,row){const name=row[src.name]||row.new_legal_name||"Issuer not stated";const detail=row[src.detail]||"Public record";const date=row[src.date]||"Date not stated";const status=row[src.status]||"Not stated";const url=row[src.url]||"";return '<article class="result"><span class="tag">'+esc(src.kind)+'</span><h3>'+esc(name)+'</h3><p>'+esc(detail)+'</p><p class="muted">Date / period: '+esc(date)+'<br>Evidence status: '+esc(status)+'</p>'+(url?'<p><a href="'+esc(url)+'" target="_blank" rel="noopener noreferrer">Open source / official service</a></p>':"")+'<p class="muted">Issuer-level evidence only; personal ownership is not established.</p></article>';}
+  function normaliseName(value){
+    return String(value||"").normalize("NFKD").replace(/[\u0300-\u036f]/g,"").toUpperCase()
+      .replace(/&/g," AND ").replace(/\bLIMITED\b/g," LTD ")
+      .replace(/[^A-Z0-9]+/g," ").trim().replace(/\s+/g," ");
+  }
+  function nameMatches(query,values){
+    const q=normaliseName(query);if(!q)return false;
+    return values.some(value=>{
+      const candidate=normaliseName(value);if(!candidate)return false;
+      if((q.endsWith(" LTD")||q.endsWith(" LIMITED"))&&q.includes(" PRIVATE")!==candidate.includes(" PRIVATE"))return false;
+      if(candidate===q||candidate.includes(q))return true;
+      const tokens=q.split(" ").filter(Boolean),available=new Set(candidate.split(" ").filter(Boolean));
+      return tokens.length>=2&&tokens.every(token=>available.has(token));
+    });
+  }
+  function renderCard(src,row){const name=row[src.name]||row.new_legal_name||"Issuer not stated";const detail=row[src.detail]||"Public record";const date=row[src.date]||"Date not stated";const status=row[src.status]||"Not stated";const url=row.disclosure_source_url||row[src.url]||"";return '<article class="result"><span class="tag">'+esc(src.kind)+'</span><h3>'+esc(name)+'</h3><p>'+esc(detail)+'</p><p class="muted">Date / period: '+esc(date)+'<br>Evidence status: '+esc(status)+'</p>'+(url?'<p><a href="'+esc(url)+'" target="_blank" rel="noopener noreferrer">Open supporting source</a></p>':"")+'<p class="muted">Issuer-level evidence only; personal ownership is not established.</p></article>';}
   byId("find").addEventListener("click",async()=>{
+    byId("find").disabled=true;byId("find").setAttribute("aria-busy","true");
     const company=byId("company").value.trim().toLowerCase();
     const holder=byId("holderName").value.trim(),family=byId("familyName").value.trim(),address=byId("oldAddress").value.trim();
     byId("resultsPanel").hidden=false;byId("results").innerHTML="";byId("noResults").hidden=true;
     if(!company){
       byId("resultSummary").textContent="No company clue entered. VARTA cannot perform a private nationwide investor-name search. Use the official personal-search links below; your name clues remain only in this tab.";
-      byId("noResults").hidden=false;return;
+      byId("noResults").hidden=false;byId("find").disabled=false;byId("find").removeAttribute("aria-busy");return;
     }
     byId("resultSummary").textContent="Searching VARTA's public issuer-level registers for the company clue. Personal name and family-name clues are not sent to these datasets or matched against investor records.";
     try{
       const loaded=await Promise.all(sources.map(async s=>({source:s,rows:await load(s)})));
       const found=[];
-      for(const item of loaded){for(const row of item.rows){const text=[row[item.source.name],row.new_legal_name,row.old_legal_name,row.issuer_name,row.notice_company_name].filter(Boolean).join(" ").toLowerCase();if(text.includes(company))found.push({source:item.source,row});}}
+      for(const item of loaded){for(const row of item.rows){const candidates=[row[item.source.name],row[item.source.detail],row.new_legal_name,row.old_legal_name,row.issuer_name,row.notice_company_name];if(nameMatches(company,candidates))found.push({source:item.source,row});}}
       byId("resultSummary").textContent=found.length+" public issuer-level record(s) matched the company clue across "+loaded.length+" VARTA registers. "+(holder||family||address?"Your personal clues were not transmitted or used for matching.":"");
       byId("results").innerHTML=found.slice(0,40).map(x=>renderCard(x.source,x.row)).join("");
       byId("noResults").hidden=found.length>0;
-    }catch(e){byId("resultSummary").textContent="The public evidence registers could not all be loaded. Please retry later or use the official search links below. No personal clue was sent.";byId("noResults").hidden=false;}
+    }catch(e){byId("resultSummary").textContent="The public evidence registers could not all be loaded. Please retry later or use the official search links below. No personal clue was sent.";byId("noResults").hidden=false;}finally{byId("find").disabled=false;byId("find").removeAttribute("aria-busy");}
   });
   byId("clear").addEventListener("click",()=>{fields.forEach(id=>{if(byId(id).tagName==="SELECT")byId(id).selectedIndex=0;else byId(id).value="";});byId("resultsPanel").hidden=true;byId("results").innerHTML="";byId("privacyStatus").textContent="Clues cleared from this page. Nothing was saved."});
 })();

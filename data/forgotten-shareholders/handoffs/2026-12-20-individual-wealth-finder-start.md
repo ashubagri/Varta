@@ -96,3 +96,91 @@ Release 1 is a deployed privacy-first discovery guide plus local company-clue se
 6. Re-run all browser/privacy tests and the live deployment verification after every material change.
 
 Do not describe nationwide individual search coverage as complete until a lawful source, coverage denominator, privacy review and tested end-to-end investor-level workflow actually exist. Continue Individual Wealth Finder as the sole VARTA priority.
+
+
+## Release 2 candidate — evidence expansion and accessibility (20 December 2026, IST)
+
+- PR #123: https://github.com/ashubagri/Varta/pull/123 (open; do not describe as merged or deployed until CI and live verification pass).
+- Branch: `feature/iwf-verified-issuer-accessibility-20261220`; latest observed head: `51607713ce06bb223855a60f938224766b71cd9c`.
+- Added three issuer-level primary annual-report disclosures: Blue Star Limited (₹63,57,862.50 FY2016-17 unpaid dividend transferred to IEPF during FY2024-25); UltraTech Cement Limited (₹1,66,23,660 FY2016-17 unpaid dividend transferred during FY2024-25); Akshar Spintex Limited (₹36,333.59 FY2023-24 unclaimed dividend, with annual report stating IEPF-2 filed and the seven-year period not elapsed; not a completed IEPF transfer).
+- Primary source links: Blue Star BSE filing https://www.bseindia.com/xml-data/corpfiling/AttachHis/9e3eb47f-875f-4aa8-9db9-22dd8c73a23a.pdf#page=176 ; UltraTech BSE filing https://www.bseindia.com/xml-data/corpfiling/AttachHis/d7e47648-aef8-427b-b56e-b442f5e5ac3d.pdf#page=148 ; Akshar Spintex NSE annual report https://nsearchives.nseindia.com/annual_reports/AR_32267_AKSHAR_2025_2026_U_8680774_04122026141108.pdf#page=61 .
+- Added matching rows in the IEPF issuer workqueue with CINs, review date, source URLs and careful filing status. Original MCA IEPF-2 filing receipts are not independently retrieved for Blue Star or UltraTech; Akshar's report explicitly says IEPF-2 was filed but its original MCA receipt has not been retrieved. No IEPF-4 personal investor data was copied.
+- Company clue matching now normalises Unicode accents, punctuation and common legal suffixes and supports token-based match. This is a discovery aid, not legal identity resolution; ambiguous/common-name matches must be manually confirmed.
+- Accessibility updates: skip-to-main link is first keyboard stop; visible focus; labelled primary navigation; main landmark; result/privacy live status; reduced-motion handling; search button busy/disabled state; keyboard and normalised matching assertions added to browser tests.
+- Measured data after the additions (recompute from committed CSVs at PR head): dividend disclosure records and distinct issuers: 33 / 16; IEPF workqueue rows and distinct issuer names: 146 / 71. These remain curated issuer-level evidence, not a national investor register.
+- PR checks observed at handoff: site checks run 50569543300 queued; CodeQL run 50569540259 queued; GitLab mirror run 50569533905 queued. Re-fetch statuses before any merge decision.
+- Next actions: resolve all CI failures; add more primary-source issuer coverage with denominator and freshness metadata; verify CIN and historical-name/ISIN continuity from MCA/SEBI/exchange/depository records; conduct keyboard/screen-reader/contrast audit; then merge, deploy and verify live site. Keep nationwide investor-name matching on official authenticated services unless a lawful, public and technically supported interface is documented.
+
+
+## Additional primary issuer evidence batch — PR #123 update (20 December 2026)
+
+- Added The Sandesh Limited: FY2017-18 unpaid dividend ₹1,54,285 and 6,194 shares reported transferred to IEPF in FY2025-26, from its NSE-filed Annual Report 2025-26, printed page 75.
+- Added Cohance Lifesciences Limited: FY2018-19 unpaid dividend ₹6,19,168 and 72,367 shares reported transferred to IEPF in FY2025-26, from its NSE-filed Annual Report 2025-26. The report identifies Cohance as formerly Suven Pharmaceuticals Limited and provides current CIN L24299MH2018PLC422236 and ISIN INE03QK01018. Historical ISIN continuity and legal effective date remain unverified.
+- Added Allied Blenders and Distillers Limited: FY2025-26 annual report reports ₹43,901.40 in unpaid dividend account and says no amount/shares were required to be transferred to IEPF during that year. This is not a statement about all historical years or any holder.
+- Added a former-name record for Suven Pharmaceuticals Limited → Cohance Lifesciences Limited, explicitly leaving effective date and old ISIN unresolved pending MCA/depository primary evidence.
+- New source links: Sandesh https://nsearchives.nseindia.com/annual_reports/AR_32231_SANDESH_2025_2026_A_6493975_27102026192359.pdf#page=75 ; Cohance https://nsearchives.nseindia.com/annual_reports/AR_30685_COHANCE_2025_2026_A_19070825_26082026195427.pdf#page=151 ; Allied Blenders https://nsearchives.nseindia.com/annual_reports/AR_29386_ABDL_2025_2026_A_12967305_12062026224123.pdf#page=116 .
+- IEPF workqueue adds Sandesh and Cohance issuer-level evidence rows, but original MCA IEPF-2/IEPF-4 receipts are not independently captured. These rows remain explicitly not verified as original MCA filings.
+
+
+## Additional verified-source batch — PR #123 (20 December 2026)
+
+Three further issuer annual reports were checked against their published tables and added as aggregate-only evidence:
+
+- Mahindra & Mahindra Financial Services Limited (CIN L65921MH1991PLC059642): FY2017-18 dividend ₹12,43,340 remitted to IEPF on 4-Sep-2025; separately, 5,921 shares transferred during FY2025-26 across eligible years. A further ₹5,89,099.50 on shares already held by IEPF is a distinct remittance and is not combined with the FY2017-18 dividend. Source: https://nsearchives.nseindia.com/annual_reports/AR_29455_M%26MFIN_2025_2026_A_14497256_25062026233609.pdf#page=139 (corporate governance section, printed pages 206-207).
+- Apollo Hospitals Enterprise Limited (CIN L85110TN1979PLC008035): FY2017-18 dividend ₹26,10,000 and 38,137 shares transferred during FY2025-26. Source: https://nsearchives.nseindia.com/annual_reports/AR_30122_APOLLOHOSP_2025_2026_A_16882027_01082026125310.pdf#page=7 (annual report table, notice page 2).
+- Ponni Sugars (Erode) Limited (CIN L15422TN1996PLC037200): FY2017-18 unpaid dividend ₹1,83,000 for 2,400 shareholders transferred 4-Sep-2025; separately 6,652 shares relating to 114 holders transferred 29-Sep-2025. Source: https://nsearchives.nseindia.com/annual_reports/AR_29281_PONNIERODE_2025_2026_A_5972534_27052026120531.pdf#page=63 (printed annual report page 63).
+
+The three entries have corresponding issuer-level IEPF-2 / IEPF-4 workqueue rows, but the original MCA filing receipts were not independently captured. They are not labelled as verified MCA form filings and contain no investor-level names. All amounts and share quantities remain separate units.
+
+
+## Latest candidate snapshot and expanded accessibility gate — 20 December 2026
+
+- Candidate branch head after evidence additions and test updates: `b08f3632108c08dcf4c4ec6fae23f86b0ba23978`.
+- Dividend disclosure CSV now contains 40 unique records across 24 issuer names (record IDs unique). This is a curated disclosure register, not a comprehensive list of all issuers.
+- IEPF issuer workqueue contains 156 rows across 78 issuer names (IEPF-2 and IEPF-4 workqueue rows). These are not 156 verified original MCA filings. Original MCA filing receipts for newly added issuers remain explicitly unverified.
+- Additional primary annual-report sources checked and added: Mahindra & Mahindra Financial Services Limited, Apollo Hospitals Enterprise Limited and Ponni Sugars (Erode) Limited. The reported dividend amounts, transfer dates and share counts are kept separate and not treated as investor-specific amounts.
+- Browser acceptance suite now explicitly tests first keyboard stop and skip-link activation, focus visibility, main/navigation landmarks, live result/privacy status, 4.5:1 contrast for body/muted/button text, historical former-name matching (Suven Pharmaceuticals → Cohance Lifesciences), punctuation/legal-suffix matching, and rejection of a Private Limited false-positive, alongside privacy/network, no-result, clear, error and responsive tests.
+- CI failures observed on earlier commits were traced to stale row-count assertions and the new issuer workqueue status text; the test count was corrected to 39 and all six VFS-0076–0078 form rows were corrected to say original MCA receipts are not verified. Recheck CI on this latest head before merge.
+- Do not merge until all unit, browser, responsive, sitemap, link and CodeQL checks pass on the final PR head. Then deploy and verify the live page.
+
+
+## Global issuer-ID reconciliation and master-register integration — 20 December 2026
+
+- During cross-file QA, the provisional IDs first assigned to the supplemental issuer rows were found to collide with existing historical CSE issuer IDs. Those provisional references were not retained.
+- All nine new issuer names now have newly allocated IDs VFS-0125 through VFS-0133, continuing after the existing VFS-0124 master-register entry. The IEPF workqueue uses these IDs; the nine records are also added to the canonical issuer verification register, issuer identity evidence register and issuer security history as CIN-only legal-identity observations. This does not create an ISIN/security-continuity claim.
+- Cohance Lifesciences / former Suven Pharmaceuticals is now cross-referenced in the alias evidence register as ALIAS-0006, VFS-0129. The former/current name relationship is supported by the FY2025-26 issuer annual report; effective name-change date and old ISIN continuity remain unverified.
+- Allied Blenders and Distillers is included as VFS-0133 with its FY2025-26 statement that no dividend or shares were required to be transferred during that year. This is time-bounded and does not exclude earlier IEPF transfers.
+- The IEPF workqueue now has 158 rows across 79 issuer IDs; 39 dated issuer dividend disclosures remain across 24 issuer names. Original MCA filing receipts remain explicitly unverified for these supplemental issuers.
+- CI must validate the master-ID uniqueness, the 9 issuer cross-file joins, all 158 workqueue rows, the dynamic page counts and browser acceptance tests before merge.
+
+
+## Latest issuer disclosure and test correction — 20 December 2026
+
+- Added Cohance Lifesciences' 17-Dec-2026 notice to shareholders: shares associated with the FY2019-20 interim dividend are liable to transfer to IEPF after 19-Mar-2027. The source is a newspaper reproduction hosted on the official IREDA site. It is a future-transfer notice, not a completed transfer; no shareholder list was copied. Added as DIV-0040 and IEPF-0015.
+- Dividend disclosure register now contains 43 unique record IDs across 24 issuer names. The IEPF issuer workqueue remains 158 rows across 79 master IDs. The IEPF public-evidence register now has 18 unique evidence records.
+- The Finder now searches five fixed public CSV sources, including the issuer alias evidence register. Historical alias matching is tested with Suven/Cohance and a provisional Interactive Financial Services/Ideaum relationship. Result links use the neutral label “Open supporting source”.
+- The IEPF page now has a styled keyboard skip link, visible focus, reduced-motion handling, screen-reader table caption, live result status and counts derived from CSV. Browser tests check 79 issuers, 158 rows, 79 IEPF-2 workqueue issuers and 0 original MCA form rows verified, plus mobile overflow and keyboard activation.
+- The privacy unit test's fixed-source count was updated from four to five after adding the alias register. A prior CI failure was solely that stale expected count; re-run the latest head before merge.
+
+
+## Blue Star FY2025-26 follow-up — 20 December 2026
+
+- Added the FY2025-26 Blue Star annual-report transfer statement: ₹60,72,740 unpaid dividend for FY2017-18 credited to IEPF, and separately 41,478 corresponding shares transferred. The report also states IEPF held 9,99,960 Blue Star shares at 31-Mar-2026; this is an issuer-wide balance, not any person's entitlement.
+- Primary source: https://nsearchives.nseindia.com/annual_reports/AR_29774_BLUESTARCO_2025_2026_A_16432255_13072026232241.pdf#page=183 (printed page 164).
+- Added DIV-0041 and IEPF-0016, refreshed Blue Star's IEPF workqueue source, and updated its CIN identity/security evidence to include the latest annual report. Amount, transfer share count and IEPF-held balance remain separate aggregate metrics.
+- Current disclosure register: 41 unique records across 24 issuer names. IEPF public evidence register: 16 unique records. IEPF workqueue: 158 rows across 79 issuer IDs.
+
+
+## UltraTech Cement FY2025-26 follow-up — 20 December 2026
+
+- Added FY2025-26 Integrated and Sustainability Report evidence: ₹1.25 crore unpaid dividend for FY2017-18 transferred to IEPF. The cited passage says corresponding shares were credited to IEPF but does not state a share quantity.
+- Added a separate issuer shareholder notice filed with BSE/NSE in May 2026: FY2017-18 shares had already been transferred; FY2018-19 dividend and corresponding shares were liable for transfer on or before 24-Aug-2026 if not claimed. The deadline has passed, but this notice is not proof that the FY2018-19 transfer was completed.
+- Primary report: https://www.cms.adityabirla.com/uploads/ultratech_annual_reports_fy2025_26_5b24d29358.pdf#page=198 . Primary issuer notice: https://www.ultratechcement.com/content/dam/ultratechcementwebsite/pdf/stock-exchange-communication/letter-to-shareholder-transfer-of-dividend-and-corresponding-shares-to-iepf.pdf#page=2 .
+- Added DIV-0042 / DIV-0043 and IEPF-0017 / IEPF-0018, refreshed UltraTech source pointers and CIN evidence. Amount, shares and future-notice status are kept separate.
+- Current disclosure register: 43 unique records across 24 issuer names. Public IEPF evidence register: 18 unique records. IEPF workqueue: 158 rows across 79 issuer IDs.
+
+
+## Public IEPF index synchronization — 20 December 2026
+
+- The IEPF index page's dated-disclosure history is now synchronized with the supplemental issuer evidence: `iepf-public-disclosures.csv` contains 20 public issuer disclosure rows, including the nine supplemental issuers, Blue Star and UltraTech FY2025-26 updates, and Cohance/UltraTech pre-transfer notices.
+- The page now labels these as issuer disclosures (not annual reports only) and retains source titles/links and scope notes. Browser acceptance checks the 20-row history count along with 79 issuers, 158 form-workqueue rows and zero original MCA form rows independently verified.

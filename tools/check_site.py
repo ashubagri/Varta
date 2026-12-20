@@ -159,13 +159,22 @@ def main():
             iepf_reader = csv.DictReader(handle)
             iepf_rows = list(iepf_reader)
             iepf_headers = iepf_reader.fieldnames or []
-        if len(iepf_rows) != 140:
-            errors.append(f"{iepf_path.relative_to(ROOT)}: expected 140 issuer/form workqueue rows, found {len(iepf_rows)}.")
+        if len(iepf_rows) % 2:
+            errors.append(f"{iepf_path.relative_to(ROOT)}: expected two form rows per issuer; found an odd row count of {len(iepf_rows)}.")
         if len(iepf_headers) != 16:
             errors.append(f"{iepf_path.relative_to(ROOT)}: expected 16 columns, found {len(iepf_headers)}.")
         issuer_ids = {row.get("varta_id", "") for row in iepf_rows}
-        if len(issuer_ids) != 70:
-            errors.append(f"{iepf_path.relative_to(ROOT)}: expected 70 unique issuer IDs, found {len(issuer_ids)}.")
+        if "" in issuer_ids or any(not row.get("notice_company_name", "").strip() for row in iepf_rows):
+            errors.append(f"{iepf_path.relative_to(ROOT)}: every workqueue row must have a VARTA issuer ID and issuer name.")
+        if len(issuer_ids) * 2 != len(iepf_rows):
+            errors.append(f"{iepf_path.relative_to(ROOT)}: expected exactly two rows per issuer ID; found {len(iepf_rows)} rows across {len(issuer_ids)} IDs.")
+        seen_pairs = set()
+        for row in iepf_rows:
+            pair = (row.get("varta_id"), row.get("form_type"))
+            if pair in seen_pairs:
+                errors.append(f"{iepf_path.relative_to(ROOT)}: duplicate issuer/form pair {pair}.")
+                break
+            seen_pairs.add(pair)
         for issuer_id in issuer_ids:
             forms = {row.get("form_type") for row in iepf_rows if row.get("varta_id") == issuer_id}
             if forms != {"IEPF-2", "IEPF-4"}:

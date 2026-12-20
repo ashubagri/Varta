@@ -1,7 +1,7 @@
 """Real-browser privacy and functional acceptance tests for Individual Wealth Finder.
 
 Uses synthetic sentinel values only. Verifies browser-local handling, fixed public
-CSV requests, no URL/storage leakage, clear/no-result/error states and basic labels.
+CSV requests, no URL/storage leakage, clear/no-result/error states and keyboard navigation, landmarks, live status, contrast and labels.
 """
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
@@ -54,6 +54,40 @@ def main():
             assert page.get_by_role("button", name="Find public company evidence and next steps").count() == 1
             assert page.get_by_role("button", name="Clear clues").count() == 1
 
+            # Keyboard navigation, landmarks, live status and contrast checks.
+            assert page.locator("a.skip-link").inner_text() == "Skip to main content"
+            assert page.locator("main#main-content").count() == 1
+            assert page.locator('nav[aria-label="Primary navigation"]').count() == 1
+            page.keyboard.press("Tab")
+            assert page.evaluate("document.activeElement.classList.contains('skip-link')"), "Skip link is not first in keyboard order"
+            focus = page.locator(".skip-link").evaluate("(el) => ({outline:getComputedStyle(el).outlineStyle, width:getComputedStyle(el).outlineWidth})")
+            assert focus["outline"] != "none" and focus["width"] != "0px", f"Skip link focus indicator missing: {focus}"
+            page.keyboard.press("Enter")
+            assert page.evaluate("document.activeElement.id") == "main-content", "Skip link does not reach main content"
+            assert page.locator("#privacyStatus").get_attribute("aria-live") == "polite"
+            assert page.locator("#resultSummary").get_attribute("aria-live") == "polite"
+            contrast = page.evaluate("""() => {
+              const ratio = (a,b) => {
+                const rgb = s => s.match(/[\\d.]+/g).slice(0,3).map(Number).map(v => {
+                  v/=255; return v<=0.04045 ? v/12.92 : ((v+0.055)/1.055)**2.4;
+                });
+                const [r1,g1,b1]=rgb(a),[r2,g2,b2]=rgb(b);
+                const l1=.2126*r1+.7152*g1+.0722*b1,l2=.2126*r2+.7152*g2+.0722*b2;
+                return (Math.max(l1,l2)+.05)/(Math.min(l1,l2)+.05);
+              };
+              const style = selector => getComputedStyle(document.querySelector(selector));
+              const text=style(".iwf p"), muted=style(".iwf .muted"), button=style("#find");
+              return {
+                bodyText:ratio(text.color,"rgb(255, 255, 255)"),
+                mutedText:ratio(muted.color,"rgb(255, 255, 255)"),
+                buttonText:ratio(button.color,button.backgroundColor)
+              };
+            }""")
+            assert contrast["bodyText"] >= 4.5, f"Body text contrast below WCAG AA: {contrast}"
+            assert contrast["mutedText"] >= 4.5, f"Muted text contrast below WCAG AA: {contrast}"
+            assert contrast["buttonText"] >= 4.5, f"Button contrast below WCAG AA: {contrast}"
+
+
             sentinel_values = {
                 "holderName": "SYNTHETIC HOLDER PRIVACY 839201",
                 "familyName": "SYNTHETIC FAMILY PRIVACY 839202",
@@ -73,7 +107,8 @@ def main():
               session: Object.keys(sessionStorage),
               cookies: document.cookie
             })""")
-            assert state["url"] == f"{base}/{PAGE}", f"Search values altered URL: {state['url']}"
+            assert state["url"].split("#", 1)[0] == f"{base}/{PAGE}", f"Search values altered URL: {state['url']}"
+            assert state["url"].split("#", 1)[1:] in ([], ["main-content"]), f"Unexpected URL fragment: {state['url']}"
             assert state["local"] == [] and state["session"] == [], f"Unexpected browser storage: {state}"
             assert not state["cookies"], f"Unexpected cookies: {state['cookies']}"
             all_requests = requests[:]
@@ -94,6 +129,38 @@ def main():
             page.wait_for_function("document.querySelector('#noResults').hidden === false", timeout=30000)
             assert "does not mean that shares or dividends do not exist" in page.locator("#noResults").inner_text()
 
+            # Normalised company-name matching accepts punctuation and legal-suffix variants.
+            page.locator("#company").fill("Akshar-Spintex Limited")
+            page.locator("#find").click()
+            page.wait_for_function("document.querySelector('#resultSummary').textContent.includes('record(s) matched')", timeout=30000)
+            assert "akshar spintex" in page.locator("#results").inner_text().lower()
+
+            # Former legal name must find the issuer's successor record.
+            page.locator("#company").fill("Suven Pharmaceuticals Limited")
+            page.locator("#find").click()
+            page.wait_for_function("document.querySelector('#resultSummary').textContent.includes('record(s) matched')", timeout=30000)
+            assert "cohance lifesciences" in page.locator("#results").inner_text().lower()
+
+            # Historical aliases from the separate evidence register must be searchable and remain source-labelled.
+            page.locator("#company").fill("Interactive Financial Services Limited")
+            page.locator("#find").click()
+            page.wait_for_function("document.querySelector('#resultSummary').textContent.includes('record(s) matched')", timeout=30000)
+            alias_result = page.locator("#results").inner_text().lower()
+            assert "ideaum technologies limited" in alias_result
+            assert "provisional" in alias_result
+
+            # IEPF workqueue results should expose the issuer's primary annual report, not only the MCA portal.
+            page.locator("#company").fill("Apollo Hospitals Enterprise Limited")
+            page.locator("#find").click()
+            page.wait_for_function("document.querySelector('#resultSummary').textContent.includes('record(s) matched')", timeout=30000)
+            assert page.locator('#results a[href*="AR_30122_APOLLOHOSP"]').count() >= 1, "Primary Apollo annual report link missing from IEPF results"
+
+            # A full legal suffix must not collapse a private company into a public-company name.
+            page.locator("#company").fill("Akshar Spintex Private Limited")
+            page.locator("#find").click()
+            page.wait_for_function("document.querySelector('#noResults').hidden === false", timeout=30000)
+            assert "akshar spintex" not in page.locator("#results").inner_text().lower()
+
             # Clear removes all clue values and closes the results panel.
             page.locator("#clear").click()
             for field in sentinel_values:
@@ -107,11 +174,33 @@ def main():
             page.locator("#find").click()
             page.wait_for_function("document.querySelector('#resultSummary').textContent.includes('could not all be loaded')", timeout=30000)
             assert "official search links below" in page.locator("#resultSummary").inner_text()
+            # The IEPF index page must expose live counts, a keyboard skip link and a named data table.
+            for width in (360, 768):
+                page.set_viewport_size({"width": width, "height": 844})
+                response = page.goto(f"{base}/iepf-filing-index.html", wait_until="domcontentloaded")
+                assert response and response.status == 200
+                page.wait_for_function("document.querySelector('#issuerRows').textContent.trim() === '158'", timeout=30000)
+                assert page.locator("#issuerCount").inner_text() == "79"
+                assert page.locator("#issuerRowsText").inner_text() == "158"
+                assert page.locator("#iepf2ChecksText").inner_text() == "79"
+                assert page.locator("#verifiedForms").inner_text() == "0"
+                assert "20 dated public issuer disclosure(s) shown." in page.locator("#disclosureCount").inner_text()
+                assert page.locator("#count").get_attribute("role") == "status"
+                assert page.locator("table caption").inner_text() == "Issuer-level IEPF filing research workqueue"
+                assert page.get_by_role("navigation", name="Primary navigation").count() == 1
+                dimensions = page.evaluate("({viewport:document.documentElement.clientWidth,document:document.documentElement.scrollWidth})")
+                assert dimensions["document"] <= dimensions["viewport"] + 2, f"IEPF index horizontal overflow at {width}px: {dimensions}"
+                page.keyboard.press("Tab")
+                assert page.evaluate("document.activeElement.classList.contains('skip-link')"), "IEPF index skip link is not first keyboard stop"
+                focus = page.locator(".skip-link").evaluate("(el) => ({outline:getComputedStyle(el).outlineStyle,width:getComputedStyle(el).outlineWidth})")
+                assert focus["outline"] != "none" and focus["width"] != "0px", f"IEPF index skip link focus indicator missing: {focus}"
+                page.keyboard.press("Enter")
+                assert page.evaluate("document.activeElement.id") == "main-content", "IEPF index skip link does not reach main content"
             browser.close()
     finally:
         server.shutdown()
 
-    print("PASS: Individual Wealth Finder browser privacy, 3 responsive widths, fixed-source requests, no-result, clear, error and basic accessibility checks.")
+    print("PASS: Individual Wealth Finder browser privacy, 3 responsive widths, fixed-source requests, no-result, clear, error and keyboard/contrast accessibility checks on both finder and IEPF index.")
     return 0
 
 

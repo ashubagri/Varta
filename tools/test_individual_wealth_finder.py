@@ -63,7 +63,7 @@ class IndividualWealthFinderPrivacyTests(unittest.TestCase):
             with path.open(encoding="utf-8-sig", newline="") as handle:
                 rows = list(csv.DictReader(handle))
             self.assertTrue(rows, filename)
-        self.assertEqual(self.html.count('file:"data/forgotten-shareholders/'), 4)
+        self.assertEqual(self.html.count('file:"data/forgotten-shareholders/'), 5)
 
     def test_official_personal_search_handoffs_are_present(self):
         for url in (

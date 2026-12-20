@@ -8,7 +8,7 @@ An individual wants to discover possible forgotten shares or unclaimed dividends
 
 ## Existing components inspected
 - `forgotten-shareholders.html`: public-interest entry page and links to existing tools.
-- `iepf-filing-index.html`: 70-company starter workqueue / 140 issuer-form rows. It explicitly says personal investor records remain on official MCA services; its displayed count says zero issuer-specific filings verified in the workqueue.
+- `iepf-filing-index.html`: original 70-company starter cohort plus 5 supplemental issuer entries / 150 issuer-form rows. It explicitly says personal investor records remain on official MCA services; its displayed count says zero original MCA form receipts independently verified; issuer annual-report disclosures are recorded separately.
 - `old-shares-problem-solver.html`: browser-side diagnostic with no personal details; routes users to official institutions. It is not an individual holdings search.
 - `investor-entitlement-checker.html`: browser-local reconstruction worksheet; it searches public issuer datasets, not personal investor records.
 - Public CSVs inspected: `issuer-dividend-disclosures.csv`, `corporate-action-history.csv`, `company-name-successor-events.csv`, and `iepf-issuer-filing-index.csv`. Their rows are issuer/company-level evidence, not a national investor-wise register.
@@ -62,6 +62,6 @@ Counts are the repository snapshot inspected on this date; they are not a nation
 | Unpaid-dividend disclosures | 30 | 15 issuer names | Mix of primary exchange/issuer disclosures and annual-report evidence; each row has its own evidence class and review note. |
 | Corporate-action history | 7 | 6 issuer names | Small curated sample; some actions still require additional old-ISIN/holder-level verification. |
 | Company-name/successor events | 2 | 2 old legal names | Both are identity leads; legal/effective-date or ISIN continuity caveats remain on the rows. |
-| IEPF issuer filing workqueue | 140 | 70 issuer names | Exactly two form rows per starter issuer (IEPF-2 and IEPF-4); all 140 currently state no issuer-specific original filing captured / not verified. |
+| IEPF issuer filing workqueue | 150 | 75 issuer names | Exactly two form rows per issuer entry (70 starter-cohort issuers plus 5 supplemental evidence issuers); all 150 remain unverified as original MCA filing receipts. |
 
 The current indexed public sample therefore covers 15 issuer names in dividend disclosures, 6 in corporate actions, 2 old-name events and 70 in the IEPF starter workqueue (overlap between sets is not deduplicated here). This is a small research sample, not nationwide individual-wealth discovery. The IEPF-2/IEPF-4 workqueue is not evidence that those companies have a verified filing or any named claimant record.

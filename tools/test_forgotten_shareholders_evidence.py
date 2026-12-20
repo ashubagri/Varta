@@ -338,6 +338,7 @@ class ForgottenShareholdersEvidenceTests(unittest.TestCase):
 
     def test_issuer_iepf_evidence_csv_has_consistent_row_width_and_unique_record_ids(self):
         rows = read_rows(DATA / "issuer-iepfevidence-register.csv")
+        self.assertEqual(len(rows), 18)
         self.assertTrue(rows)
         ids = [r.get("record_id", "") for r in rows]
         self.assertTrue(all(ids))
@@ -724,6 +725,45 @@ class ForgottenShareholdersEvidenceTests(unittest.TestCase):
         self.assertIn("interpretation_limits", schema["required"])
         self.assertIn("source", schema["required"])
 
+    def test_iepf_public_disclosure_page_contains_new_issuer_sources_and_notices(self):
+        rows = read_rows(DATA / "iepf-public-disclosures.csv")
+        self.assertEqual(len(rows), 20)
+        expected_ids = {f"VFS-{n:04d}" for n in range(125, 134)}
+        self.assertTrue(expected_ids.issubset({row["varta_id"] for row in rows}))
+        self.assertTrue(all(row["source_url"].startswith("https://") for row in rows))
+        cohance = [row for row in rows if "Cohance Lifesciences Limited — Notice" in row["source_title"]]
+        self.assertEqual(len(cohance), 1)
+        self.assertIn("future transfer notice", cohance[0]["scope_note"].lower())
+        ultra_notice = [row for row in rows if "Letter to Shareholders" in row["source_title"]]
+        self.assertEqual(len(ultra_notice), 1)
+        self.assertIn("not proof", ultra_notice[0]["scope_note"].lower())
+        page = (ROOT / "iepf-filing-index.html").read_text(encoding="utf-8")
+        self.assertIn("dated public issuer disclosure(s) shown.", page)
+        self.assertIn("<h2>Public issuer disclosure history</h2>", page)
+        self.assertNotIn("<h2>Public annual-report disclosure history</h2>", page)
+        self.assertIn("annual report or shareholder notice", page)
+        self.assertIn("unless the original filing record is captured", page)
+
+    def test_iepf_index_counts_are_derived_from_live_csv_and_page_is_keyboard_accessible(self):
+        page = (ROOT / "iepf-filing-index.html").read_text(encoding="utf-8")
+        self.assertIn('class="skip-link" href="#main-content"', page)
+        self.assertIn('id="main-content" tabindex="-1"', page)
+        self.assertIn('aria-label="Primary navigation"', page)
+        self.assertIn(".skip-link:focus-visible", page)
+        self.assertIn("outline:3px solid #b45309", page)
+        self.assertIn("@media(prefers-reduced-motion:reduce)", page)
+        self.assertIn('role="status" aria-live="polite" aria-atomic="true"', page)
+        self.assertIn('<caption class="sr-only">Issuer-level IEPF filing research workqueue</caption>', page)
+        self.assertIn("<th>Issuer name in source register</th>", page)
+        self.assertNotIn("Issuer name in SEBI notice", page)
+        for element_id in ("issuerCount", "issuerRows", "verifiedForms", "issuerCountText", "issuerRowsText", "iepf2ChecksText"):
+            self.assertIn(f'id="{element_id}"', page)
+        self.assertIn("new Set(data.map(x=>x[0]).filter(Boolean))", page)
+        self.assertIn("new Set(data.filter(x=>x[2]==='IEPF-2').map(x=>x[0]))", page)
+        self.assertIn("data.length", page)
+        self.assertNotIn("75 issuer entries", page)
+        self.assertNotIn("150-row IEPF issuer filing workqueue", page)
+
     def test_iepf_guidance_explains_separate_company_claims_for_reorganisation(self):
         page = (ROOT / "iepf-filing-index.html").read_text(encoding="utf-8")
         self.assertIn("separate IEPF-5 claims are required for separate companies", page)
@@ -837,7 +877,126 @@ class ForgottenShareholdersEvidenceTests(unittest.TestCase):
             self.assertIn("No holder names", row["review_note"])
         ids = [row["record_id"] for row in rows]
         self.assertEqual(len(ids), len(set(ids)))
-        self.assertEqual(len(rows), 30)
+        self.assertEqual(len(rows), 43)
+
+    def test_new_issuer_disclosures_are_primary_sourced_and_aggregate_only(self):
+        rows = read_rows(DATA / "issuer-dividend-disclosures.csv")
+        by_id = {row["record_id"]: row for row in rows}
+        expected = {
+            "DIV-0031": ("BLUE STAR LIMITED", "6357862.50"),
+            "DIV-0032": ("ULTRATECH CEMENT LIMITED", "16623660"),
+            "DIV-0033": ("AKSHAR SPINTEX LIMITED", "36333.59"),
+        }
+        for record_id, (issuer, amount) in expected.items():
+            self.assertIn(record_id, by_id)
+            row = by_id[record_id]
+            self.assertEqual(row["issuer_name"], issuer)
+            self.assertEqual(row["unpaid_amount"], amount)
+            self.assertTrue(row["source_url"].startswith("https://"))
+            self.assertIn("Primary", row["evidence_status"])
+            self.assertTrue(row["review_note"])
+        akshar = by_id["DIV-0033"]
+        self.assertIn("not a completed transfer", akshar["security_or_share_note"].lower())
+        index_rows = read_rows(DATA / "iepf-issuer-filing-index.csv")
+        for issuer in ("BLUE STAR LIMITED", "ULTRATECH CEMENT LIMITED", "AKSHAR SPINTEX LIMITED"):
+            matching = [r for r in index_rows if r["notice_company_name"] == issuer]
+            self.assertEqual({r["form_type"] for r in matching}, {"IEPF-2", "IEPF-4"})
+            self.assertTrue(all(r["disclosure_source_url"].startswith("https://") for r in matching))
+            self.assertTrue(all("not verified" in r["issuer_filing_status"].lower() for r in matching))
+
+    def test_sandesh_cohance_and_allied_blenders_disclosures_are_bounded(self):
+        rows = read_rows(DATA / "issuer-dividend-disclosures.csv")
+        by_id = {row["record_id"]: row for row in rows}
+        self.assertEqual(by_id["DIV-0034"]["issuer_name"], "THE SANDESH LIMITED")
+        self.assertEqual(by_id["DIV-0034"]["unpaid_amount"], "154285")
+        self.assertIn("6,194 shares", by_id["DIV-0034"]["security_or_share_note"])
+        self.assertEqual(by_id["DIV-0035"]["issuer_name"], "COHANCE LIFESCIENCES LIMITED")
+        self.assertEqual(by_id["DIV-0035"]["unpaid_amount"], "619168")
+        self.assertIn("72,367 shares", by_id["DIV-0035"]["security_or_share_note"])
+        self.assertIn("formerly Suven Pharmaceuticals", by_id["DIV-0035"]["security_or_share_note"])
+        self.assertEqual(by_id["DIV-0036"]["issuer_name"], "ALLIED BLENDERS AND DISTILLERS LIMITED")
+        self.assertIn("no dividend/equity shares", by_id["DIV-0036"]["security_or_share_note"])
+        for record_id in ("DIV-0034", "DIV-0035", "DIV-0036"):
+            self.assertTrue(by_id[record_id]["source_url"].startswith("https://"))
+            self.assertTrue(by_id[record_id]["review_note"])
+        aliases = read_rows(DATA / "company-name-successor-events.csv")
+        suven = [r for r in aliases if r["event_id"] == "NAME-0003"]
+        self.assertEqual(len(suven), 1)
+        self.assertEqual(suven[0]["old_legal_name"], "SUVEN PHARMACEUTICALS LIMITED")
+        self.assertEqual(suven[0]["new_legal_name"], "COHANCE LIFESCIENCES LIMITED")
+        self.assertEqual(suven[0]["new_ISIN"], "INE03QK01018")
+        self.assertIn("Do not assume old ISIN continuity", suven[0]["review_note"])
+
+    def test_additional_issuer_iepf_disclosures_are_primary_and_separate_units(self):
+        rows = read_rows(DATA / "issuer-dividend-disclosures.csv")
+        by_id = {row["record_id"]: row for row in rows}
+        expected = {
+            "DIV-0037": ("MAHINDRA & MAHINDRA FINANCIAL SERVICES LIMITED", "1243340"),
+            "DIV-0038": ("APOLLO HOSPITALS ENTERPRISE LIMITED", "2610000"),
+            "DIV-0039": ("PONNI SUGARS (ERODE) LIMITED", "183000"),
+        }
+        for record_id, (issuer, amount) in expected.items():
+            self.assertIn(record_id, by_id)
+            row = by_id[record_id]
+            self.assertEqual(row["issuer_name"], issuer)
+            self.assertEqual(row["unpaid_amount"], amount)
+            self.assertIn("Primary", row["evidence_status"])
+            self.assertTrue(row["source_url"].startswith("https://"))
+            self.assertTrue(row["review_note"])
+        mahindra = by_id["DIV-0037"]["security_or_share_note"]
+        self.assertIn("5,921 equity shares", mahindra)
+        self.assertIn("do not attribute that share count", mahindra)
+        apollo = by_id["DIV-0038"]["security_or_share_note"]
+        self.assertIn("38,137 shares", apollo)
+        ponni = by_id["DIV-0039"]["security_or_share_note"]
+        self.assertIn("2,400 shareholders", ponni)
+        self.assertIn("6,652 shares", ponni)
+        index_rows = read_rows(DATA / "iepf-issuer-filing-index.csv")
+        for issuer in expected.values():
+            matching = [r for r in index_rows if r["notice_company_name"] == issuer[0]]
+            self.assertEqual({r["form_type"] for r in matching}, {"IEPF-2", "IEPF-4"})
+            self.assertTrue(all("not verified" in r["issuer_filing_status"].lower() for r in matching))
+            self.assertTrue(all(r["disclosure_source_url"].startswith("https://") for r in matching))
+
+    def test_supplemental_iepf_issuers_have_unique_master_ids_and_identity_evidence(self):
+        ids = {f"VFS-{n:04d}" for n in range(125, 134)}
+        master = read_rows(DATA / "issuer-verification-register.csv")
+        master_ids = [row["varta_id"] for row in master]
+        self.assertEqual(len(master_ids), len(set(master_ids)))
+        self.assertTrue(ids.issubset(set(master_ids)))
+        identity = read_rows(DATA / "issuer-identity-evidence.csv")
+        self.assertTrue(ids.issubset({row["varta_id"] for row in identity}))
+        security = read_rows(DATA / "issuer-security-history.csv")
+        self.assertTrue(ids.issubset({row["varta_id"] for row in security}))
+        index = read_rows(DATA / "iepf-issuer-filing-index.csv")
+        self.assertEqual(len(index), 158)
+        index_ids = {row["varta_id"] for row in index}
+        self.assertEqual(len(index_ids), 79)
+        self.assertTrue(index_ids.issubset(set(master_ids)))
+        for varta_id in index_ids:
+            forms = {row["form_type"] for row in index if row["varta_id"] == varta_id}
+            self.assertEqual(forms, {"IEPF-2", "IEPF-4"})
+        self.assertNotIn("VFS-0076", {row["varta_id"] for row in index})
+        self.assertNotIn("VFS-0225", {row["varta_id"] for row in index})
+        alias = read_rows(DATA / "issuer-alias-evidence-register.csv")
+        suven = [row for row in alias if row["alias_id"] == "ALIAS-0006"]
+        self.assertEqual(len(suven), 1)
+        self.assertEqual(suven[0]["varta_id"], "VFS-0129")
+        self.assertEqual(suven[0]["alias_or_related_name"], "SUVEN PHARMACEUTICALS LIMITED")
+        self.assertIn("old ISIN continuity", suven[0]["what_it_does_not_prove"])
+
+    def test_cohance_future_iepf_notice_is_not_mislabelled_as_completed_transfer(self):
+        rows = read_rows(DATA / "issuer-dividend-disclosures.csv")
+        matches = [row for row in rows if row["record_id"] == "DIV-0040"]
+        self.assertEqual(len(matches), 1)
+        row = matches[0]
+        self.assertEqual(row["issuer_name"], "COHANCE LIFESCIENCES LIMITED")
+        self.assertEqual(row["dividend_year_or_period"], "FY2019-20 Interim")
+        self.assertEqual(row["transfer_due_date"], "After 2027-03-19")
+        self.assertIn("pre-transfer notice", row["security_or_share_note"])
+        self.assertNotIn("completed transfer", row["record_type"].lower())
+        self.assertTrue(row["source_url"].startswith("https://"))
+        self.assertIn("Primary issuer notice", row["evidence_status"])
 
     def test_mca_national_source_register_enforces_dataset_access_and_privacy_classes(self):
         register = json.loads((DATA / "mca-national-issuer-source-register.json").read_text(encoding="utf-8"))
@@ -883,6 +1042,67 @@ class ForgottenShareholdersEvidenceTests(unittest.TestCase):
         self.assertIn("No holder names", transfer[0]["personal_data_policy"])
         self.assertIn("no amounts", transfer[0]["verification_note"].lower())
 
+
+    def test_ultratech_fy2025_26_transfer_and_past_due_notice_remain_distinct(self):
+        rows = read_rows(DATA / "issuer-dividend-disclosures.csv")
+        annual = [row for row in rows if row["record_id"] == "DIV-0042"]
+        notice = [row for row in rows if row["record_id"] == "DIV-0043"]
+        self.assertEqual(len(annual), 1)
+        self.assertEqual(len(notice), 1)
+        self.assertEqual(annual[0]["unpaid_amount"], "12500000")
+        self.assertEqual(annual[0]["dividend_year_or_period"], "FY2017-18")
+        self.assertIn("does not state the share quantity", annual[0]["security_or_share_note"])
+        self.assertEqual(notice[0]["transfer_due_date"], "On or before 2026-08-24")
+        self.assertIn("not proof", notice[0]["security_or_share_note"].lower())
+        self.assertIn("ultratech_annual_reports_fy2025_26_5b24d29358", annual[0]["source_url"])
+        self.assertIn("letter-to-shareholder-transfer-of-dividend", notice[0]["source_url"])
+
+    def test_blue_star_fy2025_26_iepf_transfer_keeps_amount_and_shares_separate(self):
+        rows = read_rows(DATA / "issuer-dividend-disclosures.csv")
+        matches = [row for row in rows if row["record_id"] == "DIV-0041"]
+        self.assertEqual(len(matches), 1)
+        row = matches[0]
+        self.assertEqual(row["issuer_name"], "BLUE STAR LIMITED")
+        self.assertEqual(row["dividend_year_or_period"], "FY2017-18")
+        self.assertEqual(row["unpaid_amount"], "6072740")
+        self.assertIn("41,478 shares", row["security_or_share_note"])
+        self.assertIn("separate aggregate measures", row["review_note"])
+        self.assertIn("AR_29774_BLUESTARCO_2025_2026", row["source_url"])
+
+    def test_cohance_pretransfer_notice_is_in_public_iepf_evidence_register(self):
+        rows = read_rows(DATA / "issuer-iepfevidence-register.csv")
+        matches = [row for row in rows if row["record_id"] == "IEPF-0015"]
+        self.assertEqual(len(matches), 1)
+        row = matches[0]
+        self.assertEqual(row["issuer_name"], "COHANCE LIFESCIENCES LIMITED")
+        self.assertEqual(row["form_or_evidence_type"], "Pre-transfer IEPF notice")
+        self.assertIn("after 19-Mar-2027", row["public_evidence_description"])
+        self.assertIn("not a completed transfer", row["public_evidence_description"])
+        self.assertIn("Primary issuer notice", row["evidence_status"])
+        self.assertTrue(row["source_url"].startswith("https://"))
+        self.assertIn("No holder names", row["personal_data_policy"])
+
+    def test_ultratech_annual_report_and_notice_are_in_public_iepf_evidence_register(self):
+        rows = read_rows(DATA / "issuer-iepfevidence-register.csv")
+        annual = [row for row in rows if row["record_id"] == "IEPF-0017"]
+        notice = [row for row in rows if row["record_id"] == "IEPF-0018"]
+        self.assertEqual(len(annual), 1)
+        self.assertEqual(len(notice), 1)
+        self.assertIn("₹1.25 crore", annual[0]["public_evidence_description"])
+        self.assertIn("on or before 24-Aug-2026", notice[0]["public_evidence_description"])
+        self.assertIn("not proof", notice[0]["public_evidence_description"].lower())
+        self.assertIn("No holder names", notice[0]["personal_data_policy"])
+
+    def test_blue_star_annual_report_is_in_public_iepf_evidence_register(self):
+        rows = read_rows(DATA / "issuer-iepfevidence-register.csv")
+        matches = [row for row in rows if row["record_id"] == "IEPF-0016"]
+        self.assertEqual(len(matches), 1)
+        row = matches[0]
+        self.assertEqual(row["issuer_name"], "BLUE STAR LIMITED")
+        self.assertIn("₹60,72,740", row["public_evidence_description"])
+        self.assertIn("41,478 shares", row["public_evidence_description"])
+        self.assertIn("No holder names", row["personal_data_policy"])
+        self.assertIn("not independently captured", row["verification_note"].lower())
 
     def test_supplemental_eastern_general_and_alps_lifecycle_events_keep_conflicts_unresolved(self):
         feed = json.loads((DATA / "exchange-lifecycle-events.json").read_text(encoding="utf-8"))

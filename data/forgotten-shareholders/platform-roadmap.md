@@ -6,7 +6,7 @@ Last updated: 10 December 2026
 
 Development priority is restricted to the following features. Do not start unrelated modules until these five are stable, evidence-backed, mobile-tested and documented.
 
-1. **Searchable IEPF Database** — searchable public issuer-disclosure evidence register related to IEPF-2 / IEPF-4; not a copy of restricted MCA filing datasets; includes public aggregate annual-report disclosures. Show issuer, CIN/ISIN where verified, form, FY, source, filing date, aggregate shares/amount where lawfully public and evidence status. The current 70-company cohort has 140 issuer/form workqueue rows and zero issuer-specific filing rows verified. A separate dated-disclosure history captures two annual-report statements for one issuer (FY2021-22 and FY2024-25); neither is an IEPF-2/IEPF-4 filing. Both MCA IEPF-2 and IEPF-4 datasets are CAT-3 restricted access; personal name/folio searches stay on official MCA services.
+1. **Searchable IEPF Database** — searchable public issuer-disclosure evidence register related to IEPF-2 / IEPF-4; not a copy of restricted MCA filing datasets; includes public aggregate annual-report disclosures. Show issuer, CIN/ISIN where verified, form, FY, source, filing date, aggregate shares/amount where lawfully public and evidence status. The current workqueue has 150 issuer/form rows across 75 issuer entries (70-name SEBI starter cohort plus 5 supplemental issuers) and zero issuer-specific filing rows verified. A separate dated-disclosure history captures two annual-report statements for one issuer (FY2021-22 and FY2024-25); neither is an IEPF-2/IEPF-4 filing. Both MCA IEPF-2 and IEPF-4 datasets are CAT-3 restricted access; personal name/folio searches stay on official MCA services.
 2. **Company History Tracker** — source-backed legal name, CIN, ISIN, exchange, merger, demerger, delisting and successor history. Never merge entities on name similarity alone. Preserve conflicting and provisional evidence.
 3. **Corporate Action Calculator** — chronological split, bonus, consolidation, merger and demerger share-quantity chain. Only primary-source verified events are applied; pending/conflicting events are excluded. Fractional entitlements, multiple successor securities, eligibility and cash-in-lieu require explicit source terms.
 4. **AI Share Certificate Scanner** — build on local OCR, issuer-name matching and human review. The current release uses browser-side Tesseract OCR, issuer-name matching and local rule-based hints for likely issuer/share count/face value; no AI extraction model is connected. Never infer ownership, legal entitlement or successor status from OCR alone. Do not upload/store certificate images or sensitive identifiers on the public site.
@@ -16,7 +16,7 @@ Development priority is restricted to the following features. Do not start unrel
 
 | Feature | Current implementation | Remaining work |
 |---|---|---|
-| Searchable IEPF Database | Searchable 70-issuer / 140-form workqueue | Verify and ingest issuer-level public filings and annual-report aggregate disclosures; national expansion |
+| Searchable IEPF Database | Searchable 75-issuer / 150-form workqueue | Verify and ingest issuer-level public filings and annual-report aggregate disclosures; national expansion |
 | Company History Tracker | Searchable 70-company cohort, alias file and 25 dated events (15 verified, 9 provisional, 1 supported with date unresolved). Thirteen additional entries record the 27-Jul-2000 Lok Sabha answer identifying overlapping cohort companies as not traceable; spelling-variant cohort mappings remain provisional.; the latest adds the official 28-Feb-2000 Lok Sabha answer for Advance Bio-Coal, recording the exact issuer name and ROC prosecution action. CIN, BSE scrip and ISIN continuity remain separately unverified.; the latest adds an official 2003 Lok Sabha answer naming ADITYA ALKALOIDS in the prosecution list, without resolving its CIN or identity continuity with a similarly named private-company candidate.; the newest is a 2003 parliamentary/DCA historical-list entry for ACME Spinners (incorporation date stated as 04-Jun-1992), not proof of CIN or exchange listing. | Expand authoritative CIN/ISIN/name-history coverage and resolve conflicts |
 | Corporate Action Calculator | Manual source-gated calculation worksheet and CSV ledger; reviewer attestation is explicit, and verified events require a source URL plus page/clause note | Automated verified action ingestion, multi-successor and fractional treatment, QA |
 | AI Share Certificate Scanner | Browser-local OCR and candidate issuer-name search | better rule-based field coverage, explicit confidence/review cues and safer guided redaction; optional local AI only if a free model can run without sending certificate data to a server |
@@ -241,7 +241,7 @@ This matrix is a strategic product assessment based on the public-facing competi
 |---|---|---|---|
 | P0 | Evidence/provenance schema and coverage counters | Trust is the product's foundation | Every published record exposes source, date, status and denominator |
 | P0 | Issuer identity graph and unresolved-alias queue | Prevents false matches and wrong recovery paths | Similar-name cases remain separate until primary evidence links them |
-| P0 | Searchable IEPF issuer/form index | Core discovery utility | Search/filter counts reconcile to 70 issuers / 140 workqueue rows; verified filings are not conflated with annual-report statements |
+| P0 | Searchable IEPF issuer/form index | Core discovery utility | Search/filter counts reconcile to 75 issuer entries / 150 workqueue rows; verified filings are not conflated with annual-report statements |
 | P0 | Company history tracker | Main differentiator | Each event has source, effective date, evidence class and unresolved fields |
 | P1 | Corporate-action calculator | Useful shareholder research output | Test cases cover chronology, ratios, fractional entitlements, cash-in-lieu and excluded events |
 | P1 | Privacy-first certificate scanner | Helps interpret old documents | OCR runs locally; candidate fields require human confirmation; no image upload/storage |
@@ -265,7 +265,7 @@ This matrix is a strategic product assessment based on the public-facing competi
 Review monthly and publish a dated internal snapshot:
 - 70-company cohort: issuer identity evidence status and unresolved entity joins.
 - Annual reports: reviewed rows / 350, with source and page-level evidence.
-- IEPF index: verified issuer/form rows / 140, separating restricted-access limitations from negative findings.
+- IEPF index: verified issuer/form rows / 150, separating restricted-access limitations from negative findings.
 - Corporate events: verified / provisional / conflicting / date unresolved.
 - Product quality: search correctness, calculator test pass rate, OCR confirmation rate, roadmap branch tests.
 - Trust: percentage of published facts with complete provenance, correction turnaround, privacy/security incidents.
