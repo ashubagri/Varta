@@ -142,3 +142,13 @@ The three entries have corresponding issuer-level IEPF-2 / IEPF-4 workqueue rows
 - Browser acceptance suite now explicitly tests first keyboard stop and skip-link activation, focus visibility, main/navigation landmarks, live result/privacy status, 4.5:1 contrast for body/muted/button text, historical former-name matching (Suven Pharmaceuticals → Cohance Lifesciences), punctuation/legal-suffix matching, and rejection of a Private Limited false-positive, alongside privacy/network, no-result, clear, error and responsive tests.
 - CI failures observed on earlier commits were traced to stale row-count assertions and the new issuer workqueue status text; the test count was corrected to 39 and all six VFS-0076–0078 form rows were corrected to say original MCA receipts are not verified. Recheck CI on this latest head before merge.
 - Do not merge until all unit, browser, responsive, sitemap, link and CodeQL checks pass on the final PR head. Then deploy and verify the live page.
+
+
+## Global issuer-ID reconciliation and master-register integration — 20 December 2026
+
+- During cross-file QA, the provisional IDs first assigned to the supplemental issuer rows were found to collide with existing historical CSE issuer IDs. Those provisional references were not retained.
+- All nine new issuer names now have newly allocated IDs VFS-0125 through VFS-0133, continuing after the existing VFS-0124 master-register entry. The IEPF workqueue uses these IDs; the nine records are also added to the canonical issuer verification register, issuer identity evidence register and issuer security history as CIN-only legal-identity observations. This does not create an ISIN/security-continuity claim.
+- Cohance Lifesciences / former Suven Pharmaceuticals is now cross-referenced in the alias evidence register as ALIAS-0006, VFS-0129. The former/current name relationship is supported by the FY2025-26 issuer annual report; effective name-change date and old ISIN continuity remain unverified.
+- Allied Blenders and Distillers is included as VFS-0133 with its FY2025-26 statement that no dividend or shares were required to be transferred during that year. This is time-bounded and does not exclude earlier IEPF transfers.
+- The IEPF workqueue now has 158 rows across 79 issuer IDs; 39 dated issuer dividend disclosures remain across 24 issuer names. Original MCA filing receipts remain explicitly unverified for these supplemental issuers.
+- CI must validate the master-ID uniqueness, the 9 issuer cross-file joins, all 158 workqueue rows, the dynamic page counts and browser acceptance tests before merge.
