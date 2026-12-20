@@ -404,3 +404,30 @@ PR #114 is stale/diverged (2 ahead / 1 behind, mergeable false). Its research wa
 - Official MCA catalogue lookup on 20-Dec-2026 reconfirmed Name Reservation & Name Change (CAT-1), Share Capital Alteration (CAT-1), Merger/Amalgamation/Arrangement (CAT-2), and IEPF-1/2/4/5 (CAT-3). Source: https://www.mcacdm.nic.in/docs/Data_Framework_Datasets_ocr-20261120.pdf, retrieved 20-Dec-2026; see pages 1, 3–5. MCA Company Master CDM export UI displays CAPTCHA; no bypass attempted: https://mcacdm.nic.in/company-master-details.
 - OGD Company Master resource page says updated 13-Oct-2026 but data only up to 03-Nov-2023; treat as stale baseline, not current national coverage: https://data.gov.in/resource/registrars-companies-roc-wise-company-master-data (retrieved 20-Dec-2026).
 - Next: run Python unit discovery on this branch, add an explicit CI step if needed, then reconcile/merge only after tests pass. Preserve the three independent synthetic amount leads and keep the ₹17,019 real lead unidentified pending primary issuer evidence.
+
+
+## 13. Individual Wealth Finder — 21 December 2026 00:08 IST checkpoint
+
+**Main SHA before this progress update:** `140596489bb8bcd306072227e0e420d0fe785449`  
+**Prior code/data checkpoint:** `2bf994fb8b2e00d2f8cb3e664eb6a302aff75445`  
+**New detailed handoff:** `data/forgotten-shareholders/handoffs/2026-12-21-individual-wealth-finder-acceptance.md`
+
+### Current verification
+- Latest main was fetched and inspected; the immediately preceding commit `2bf994fb8b2e00d2f8cb3e664eb6a302aff75445` only changed `data/forgotten-shareholders/ogd-sync-status.json`.
+- That OGD refresh is `success_noop_all_issuers_checkpointed`: 70 starter-cohort candidates already checkpointed, zero issuer rows queried in the latest run. OGD's published underlying-data cutoff remains 3-Nov-2023; this is not national ingestion.
+- GitHub Pages deployment for `2bf994fb8b2e00d2f8cb3e664eb6a302aff75445`: run **50663871975**, success.
+- Main push workflow for that SHA: run **50663872602**, success.
+- Previous full site-check run **50658087991** and live Finder Playwright run **50658087966** succeeded for code SHA `198a6fae050a65026b48ba3a2a525a5abf045119`, not the later OGD-only commit.
+- Independent public content fetch on 21-Dec-2026 succeeded for both live URLs:
+  - https://ashubagri.github.io/Varta/individual-wealth-finder.html
+  - https://ashubagri.github.io/Varta/forgotten-shareholders.html
+- Live content contains the Finder entry point, local-only optional clues, public issuer register disclosure, no-national-denominator limitation, Hindi/Marwari guidance, official MCA/IEPFA/depository hand-offs and distinct recovery paths. This fetch is not a separate interactive browser test.
+- The 39 public registers and 2,821 mixed evidence/workqueue/metadata rows are the reported release snapshot. They are not 2,821 verified issuers or investor matches; no national denominator exists.
+
+### Acceptance status
+The deployed public-source Finder and official-verification guide are implemented and have passed the prior CI/live Playwright suite. Do **not** overstate this as an exhaustive nationwide personal-investor search. Re-run the full suite and live Playwright on the current main SHA. Confirm each required synthetic scenario has an explicit fixture/assertion, especially joint holders, physical folio, IEPF transfer, unpaid dividend, demat hand-off, missing/restricted data, false-positive candidate and deceased/legal-heir path. Keep private investor-level lookup on official services only. User acceptance remains pending.
+
+### Priority and next action
+Individual Wealth Finder remains the only active VARTA development priority. Fourteen unrelated open PRs were left untouched; no other feature, case dossier, research batch, automation or cosmetic work was advanced. Fetch latest main, inspect PRs/workflows, run exact-head tests and live verification, and update the handoff with the resulting SHA and blockers. No registrar contact, email, claim submission or representation was made.
+
+**Privacy:** no real holder identifiers, private investor rows, folios, certificate numbers, addresses, signatures, bank details or private documents were added.
