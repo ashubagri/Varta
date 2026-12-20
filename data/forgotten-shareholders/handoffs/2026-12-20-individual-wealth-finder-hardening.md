@@ -68,3 +68,29 @@ Existing main push checks at base SHA `26fbc9b875f91f9831d1fde2ba8b5fa272523ddc`
 
 ## Next action
 Re-fetch main, confirm this branch is still based on the latest main with zero commits behind, inspect the final PR diff, and squash-merge PR #126 using the expected head SHA. Then wait for the Pages deployment and independently verify the live Finder and Forgotten Shareholders URLs on desktop and mobile. Commit a final acceptance report with the post-merge main SHA, tested source coverage counts and any remaining lawful-access limitations.
+
+
+## Post-merge release checkpoint — 20 December 2026
+
+- Feature PR #126 was squash-merged to `main`: `0bb75fb6f8b5db26901d9afce972a4fbfe2ab500`.
+- Main site-check run [50585284717](https://github.com/ashubagri/Varta/actions/runs/50585284717): success.
+- Main push workflow [50585284020](https://github.com/ashubagri/Varta/actions/runs/50585284020): success.
+- GitHub Pages build/deployment [50585283236](https://github.com/ashubagri/Varta/actions/runs/50585283236): success.
+- GitLab mirror [50585284762](https://github.com/ashubagri/Varta/actions/runs/50585284762): success.
+- Live Pages fetch (20 Dec 2026): both `individual-wealth-finder.html` and `forgotten-shareholders.html` returned successfully, with correct titles, navigation link, privacy-model link and official-source hand-offs. The live fetch is a page/content check, not a dynamic search interaction.
+- GitHub Actions acceptance suite on the merged PR head passed: 161 Python tests; 87 site-wide responsive checks across 29 pages/3 widths; Finder Playwright at 360/390/768/1280/1366 px; all 39 public registers loaded; duplicate-name separation, six-state evidence taxonomy, unsafe URL, partial-source, no-result, clear and privacy checks passed.
+- Interactive live browser automation was not started because the connected browser wallet reported a negative balance (-$0.424). This does not affect the passing CI Playwright suite or the successful live page fetch. If an additional live interaction is required, the user must top up the connected wallet first.
+- No unrelated VARTA workstreams, Case A/B enhancements or new automations were advanced. Existing unrelated PRs were left untouched.
+
+## Current release limitations
+
+- The Finder is a lawful public issuer-evidence discovery tool plus official personal-search hand-off. It is not an exhaustive nationwide investor-name database.
+- Coverage at the release snapshot: 39 fixed CSV registers / 2,821 rows (2,731 issuer evidence, workqueue and candidate rows plus 90 source/access/exchange/RTA metadata rows). These are mixed records, not unique verified issuers or shareholder matches. No nationwide company/investor denominator is available.
+- Investor-wise IEPF attachments and authenticated/private investor records are not indexed or scraped. Users must verify their own records on official MCA/IEPFA, issuer/RTA and NSDL/CDSL/DP services.
+- Personal clues are browser-tab-only; the company clue searches public issuer records. No server-side personal-data storage is enabled.
+- Some source records are candidate, partial, unresolved, conflicting, restricted or not checked. The UI preserves these states and source limitations.
+- English guidance is live; Hindi/Marwari translation content remains future work within this feature scope.
+
+## Next action
+
+Treat Individual Wealth Finder as the sole active VARTA priority. Maintain only its source freshness, link validity, privacy and accessibility until the user accepts this release. Do not resume unrelated VARTA work without explicit direction.
