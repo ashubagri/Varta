@@ -153,7 +153,7 @@ def main():
             for company, expected in [
                 ("ACC Limited", "seven dividend periods"),
                 ("Birla Corporation Limited", "34,14,704.55"),
-                ("Infosys Limited", "14,35,117 shares held by IEPF"),
+                ("Infosys Limited", "14,35,117 Infosys shares held by IEPF"),
             ]:
                 page.locator("#company").fill(company)
                 page.locator("#find").click()
