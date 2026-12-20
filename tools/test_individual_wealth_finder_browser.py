@@ -192,7 +192,7 @@ def main():
             assert page.locator("#coveragePanel").is_visible(), "Coverage panel did not appear after a successful search"
             assert page.locator("#coverageRows tr").count() == 19, "Coverage must report each of the 19 loaded registers"
             assert "coverage denominator: not available" in page.locator("#coveragePanel").inner_text().lower()
-            assert "not a national coverage denominator" in page.locator("#coverageSummary").inner_text().lower()
+            assert "no nationwide company/investor denominator is available" in page.locator("#coverageSummary").inner_text().lower()
 
             # Non-issuer fields such as action type must not be treated as company-name matches.
             page.locator("#company").fill("Bonus Issue")
