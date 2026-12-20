@@ -82,3 +82,20 @@ This file is a coordination aid, not evidence of project completion or of any is
 - ChatGPT automations paused: IEPF Filing Watch and Hydrogen Archive Updates. Individual Wealth Finder remains enabled. Other already-paused automations remain paused.
 - Files changed in this batch: `data/forgotten-shareholders/official-data-access-register.csv` (new official IEPFA search row); this handoff file (this entry).
 - Next action: verify the new main push and site-check/Pages runs; then independently verify the live Forgotten Shareholders → Individual Wealth Finder path on mobile and desktop and close any remaining acceptance gaps. Do not resume unrelated work before all ten acceptance criteria pass.
+
+
+## Individual Wealth Finder live release verification — 2026-12-20 22:12 Asia/Kolkata
+
+- Main SHA fetched before this handoff update: `af31f24ba97304a87c2770a400b4d9ed67c61d6f`.
+- Current release workflows for this SHA:
+  - VARTA site checks run 50651460388: success. The job completed Python compilation, `python -m unittest discover -s tools -p 'test_*.py'`, static HTML/local-link validation, XML sitemap validation, real Chromium viewport checks and `tools/test_individual_wealth_finder_browser.py`.
+  - Finder browser test step explicitly exercises 360, 390, 768, 1280 and 1366px widths; Hindi/Marwari guidance; labelled controls; keyboard skip navigation; live regions; WCAG AA contrast; browser-only clue handling; no URL/storage/cookie/request-body leakage; fixed public CSV fetches; no-result state; legal-suffix and historical-name matching; duplicate CIN separation; unsafe javascript: source URL rejection; 39/39 source-register coverage; partial-source failure state; and clear/reset.
+  - Pages deployment run 50651458985: build, deploy and report-build-status jobs all succeeded.
+  - Push workflow run 50651460097: success.
+  - GitLab mirror run 50651460386: success.
+- Live published-page retrieval completed with TinyFish Fetch Content (2026-12-20): both `https://ashubagri.github.io/Varta/forgotten-shareholders.html` and `https://ashubagri.github.io/Varta/individual-wealth-finder.html` returned HTTP-success content extraction with no per-URL errors. The Forgotten Shareholders page contains the Individual Wealth Finder entry card/link; the Finder page contains its heading, privacy explanation, Hindi and Marwari content, public-evidence scope disclosure, official IEPFA/Common Landing Portal/MCA/NSDL/CDSL hand-offs and no-ownership/no-entitlement disclaimers.
+- Limitation: this fetch verifies live published content and the link journey in the extracted page content, but does not exercise the live click path or live responsive rendering. A real interactive browser acceptance run was attempted and not started because the connected TinyFish wallet balance is negative (-$0.42). Therefore live interactive mobile/desktop acceptance remains outstanding; no retry was made.
+- No repository code or source datasets changed in this verification batch. This file is the only intended change in the present batch.
+- Remaining product gaps against the full request: the browser suite provides strong synthetic privacy, duplicate-name, historical-name, false-positive and source-failure coverage, but does not yet demonstrate every requested distinct scenario (joint holders, old-address disambiguation, physical folio, issuer-held unpaid dividend, IEPF-transferred shares, demat handoff and deceased-holder/legal-heir route) as separate end-to-end fixtures. The Finder intentionally does not query private personal records.
+- Current priority remains Individual Wealth Finder only. All unrelated open PRs remain untouched; do not resume them before all acceptance gates are satisfied.
+- Next action: fund the connected browser wallet to enable live interactive click-through and responsive verification; then add/execute the missing distinct synthetic category scenarios, rerun the complete suite on the refreshed main SHA, and publish a reconciled acceptance report with actual coverage denominators. Do not label the project fully accepted yet.
