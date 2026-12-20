@@ -931,6 +931,29 @@ class ForgottenShareholdersEvidenceTests(unittest.TestCase):
             self.assertTrue(all("not verified" in r["issuer_filing_status"].lower() for r in matching))
             self.assertTrue(all(r["disclosure_source_url"].startswith("https://") for r in matching))
 
+    def test_supplemental_iepf_issuers_have_unique_master_ids_and_identity_evidence(self):
+        ids = {f"VFS-{n:04d}" for n in range(125, 134)}
+        master = read_rows(DATA / "issuer-verification-register.csv")
+        master_ids = [row["varta_id"] for row in master]
+        self.assertEqual(len(master_ids), len(set(master_ids)))
+        self.assertTrue(ids.issubset(set(master_ids)))
+        identity = read_rows(DATA / "issuer-identity-evidence.csv")
+        self.assertTrue(ids.issubset({row["varta_id"] for row in identity}))
+        security = read_rows(DATA / "issuer-security-history.csv")
+        self.assertTrue(ids.issubset({row["varta_id"] for row in security}))
+        index = read_rows(DATA / "iepf-issuer-filing-index.csv")
+        for varta_id in ids:
+            forms = {row["form_type"] for row in index if row["varta_id"] == varta_id}
+            self.assertEqual(forms, {"IEPF-2", "IEPF-4"})
+        self.assertNotIn("VFS-0076", {row["varta_id"] for row in index})
+        self.assertNotIn("VFS-0225", {row["varta_id"] for row in index})
+        alias = read_rows(DATA / "issuer-alias-evidence-register.csv")
+        suven = [row for row in alias if row["alias_id"] == "ALIAS-0006"]
+        self.assertEqual(len(suven), 1)
+        self.assertEqual(suven[0]["varta_id"], "VFS-0129")
+        self.assertEqual(suven[0]["alias_or_related_name"], "SUVEN PHARMACEUTICALS LIMITED")
+        self.assertIn("old ISIN continuity", suven[0]["what_it_does_not_prove"])
+
     def test_mca_national_source_register_enforces_dataset_access_and_privacy_classes(self):
         register = json.loads((DATA / "mca-national-issuer-source-register.json").read_text(encoding="utf-8"))
         datasets = {item["framework_row"]: item for item in register["mca_cdm_framework_dataset_routes"]}
