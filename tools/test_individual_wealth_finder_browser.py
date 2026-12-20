@@ -190,7 +190,7 @@ def main():
 
             # Live coverage disclosure is generated from the five registers actually loaded.
             assert page.locator("#coveragePanel").is_visible(), "Coverage panel did not appear after a successful search"
-            assert page.locator("#coverageRows tr").count() == 19, "Coverage must report each of the 19 loaded registers"
+            assert page.locator("#coverageRows tr").count() == 38, "Coverage must report each of the 38 loaded registers"
             assert "coverage denominator: not available" in page.locator("#coveragePanel").inner_text().lower()
             assert "no nationwide company/investor denominator is available" in page.locator("#coverageSummary").inner_text().lower()
 
