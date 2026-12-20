@@ -727,8 +727,8 @@ class ForgottenShareholdersEvidenceTests(unittest.TestCase):
 
     def test_iepf_public_disclosure_page_contains_new_issuer_sources_and_notices(self):
         rows = read_rows(DATA / "iepf-public-disclosures.csv")
-        self.assertEqual(len(rows), 20)
-        expected_ids = {f"VFS-{n:04d}" for n in range(125, 134)}
+        self.assertEqual(len(rows), 23)
+        expected_ids = {f"VFS-{n:04d}" for n in range(125, 137)}
         self.assertTrue(expected_ids.issubset({row["varta_id"] for row in rows}))
         self.assertTrue(all(row["source_url"].startswith("https://") for row in rows))
         cohance = [row for row in rows if "Cohance Lifesciences Limited — Notice" in row["source_title"]]
@@ -877,7 +877,7 @@ class ForgottenShareholdersEvidenceTests(unittest.TestCase):
             self.assertIn("No holder names", row["review_note"])
         ids = [row["record_id"] for row in rows]
         self.assertEqual(len(ids), len(set(ids)))
-        self.assertEqual(len(rows), 43)
+        self.assertEqual(len(rows), 46)
 
     def test_new_issuer_disclosures_are_primary_sourced_and_aggregate_only(self):
         rows = read_rows(DATA / "issuer-dividend-disclosures.csv")
@@ -969,9 +969,9 @@ class ForgottenShareholdersEvidenceTests(unittest.TestCase):
         security = read_rows(DATA / "issuer-security-history.csv")
         self.assertTrue(ids.issubset({row["varta_id"] for row in security}))
         index = read_rows(DATA / "iepf-issuer-filing-index.csv")
-        self.assertEqual(len(index), 158)
+        self.assertEqual(len(index), 164)
         index_ids = {row["varta_id"] for row in index}
-        self.assertEqual(len(index_ids), 79)
+        self.assertEqual(len(index_ids), 82)
         self.assertTrue(index_ids.issubset(set(master_ids)))
         for varta_id in index_ids:
             forms = {row["form_type"] for row in index if row["varta_id"] == varta_id}
