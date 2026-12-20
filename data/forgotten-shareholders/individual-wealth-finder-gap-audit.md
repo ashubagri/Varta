@@ -46,3 +46,10 @@ An individual wants to discover possible forgotten shares or unclaimed dividends
 - Current public data coverage is sparse and incomplete; an empty result is not evidence of no assets.
 - Company name alone may match multiple legal entities; CIN/ISIN and source evidence must disambiguate.
 - No access to private issuer/RTA/depository accounts is implemented or claimed.
+
+
+## Official personal-search route verified on 20 December 2026
+- MCA's current IEPF-related services page explicitly lists “Search Unclaimed/ Unpaid Amount and Shares” alongside IEPF-2, IEPF-4 and IEPF-5.
+- MCA21 online help documents investor-wise search fields: Investor Name, Father/Husband Name, Folio Number and DP ID–Client ID–Account Number; documented combinations include Investor Name + Father/Husband Name or Folio Number.
+- The finder now directs users to this official MCA search and instructs them to enter personal identifiers only on MCA, not VARTA. The IEPFA and issuer/RTA routes remain supplementary.
+- Primary sources checked: MCA IEPF-related services page; MCA21 Application Online Help, Investor Services section; MCA public-interest search-facility notice.
