@@ -197,6 +197,7 @@
     if(s.includes("RESTRICT")||s.includes("INACCESS")||s.includes("CAPTCHA")||s.includes("LOGIN REQUIRED"))return "Restricted / inaccessible";
     if(s.includes("CONFLICT")||s.includes("DISPUT")||s.includes("MISMATCH"))return "Conflicting";
     if(s.includes("NOT CHECK")||s.includes("NOT REVIEW")||s.includes("NOT YET")||s.includes("PENDING")||s.includes("NOT VERIFIED"))return "Not checked";
+    if(s.includes("UNVERIFIED"))return "Unresolved";
     if(s.includes("PARTIAL")||s.includes("INCOMPLETE"))return "Partial";
     if(s.includes("VERIFIED")||s.includes("CONFIRMED"))return "Verified";
     if(s.includes("UNRESOLVED")||s.includes("NO EXACT NAME MATCH")||s.includes("NO MATCH")||s.includes("NOT FOUND")||s.includes("CANDIDATE")||s==="NO")return "Unresolved";
