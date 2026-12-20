@@ -153,6 +153,9 @@ class IndividualWealthFinderPrivacyTests(unittest.TestCase):
 
     def test_external_evidence_links_require_https(self):
         self.assertIn("function safeExternalUrl(value)", self.html)
+        self.assertIn("function classifyEvidenceStatus(raw)", self.html)
+        for status in ("Verified", "Partial", "Unresolved", "Conflicting", "Restricted / inaccessible", "Not checked"):
+            self.assertIn(status, self.html)
         self.assertIn('url.protocol!=="https:"', self.html)
         self.assertIn("url.username||url.password", self.html)
         self.assertIn("Source link withheld because it is not a valid HTTPS URL", self.html)
