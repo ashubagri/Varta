@@ -8,7 +8,7 @@ An individual wants to discover possible forgotten shares or unclaimed dividends
 
 ## Existing components inspected
 - `forgotten-shareholders.html`: public-interest entry page and links to existing tools.
-- `iepf-filing-index.html`: original 70-company starter cohort plus 5 supplemental issuer entries / 150 issuer-form rows. It explicitly says personal investor records remain on official MCA services; its displayed count says zero issuer-specific filings verified in the workqueue.
+- `iepf-filing-index.html`: original 70-company starter cohort plus 5 supplemental issuer entries / 150 issuer-form rows. It explicitly says personal investor records remain on official MCA services; its displayed count says zero original MCA form receipts independently verified; issuer annual-report disclosures are recorded separately.
 - `old-shares-problem-solver.html`: browser-side diagnostic with no personal details; routes users to official institutions. It is not an individual holdings search.
 - `investor-entitlement-checker.html`: browser-local reconstruction worksheet; it searches public issuer datasets, not personal investor records.
 - Public CSVs inspected: `issuer-dividend-disclosures.csv`, `corporate-action-history.csv`, `company-name-successor-events.csv`, and `iepf-issuer-filing-index.csv`. Their rows are issuer/company-level evidence, not a national investor-wise register.
