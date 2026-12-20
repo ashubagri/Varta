@@ -204,9 +204,9 @@ def main():
             malicious_csv = (
                 "record_id,issuer_name,record_type,financial_year,disclosure_date,dividend_year_or_period,"
                 "unpaid_amount,amount_unit,transfer_due_date,security_or_share_note,evidence_status,"
-                "source_title,source_url,review_note\\n"
+                "source_title,source_url,review_note\n"
                 "SYN-URL-01,Synthetic Link Safety Limited,Pre-transfer notice,2026-27,2026-12-20,,,,,"
-                "Synthetic issuer notice,Partial,Synthetic URL safety fixture,javascript:alert(1),Synthetic-only test\\n"
+                "Synthetic issuer notice,Partial,Synthetic URL safety fixture,javascript:alert(1),Synthetic-only test\n"
             )
             page.route("**/issuer-dividend-disclosures.csv", lambda route: route.fulfill(
                 status=200, content_type="text/csv", body=malicious_csv
