@@ -58,3 +58,13 @@ MCA's official IEPF services page lists the personal “Search Unclaimed/ Unpaid
 - Company-name/successor CSV: 2 rows / 2 old legal names.
 - IEPF issuer workqueue: 140 rows / 70 distinct issuer names (two form rows per issuer); all 140 rows remain “Not verified; no issuer-specific original filing captured”.
 - These are overlapping curated public issuer datasets, not national holder coverage. Do not interpret empty results as no assets or the 70-company IEPF workqueue as verified filings.
+
+## Run-now checkpoint (20 December 2026, latest observed)
+- Latest main SHA re-fetched: `3ab611f9d978a785239532a3ffafeefb5ebf918b`; no Individual Wealth Finder code has been merged to main.
+- Latest feature-branch SHA before this handoff refresh: `46c0c8dd9127a023af00e3b965bb3199c98d28d6`.
+- Draft PR #122 remains open: https://github.com/ashubagri/Varta/pull/122 . Do not merge until acceptance gates pass.
+- Site-check workflow `50567313914` passed on earlier branch SHA `9c655b69aa7aea455043e64f38af1d9ece434b95`, including Python compilation, HTML/local-link checks, sitemap validation and mobile/tablet browser tests.
+- Newer site-check runs for the MCA-route and coverage updates are still queued/in progress at this checkpoint; latest queued run observed: `50567964834` on SHA `46c0c8dd9127a023af00e3b965bb3199c98d28d6`. Do not report these latest changes as fully tested until that run completes.
+- Official MCA personal-search guidance has been checked against current MCA IEPF services and MCA21 help. The finder now tells users to use MCA's “Search Unclaimed / Unpaid Amount and Shares” and documented Investor Name + Father/Husband Name or Folio Number combinations.
+- Current source-coverage snapshot is recorded above: 30 dividend rows / 15 issuer names; 7 corporate-action rows / 6 issuers; 2 successor/name events; 140 IEPF-2/IEPF-4 workqueue rows / 70 issuers, all 140 still unverified.
+- Next action: monitor site checks on the latest head; inspect browser/privacy results and fix any failures; then complete source freshness/coverage, accessibility and live Pages deployment verification. Keep all other VARTA work paused.
