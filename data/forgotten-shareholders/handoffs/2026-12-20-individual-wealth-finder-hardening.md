@@ -44,7 +44,7 @@ This batch advances only the Individual Wealth Finder acceptance criteria. No un
 ## Validation state
 - Existing main push checks at base SHA `26fbc9b875f91f9831d1fde2ba8b5fa272523ddc`: VARTA site checks and GitLab mirror completed successfully.
 - New branch changes: not yet run in GitHub Actions at time of writing.
-- Required next checks: full `python -m unittest discover -s tools -p 'test_*.py'`, site/link/sitemap validation, Playwright browser suite, 360/390/768px responsive checks, privacy network inspection, then Pages deployment and live URL verification.
+- Required next checks: full `python -m unittest discover -s tools -p 'test_*.py'`, site/link/sitemap validation, Playwright browser suite, 360/390/768/1280/1366px mobile, tablet and desktop responsive checks, privacy network inspection, then Pages deployment and live URL verification.
 - No completion claim is made until all checks pass.
 
 ## Next action
