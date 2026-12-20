@@ -136,7 +136,7 @@ The three entries have corresponding issuer-level IEPF-2 / IEPF-4 workqueue rows
 ## Latest candidate snapshot and expanded accessibility gate — 20 December 2026
 
 - Candidate branch head after evidence additions and test updates: `b08f3632108c08dcf4c4ec6fae23f86b0ba23978`.
-- Dividend disclosure CSV now contains 39 unique records across 24 issuer names (record IDs unique). This is a curated disclosure register, not a comprehensive list of all issuers.
+- Dividend disclosure CSV now contains 40 unique records across 24 issuer names (record IDs unique). This is a curated disclosure register, not a comprehensive list of all issuers.
 - IEPF issuer workqueue contains 156 rows across 78 issuer names (IEPF-2 and IEPF-4 workqueue rows). These are not 156 verified original MCA filings. Original MCA filing receipts for newly added issuers remain explicitly unverified.
 - Additional primary annual-report sources checked and added: Mahindra & Mahindra Financial Services Limited, Apollo Hospitals Enterprise Limited and Ponni Sugars (Erode) Limited. The reported dividend amounts, transfer dates and share counts are kept separate and not treated as investor-specific amounts.
 - Browser acceptance suite now explicitly tests first keyboard stop and skip-link activation, focus visibility, main/navigation landmarks, live result/privacy status, 4.5:1 contrast for body/muted/button text, historical former-name matching (Suven Pharmaceuticals → Cohance Lifesciences), punctuation/legal-suffix matching, and rejection of a Private Limited false-positive, alongside privacy/network, no-result, clear, error and responsive tests.
