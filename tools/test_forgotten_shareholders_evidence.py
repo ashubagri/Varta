@@ -731,7 +731,7 @@ class ForgottenShareholdersEvidenceTests(unittest.TestCase):
         self.assertIn('aria-label="Primary navigation"', page)
         for element_id in ("issuerCount", "issuerRows", "verifiedForms", "issuerCountText", "issuerRowsText", "iepf2ChecksText"):
             self.assertIn(f'id="{element_id}"', page)
-        self.assertIn("new Set(data.map(x=>x[0]))", page)
+        self.assertIn("new Set(data.map(x=>x[0]).filter(Boolean))", page)
         self.assertIn("new Set(data.filter(x=>x[2]==='IEPF-2').map(x=>x[0]))", page)
         self.assertIn("data.length", page)
         self.assertNotIn("75 issuer entries", page)
