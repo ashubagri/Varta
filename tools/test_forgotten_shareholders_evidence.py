@@ -1032,7 +1032,7 @@ class ForgottenShareholdersEvidenceTests(unittest.TestCase):
         self.assertEqual(len(notice), 1)
         self.assertEqual(annual[0]["unpaid_amount"], "12500000")
         self.assertEqual(annual[0]["dividend_year_or_period"], "FY2017-18")
-        self.assertIn("quantity is not stated", annual[0]["security_or_share_note"])
+        self.assertIn("does not state the share quantity", annual[0]["security_or_share_note"])
         self.assertEqual(notice[0]["transfer_due_date"], "On or before 2026-08-24")
         self.assertIn("not proof", notice[0]["security_or_share_note"].lower())
         self.assertIn("AR_2025_26_5b24d29358", annual[0]["source_url"])
