@@ -1,0 +1,70 @@
+# Individual Wealth Finder completion hardening — 20 December 2026
+
+## Authoritative repository checkpoint
+- Repository: `ashubagri/Varta`
+- Main SHA at branch creation and last pre-edit re-fetch: `26fbc9b875f91f9831d1fde2ba8b5fa272523ddc`
+- Branch: `iwf-completion-hardening-20261220-1015`
+- Current branch head before this checkpoint update: `e6e1f08531a5c9d2bba3f389cb3c8a7810355825`.
+- No force-push; no main files overwritten.
+
+## Sole scope
+This batch advances only the Individual Wealth Finder acceptance criteria. No unrelated VARTA feature, case study, research stream, automation or cosmetic work is part of this batch.
+
+## Public issuer/source registers included
+At the base-main snapshot, the Finder now loads 39 fixed CSV registers containing 2,821 rows in total (2,731 issuer evidence/workqueue/candidate rows plus 90 source-access, exchange-coverage and RTA-provider rows) (row counts: 46 dividend disclosures; 23 public IEPF disclosures; 7 corporate-action records; 10 company-name/successor events; 32 company-history events; 84 company-identity alias candidates; 13 primary-source alias evidence records; 115 issuer identity evidence rows; 114 issuer/security identity rows; 63 historical listing rows; 155 delisting/lifecycle rows; 164 IEPF issuer/form workqueue rows; 18 issuer IEPF evidence rows; 352 issuer-year coverage rows; 71 RTA routing research rows; 5 issuer/RTA service-route rows; 136 issuer verification rows; 10 national source coverage rows; 52 official data-access rows). These are mixed issuer-level evidence, candidate aliases, workqueue and source-access rows—not 1,470 verified issuers, investor records or claims. The four meta-registers (regional exchange directory, national source coverage, official data-access classification and public RTA provider directory) are displayed in coverage but are not used for company-name matching. The live UI computes counts from the actual loaded files and marks each register Loaded or Unavailable. The additional sources include raw BSE 2017/2023 delisting notices, CSE 217-company delisting and OGD crosswalks, NSE delisting/scheme indexes, SEBI 1999 notice/debarment records, MCA OGD company-master candidates, Lok Sabha 2000 crosswalks, and issuer/RTA mandate evidence.
+
+## Files changed
+1. `individual-wealth-finder.html`
+   - Replaced broad substring/token matching over action labels and detail fields with issuer-name-only matching.
+   - Preserves Private Limited vs Limited boundary.
+   - Returns a human-readable match rationale (exact, normalized, or distinctive-token match).
+   - Rejects unsafe external evidence URLs: HTTPS only, no embedded credentials, no non-standard port, and no localhost target.
+   - Adds per-register live row counts, distinct issuer-label counts and latest available source/review date.
+   - States explicitly that no nationwide denominator is available and restricted investor-wise data is not searched.
+   - Shows source publisher/evidence class, publication date, source vintage, retrieval/review date, source locator and VARTA row number when available.
+   - Clarifies official MCA/IEPFA route separation, legacy MCA search help, Nodal Officer directory, current IEPF-5 claimant guide, and distinct physical/issuer-dividend/IEPF/suspense/demat/joint/deceased paths.
+2. `tools/test_individual_wealth_finder.py`
+   - Adds static acceptance tests for issuer-only match scope, HTTPS source URL validation, live coverage disclosure and official route distinctions.
+3. `tools/test_individual_wealth_finder_browser.py`
+   - Adds browser tests for five-register coverage display, non-issuer action-label false-positive prevention and rejection of a synthetic `javascript:` source URL.
+4. `data/forgotten-shareholders/research/individual-wealth-finder-privacy-model.md` — static-browser privacy threat model, data minimisation, consent, encryption/access-control requirements, retention/deletion and audit safeguards.
+5. This handoff document.
+
+## Privacy invariants
+- Personal clues remain browser-tab-only and are not transmitted, persisted, placed in URLs, or added to analytics. The UI includes optional name variants, an explicit father/husband relationship selector, and a non-identifying certificate description; full folio/DP/certificate/distinctive-number identifiers are not requested.
+- Public CSVs remain issuer-level only.
+- No PAN, Aadhaar, OTP, bank data, folios, DP/client IDs, certificate images, signatures or investor-wise restricted filing rows are added.
+- No CAPTCHA, login or access-control bypass is attempted.
+- A missing public match is not evidence that a holding does not exist.
+
+## Official-source refresh for route guidance
+- MCA IEPF related services: https://www.mca.gov.in/content/mca/global/en/mca/iepf-related-services.html (retrieved 2026-12-20).
+- MCA IEPF FAQ: https://www.mca.gov.in/content/mca/global/en/help-faq/faqs/iepf-website.html (retrieved 2026-12-20).
+- MCA IEPF-5 claimant FAQ: https://www.mca.gov.in/content/mca/global/en/help-faq/faqs/iepf-website/iepf-5-Claimant.html (retrieved 2026-12-20).
+- MCA legacy investor search help: https://www.mca.gov.in/MCA21/dca/WebHelp/Help_MCA21_English.pdf#page=45 (retrieved 2026-12-20; explicitly labelled legacy, not assumed to be current UI).
+- MCA Nodal Officer directory: https://www.mca.gov.in/content/mca/global/en/mca/iepf-related-services/details-of-nodal-officer-and-deputy-nodal-officer.html (retrieved 2026-12-20).
+- IEPFA portal: https://www.iepf.gov.in/content/iepf/global/master/Home/Home.html (retrieved 2026-12-20).
+- NSDL guide: https://nsdl.com/an-investors-guide-to-claim-unclaimed-shares-and-dividends (retrieved 2026-12-20).
+
+## Validation state
+- First browser run on the initial PR head: 159 Python unit tests passed; HTML/local-link and sitemap checks passed; 87 responsive checks across 29 pages and 3 widths passed. The first Finder browser run exposed an asynchronous test race while asserting a no-result state; the test now waits for the completed zero-result summary. The product search logic was not relaxed. A later browser test also exposed a five-register assumption; the Finder now includes 19 relevant public issuer/source registers and partial-source loading is explicitly tested.
+
+Existing main push checks at base SHA `26fbc9b875f91f9831d1fde2ba8b5fa272523ddc`: VARTA site checks and GitLab mirror completed successfully.
+- First browser run: Python suite passed (159 tests), site/link/sitemap checks passed, and 87 responsive checks across 29 pages passed. Finder browser suite exposed a test synchronization race: it asserted the no-result state while the async search was still pending. The test now waits for the completed zero-result summary; this is a test correction, not a relaxation of the expected no-match behavior. The updated branch run is pending.
+- Required next checks: full `python -m unittest discover -s tools -p 'test_*.py'`, site/link/sitemap validation, Playwright browser suite, 360/390/768/1280/1366px mobile, tablet and desktop responsive checks, privacy network inspection, then Pages deployment and live URL verification.
+- No completion claim is made until all checks pass.
+
+## Latest file and workflow checkpoint
+- Latest changed files: `individual-wealth-finder.html`, `tools/test_individual_wealth_finder.py`, `tools/test_individual_wealth_finder_browser.py`, `data/forgotten-shareholders/research/individual-wealth-finder-privacy-model.md`, and this handoff.
+- Latest-head site-check run: [50584832036](https://github.com/ashubagri/Varta/actions/runs/50584832036) — success.
+- Python unittest discovery: **161 tests passed**. Evidence status normalization distinguishes Verified, Partial, Unresolved, Conflicting, Restricted / inaccessible and Not checked; Unverified cannot be promoted to Verified.
+- HTML/local-link validation and XML sitemap validation: passed.
+- Site-wide responsive smoke: **87 page/viewport checks across 29 pages and 3 widths**; nine recovery journeys smoke-tested.
+- Individual Wealth Finder Playwright: passed at **360, 390, 768, 1280 and 1366 px**; all **39 source registers loaded**; duplicate-name/CIN separation, HTTPS-only URL safety, hostile `javascript:` rejection, partial-source failure, no-result, clear, local-only personal clues, keyboard navigation, labels and WCAG AA contrast checks passed.
+- PR/CodeQL workflow [50584827537](https://github.com/ashubagri/Varta/actions/runs/50584827537): success.
+- GitLab mirror [50584827328](https://github.com/ashubagri/Varta/actions/runs/50584827328): success.
+- No client or personal investor data was added.
+- Remaining release gate: merge PR #126, wait for GitHub Pages deployment, and independently verify the deployed Finder and Forgotten Shareholders pages.
+
+## Next action
+Re-fetch main, confirm this branch is still based on the latest main with zero commits behind, inspect the final PR diff, and squash-merge PR #126 using the expected head SHA. Then wait for the Pages deployment and independently verify the live Finder and Forgotten Shareholders URLs on desktop and mobile. Commit a final acceptance report with the post-merge main SHA, tested source coverage counts and any remaining lawful-access limitations.

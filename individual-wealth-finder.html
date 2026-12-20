@@ -7,7 +7,7 @@
 <link rel="canonical" href="https://ashubagri.github.io/Varta/individual-wealth-finder.html">
 <meta name="robots" content="index,follow"><link rel="stylesheet" href="css/style.css">
 <style>
-.iwf{max-width:1080px;margin:auto;padding:28px 18px}.iwf p,.iwf li{line-height:1.7;color:#475569}.iwf .panel{border:1px solid #dbe3ec;border-radius:14px;padding:18px;margin:16px 0;background:#fff}.iwf .notice{padding:14px 16px;border-left:4px solid #b45309;background:#fff7ed;border-radius:8px;line-height:1.7}.iwf .safe{padding:14px 16px;border-left:4px solid #0f766e;background:#f0fdfa;border-radius:8px;line-height:1.7}.iwf .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.iwf label{display:block;font-weight:650;margin:10px 0 4px}.iwf input,.iwf select{width:100%;padding:11px;border:1px solid #94a3b8;border-radius:8px;font:inherit}.iwf button{padding:11px 16px;border:0;border-radius:8px;background:#174b8c;color:#fff;font-weight:650;cursor:pointer;margin:8px 8px 0 0}.iwf button.secondary{background:#475569}.iwf .results{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.iwf .result{border:1px solid #dbe3ec;border-radius:10px;padding:14px}.iwf .muted{font-size:.92rem;color:#64748b}.iwf .tag{display:inline-block;background:#e2e8f0;color:#334155;border-radius:999px;padding:3px 8px;font-size:.82rem;margin:2px}.iwf a{overflow-wrap:anywhere}.iwf a:focus-visible,.iwf button:focus-visible,.iwf input:focus-visible,.iwf select:focus-visible{outline:3px solid #b45309;outline-offset:3px}.skip-link{position:absolute;left:-9999px;top:8px;background:#fff;color:#0f172a;padding:10px 14px;z-index:1000}.skip-link:focus{left:12px}.skip-link:focus-visible{outline:3px solid #b45309;outline-offset:3px}.iwf button:disabled{opacity:.65;cursor:wait}@media(prefers-reduced-motion:reduce){.iwf *{scroll-behavior:auto!important;transition:none!important;animation:none!important}}.iwf [hidden]{display:none!important}@media(max-width:700px){.iwf .grid,.iwf .results{grid-template-columns:1fr}.iwf{padding:20px 13px}.iwf button{width:100%}}
+.iwf{max-width:1080px;margin:auto;padding:28px 18px}.iwf p,.iwf li{line-height:1.7;color:#475569}.iwf .panel{border:1px solid #dbe3ec;border-radius:14px;padding:18px;margin:16px 0;background:#fff}.iwf .notice{padding:14px 16px;border-left:4px solid #b45309;background:#fff7ed;border-radius:8px;line-height:1.7}.iwf .safe{padding:14px 16px;border-left:4px solid #0f766e;background:#f0fdfa;border-radius:8px;line-height:1.7}.iwf .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.iwf label{display:block;font-weight:650;margin:10px 0 4px}.iwf input,.iwf select{width:100%;padding:11px;border:1px solid #94a3b8;border-radius:8px;font:inherit}.iwf button{padding:11px 16px;border:0;border-radius:8px;background:#174b8c;color:#fff;font-weight:650;cursor:pointer;margin:8px 8px 0 0}.iwf button.secondary{background:#475569}.iwf .results{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.iwf .result{border:1px solid #dbe3ec;border-radius:10px;padding:14px}.iwf .muted{font-size:.92rem;color:#64748b}.iwf .tag{display:inline-block;background:#e2e8f0;color:#334155;border-radius:999px;padding:3px 8px;font-size:.82rem;margin:2px}.iwf a{overflow-wrap:anywhere}.iwf .coverage-table{border-collapse:collapse;width:100%;min-width:620px}.iwf .coverage-table th,.iwf .coverage-table td{border-bottom:1px solid #e2e8f0;padding:9px;text-align:left;vertical-align:top}.iwf .coverage-table th{background:#f1f5f9}.iwf a:focus-visible,.iwf button:focus-visible,.iwf input:focus-visible,.iwf select:focus-visible{outline:3px solid #b45309;outline-offset:3px}.skip-link{position:absolute;left:-9999px;top:8px;background:#fff;color:#0f172a;padding:10px 14px;z-index:1000}.skip-link:focus{left:12px}.skip-link:focus-visible{outline:3px solid #b45309;outline-offset:3px}.iwf button:disabled{opacity:.65;cursor:wait}@media(prefers-reduced-motion:reduce){.iwf *{scroll-behavior:auto!important;transition:none!important;animation:none!important}}.iwf [hidden]{display:none!important}@media(max-width:700px){.iwf .grid,.iwf .results{grid-template-columns:1fr}.iwf{padding:20px 13px}.iwf button{width:100%}}
 </style>
 </head>
 <body>
@@ -23,22 +23,33 @@
 <h2>1. Organise the clues you already have</h2>
 <p>Enter only what is useful to you. These fields stay in this tab and are not used to query VARTA servers.</p>
 <div class="grid" role="group" aria-label="Private discovery clues">
-<div><label for="holderName">Shareholder name / spelling variant (optional)</label><input id="holderName" maxlength="120" autocomplete="off" placeholder="Use your own private notes"></div>
-<div><label for="familyName">Father's / husband's name (optional)</label><input id="familyName" maxlength="120" autocomplete="off" placeholder="For official search cross-check"></div>
+<div><label for="holderName">Shareholder name / one spelling (optional)</label><input id="holderName" maxlength="120" autocomplete="off" placeholder="Keep your own private note"></div>
+<div><label for="nameVariants">Other spellings / previous names (optional)</label><textarea id="nameVariants" maxlength="400" rows="2" autocomplete="off" placeholder="One variation per line; use only your private notes"></textarea></div>
+<div><label for="familyRelation">Family-name relationship</label><select id="familyRelation"><option value="unknown">Not sure</option><option value="father">Father's name</option><option value="husband">Husband's name</option></select></div>
+<div><label for="familyName">Father's or husband's name (optional)</label><input id="familyName" maxlength="120" autocomplete="off" placeholder="Keep the relationship selected above"></div>
 <div><label for="oldAddress">Former city or address clue (optional)</label><input id="oldAddress" maxlength="160" autocomplete="off" placeholder="City or old locality only"></div>
 <div><label for="company">Company name—current or historical (recommended)</label><input id="company" maxlength="180" autocomplete="off" placeholder="Name printed on certificate or dividend record"></div>
+<div><label for="certificateClue">Non-identifying certificate clue (optional)</label><input id="certificateClue" maxlength="160" autocomplete="off" placeholder="Approx. year / face value only; no numbers"></div>
 <div><label for="holdingType">What might exist?</label><select id="holdingType"><option value="unknown">Not sure</option><option value="physical">Old physical share certificate</option><option value="demat">Demat shares</option><option value="dividend">Unpaid dividend</option><option value="iepf">Shares / dividend transferred to IEPF</option><option value="suspense">Suspense / unclaimed account</option></select></div>
 <div><label for="holderStatus">Original holder's status</label><select id="holderStatus"><option value="alive">Alive</option><option value="deceased">Deceased / legal heir search</option><option value="joint">Joint holding</option><option value="unknown">Not known</option></select></div>
 </div>
+<p class="muted">Do not enter PAN, Aadhaar, OTP, bank details, signatures, full folio/DP/client IDs, certificate numbers or distinctive-number ranges. These clues stay in this tab; VARTA does not search private investor records.</p>
 <button id="find" type="button">Find public company evidence and next steps</button>
 <button id="clear" class="secondary" type="button">Clear clues</button>
 <p id="privacyStatus" class="muted" role="status" aria-live="polite" aria-atomic="true">No personal details are transmitted or stored by this page.</p>
+<p class="muted"><a href="https://github.com/ashubagri/Varta/blob/main/data/forgotten-shareholders/research/individual-wealth-finder-privacy-model.md" target="_blank" rel="noopener noreferrer">Read the privacy and data-handling model</a></p>
 </section>
 <section class="panel" id="resultsPanel" hidden>
 <h2>2. Public evidence results</h2>
 <p id="resultSummary" role="status" aria-live="polite" aria-atomic="true"></p>
 <div id="results" class="results" aria-label="Public issuer evidence results"></div>
 <p id="noResults" class="notice" hidden>No public issuer record matched the company clue in the currently loaded VARTA registers. This does not mean that shares or dividends do not exist. Try the exact old legal name, a former name, or check directly with the issuer/RTA and official portals.</p>
+</section>
+<section class="panel" id="coveragePanel" hidden>
+<h2>Public evidence coverage loaded for this search</h2>
+<p id="coverageSummary" class="muted" role="status" aria-live="polite"></p>
+<div style="overflow-x:auto"><table class="coverage-table"><caption>VARTA public issuer registers loaded for this search</caption><thead><tr><th scope="col">Register</th><th scope="col">Rows loaded</th><th scope="col">Issuer labels</th><th scope="col">Latest source/review date</th><th scope="col">Load status</th></tr></thead><tbody id="coverageRows"></tbody></table></div>
+<p class="muted">Coverage denominator: not available. These are the records currently held in VARTA's public issuer and source registers, not a count or percentage of all Indian companies, investors, folios or securities. Restricted investor-wise filings are not searched.</p><p class="muted"><strong>Evidence-status key:</strong> Verified = the stated field is supported by the cited source; Partial = evidence is incomplete; Unresolved = identity or fact is not established; Conflicting = sources disagree; Restricted / inaccessible = official access is limited; Not checked = not yet reviewed. A no-match is not evidence that no holding exists.</p>
 </section>
 <section class="panel">
 <h2>3. Complete the personal investor search on official services</h2>
@@ -52,7 +63,10 @@
 <li>For demat holdings, check the holder's own statements through their Depository Participant, NSDL or CDSL. VARTA does not access private demat accounts.</li>
 <li>Keep every possible match separate until the exact issuer, folio/security and holder identity are verified.</li>
 </ol>
-<p><a href="https://www.mca.gov.in/content/mca/global/en/mca/iepf-related-services.html" target="_blank" rel="noopener noreferrer">Open MCA investor-wise search (official)</a> · <a href="https://www.iepf.gov.in/" target="_blank" rel="noopener noreferrer">IEPFA official website</a> · <a href="https://www.mca.gov.in/content/mca/global/en/mca/iepf-related-services.html" target="_blank" rel="noopener noreferrer">MCA IEPF-related services and search</a> · <a href="https://www.bseindia.com/" target="_blank" rel="noopener noreferrer">BSE</a> · <a href="https://www.nseindia.com/" target="_blank" rel="noopener noreferrer">NSE</a> · <a href="https://nsdl.co.in/" target="_blank" rel="noopener noreferrer">NSDL</a> · <a href="https://www.cdslindia.com/" target="_blank" rel="noopener noreferrer">CDSL</a></p>
+<p><a href="https://www.mca.gov.in/content/mca/global/en/mca/iepf-related-services.html" target="_blank" rel="noopener noreferrer">MCA IEPF services and investor search entry point</a> · <a href="https://www.iepf.gov.in/content/iepf/global/master/Home/Home.html" target="_blank" rel="noopener noreferrer">IEPFA official investor portal</a> · <a href="https://www.mca.gov.in/content/mca/global/en/mca/iepf-related-services/details-of-nodal-officer-and-deputy-nodal-officer.html" target="_blank" rel="noopener noreferrer">MCA company Nodal Officer directory</a> · <a href="https://www.mca.gov.in/content/mca/global/en/help-faq/faqs/iepf-website/iepf-5-Claimant.html" target="_blank" rel="noopener noreferrer">MCA IEPF-5 claimant instructions</a> · <a href="https://www.mca.gov.in/MCA21/dca/WebHelp/Help_MCA21_English.pdf#page=45" target="_blank" rel="noopener noreferrer">MCA legacy investor-search help (check current portal fields)</a> · <a href="https://www.bseindia.com/" target="_blank" rel="noopener noreferrer">BSE</a> · <a href="https://www.nseindia.com/" target="_blank" rel="noopener noreferrer">NSE</a> · <a href="https://nsdl.co.in/" target="_blank" rel="noopener noreferrer">NSDL</a> · <a href="https://www.cdslindia.com/" target="_blank" rel="noopener noreferrer">CDSL</a></p>
+<p class="muted">The MCA help PDF is legacy guidance: it describes Investor Name plus Father/Husband Name or an exact folio number. Use the live MCA service's current fields if they differ. IEPFA's personal search is a separate official service. Do not enter PAN, Aadhaar, OTP, bank credentials or full DP details into VARTA.</p>
+<p>When using an official personal search, try one spelling variation at a time and select the correct father's-name or husband's-name relationship. Keep joint holders distinct; verify each holder against the issuer/RTA record. For a deceased holder, use the official claimant guidance and ask the issuer/RTA or IEPFA for the current case-specific nominee/legal-heir/succession document list.</p>
+<p class="muted">Official routes and guidance last checked: 20 December 2026. Portal screens, forms, fees and contact details can change; verify current requirements on the official service before acting. VARTA does not collect fees or accept claims.</p>
 </section>
 <section class="panel">
 <h2>4. What each result means</h2>
@@ -61,6 +75,12 @@
 <li><strong>Official personal search required:</strong> The holder's name/folio-level status must be checked on the official portal or by the issuer/RTA.</li>
 <li><strong>Verified holding:</strong> Only after the issuer, RTA, depository or IEPFA confirms the exact holder and security.</li>
 <li><strong>Verified entitlement:</strong> Only after record-date eligibility, allotment and payment/transfer records are reconciled.</li>
+<li><strong>Shares still with issuer / RTA:</strong> Ask the current issuer or registrar to confirm physical folio status, certificate validity, KYC requirements and whether shares remain in the company's register.</li>
+<li><strong>Unpaid dividend still with issuer:</strong> Check the issuer's year-wise unpaid dividend statement and ask the issuer/RTA to reconcile the payment ledger. A public aggregate is not an individual's amount.</li>
+<li><strong>IEPF-transferred amount or shares:</strong> Verify the holder-level record on the official IEPFA/MCA service. A public IEPF filing index or annual-report disclosure is not a personal match.</li>
+<li><strong>Suspense / unclaimed account:</strong> Check the issuer's statutory suspense-account or transfer notice and confirm the exact holder/security with the issuer/RTA.</li>
+<li><strong>Demat holding / corporate-action credit:</strong> Review the investor's own NSDL/CDSL/Depository Participant statement and raise an authorised service request with that DP. VARTA never accesses a demat account.</li>
+<li><strong>Joint holder or deceased holder:</strong> Keep the holder order and legal-heir/succession route distinct. Ask the issuer/RTA or IEPFA for the current case-specific document list; do not assume that one joint-holder or heir's name proves entitlement.</li>
 </ul>
 <p class="muted">VARTA is an independent research and education platform, not MCA, IEPFA, a stock exchange, depository, RTA, law firm or claim agent. No recovery or claim approval is guaranteed.</p>
 </section>
@@ -68,60 +88,170 @@
 <script>
 (function(){
   const byId=id=>document.getElementById(id);
-  const fields=["holderName","familyName","oldAddress","company","holdingType","holderStatus"];
+  const fields=["holderName","nameVariants","familyRelation","familyName","oldAddress","company","certificateClue","holdingType","holderStatus"];
   const sources=[
-    {file:"data/forgotten-shareholders/issuer-dividend-disclosures.csv",kind:"Dividend disclosure",name:"issuer_name",detail:"record_type",date:"disclosure_date",status:"evidence_status",url:"source_url"},
-    {file:"data/forgotten-shareholders/corporate-action-history.csv",kind:"Corporate action",name:"issuer_name",detail:"action_type",date:"effective_date",status:"evidence_status",url:"source_url"},
-    {file:"data/forgotten-shareholders/company-name-successor-events.csv",kind:"Company name / successor",name:"old_legal_name",detail:"new_legal_name",date:"effective_date",status:"evidence_status",url:"source_url"},
-    {file:"data/forgotten-shareholders/iepf-issuer-filing-index.csv",kind:"IEPF issuer workqueue",name:"notice_company_name",detail:"form_type",date:"financial_year",status:"issuer_filing_status",url:"official_service_url"},
-    {file:"data/forgotten-shareholders/issuer-alias-evidence-register.csv",kind:"Historical / related issuer name",name:"alias_or_related_name",detail:"notice_name",date:"relationship_type",status:"evidence_status",url:"source_url"}
+    {file:"data/forgotten-shareholders/issuer-dividend-disclosures.csv",kind:"Issuer unpaid-dividend disclosure",scope:"issuer",labelFields:["issuer_name"],matchFields:["issuer_name"],name:"issuer_name",detail:"record_type",date:"disclosure_date",status:"evidence_status",url:"source_url"},
+    {file:"data/forgotten-shareholders/iepf-public-disclosures.csv",kind:"Public IEPF issuer disclosure",scope:"issuer",labelFields:["issuer_name"],matchFields:["issuer_name"],name:"issuer_name",detail:"disclosure_type",date:"publication_date",status:"evidence_class",url:"source_url"},
+    {file:"data/forgotten-shareholders/corporate-action-history.csv",kind:"Corporate action / security event",scope:"issuer",labelFields:["issuer_name"],matchFields:["issuer_name"],name:"issuer_name",detail:"action_type",date:"effective_date",status:"evidence_status",url:"source_url"},
+    {file:"data/forgotten-shareholders/company-name-successor-events.csv",kind:"Historical legal name / successor event",scope:"issuer",labelFields:["old_legal_name","new_legal_name"],matchFields:["old_legal_name","new_legal_name"],name:"old_legal_name",detail:"new_legal_name",date:"effective_date",status:"evidence_status",url:"source_url"},
+    {file:"data/forgotten-shareholders/company-history-events.csv",kind:"Company legal-history event",scope:"issuer",labelFields:["old_legal_name","new_legal_name"],matchFields:["old_legal_name","new_legal_name"],name:"old_legal_name",detail:"event_type",date:"effective_date",status:"verification_status",url:"source_url"},
+    {file:"data/forgotten-shareholders/company-identity-aliases.csv",kind:"Candidate company identity alias",scope:"issuer",labelFields:["canonical_issuer_label","alias_or_variant"],matchFields:["alias_or_variant","canonical_issuer_label"],name:"alias_or_variant",detail:"alias_type",date:"effective_date",status:"identity_status",url:""},
+    {file:"data/forgotten-shareholders/issuer-alias-evidence-register.csv",kind:"Primary-source historical issuer alias",scope:"issuer",labelFields:["alias_or_related_name","issuer_name"],matchFields:["alias_or_related_name","notice_name","issuer_name","current_issuer_name"],name:"alias_or_related_name",detail:"notice_name",date:"relationship_type",status:"evidence_status",url:"source_url"},
+    {file:"data/forgotten-shareholders/issuer-identity-evidence.csv",kind:"Issuer identity candidate evidence",scope:"issuer",labelFields:["notice_name","candidate_entity_name"],matchFields:["notice_name","candidate_entity_name"],name:"notice_name",detail:"source_class",date:"",status:"identity_assessment",url:"source_url"},
+    {file:"data/forgotten-shareholders/issuer-security-history.csv",kind:"Issuer / security identity history",scope:"issuer",labelFields:["issuer_name"],matchFields:["issuer_name"],name:"issuer_name",detail:"identifier_type",date:"effective_or_observed_date",status:"record_status",url:"source_url"},
+    {file:"data/forgotten-shareholders/historical-listing-evidence.csv",kind:"Historical exchange listing evidence",scope:"issuer",labelFields:["historical_issuer_name","later_legal_name"],matchFields:["historical_issuer_name","later_legal_name"],name:"historical_issuer_name",detail:"exchange_name",date:"listing_or_admission_date",status:"verification_status",url:"source_url"},
+    {file:"data/forgotten-shareholders/delisting-evidence-register.csv",kind:"Exchange delisting / lifecycle evidence",scope:"issuer",labelFields:["issuer_name"],matchFields:["issuer_name"],name:"issuer_name",detail:"event_type",date:"reported_effective_date",status:"evidence_status",url:"source_url"},
+    {file:"data/forgotten-shareholders/iepf-issuer-filing-index.csv",kind:"IEPF issuer/form workqueue",scope:"issuer",labelFields:["notice_company_name"],matchFields:["notice_company_name"],name:"notice_company_name",detail:"form_type",date:"financial_year",status:"issuer_filing_status",url:"official_service_url"},
+    {file:"data/forgotten-shareholders/issuer-iepfevidence-register.csv",kind:"Issuer IEPF evidence / public file index",scope:"issuer",labelFields:["issuer_name"],matchFields:["issuer_name"],name:"issuer_name",detail:"form_or_evidence_type",date:"public_evidence_date",status:"evidence_status",url:"source_url"},
+    {file:"data/forgotten-shareholders/issuer-year-coverage.csv",kind:"Issuer-year disclosure coverage",scope:"issuer",labelFields:["issuer_name"],matchFields:["issuer_name"],name:"issuer_name",detail:"financial_year",date:"last_checked",status:"annual_report_status",url:"document_url"},
+    {file:"data/forgotten-shareholders/issuer-rta-contact-directory.csv",kind:"Issuer / RTA routing research",scope:"issuer",labelFields:["historical_notice_name","current_issuer_name"],matchFields:["historical_notice_name","current_issuer_name"],name:"current_issuer_name",detail:"rta_name",date:"checked_on",status:"verification_status",url:"evidence_source_url"},
+    {file:"data/forgotten-shareholders/issuer-rta-contacts.csv",kind:"Issuer-published RTA service route",scope:"issuer",labelFields:["issuer_name"],matchFields:["issuer_name"],name:"issuer_name",detail:"RTA_name",date:"last_checked_date",status:"evidence_status",url:"issuer_investor_url"},
+    {file:"data/forgotten-shareholders/issuer-rta-evidence.csv",kind:"Primary issuer / RTA mandate evidence",scope:"issuer",labelFields:["notice_company_name","issuer_legal_name"],matchFields:["notice_company_name","issuer_legal_name"],name:"issuer_legal_name",detail:"rta_name",date:"source_date",status:"evidence_status",url:"evidence_url"},
+    {file:"data/forgotten-shareholders/issuer-verification-register.csv",kind:"Issuer identity verification register",scope:"issuer",labelFields:["notice_name","candidate_entity_name"],matchFields:["notice_name","candidate_entity_name"],name:"notice_name",detail:"identity_evidence_status",date:"",status:"identity_evidence_status",url:"primary_source_urls"},
+    {file:"data/forgotten-shareholders/bse-2017-delisting-55.csv",kind:"BSE 2017 delisting notice records",scope:"issuer",labelFields:["company_name"],matchFields:["company_name"],name:"company_name",detail:"event_type",date:"effective_date",status:"evidence_status",url:"source_url"},
+    {file:"data/forgotten-shareholders/bse-2023-compulsory-delisting-73.csv",kind:"BSE 2023 compulsory delisting records",scope:"issuer",labelFields:["company_name"],matchFields:["company_name"],name:"company_name",detail:"event_type",date:"effective_date",status:"evidence_status",url:"source_url"},
+    {file:"data/forgotten-shareholders/bse-delisting-status-corrections.csv",kind:"BSE delisting status corrections",scope:"issuer",labelFields:["company_name"],matchFields:["company_name"],name:"company_name",detail:"event_type",date:"effective_date",status:"evidence_status",url:"source_url"},
+    {file:"data/forgotten-shareholders/cse-2023-rule21b-delist.csv",kind:"CSE 2023 Rule 21(2)(b) delisting notice",scope:"issuer",labelFields:["historical_company_name"],matchFields:["historical_company_name"],name:"historical_company_name",detail:"delisting_basis",date:"notice_date",status:"record_status",url:"source_url"},
+    {file:"data/forgotten-shareholders/cse-217-issuer-research-queue.csv",kind:"CSE 217-issuer identity research queue",scope:"issuer",labelFields:["historical_company_name","candidate_legal_entity_name","successor_entity"],matchFields:["historical_company_name","candidate_legal_entity_name","successor_entity"],name:"historical_company_name",detail:"exchange",date:"notice_date",status:"notice_evidence_status",url:"notice_source_url"},
+    {file:"data/forgotten-shareholders/cse-217-ogd-company-master-candidates.csv",kind:"CSE / OGD company-master candidates",scope:"issuer",labelFields:["historical_company_name","matched_company_name"],matchFields:["historical_company_name","matched_company_name"],name:"historical_company_name",detail:"company_status",date:"sync_observed_at_utc",status:"match_status",url:"source_catalogue"},
+    {file:"data/forgotten-shareholders/nse-70-cohort-index-crosscheck-2026-12-11.csv",kind:"NSE historical cohort name cross-check",scope:"issuer",labelFields:["notice_name"],matchFields:["notice_name"],name:"notice_name",detail:"nse_index_exact_name_match",date:"checked_on",status:"nse_index_exact_name_match",url:"source_url"},
+    {file:"data/forgotten-shareholders/nse-delisting-committee-order-index.csv",kind:"NSE delisting committee order index",scope:"issuer",labelFields:["issuer_name"],matchFields:["issuer_name"],name:"issuer_name",detail:"event_type",date:"committee_order_date",status:"evidence_status",url:"source_url"},
+    {file:"data/forgotten-shareholders/nse-delisting-committee-orders-2016-2018.csv",kind:"NSE delisting committee orders 2016–2018",scope:"issuer",labelFields:["issuer_name"],matchFields:["issuer_name"],name:"issuer_name",detail:"event_type",date:"order_date",status:"evidence_status",url:"source_url"},
+    {file:"data/forgotten-shareholders/nse-delisting-committee-orders-2020.csv",kind:"NSE delisting committee orders 2020",scope:"issuer",labelFields:["issuer_name"],matchFields:["issuer_name"],name:"issuer_name",detail:"event_type",date:"order_date",status:"evidence_status",url:"source_url"},
+    {file:"data/forgotten-shareholders/nse-scheme-document-index-sample.csv",kind:"NSE scheme document index",scope:"issuer",labelFields:["issuer_name"],matchFields:["issuer_name"],name:"issuer_name",detail:"scheme_description",date:"scheme_document_upload_date",status:"evidence_status",url:"source_url"},
+    {file:"data/forgotten-shareholders/sebi-capital-market-debarment-1999.csv",kind:"SEBI 1999 capital-market debarment notice",scope:"issuer",labelFields:["sebi_annexure_company_name"],matchFields:["sebi_annexure_company_name"],name:"sebi_annexure_company_name",detail:"reference",date:"event_date",status:"name_link_assessment",url:"source_url"},
+    {file:"data/forgotten-shareholders/sebi-debarred-companies-1999.csv",kind:"SEBI 1999 debarred-company annexure",scope:"issuer",labelFields:["company_name_as_in_sebi_annexure"],matchFields:["company_name_as_in_sebi_annexure"],name:"company_name_as_in_sebi_annexure",detail:"regulatory_action",date:"order_date",status:"verification_note",url:"source_url"},
+    {file:"data/forgotten-shareholders/sebi-vanishing-notice-1999.csv",kind:"SEBI 1999 historical public-notice lead",scope:"issuer",labelFields:["company_name_as_published"],matchFields:["company_name_as_published"],name:"company_name_as_published",detail:"record_type",date:"notice_date",status:"bse_listing_verified",url:"source"},
+    {file:"data/forgotten-shareholders/ogd-company-master-candidates.csv",kind:"MCA OGD company-master candidates",scope:"issuer",labelFields:["sebi_notice_name","matched_company_name"],matchFields:["sebi_notice_name","matched_company_name"],name:"sebi_notice_name",detail:"company_status",date:"source_api_updated_at",status:"match_status",url:"source_catalogue"},
+    {file:"data/forgotten-shareholders/lok-sabha-2000-142-company-status-crosswalk.csv",kind:"Lok Sabha 2000 company-status crosswalk",scope:"issuer",labelFields:["notice_name","parliamentary_list_name"],matchFields:["notice_name","parliamentary_list_name"],name:"notice_name",detail:"roc_status_as_reported_2000",date:"answer_date",status:"match_type",url:"source_url"},
+    {file:"data/forgotten-shareholders/lok-sabha-2000-not-traceable-24-crosswalk.csv",kind:"Lok Sabha 2000 not-traceable crosswalk",scope:"issuer",labelFields:["notice_name","parliamentary_name"],matchFields:["notice_name","parliamentary_name"],name:"notice_name",detail:"government_finding",date:"answer_date",status:"match_type",url:"source_url"},
+    {file:"data/forgotten-shareholders/regional-exchange-register.csv",kind:"Regional exchange and recognition register",scope:"meta",labelFields:[],matchFields:[],name:"official_name",detail:"exit_or_recognition_status",date:"last_reviewed",status:"coverage_status",url:"source_url"},
+    {file:"data/forgotten-shareholders/national-source-coverage-register.csv",kind:"National public-source coverage register",scope:"meta",labelFields:[],matchFields:[],name:"source_name",detail:"coverage_observed",date:"",status:"ingestion_status",url:"official_url"},
+    {file:"data/forgotten-shareholders/official-data-access-register.csv",kind:"Official dataset access / restriction register",scope:"meta",labelFields:[],matchFields:[],name:"dataset_or_service",detail:"access_classification",date:"reviewed_on",status:"access_classification",url:"official_source"},
+    {file:"data/forgotten-shareholders/rta-directory.csv",kind:"Public RTA provider directory seed",scope:"meta",labelFields:[],matchFields:[],name:"rta_name",detail:"status",date:"",status:"status",url:"official_website"}
   ];
   function parseCSV(s){const rows=[];let row=[],field="",quoted=false;for(let i=0;i<s.length;i++){const c=s[i],n=s[i+1];if(quoted){if(c==='"'&&n==='"'){field+='"';i++;}else if(c==='"')quoted=false;else field+=c;}else if(c==='"')quoted=true;else if(c===","){row.push(field);field="";}else if(c==="\n"){row.push(field);rows.push(row);row=[];field="";}else if(c!=="\r")field+=c;}if(field||row.length){row.push(field);rows.push(row);}const headers=rows.shift()||[];return rows.filter(r=>r.some(v=>v!=="")).map(r=>Object.fromEntries(headers.map((h,i)=>[h,r[i]||""])));}
-  async function load(src){const response=await fetch(src.file,{cache:"no-store"});if(!response.ok)throw new Error("Could not load "+src.file);return parseCSV(await response.text());}
+  async function load(src){
+    try{
+      const response=await fetch(src.file,{cache:"no-store"});
+      if(!response.ok)throw new Error("HTTP "+response.status);
+      return {source:src,rows:parseCSV(await response.text()),error:""};
+    }catch(error){
+      return {source:src,rows:[],error:String(error&&error.message||"Source unavailable")};
+    }
+  }
   function esc(v){return String(v||"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
   function normaliseName(value){
     return String(value||"").normalize("NFKD").replace(/[\u0300-\u036f]/g,"").toUpperCase()
-      .replace(/&/g," AND ").replace(/\bLIMITED\b/g," LTD ")
-      .replace(/[^A-Z0-9]+/g," ").trim().replace(/\s+/g," ");
+      .replace(/&/g," AND ").replace(/[^A-Z0-9]+/g," ").trim().replace(/\s+/g," ");
   }
-  function nameMatches(query,values){
-    const q=normaliseName(query);if(!q)return false;
-    return values.some(value=>{
-      const candidate=normaliseName(value);if(!candidate)return false;
-      if((q.endsWith(" LTD")||q.endsWith(" LIMITED"))&&q.includes(" PRIVATE")!==candidate.includes(" PRIVATE"))return false;
-      if(candidate===q||candidate.includes(q))return true;
-      const tokens=q.split(" ").filter(Boolean),available=new Set(candidate.split(" ").filter(Boolean));
-      return tokens.length>=2&&tokens.every(token=>available.has(token));
-    });
+  function coreTokens(value){
+    return normaliseName(value).split(" ").filter(token=>token&&!["THE","LIMITED","LTD","PRIVATE","PVT","COMPANY","CO","INDIA"].includes(token));
   }
-  function renderCard(src,row){
-    const name=row[src.name]||row.new_legal_name||"Issuer not stated";
+  function matchIssuerName(query,row,source){
+    const q=normaliseName(query);if(!q)return null;
+    const queryPrivate=/\b(PRIVATE|PVT)\b/i.test(query);
+    const candidates=(source.matchFields||[source.name]).map(field=>({field,value:row[field]})).filter(x=>x.value);
+    for(const item of candidates){
+      const candidate=normaliseName(item.value);
+      const candidatePrivate=/\b(PRIVATE|PVT)\b/i.test(item.value);
+      if(queryPrivate!==candidatePrivate)continue;
+      if(candidate===q)return {field:item.field,value:item.value,reason:"Exact issuer-name match"};
+      const qt=coreTokens(query),ct=coreTokens(item.value);
+      if(qt.length&&qt.join(" ")===ct.join(" "))return {field:item.field,value:item.value,reason:"Legal-suffix / punctuation-normalised issuer-name match"};
+      if(qt.length>=2&&qt.every(token=>ct.includes(token))&&ct.length-qt.length<=1)
+        return {field:item.field,value:item.value,reason:"All distinctive company-name terms match; confirm legal identity from the linked primary source"};
+    }
+    return null;
+  }
+  function safeExternalUrl(value){
+    try{
+      const raw=String(value||"").trim();
+      const first=raw.match(/https:\/\/[^\s;,|]+/i);
+      const url=new URL(first?first[0]:raw);
+      if(url.protocol!=="https:"||!url.hostname||url.username||url.password||(url.port&&url.port!=="443"))return "";
+      if(url.hostname==="localhost"||url.hostname.endsWith(".localhost")||url.hostname==="127.0.0.1")return "";
+      return url.href;
+    }catch(_){return "";}
+  }
+  function sourceCoverage(item){
+    const fields=item.source.labelFields||[];
+    const labels=new Set(item.rows.flatMap(row=>fields.map(field=>row[field])).filter(Boolean).map(normaliseName));
+    const dateFields=["last_reviewed","last_checked","checked_on","retrieved_at","retrieval_date","retrieved_date","disclosure_date","announcement_date","publication_date","publication_or_effective_date","public_evidence_date","effective_date","reported_effective_date","listing_or_admission_date","effective_or_observed_date","reviewed_on","source_api_updated_at","sync_observed_at_utc","order_date","notice_date","scheme_document_upload_date","answer_date","event_date","committee_order_date","source_date"];
+    const dates=item.rows.flatMap(row=>dateFields.map(field=>row[field]||"")).map(v=>String(v).slice(0,10)).filter(v=>/^\d{4}-\d{2}-\d{2}$/.test(v)).sort();
+    return {kind:item.source.kind,rows:item.rows.length,issuers:labels.size,latest:dates.length?dates[dates.length-1]:"Not recorded",status:item.error?"Unavailable":"Loaded",error:item.error};
+  }
+  function renderCoverage(loaded){
+    const stats=loaded.map(sourceCoverage);
+    byId("coverageRows").innerHTML=stats.map(x=>"<tr><th scope='row'>"+esc(x.kind)+"</th><td>"+x.rows+"</td><td>"+x.issuers+"</td><td>"+esc(x.latest)+"</td><td>"+esc(x.status)+(x.error?" — "+esc(x.error):"")+"</td></tr>").join("");
+    const issuerSets=loaded.filter(x=>x.source.scope!=="meta").flatMap(x=>x.rows.flatMap(row=>(x.source.labelFields||[]).map(field=>row[field])).filter(Boolean).map(normaliseName));
+    const issuerRows=stats.filter(x=>loaded.find(item=>item.source.kind===x.kind)?.source.scope!=="meta").reduce((sum,x)=>sum+x.rows,0);
+    const metaRows=stats.filter(x=>loaded.find(item=>item.source.kind===x.kind)?.source.scope==="meta").reduce((sum,x)=>sum+x.rows,0);
+    const available=stats.filter(x=>x.status==="Loaded").length;
+    const unavailable=stats.length-available;
+    byId("coverageSummary").textContent=available+" of "+sources.length+" public registers loaded; "+issuerRows+" issuer evidence/workqueue rows across "+new Set(issuerSets).size+" distinct issuer labels; "+metaRows+" source-access/coverage rows. "+(unavailable?unavailable+" register(s) unavailable; coverage is partial. ":"")+"No nationwide company/investor denominator is available.";
+    byId("coveragePanel").hidden=false;
+  }
+  function classifyEvidenceStatus(raw){
+    const s=normaliseName(raw);
+    if(!s)return "Not checked";
+    if(s.includes("RESTRICT")||s.includes("INACCESS")||s.includes("CAPTCHA")||s.includes("LOGIN REQUIRED"))return "Restricted / inaccessible";
+    if(s.includes("CONFLICT")||s.includes("DISPUT")||s.includes("MISMATCH"))return "Conflicting";
+    if(s.includes("NOT CHECK")||s.includes("NOT REVIEW")||s.includes("NOT YET")||s.includes("PENDING")||s.includes("NOT VERIFIED")||s.includes("NOT STATED")||s.includes("NOT RECORDED"))return "Not checked";
+    if(s.includes("UNVERIFIED"))return "Unresolved";
+    if(s.includes("PARTIAL")||s.includes("INCOMPLETE"))return "Partial";
+    if(s.includes("VERIFIED")||s.includes("CONFIRMED"))return "Verified";
+    if(s.includes("UNRESOLVED")||s.includes("NO EXACT NAME MATCH")||s.includes("NO MATCH")||s.includes("NOT FOUND")||s.includes("CANDIDATE")||s==="NO")return "Unresolved";
+    return "Unresolved";
+  }
+  function renderCard(src,row,match,sourceRow){
+    const name=row[src.name]||row.new_legal_name||row.issuer_name||row.current_issuer_name||row.canonical_issuer_label||row.candidate_entity_name||row.historical_issuer_name||row.notice_name||row.historical_notice_name||row.company_name||row.company_name_as_published||"Issuer not stated";
     const detail=row[src.detail]||"Public record";
     const date=row[src.date]||"Date not stated";
-    const status=row[src.status]||"Not stated";
-    const url=row.disclosure_source_url||row[src.url]||"";
-    const sourceTitle=row.source_title||row.disclosure_source_title||"";
-    const recordType=row.record_type||row.relationship_type||row.event_type||"";
-    let amount=row.unpaid_amount||"";
+    const rawStatus=row[src.status]||row.evidence_status||row.verification_status||row.identity_status||row.record_status||"Not stated";
+    const status=classifyEvidenceStatus(rawStatus);
+    const rawUrl=row.disclosure_source_url||row[src.url]||row.primary_source_urls||row.other_source_urls||"";
+    const url=safeExternalUrl(rawUrl);
+    const secondaryUrl=safeExternalUrl(row.claim_instructions_url||"");
+    const sourceTitle=row.source_title||row.disclosure_source_title||row.evidence_source||row.source_authority||row.source_name||row.dataset_or_service||row.notice_reference||row.reference||"";
+    const publisher=row.source_publisher||row.publisher||row.issuer_source||row.source_authority||row.authority||row.exchange_name||row.exchange||row.source_class||row.disclosure_evidence_class||"Publisher not separately recorded";
+    const recordType=row.record_type||row.relationship_type||row.event_type||row.disclosure_type||row.delisting_basis||"";
+    const amountValue=row.unpaid_amount||"";
+    let amount=amountValue;
     if(amount&&amount.toLowerCase()!=="not stated"){
       if(row.amount_unit==="INR"&&Number.isFinite(Number(amount)))amount="₹"+Number(amount).toLocaleString("en-IN",{maximumFractionDigits:2});
       else if(row.amount_unit&&row.amount_unit!=="Not stated")amount+=" "+row.amount_unit;
     }else amount="";
-    const note=row.security_or_share_note||row.public_disclosure_note||row.review_note||row.what_this_supports||"";
-    const limitation=row.what_it_does_not_prove||"";
+    const note=row.security_or_share_note||row.public_disclosure_note||row.review_note||row.review_notes||row.scope_note||row.scope_notes||row.notes||row.what_this_record_proves||row.what_this_record_does_not_prove||row.what_is_known||row.what_remains_unverified||row.identity_assessment||row.next_verification||row.next_research_step||row.next_check||row.what_this_supports||row.what_it_does_not_prove||row.verification_note||row.research_note||row.source_assessment||row.disclosure_note||row.limitations||row.source_note||row.query_variant||row.source_data_cutoff_as_published||"";
+    const limitation=row.what_it_does_not_prove||row.what_this_record_does_not_prove||row.what_remains_unverified||row.limitations||"";
+    const confidence=row.confidence||row.confidence_rationale||row.identity_link_assessment||row.issuer_lineage_status||row.match_status||row.name_link_assessment||row.identity_assessment||row.source_assessment||"No numeric confidence score assigned; use the evidence status, source and stated limitations.";
+    const nextStep=row.next_verification||row.next_research_step||row.next_check||row.next_extraction_requirement||row.conflict_or_gap||"No next verification step is recorded; ask the issuer/RTA or relevant official authority to confirm the exact holder and security.";
+    const published=row.publication_date||row.published_at||row.disclosure_date||row.announcement_date||row.exchange_notice_date||row.public_evidence_date||row.publication_or_effective_date||row.source_date||row.notice_date||row.order_date||row.event_date||row.answer_date||row.scheme_document_upload_date||"Not separately recorded";
+    const retrieved=row.retrieved_at||row.retrieval_date||row.retrieved_date||row.last_reviewed||row.last_checked||row.checked_on||row.sync_observed_at_utc||"Not recorded";
+    const locator=row.page_or_row||row.page_or_clause_note||row.source_page||row.source_page_or_clause||row.notice_source_page||"Not recorded";
+    const vintage=row.source_vintage||row.financial_year||row.financial_year_or_period||row.disclosure_financial_year||row.source_data_cutoff_as_published||"Not recorded";
+    const coverageStatus=[["Annual report",row.annual_report_status],["IEPF-2",row.iepf2_status],["IEPF-4",row.iepf4_status],["Suspense notice",row.unclaimed_suspense_notice_status],["RTA",row.rta_status]].filter(x=>x[1]);
+    const identifiers=[["CIN",row.cin||row.CIN||row.candidate_CIN||row.candidate_cin||row.later_cin||row.new_cin||row.cin_before||row.cin_after],["ISIN",row.isin||row.ISIN||row.old_isin||row.new_isin||row.later_isin],["BSE scrip",row.bse_scrip_code||row.bse_scrip||row.candidate_exchange_code],["NSE symbol",row.nse_symbol||row.NSE_symbol],["CSE scrip",row.cse_scrip_code]].filter(x=>x[1]);
+    const evidenceClass=row.evidence_class||row.disclosure_evidence_class||row.source_type||row.source_class||"Issuer-level public evidence";
     return '<article class="result"><span class="tag">'+esc(src.kind)+'</span><h3>'+esc(name)+'</h3><p>'+esc(detail)+'</p>'
+      +(match?'<p><strong>Why this appeared:</strong> '+esc(match.reason)+' <span class="muted">(matched field: '+esc(match.field)+'; value: '+esc(match.value)+')</span></p>':"")
       +(recordType?'<p class="muted">Record: '+esc(recordType)+'</p>':"")
+      +(sourceTitle?'<p><strong>Source title / reference:</strong> '+esc(sourceTitle)+'</p>':"")
+      +(coverageStatus.length?'<p class="muted"><strong>Issuer-year coverage:</strong> '+coverageStatus.map(x=>esc(x[0]+": "+x[1])).join(" · ")+'</p>':"")
+      +(identifiers.length?'<p><strong>Identifiers in source:</strong> '+identifiers.map(x=>esc(x[0]+": "+x[1])).join(" · ")+'</p>':"")
       +(amount?'<p><strong>Reported aggregate amount:</strong> '+esc(amount)+'</p>':"")
-      +'<p class="muted">Date / period: '+esc(date)+'<br>Evidence status: '+esc(status)+'</p>'
+      +'<p class="muted">Date / period: '+esc(date)+'<br>Evidence status: '+esc(status)+' (source status: '+esc(rawStatus)+')<br>Publisher / evidence class: '+esc(publisher)+' / '+esc(evidenceClass)+'<br>Confidence / identity assessment: '+esc(confidence)+'<br>Publication date: '+esc(published)+'<br>Source vintage: '+esc(vintage)+'<br>Retrieved / last reviewed: '+esc(retrieved)+'<br>Source page / row: '+esc(locator)+'<br>VARTA source row: '+sourceRow+'</p>'
       +(note?'<p>'+esc(note)+'</p>':"")
+      +(nextStep?'<p><strong>Next verification:</strong> '+esc(nextStep)+'</p>':"")
       +(limitation?'<p class="muted">'+esc(limitation)+'</p>':"")
-      +(url?'<p><a href="'+esc(url)+'" target="_blank" rel="noopener noreferrer">Open supporting source'+(sourceTitle?": "+esc(sourceTitle):"")+"</a></p>": "")
-      +'<p class="muted">Issuer-level evidence only; personal ownership is not established.</p></article>';
+      +(url?'<p><a href="'+esc(url)+'" target="_blank" rel="noopener noreferrer">Open supporting source</a></p>':(rawUrl?'<p class="muted">Source link withheld because it is not a valid HTTPS URL.</p>':'<p class="muted">No direct source URL is recorded; use the issuer/official route to verify.</p>'))
+      +(secondaryUrl?'<p><a href="'+esc(secondaryUrl)+'" target="_blank" rel="noopener noreferrer">Open issuer/RTA claim instructions</a></p>':"")
+      +'<p class="muted">Issuer-level evidence only; personal ownership and individual entitlement are not established.</p></article>';
   }
   byId("find").addEventListener("click",async()=>{
     byId("find").disabled=true;byId("find").setAttribute("aria-busy","true");
     const company=byId("company").value.trim().toLowerCase();
-    const holder=byId("holderName").value.trim(),family=byId("familyName").value.trim(),address=byId("oldAddress").value.trim();
+    const holder=byId("holderName").value.trim(),variants=byId("nameVariants").value.trim(),family=byId("familyName").value.trim(),familyRelation=byId("familyRelation").value,address=byId("oldAddress").value.trim(),certificateClue=byId("certificateClue").value.trim();
     byId("resultsPanel").hidden=false;byId("results").innerHTML="";byId("noResults").hidden=true;
     if(!company){
       byId("resultSummary").textContent="No company clue entered. VARTA cannot perform a private nationwide investor-name search. Use the official personal-search links below; your name clues remain only in this tab.";
@@ -129,15 +259,24 @@
     }
     byId("resultSummary").textContent="Searching VARTA's public issuer-level registers for the company clue. Personal name and family-name clues are not sent to these datasets or matched against investor records.";
     try{
-      const loaded=await Promise.all(sources.map(async s=>({source:s,rows:await load(s)})));
+      const loaded=await Promise.all(sources.map(load));
+      renderCoverage(loaded);
+      const available=loaded.filter(item=>!item.error);
       const found=[];
-      for(const item of loaded){for(const row of item.rows){const candidates=[row[item.source.name],row[item.source.detail],row.new_legal_name,row.old_legal_name,row.issuer_name,row.notice_company_name];if(nameMatches(company,candidates))found.push({source:item.source,row});}}
-      byId("resultSummary").textContent=found.length+" public issuer-level record(s) matched the company clue across "+loaded.length+" VARTA registers. "+(holder||family||address?"Your personal clues were not transmitted or used for matching.":"");
-      byId("results").innerHTML=found.slice(0,40).map(x=>renderCard(x.source,x.row)).join("");
+      for(const item of available){
+        for(let index=0;index<item.rows.length;index++){
+          const row=item.rows[index],match=matchIssuerName(company,row,item.source);
+          if(match)found.push({source:item.source,row,match,sourceRow:index+2});
+        }
+      }
+      const distinctIssuerKeys=new Set(found.map(x=>x.row.cin||x.row.CIN||x.row.candidate_CIN||x.row.candidate_cin||x.row.issuer_id||x.row.varta_id||"").filter(Boolean));
+      const duplicateWarning=distinctIssuerKeys.size>1?" Multiple distinct issuer identities appear in these results; keep them separate and verify each source.":"";
+      byId("resultSummary").textContent=found.length+" public issuer-level record(s) matched the company-name fields across "+available.length+" of "+loaded.length+" registers. "+(loaded.length-available.length? (loaded.length-available.length)+" register(s) were unavailable; coverage is partial. ":"")+(holder||variants||family||familyRelation!=="unknown"||address||certificateClue?"Your personal clues were not transmitted or used for matching. ":"")+"A company-name match is a lead only."+duplicateWarning;
+      byId("results").innerHTML=found.slice(0,40).map(x=>renderCard(x.source,x.row,x.match,x.sourceRow)).join("");
       byId("noResults").hidden=found.length>0;
-    }catch(e){byId("resultSummary").textContent="The public evidence registers could not all be loaded. Please retry later or use the official search links below. No personal clue was sent.";byId("noResults").hidden=false;}finally{byId("find").disabled=false;byId("find").removeAttribute("aria-busy");}
+    }catch(e){byId("resultSummary").textContent="The public evidence registers could not all be loaded. Please retry later or use the official search links below. No personal clue was sent.";byId("noResults").hidden=false;byId("coveragePanel").hidden=false;byId("coverageSummary").textContent="Coverage unavailable: one or more public registers failed to load. No absence-of-holding conclusion is possible.";byId("coverageRows").innerHTML="<tr><td colspan='4'>Source register unavailable; retry later.</td></tr>";}finally{byId("find").disabled=false;byId("find").removeAttribute("aria-busy");}
   });
-  byId("clear").addEventListener("click",()=>{fields.forEach(id=>{if(byId(id).tagName==="SELECT")byId(id).selectedIndex=0;else byId(id).value="";});byId("resultsPanel").hidden=true;byId("results").innerHTML="";byId("privacyStatus").textContent="Clues cleared from this page. Nothing was saved."});
+  byId("clear").addEventListener("click",()=>{fields.forEach(id=>{if(byId(id).tagName==="SELECT")byId(id).selectedIndex=0;else byId(id).value="";});byId("resultsPanel").hidden=true;byId("coveragePanel").hidden=true;byId("coverageRows").innerHTML="";byId("results").innerHTML="";byId("privacyStatus").textContent="Clues cleared from this page. Nothing was saved."});
 })();
 </script>
 </body></html>

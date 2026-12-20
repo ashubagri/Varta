@@ -35,7 +35,7 @@ class IndividualWealthFinderPrivacyTests(unittest.TestCase):
         self.assertIn("https://ashubagri.github.io/Varta/individual-wealth-finder.html", sitemap)
 
     def test_personal_clue_fields_are_optional_and_not_sensitive_identifiers(self):
-        for field in ("holderName", "familyName", "oldAddress", "company", "holdingType", "holderStatus"):
+        for field in ("holderName", "nameVariants", "familyRelation", "familyName", "oldAddress", "company", "certificateClue", "holdingType", "holderStatus"):
             self.assertIn(f'id="{field}"', self.html)
         for forbidden in ('id="pan"', 'id="aadhaar"', 'id="otp"', 'id="bankAccount"',
                           'id="folio"', 'id="dpClientId"', 'type="file"'):
@@ -49,12 +49,62 @@ class IndividualWealthFinderPrivacyTests(unittest.TestCase):
         self.assertIn("fetch(src.file", self.html)
         self.assertIn("Personal name and family-name clues are not sent", self.html)
 
+    def test_name_variations_and_family_relation_are_local_only_fields(self):
+        self.assertIn('id="nameVariants"', self.html)
+        self.assertIn('id="familyRelation"', self.html)
+        self.assertIn('value="father">Father\'s name', self.html)
+        self.assertIn('value="husband">Husband\'s name', self.html)
+        self.assertIn('id="certificateClue"', self.html)
+        self.assertIn("Do not enter PAN, Aadhaar, OTP, bank details", self.html)
+        self.assertIn("individual-wealth-finder-privacy-model.md", self.html)
+        self.assertIn("nameVariants", self.html[self.html.index('const fields='):self.html.index('const sources=')])
+
+    def test_privacy_model_documents_no_server_side_personal_data(self):
+        policy = (ROOT / "data/forgotten-shareholders/research/individual-wealth-finder-privacy-model.md").read_text(encoding="utf-8")
+        for phrase in ("No server-side personal data is stored", "MFA", "RBAC", "retention", "deletion", "audit", "threat model"):
+            self.assertIn(phrase.lower(), policy.lower())
+
     def test_only_fixed_public_issuer_csv_sources_are_fetched(self):
         expected = (
             "issuer-dividend-disclosures.csv",
+            "iepf-public-disclosures.csv",
             "corporate-action-history.csv",
             "company-name-successor-events.csv",
+            "company-history-events.csv",
+            "company-identity-aliases.csv",
+            "issuer-alias-evidence-register.csv",
+            "issuer-identity-evidence.csv",
+            "issuer-security-history.csv",
+            "historical-listing-evidence.csv",
+            "delisting-evidence-register.csv",
             "iepf-issuer-filing-index.csv",
+            "issuer-iepfevidence-register.csv",
+            "issuer-year-coverage.csv",
+            "issuer-rta-contact-directory.csv",
+            "issuer-rta-contacts.csv",
+            "issuer-rta-evidence.csv",
+            "issuer-verification-register.csv",
+            "bse-2017-delisting-55.csv",
+            "bse-2023-compulsory-delisting-73.csv",
+            "bse-delisting-status-corrections.csv",
+            "cse-2023-rule21b-delist.csv",
+            "cse-217-issuer-research-queue.csv",
+            "cse-217-ogd-company-master-candidates.csv",
+            "nse-70-cohort-index-crosscheck-2026-12-11.csv",
+            "nse-delisting-committee-order-index.csv",
+            "nse-delisting-committee-orders-2016-2018.csv",
+            "nse-delisting-committee-orders-2020.csv",
+            "nse-scheme-document-index-sample.csv",
+            "sebi-capital-market-debarment-1999.csv",
+            "sebi-debarred-companies-1999.csv",
+            "sebi-vanishing-notice-1999.csv",
+            "ogd-company-master-candidates.csv",
+            "lok-sabha-2000-142-company-status-crosswalk.csv",
+            "lok-sabha-2000-not-traceable-24-crosswalk.csv",
+            "regional-exchange-register.csv",
+            "national-source-coverage-register.csv",
+            "official-data-access-register.csv",
+            "rta-directory.csv",
         )
         for filename in expected:
             self.assertIn(filename, self.html)
@@ -63,7 +113,7 @@ class IndividualWealthFinderPrivacyTests(unittest.TestCase):
             with path.open(encoding="utf-8-sig", newline="") as handle:
                 rows = list(csv.DictReader(handle))
             self.assertTrue(rows, filename)
-        self.assertEqual(self.html.count('file:"data/forgotten-shareholders/'), 5)
+        self.assertEqual(self.html.count('file:"data/forgotten-shareholders/'), 39)
 
     def test_official_personal_search_handoffs_are_present(self):
         for url in (
@@ -87,6 +137,45 @@ class IndividualWealthFinderPrivacyTests(unittest.TestCase):
             self.assertNotIn("familyName", href)
             self.assertNotIn("oldAddress", href)
             self.assertNotIn("company=", href.lower())
+
+    def test_company_matcher_is_scoped_to_issuer_name_fields(self):
+        self.assertIn("function matchIssuerName(query,row,source)", self.html)
+        self.assertIn("matchFields:", self.html)
+        self.assertIn("All distinctive company-name terms match", self.html)
+        self.assertNotIn("nameMatches(company,candidates)", self.html)
+        self.assertIn("function coreTokens(value)", self.html)
+        self.assertIn("Confidence / identity assessment:", self.html)
+        self.assertIn("Next verification:", self.html)
+        self.assertIn("Source title / reference:", self.html)
+        self.assertIn("Issuer-year coverage:", self.html)
+        self.assertIn("Identifiers in source:", self.html)
+        self.assertIn("Multiple distinct issuer identities appear", self.html)
+
+    def test_external_evidence_links_require_https(self):
+        self.assertIn("function safeExternalUrl(value)", self.html)
+        self.assertIn("function classifyEvidenceStatus(raw)", self.html)
+        self.assertIn('if(s.includes("UNVERIFIED"))return "Unresolved"', self.html)
+        self.assertIn('s.includes("NOT STATED")', self.html)
+        self.assertIn('s.includes("NOT RECORDED")', self.html)
+        for status in ("Verified", "Partial", "Unresolved", "Conflicting", "Restricted / inaccessible", "Not checked"):
+            self.assertIn(status, self.html)
+        self.assertIn('url.protocol!=="https:"', self.html)
+        self.assertIn("url.username||url.password", self.html)
+        self.assertIn("Source link withheld because it is not a valid HTTPS URL", self.html)
+
+    def test_live_coverage_is_explicitly_not_nationwide(self):
+        self.assertIn('id="coveragePanel"', self.html)
+        self.assertIn('id="coverageRows"', self.html)
+        self.assertIn("coverage denominator: not available", self.html.lower())
+        self.assertIn("no nationwide company/investor denominator is available", self.html.lower())
+        self.assertIn("Coverage unavailable", self.html)
+
+    def test_current_official_and_legacy_search_routes_are_distinguished(self):
+        self.assertIn("iepf-5-Claimant.html", self.html)
+        self.assertIn("MCA legacy investor-search help", self.html)
+        self.assertIn("IEPFA's personal search is a separate official service", self.html)
+        self.assertIn("Official routes and guidance last checked: 20 December 2026", self.html)
+        self.assertIn("VARTA does not collect fees or accept claims", self.html)
 
     def test_results_are_explicitly_not_proof_of_ownership(self):
         for phrase in ("not proof of ownership", "does not prove personal ownership",

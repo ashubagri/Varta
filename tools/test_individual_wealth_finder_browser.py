@@ -34,7 +34,7 @@ def main():
             page.on("request", lambda req: requests.append({
                 "method": req.method, "url": req.url, "body": req.post_data or ""
             }))
-            for width, height in [(360, 800), (390, 844), (768, 1024)]:
+            for width, height in [(360, 800), (390, 844), (768, 1024), (1280, 900), (1366, 900)]:
                 page.set_viewport_size({"width": width, "height": height})
                 response = page.goto(f"{base}/{PAGE}", wait_until="domcontentloaded")
                 assert response and response.status == 200, f"Finder failed at {width}px"
@@ -49,7 +49,7 @@ def main():
 
             # Basic accessible structure: every form control has an associated label,
             # and primary actions expose readable names.
-            for control in ["holderName", "familyName", "oldAddress", "company", "holdingType", "holderStatus"]:
+            for control in ["holderName", "nameVariants", "familyRelation", "familyName", "oldAddress", "company", "certificateClue", "holdingType", "holderStatus"]:
                 assert page.locator(f'label[for="{control}"]').count() == 1, f"Missing label for {control}"
             assert page.get_by_role("button", name="Find public company evidence and next steps").count() == 1
             assert page.get_by_role("button", name="Clear clues").count() == 1
@@ -90,12 +90,16 @@ def main():
 
             sentinel_values = {
                 "holderName": "SYNTHETIC HOLDER PRIVACY 839201",
+                "nameVariants": "SYNTHETIC HOLDER VARIANT 839205",
                 "familyName": "SYNTHETIC FAMILY PRIVACY 839202",
                 "oldAddress": "SYNTHETIC ADDRESS PRIVACY 839203",
                 "company": "RADICO KHAITAN",
+                "certificateClue": "SYNTHETIC CERTIFICATE DESCRIPTION 839206",
             }
             for field, value in sentinel_values.items():
                 page.locator(f"#{field}").fill(value)
+            page.locator("#familyRelation").select_option("father")
+            sentinel_values["familyRelation"] = "father"
             page.locator("#find").click()
             page.wait_for_function("document.querySelector('#resultSummary').textContent.includes('record(s) matched') || document.querySelector('#resultSummary').textContent.includes('could not all be loaded')", timeout=30000)
             assert not page.locator("#resultsPanel").is_hidden()
@@ -188,10 +192,69 @@ def main():
             page.wait_for_function("document.querySelector('#noResults').hidden === false", timeout=30000)
             assert "akshar spintex" not in page.locator("#results").inner_text().lower()
 
+            # Live coverage disclosure is generated from the five registers actually loaded.
+            assert page.locator("#coveragePanel").is_visible(), "Coverage panel did not appear after a successful search"
+            assert page.locator("#coverageRows tr").count() == 39, "Coverage must report each of the 39 loaded registers"
+            assert "coverage denominator: not available" in page.locator("#coveragePanel").inner_text().lower()
+            assert "no nationwide company/investor denominator is available" in page.locator("#coverageSummary").inner_text().lower()
+            assert "39 of 39 public registers loaded" in page.locator("#coverageSummary").inner_text().lower(), "Not all public source registers loaded"
+
+            # Non-issuer fields such as action type must not be treated as company-name matches.
+            page.locator("#company").fill("Bonus Issue")
+            page.locator("#find").click()
+            page.wait_for_function("document.querySelector('#resultSummary').textContent.startsWith('0 public issuer-level record(s)')", timeout=30000)
+            assert page.locator("#noResults").is_visible(), "A corporate-action label was incorrectly treated as an issuer name"
+
+            # A hostile javascript: source URL in a synthetic issuer CSV must be withheld.
+            malicious_csv = (
+                "record_id,issuer_name,record_type,financial_year,disclosure_date,dividend_year_or_period,"
+                "unpaid_amount,amount_unit,transfer_due_date,security_or_share_note,evidence_status,"
+                "source_title,source_url,review_note\n"
+                "SYN-URL-01,Synthetic Link Safety Limited,Pre-transfer notice,2026-27,2026-12-20,,,,"
+                "Synthetic issuer notice,Partial,Synthetic URL safety fixture,javascript:alert(1),Synthetic-only test\n"
+            )
+            page.route("**/issuer-dividend-disclosures.csv", lambda route: route.fulfill(
+                status=200, content_type="text/csv", body=malicious_csv
+            ))
+            page.locator("#company").fill("Synthetic Link Safety Limited")
+            page.locator("#find").click()
+            page.wait_for_function("document.querySelector('#results').innerText.includes('Synthetic Link Safety Limited')", timeout=30000)
+            assert page.locator('#results a[href^="javascript:"]').count() == 0, "Unsafe javascript: evidence URL was rendered as a link"
+            assert "not a valid HTTPS URL" in page.locator("#results").inner_text(), "Unsafe source URL was not explicitly withheld"
+
+            # Two synthetic companies with the same display name but distinct CINs must remain separate.
+            duplicate_csv = (
+                "record_id,issuer_name,record_type,financial_year,disclosure_date,dividend_year_or_period,"
+                "unpaid_amount,amount_unit,transfer_due_date,security_or_share_note,evidence_status,"
+                "source_title,source_url,review_note,cin\n"
+                "SYN-DUP-01,Synthetic Duplicate Issuer 839205 Limited,Unpaid dividend notice,2025-26,2026-05-31,"
+                "2025-26,1000,INR,2026-09-30,Issuer record A,Unverified,Synthetic notice A,https://example.com/a,"
+                "Separate synthetic legal entity A,L12345MH2020PLC000001\n"
+                "SYN-DUP-02,Synthetic Duplicate Issuer 839205 Limited,IEPF transfer notice,2025-26,2026-06-30,"
+                "2025-26,2000,INR,2026-10-31,Issuer record B,Conflicting,Synthetic notice B,https://example.com/b,"
+                "Separate synthetic legal entity B,L54321DL2021PLC000002\n"
+            )
+            page.route("**/issuer-dividend-disclosures.csv", lambda route: route.fulfill(
+                status=200, content_type="text/csv", body=duplicate_csv
+            ))
+            page.locator("#company").fill("Synthetic Duplicate Issuer 839205 Limited")
+            page.locator("#find").click()
+            page.wait_for_function("document.querySelectorAll('#results article.result').length === 2", timeout=30000)
+            duplicate_text = page.locator("#results").inner_text()
+            assert "L12345MH2020PLC000001" in duplicate_text and "L54321DL2021PLC000002" in duplicate_text
+            assert "Multiple distinct issuer identities appear" in page.locator("#resultSummary").inner_text()
+            normalised_duplicate_text = " ".join(duplicate_text.split())
+            assert "Evidence status: Unresolved" in normalised_duplicate_text
+            assert "source status: Unverified" in normalised_duplicate_text
+            for request in requests:
+                assert "synthetic duplicate issuer 839205" not in request["url"].lower()
+                assert "synthetic duplicate issuer 839205" not in request["body"].lower()
+
             # Clear removes all clue values and closes the results panel.
             page.locator("#clear").click()
             for field in sentinel_values:
-                assert page.locator(f"#{field}").input_value() == "", f"Clear did not clear {field}"
+                expected_value = "unknown" if field == "familyRelation" else ""
+                assert page.locator(f"#{field}").input_value() == expected_value, f"Clear did not reset {field}"
             assert page.locator("#resultsPanel").is_hidden()
             assert page.locator("#privacyStatus").inner_text().startswith("Clues cleared")
 
@@ -199,8 +262,11 @@ def main():
             page.route("**/issuer-dividend-disclosures.csv", lambda route: route.abort())
             page.locator("#company").fill("RADICO KHAITAN")
             page.locator("#find").click()
-            page.wait_for_function("document.querySelector('#resultSummary').textContent.includes('could not all be loaded')", timeout=30000)
-            assert "official search links below" in page.locator("#resultSummary").inner_text()
+            page.wait_for_function("document.querySelector('#resultSummary').textContent.includes('register(s) were unavailable')", timeout=30000)
+            assert "coverage is partial" in page.locator("#resultSummary").inner_text().lower()
+            assert "38 of 39 public registers loaded" in page.locator("#coverageSummary").inner_text().lower()
+            assert page.locator("#coveragePanel").is_visible()
+            assert "unavailable" in page.locator("#coverageRows").inner_text().lower()
             # The IEPF index page must expose live counts, a keyboard skip link and a named data table.
             for width in (360, 768):
                 page.set_viewport_size({"width": width, "height": 844})
@@ -227,7 +293,7 @@ def main():
     finally:
         server.shutdown()
 
-    print("PASS: Individual Wealth Finder browser privacy, 3 responsive widths, fixed-source requests, no-result, clear, error and keyboard/contrast accessibility checks on both finder and IEPF index.")
+    print("PASS: Individual Wealth Finder privacy, five responsive widths, 39 source registers, duplicate-name separation, unsafe-link rejection, partial-source errors, no-result, clear and keyboard/contrast checks.")
     return 0
 
 
