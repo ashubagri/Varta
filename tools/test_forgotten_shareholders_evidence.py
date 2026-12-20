@@ -733,7 +733,7 @@ class ForgottenShareholdersEvidenceTests(unittest.TestCase):
         self.assertTrue(all(row["source_url"].startswith("https://") for row in rows))
         cohance = [row for row in rows if "Cohance Lifesciences Limited — Notice" in row["source_title"]]
         self.assertEqual(len(cohance), 1)
-        self.assertIn("future notice", cohance[0]["scope_note"].lower())
+        self.assertIn("future transfer notice", cohance[0]["scope_note"].lower())
         ultra_notice = [row for row in rows if "Letter to Shareholders" in row["source_title"]]
         self.assertEqual(len(ultra_notice), 1)
         self.assertIn("not proof", ultra_notice[0]["scope_note"].lower())
