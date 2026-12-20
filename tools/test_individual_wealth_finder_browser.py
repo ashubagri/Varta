@@ -290,7 +290,7 @@ def main():
     finally:
         server.shutdown()
 
-    print("PASS: Individual Wealth Finder browser privacy, 3 responsive widths, fixed-source requests, no-result, clear, error and keyboard/contrast accessibility checks on both finder and IEPF index.")
+    print("PASS: Individual Wealth Finder privacy, five responsive widths, 39 source registers, duplicate-name separation, unsafe-link rejection, partial-source errors, no-result, clear and keyboard/contrast checks.")
     return 0
 
 
