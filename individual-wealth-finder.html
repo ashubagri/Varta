@@ -115,7 +115,7 @@
       +'<p class="muted">Date / period: '+esc(date)+'<br>Evidence status: '+esc(status)+'</p>'
       +(note?'<p>'+esc(note)+'</p>':"")
       +(limitation?'<p class="muted">'+esc(limitation)+'</p>':"")
-      +(url?'<p><a href="'+esc(url)+'" target="_blank" rel="noopener noreferrer">Open supporting source'+(sourceTitle?": "+esc(sourceTitle):"")+"</a></p>":")
+      +(url?'<p><a href="'+esc(url)+'" target="_blank" rel="noopener noreferrer">Open supporting source'+(sourceTitle?": "+esc(sourceTitle):"")+"</a></p>": "")
       +'<p class="muted">Issuer-level evidence only; personal ownership is not established.</p></article>';
   }
   byId("find").addEventListener("click",async()=>{
