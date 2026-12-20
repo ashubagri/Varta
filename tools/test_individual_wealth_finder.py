@@ -35,7 +35,7 @@ class IndividualWealthFinderPrivacyTests(unittest.TestCase):
         self.assertIn("https://ashubagri.github.io/Varta/individual-wealth-finder.html", sitemap)
 
     def test_personal_clue_fields_are_optional_and_not_sensitive_identifiers(self):
-        for field in ("holderName", "familyName", "oldAddress", "company", "holdingType", "holderStatus"):
+        for field in ("holderName", "nameVariants", "familyRelation", "familyName", "oldAddress", "company", "certificateClue", "holdingType", "holderStatus"):
             self.assertIn(f'id="{field}"', self.html)
         for forbidden in ('id="pan"', 'id="aadhaar"', 'id="otp"', 'id="bankAccount"',
                           'id="folio"', 'id="dpClientId"', 'type="file"'):
@@ -57,6 +57,11 @@ class IndividualWealthFinderPrivacyTests(unittest.TestCase):
         self.assertIn('id="certificateClue"', self.html)
         self.assertIn("Do not enter PAN, Aadhaar, OTP, bank details", self.html)
         self.assertIn("nameVariants", self.html[self.html.index('const fields='):self.html.index('const sources=')])
+
+    def test_privacy_model_documents_no_server_side_personal_data(self):
+        policy = (ROOT / "data/forgotten-shareholders/research/individual-wealth-finder-privacy-model.md").read_text(encoding="utf-8")
+        for phrase in ("No server-side personal data is stored", "MFA", "RBAC", "retention", "deletion", "audit", "threat model"):
+            self.assertIn(phrase.lower(), policy.lower())
 
     def test_only_fixed_public_issuer_csv_sources_are_fetched(self):
         expected = (
