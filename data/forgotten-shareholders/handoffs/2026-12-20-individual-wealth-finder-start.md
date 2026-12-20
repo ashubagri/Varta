@@ -51,3 +51,10 @@ No real shareholder/client personal data was added. No claim, email, registrar c
 
 ## Official search-flow correction (20 December 2026)
 MCA's official IEPF services page lists the personal “Search Unclaimed/ Unpaid Amount and Shares” service. MCA21 help documents Investor Name, Father/Husband Name, Folio Number and DP ID–Client ID–Account Number fields, including name+father/husband or exact folio search combinations. Updated the finder instructions to guide users directly to that MCA route and not collect PAN or other sensitive identifiers. Primary source references are linked from the finder.
+
+## Measured source coverage snapshot (20 December 2026)
+- Dividend disclosure CSV: 30 rows / 15 distinct issuer names.
+- Corporate-action CSV: 7 rows / 6 distinct issuer names.
+- Company-name/successor CSV: 2 rows / 2 old legal names.
+- IEPF issuer workqueue: 140 rows / 70 distinct issuer names (two form rows per issuer); all 140 rows remain “Not verified; no issuer-specific original filing captured”.
+- These are overlapping curated public issuer datasets, not national holder coverage. Do not interpret empty results as no assets or the 70-company IEPF workqueue as verified filings.
