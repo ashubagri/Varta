@@ -93,7 +93,7 @@
       return tokens.length>=2&&tokens.every(token=>available.has(token));
     });
   }
-  function renderCard(src,row){const name=row[src.name]||row.new_legal_name||"Issuer not stated";const detail=row[src.detail]||"Public record";const date=row[src.date]||"Date not stated";const status=row[src.status]||"Not stated";const url=row[src.url]||"";return '<article class="result"><span class="tag">'+esc(src.kind)+'</span><h3>'+esc(name)+'</h3><p>'+esc(detail)+'</p><p class="muted">Date / period: '+esc(date)+'<br>Evidence status: '+esc(status)+'</p>'+(url?'<p><a href="'+esc(url)+'" target="_blank" rel="noopener noreferrer">Open source / official service</a></p>':"")+'<p class="muted">Issuer-level evidence only; personal ownership is not established.</p></article>';}
+  function renderCard(src,row){const name=row[src.name]||row.new_legal_name||"Issuer not stated";const detail=row[src.detail]||"Public record";const date=row[src.date]||"Date not stated";const status=row[src.status]||"Not stated";const url=row.disclosure_source_url||row[src.url]||"";return '<article class="result"><span class="tag">'+esc(src.kind)+'</span><h3>'+esc(name)+'</h3><p>'+esc(detail)+'</p><p class="muted">Date / period: '+esc(date)+'<br>Evidence status: '+esc(status)+'</p>'+(url?'<p><a href="'+esc(url)+'" target="_blank" rel="noopener noreferrer">Open source / official service</a></p>':"")+'<p class="muted">Issuer-level evidence only; personal ownership is not established.</p></article>';}
   byId("find").addEventListener("click",async()=>{
     byId("find").disabled=true;byId("find").setAttribute("aria-busy","true");
     const company=byId("company").value.trim().toLowerCase();
