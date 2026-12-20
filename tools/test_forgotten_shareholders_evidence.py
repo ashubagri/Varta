@@ -837,7 +837,7 @@ class ForgottenShareholdersEvidenceTests(unittest.TestCase):
             self.assertIn("No holder names", row["review_note"])
         ids = [row["record_id"] for row in rows]
         self.assertEqual(len(ids), len(set(ids)))
-        self.assertEqual(len(rows), 36)
+        self.assertEqual(len(rows), 39)
 
     def test_new_issuer_disclosures_are_primary_sourced_and_aggregate_only(self):
         rows = read_rows(DATA / "issuer-dividend-disclosures.csv")
@@ -886,6 +886,37 @@ class ForgottenShareholdersEvidenceTests(unittest.TestCase):
         self.assertEqual(suven[0]["new_legal_name"], "COHANCE LIFESCIENCES LIMITED")
         self.assertEqual(suven[0]["new_ISIN"], "INE03QK01018")
         self.assertIn("Do not assume old ISIN continuity", suven[0]["review_note"])
+
+    def test_additional_issuer_iepf_disclosures_are_primary_and_separate_units(self):
+        rows = read_rows(DATA / "issuer-dividend-disclosures.csv")
+        by_id = {row["record_id"]: row for row in rows}
+        expected = {
+            "DIV-0037": ("MAHINDRA & MAHINDRA FINANCIAL SERVICES LIMITED", "1243340"),
+            "DIV-0038": ("APOLLO HOSPITALS ENTERPRISE LIMITED", "2610000"),
+            "DIV-0039": ("PONNI SUGARS (ERODE) LIMITED", "183000"),
+        }
+        for record_id, (issuer, amount) in expected.items():
+            self.assertIn(record_id, by_id)
+            row = by_id[record_id]
+            self.assertEqual(row["issuer_name"], issuer)
+            self.assertEqual(row["unpaid_amount"], amount)
+            self.assertIn("Primary", row["evidence_status"])
+            self.assertTrue(row["source_url"].startswith("https://"))
+            self.assertTrue(row["review_note"])
+        mahindra = by_id["DIV-0037"]["security_or_share_note"]
+        self.assertIn("5,921 equity shares", mahindra)
+        self.assertIn("do not attribute that share count", mahindra)
+        apollo = by_id["DIV-0038"]["security_or_share_note"]
+        self.assertIn("38,137 shares", apollo)
+        ponni = by_id["DIV-0039"]["security_or_share_note"]
+        self.assertIn("2,400 shareholders", ponni)
+        self.assertIn("6,652 shares", ponni)
+        index_rows = read_rows(DATA / "iepf-issuer-filing-index.csv")
+        for issuer in expected.values():
+            matching = [r for r in index_rows if r["notice_company_name"] == issuer[0]]
+            self.assertEqual({r["form_type"] for r in matching}, {"IEPF-2", "IEPF-4"})
+            self.assertTrue(all("not verified" in r["issuer_filing_status"].lower() for r in matching))
+            self.assertTrue(all(r["disclosure_source_url"].startswith("https://") for r in matching))
 
     def test_mca_national_source_register_enforces_dataset_access_and_privacy_classes(self):
         register = json.loads((DATA / "mca-national-issuer-source-register.json").read_text(encoding="utf-8"))
