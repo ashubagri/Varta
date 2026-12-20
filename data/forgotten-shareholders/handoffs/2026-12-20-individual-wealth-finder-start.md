@@ -152,3 +152,12 @@ The three entries have corresponding issuer-level IEPF-2 / IEPF-4 workqueue rows
 - Allied Blenders and Distillers is included as VFS-0133 with its FY2025-26 statement that no dividend or shares were required to be transferred during that year. This is time-bounded and does not exclude earlier IEPF transfers.
 - The IEPF workqueue now has 158 rows across 79 issuer IDs; 39 dated issuer dividend disclosures remain across 24 issuer names. Original MCA filing receipts remain explicitly unverified for these supplemental issuers.
 - CI must validate the master-ID uniqueness, the 9 issuer cross-file joins, all 158 workqueue rows, the dynamic page counts and browser acceptance tests before merge.
+
+
+## Latest issuer disclosure and test correction — 20 December 2026
+
+- Added Cohance Lifesciences' 17-Dec-2026 notice to shareholders: shares associated with the FY2019-20 interim dividend are liable to transfer to IEPF after 19-Mar-2027. The source is a newspaper reproduction hosted on the official IREDA site. It is a future-transfer notice, not a completed transfer; no shareholder list was copied. Added as DIV-0040 and IEPF-0015.
+- Dividend disclosure register now contains 40 unique record IDs across 24 issuer names. The IEPF issuer workqueue remains 158 rows across 79 master IDs. The IEPF public-evidence register now has 15 unique evidence records.
+- The Finder now searches five fixed public CSV sources, including the issuer alias evidence register. Historical alias matching is tested with Suven/Cohance and a provisional Interactive Financial Services/Ideaum relationship. Result links use the neutral label “Open supporting source”.
+- The IEPF page now has a styled keyboard skip link, visible focus, reduced-motion handling, screen-reader table caption, live result status and counts derived from CSV. Browser tests check 79 issuers, 158 rows, 79 IEPF-2 workqueue issuers and 0 original MCA form rows verified, plus mobile overflow and keyboard activation.
+- The privacy unit test's fixed-source count was updated from four to five after adding the alias register. A prior CI failure was solely that stale expected count; re-run the latest head before merge.
