@@ -94,6 +94,12 @@ def main():
             page.wait_for_function("document.querySelector('#noResults').hidden === false", timeout=30000)
             assert "does not mean that shares or dividends do not exist" in page.locator("#noResults").inner_text()
 
+            # Normalised company-name matching accepts punctuation and legal-suffix variants.
+            page.locator("#company").fill("Akshar-Spintex Limited")
+            page.locator("#find").click()
+            page.wait_for_function("document.querySelector('#resultSummary').textContent.includes('record(s) matched')", timeout=30000)
+            assert "akshar spintex" in page.locator("#results").inner_text().lower()
+
             # Clear removes all clue values and closes the results panel.
             page.locator("#clear").click()
             for field in sentinel_values:
