@@ -204,3 +204,13 @@ The three entries have corresponding issuer-level IEPF-2 / IEPF-4 workqueue rows
 3. Complete CIN/name history and exchange/depository ISIN lifecycle crosswalks, especially former-name and successor relationships; do not infer old physical certificate continuity from a name match alone.
 4. Continue accessibility review with real assistive technology and contrast testing across the remaining shareholder pages; current automated browser checks cover the Finder and IEPF index pages.
 5. Keep the Individual Wealth Finder as the sole VARTA development priority until these gates are addressed. Never claim nationwide person-wise coverage or a confirmed personal holding based on issuer-level evidence.
+
+
+## Additional IEPF source batch — ACC, Birla Corporation and Infosys (20 December 2026)
+
+- Added three source-backed issuer identity records: VFS-0134 ACC Limited (CIN L26940GJ1936PLC149771), VFS-0135 Birla Corporation Limited (CIN L01132WB1919PLC003334), and VFS-0136 Infosys Limited (CIN L85110KA1981PLC013115).
+- ACC's FY2025-26 annual report gives a seven-period unclaimed-dividend transfer due-date schedule; earliest date 28-Apr-2026. It does not prove that any transfer was completed.
+- Birla Corporation's FY2025-26 annual report reports ₹34,14,704.55 cumulative unpaid dividend transferred to IEPF through 31-Mar-2026; shares are reported separately and the captured summary does not state their quantity.
+- Infosys's FY2025-26 annual report reports IEPF share-transfer events on 10-Oct-2025, 09-Jan-2026 and 20-Mar-2026 and separately states 14,35,117 Infosys shares were held by IEPF at 31-Mar-2026. The year-end balance is not the number transferred during FY2025-26.
+- Added DIV-0044 to DIV-0046, three public IEPF history rows, six IEPF workqueue form rows, three master identity records and three CIN-only security-history observations. No original MCA form receipt or holder-level list is copied.
+- Current counts on this branch: 46 issuer dividend disclosure records across 24 issuer names; 23 public IEPF history rows; 164 IEPF workqueue rows across 82 issuer IDs; 136 unique master issuer IDs.
