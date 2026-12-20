@@ -73,7 +73,8 @@
     {file:"data/forgotten-shareholders/issuer-dividend-disclosures.csv",kind:"Dividend disclosure",name:"issuer_name",detail:"record_type",date:"disclosure_date",status:"evidence_status",url:"source_url"},
     {file:"data/forgotten-shareholders/corporate-action-history.csv",kind:"Corporate action",name:"issuer_name",detail:"action_type",date:"effective_date",status:"evidence_status",url:"source_url"},
     {file:"data/forgotten-shareholders/company-name-successor-events.csv",kind:"Company name / successor",name:"old_legal_name",detail:"new_legal_name",date:"effective_date",status:"evidence_status",url:"source_url"},
-    {file:"data/forgotten-shareholders/iepf-issuer-filing-index.csv",kind:"IEPF issuer workqueue",name:"notice_company_name",detail:"form_type",date:"financial_year",status:"issuer_filing_status",url:"official_service_url"}
+    {file:"data/forgotten-shareholders/iepf-issuer-filing-index.csv",kind:"IEPF issuer workqueue",name:"notice_company_name",detail:"form_type",date:"financial_year",status:"issuer_filing_status",url:"official_service_url"},
+    {file:"data/forgotten-shareholders/issuer-alias-evidence-register.csv",kind:"Historical / related issuer name",name:"alias_or_related_name",detail:"notice_name",date:"relationship_type",status:"evidence_status",url:"source_url"}
   ];
   function parseCSV(s){const rows=[];let row=[],field="",quoted=false;for(let i=0;i<s.length;i++){const c=s[i],n=s[i+1];if(quoted){if(c==='"'&&n==='"'){field+='"';i++;}else if(c==='"')quoted=false;else field+=c;}else if(c==='"')quoted=true;else if(c===","){row.push(field);field="";}else if(c==="\n"){row.push(field);rows.push(row);row=[];field="";}else if(c!=="\r")field+=c;}if(field||row.length){row.push(field);rows.push(row);}const headers=rows.shift()||[];return rows.filter(r=>r.some(v=>v!=="")).map(r=>Object.fromEntries(headers.map((h,i)=>[h,r[i]||""])));}
   async function load(src){const response=await fetch(src.file,{cache:"no-store"});if(!response.ok)throw new Error("Could not load "+src.file);return parseCSV(await response.text());}
@@ -88,7 +89,7 @@
     return values.some(value=>{
       const candidate=normaliseName(value);if(!candidate)return false;
       if((q.endsWith(" LTD")||q.endsWith(" LIMITED"))&&q.includes(" PRIVATE")!==candidate.includes(" PRIVATE"))return false;
-      if(candidate===q||candidate.includes(q)||q.includes(candidate))return true;
+      if(candidate===q||candidate.includes(q))return true;
       const tokens=q.split(" ").filter(Boolean),available=new Set(candidate.split(" ").filter(Boolean));
       return tokens.length>=2&&tokens.every(token=>available.has(token));
     });
@@ -107,7 +108,7 @@
     try{
       const loaded=await Promise.all(sources.map(async s=>({source:s,rows:await load(s)})));
       const found=[];
-      for(const item of loaded){for(const row of item.rows){const candidates=[row[item.source.name],row.new_legal_name,row.old_legal_name,row.issuer_name,row.notice_company_name];if(nameMatches(company,candidates))found.push({source:item.source,row});}}
+      for(const item of loaded){for(const row of item.rows){const candidates=[row[item.source.name],row[item.source.detail],row.new_legal_name,row.old_legal_name,row.issuer_name,row.notice_company_name];if(nameMatches(company,candidates))found.push({source:item.source,row});}}
       byId("resultSummary").textContent=found.length+" public issuer-level record(s) matched the company clue across "+loaded.length+" VARTA registers. "+(holder||family||address?"Your personal clues were not transmitted or used for matching.":"");
       byId("results").innerHTML=found.slice(0,40).map(x=>renderCard(x.source,x.row)).join("");
       byId("noResults").hidden=found.length>0;
