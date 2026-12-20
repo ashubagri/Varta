@@ -8,7 +8,6 @@ from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from threading import Thread
 
-from playwright.sync_api import sync_playwright
 
 ROOT = Path(__file__).resolve().parents[1]
 PAGE = "individual-wealth-finder.html"
@@ -20,6 +19,10 @@ class QuietHandler(SimpleHTTPRequestHandler):
 
 
 def main():
+    # Imported at runtime because unittest discovers this file before the
+    # workflow installs Playwright; only the dedicated browser step needs it.
+    from playwright.sync_api import sync_playwright
+
     server = ThreadingHTTPServer(("127.0.0.1", 0), partial(QuietHandler, directory=str(ROOT)))
     Thread(target=server.serve_forever, daemon=True).start()
     base = f"http://127.0.0.1:{server.server_port}"
