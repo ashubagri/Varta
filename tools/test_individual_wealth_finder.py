@@ -56,6 +56,7 @@ class IndividualWealthFinderPrivacyTests(unittest.TestCase):
         self.assertIn('value="husband">Husband\'s name', self.html)
         self.assertIn('id="certificateClue"', self.html)
         self.assertIn("Do not enter PAN, Aadhaar, OTP, bank details", self.html)
+        self.assertIn("individual-wealth-finder-privacy-model.md", self.html)
         self.assertIn("nameVariants", self.html[self.html.index('const fields='):self.html.index('const sources=')])
 
     def test_privacy_model_documents_no_server_side_personal_data(self):
