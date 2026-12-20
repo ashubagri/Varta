@@ -728,7 +728,7 @@ class ForgottenShareholdersEvidenceTests(unittest.TestCase):
     def test_acc_birla_infosys_historical_name_events_are_source_backed(self):
         aliases = read_rows(DATA / "issuer-alias-evidence-register.csv")
         events = read_rows(DATA / "company-name-successor-events.csv")
-        self.assertEqual(len(aliases), 13)
+        self.assertEqual(len(aliases), 14)
         self.assertEqual(len(events), 10)
         alias_ids = {row["alias_id"] for row in aliases}
         self.assertTrue({f"ALIAS-{n:04d}" for n in range(7, 14)}.issubset(alias_ids))
