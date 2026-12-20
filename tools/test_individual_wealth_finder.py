@@ -73,7 +73,7 @@ class IndividualWealthFinderPrivacyTests(unittest.TestCase):
             "https://www.cdslindia.com/",
         ):
             self.assertIn(url, self.html)
-        self.assertIn("official MCA/IEPFA services", self.html.lower())
+        self.assertIn("official mca/iepfa services", self.html.lower())
 
     def test_links_do_not_embed_user_search_values(self):
         parser = LinkCollector()
