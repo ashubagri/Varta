@@ -149,6 +149,17 @@ def main():
             assert "ideaum technologies limited" in alias_result
             assert "provisional" in alias_result
 
+            # The latest supplemental issuers must resolve from the public issuer evidence.
+            for company, expected in [
+                ("ACC Limited", "seven dividend periods"),
+                ("Birla Corporation Limited", "34,14,704.55"),
+                ("Infosys Limited", "14,35,117 shares held by IEPF"),
+            ]:
+                page.locator("#company").fill(company)
+                page.locator("#find").click()
+                page.wait_for_function("document.querySelector('#resultSummary').textContent.includes('record(s) matched')", timeout=30000)
+                assert expected in page.locator("#results").inner_text().lower(), f"Missing expected evidence for {company}"
+
             # IEPF workqueue results should expose the issuer's primary annual report, not only the MCA portal.
             page.locator("#company").fill("Apollo Hospitals Enterprise Limited")
             page.locator("#find").click()
