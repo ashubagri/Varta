@@ -44,7 +44,7 @@
 <h2>Public evidence coverage loaded for this search</h2>
 <p id="coverageSummary" class="muted" role="status" aria-live="polite"></p>
 <div style="overflow-x:auto"><table class="coverage-table"><caption>VARTA public issuer registers loaded for this search</caption><thead><tr><th scope="col">Register</th><th scope="col">Rows loaded</th><th scope="col">Issuer labels</th><th scope="col">Latest source/review date</th><th scope="col">Load status</th></tr></thead><tbody id="coverageRows"></tbody></table></div>
-<p class="muted">Coverage denominator: not available. These are the records currently held in VARTA's public issuer-level registers, not a count or percentage of all Indian companies, investors, folios or securities. Restricted investor-wise filings are not searched.</p>
+<p class="muted">Coverage denominator: not available. These are the records currently held in VARTA's public issuer and source registers, not a count or percentage of all Indian companies, investors, folios or securities. Restricted investor-wise filings are not searched.</p>
 </section>
 <section class="panel">
 <h2>3. Complete the personal investor search on official services</h2>
@@ -204,22 +204,25 @@
     }else amount="";
     const note=row.security_or_share_note||row.public_disclosure_note||row.review_note||row.review_notes||row.scope_note||row.scope_notes||row.notes||row.what_this_record_proves||row.what_this_record_does_not_prove||row.what_is_known||row.what_remains_unverified||row.identity_assessment||row.next_verification||row.next_research_step||row.next_check||row.what_this_supports||row.what_it_does_not_prove||row.verification_note||row.research_note||row.source_assessment||row.disclosure_note||row.limitations||row.source_note||row.query_variant||row.source_data_cutoff_as_published||"";
     const limitation=row.what_it_does_not_prove||row.what_this_record_does_not_prove||row.what_remains_unverified||row.limitations||"";
-    const confidence=row.confidence||row.confidence_rationale||row.identity_link_assessment||row.name_link_assessment||row.identity_assessment||row.source_assessment||"No numeric confidence score assigned; use the evidence status, source and stated limitations.";
-    const nextStep=row.next_verification||row.next_research_step||row.next_check||row.next_extraction_requirement||row.conflict_or_gap||"";
+    const confidence=row.confidence||row.confidence_rationale||row.identity_link_assessment||row.issuer_lineage_status||row.match_status||row.name_link_assessment||row.identity_assessment||row.source_assessment||"No numeric confidence score assigned; use the evidence status, source and stated limitations.";
+    const nextStep=row.next_verification||row.next_research_step||row.next_check||row.next_extraction_requirement||row.conflict_or_gap||"No next verification step is recorded; ask the issuer/RTA or relevant official authority to confirm the exact holder and security.";
     const published=row.publication_date||row.published_at||row.disclosure_date||row.announcement_date||row.exchange_notice_date||row.public_evidence_date||row.publication_or_effective_date||row.source_date||row.notice_date||row.order_date||row.event_date||row.answer_date||row.scheme_document_upload_date||"Not separately recorded";
     const retrieved=row.retrieved_at||row.retrieval_date||row.retrieved_date||row.last_reviewed||row.last_checked||row.checked_on||row.sync_observed_at_utc||"Not recorded";
     const locator=row.page_or_row||row.page_or_clause_note||row.source_page||row.source_page_or_clause||row.notice_source_page||"Not recorded";
     const vintage=row.source_vintage||row.financial_year||row.financial_year_or_period||row.disclosure_financial_year||row.source_data_cutoff_as_published||"Not recorded";
+    const coverageStatus=[["Annual report",row.annual_report_status],["IEPF-2",row.iepf2_status],["IEPF-4",row.iepf4_status],["Suspense notice",row.unclaimed_suspense_notice_status],["RTA",row.rta_status]].filter(x=>x[1]);
     const evidenceClass=row.evidence_class||row.disclosure_evidence_class||row.source_type||row.source_class||"Issuer-level public evidence";
     return '<article class="result"><span class="tag">'+esc(src.kind)+'</span><h3>'+esc(name)+'</h3><p>'+esc(detail)+'</p>'
-      +(match?'<p><strong>Why this appeared:</strong> '+esc(match.reason)+' <span class="muted">(matched field: '+esc(match.field)+')</span></p>':"")
+      +(match?'<p><strong>Why this appeared:</strong> '+esc(match.reason)+' <span class="muted">(matched field: '+esc(match.field)+'; value: '+esc(match.value)+')</span></p>':"")
       +(recordType?'<p class="muted">Record: '+esc(recordType)+'</p>':"")
+      +(sourceTitle?'<p><strong>Source title / reference:</strong> '+esc(sourceTitle)+'</p>':"")
+      +(coverageStatus.length?'<p class="muted"><strong>Issuer-year coverage:</strong> '+coverageStatus.map(x=>esc(x[0]+": "+x[1])).join(" · ")+'</p>':"")
       +(amount?'<p><strong>Reported aggregate amount:</strong> '+esc(amount)+'</p>':"")
       +'<p class="muted">Date / period: '+esc(date)+'<br>Evidence status: '+esc(status)+'<br>Publisher / evidence class: '+esc(publisher)+' / '+esc(evidenceClass)+'<br>Confidence / identity assessment: '+esc(confidence)+'<br>Publication date: '+esc(published)+'<br>Source vintage: '+esc(vintage)+'<br>Retrieved / last reviewed: '+esc(retrieved)+'<br>Source page / row: '+esc(locator)+'<br>VARTA source row: '+sourceRow+'</p>'
       +(note?'<p>'+esc(note)+'</p>':"")
       +(nextStep?'<p><strong>Next verification:</strong> '+esc(nextStep)+'</p>':"")
       +(limitation?'<p class="muted">'+esc(limitation)+'</p>':"")
-      +(url?'<p><a href="'+esc(url)+'" target="_blank" rel="noopener noreferrer">Open supporting source'+(sourceTitle?": "+esc(sourceTitle):"")+'</a></p>':(rawUrl?'<p class="muted">Source link withheld because it is not a valid HTTPS URL.</p>':'<p class="muted">No direct source URL is recorded; use the issuer/official route to verify.</p>'))
+      +(url?'<p><a href="'+esc(url)+'" target="_blank" rel="noopener noreferrer">Open supporting source</a></p>':(rawUrl?'<p class="muted">Source link withheld because it is not a valid HTTPS URL.</p>':'<p class="muted">No direct source URL is recorded; use the issuer/official route to verify.</p>'))
       +(secondaryUrl?'<p><a href="'+esc(secondaryUrl)+'" target="_blank" rel="noopener noreferrer">Open issuer/RTA claim instructions</a></p>':"")
       +'<p class="muted">Issuer-level evidence only; personal ownership and individual entitlement are not established.</p></article>';
   }
