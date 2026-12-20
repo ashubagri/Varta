@@ -729,7 +729,7 @@ class ForgottenShareholdersEvidenceTests(unittest.TestCase):
         aliases = read_rows(DATA / "issuer-alias-evidence-register.csv")
         events = read_rows(DATA / "company-name-successor-events.csv")
         self.assertEqual(len(aliases), 14)
-        self.assertEqual(len(events), 10)
+        self.assertEqual(len(events), 12)
         alias_ids = {row["alias_id"] for row in aliases}
         self.assertTrue({f"ALIAS-{n:04d}" for n in range(7, 14)}.issubset(alias_ids))
         event_ids = {row["event_id"] for row in events}
