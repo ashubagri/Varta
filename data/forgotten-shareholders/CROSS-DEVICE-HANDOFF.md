@@ -99,3 +99,17 @@ This file is a coordination aid, not evidence of project completion or of any is
 - Remaining product gaps against the full request: the browser suite provides strong synthetic privacy, duplicate-name, historical-name, false-positive and source-failure coverage, but does not yet demonstrate every requested distinct scenario (joint holders, old-address disambiguation, physical folio, issuer-held unpaid dividend, IEPF-transferred shares, demat handoff and deceased-holder/legal-heir route) as separate end-to-end fixtures. The Finder intentionally does not query private personal records.
 - Current priority remains Individual Wealth Finder only. All unrelated open PRs remain untouched; do not resume them before all acceptance gates are satisfied.
 - Next action: fund the connected browser wallet to enable live interactive click-through and responsive verification; then add/execute the missing distinct synthetic category scenarios, rerun the complete suite on the refreshed main SHA, and publish a reconciled acceptance report with actual coverage denominators. Do not label the project fully accepted yet.
+
+
+## Individual Wealth Finder release-gate checkpoint — 2026-12-20 23:06 Asia/Kolkata
+
+- Refreshed main before this handoff update; preceding main SHA: `57f94d91fb4b2011e0fc9fca4aa2d9c97999a6ed`.
+- Latest code/test fix commit: `e8af20fa5268e6554bda3fb9863cbf1c45a76077` — corrected case-normalized privacy assertion in `tools/test_individual_wealth_finder_live.py`.
+- Pages build/deploy: run 50657525321, success for exact SHA `e8af20fa5268e6554bda3fb9863cbf1c45a76077`.
+- Live Playwright acceptance: run 50657527846, success for exact SHA. Verified click-through from Forgotten Shareholders, 390px mobile and 1366px desktop, official links, Hindi/Marwari presence, synthetic clue privacy, no URL/storage/cookie/network leakage, clear/reset.
+- Site checks: run 50657527886, success for exact SHA. Compile, HTML/local links, sitemap, mobile/tablet shareholder pages, Finder privacy/failure-state tests all passed.
+- Push workflow 50657526493 and GitLab mirror 50657527803: success.
+- Open PRs at audit: 14. Left untouched; unrelated work remains paused.
+- Added release-gate report: `data/forgotten-shareholders/individual-wealth-finder-release-gate-2026-12-20.md`, commit `57f94d91fb4b2011e0fc9fca4aa2d9c97999a6ed`.
+- Acceptance: NOT ACCEPTED. Live UI/CI gates now pass, but product criteria remain partial: no verified nationwide issuer coverage denominator/freshness ledger, not all distinct requested synthetic category scenarios have end-to-end fixtures, complete primary-evidence security/successor coverage is not demonstrated, and the privacy/accessibility review is not exhaustive. The current tool intentionally does not access private investor-level records.
+- Next action: source-coverage ledger and missing synthetic fixtures, then full test and live deployment acceptance against the refreshed final SHA. No unrelated VARTA work before acceptance.
