@@ -68,3 +68,31 @@ MCA's official IEPF services page lists the personal “Search Unclaimed/ Unpaid
 - Official MCA personal-search guidance has been checked against current MCA IEPF services and MCA21 help. The finder now tells users to use MCA's “Search Unclaimed / Unpaid Amount and Shares” and documented Investor Name + Father/Husband Name or Folio Number combinations.
 - Current source-coverage snapshot is recorded above: 30 dividend rows / 15 issuer names; 7 corporate-action rows / 6 issuers; 2 successor/name events; 140 IEPF-2/IEPF-4 workqueue rows / 70 issuers, all 140 still unverified.
 - Next action: monitor site checks on the latest head; inspect browser/privacy results and fix any failures; then complete source freshness/coverage, accessibility and live Pages deployment verification. Keep all other VARTA work paused.
+
+
+## Release 1 — merged and live (20 December 2026, IST)
+
+- PR #122 was merged by squash merge. Merge commit on `main`: `157fcf20ee2433221a64e7fc66d51882a6c731db`.
+- Live page verified by a fresh public fetch: https://ashubagri.github.io/Varta/individual-wealth-finder.html
+- Forgotten Shareholders landing page verified to link to the live finder: https://ashubagri.github.io/Varta/forgotten-shareholders.html
+- GitHub Pages build and deployment run `50568633666`: completed successfully; build and deploy jobs passed.
+- Main-branch site-check run `50568634939`: completed successfully on the merge commit. It passed Python compilation, 141 unit tests, HTML/local-link validation across 174 HTML files, sitemap validation (163 unique URLs), 87 responsive checks across 29 pages / 3 viewport widths, existing functional recovery journeys, and the dedicated Individual Wealth Finder privacy/browser test.
+- Dedicated browser test output: PASS for synthetic personal-clue network checks, no URL/query-string or browser-storage leakage, fixed public CSV requests, no-result, clear, failed-source and basic accessible-label checks at 360px, 390px and 768px.
+- GitLab mirror run `50568634914`: completed successfully.
+- The live fetch returned the page title, canonical URL, responsive viewport metadata, official MCA/IEPFA/depository links and the finder content without fetch errors.
+- No real shareholder data was used in tests or committed.
+
+### Release boundary — do not overstate the feature
+
+Release 1 is a deployed privacy-first discovery guide plus local company-clue search across four existing public issuer-level registers. It is **not** a nationwide person-wise search engine and does not automatically match a person's name/father-husband name to all Indian folios or investor-wise IEPF records. The official personal search must be completed on MCA/IEPFA or through the issuer/RTA/depository. The four VARTA public registers remain small and incomplete; all 140 IEPF issuer workqueue rows remain unverified.
+
+### Remaining work for the broader Individual Wealth Finder programme
+
+1. Expand public issuer-level disclosure coverage from primary official sources, with issuer denominators, source dates, retrieval dates and provenance.
+2. Verify historical issuer aliases and CIN/ISIN continuity before using them as candidate matches; explicitly show ambiguous/common-name results.
+3. Improve the on-page local workflow so each company clue gives clear source-by-source results and an actionable next-step checklist, while personal identity clues remain browser-only and are never sent to VARTA.
+4. Add Hindi and accessible plain-language guidance; manually review keyboard navigation, focus visibility and contrast.
+5. Keep official investor-level checks on MCA/IEPFA/issuer/RTA/depository channels unless a lawful, documented and technically supported public interface becomes available.
+6. Re-run all browser/privacy tests and the live deployment verification after every material change.
+
+Do not describe nationwide individual search coverage as complete until a lawful source, coverage denominator, privacy review and tested end-to-end investor-level workflow actually exist. Continue Individual Wealth Finder as the sole VARTA priority.
