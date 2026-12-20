@@ -52,9 +52,24 @@ class IndividualWealthFinderPrivacyTests(unittest.TestCase):
     def test_only_fixed_public_issuer_csv_sources_are_fetched(self):
         expected = (
             "issuer-dividend-disclosures.csv",
+            "iepf-public-disclosures.csv",
             "corporate-action-history.csv",
             "company-name-successor-events.csv",
+            "company-history-events.csv",
+            "company-identity-aliases.csv",
+            "issuer-alias-evidence-register.csv",
+            "issuer-identity-evidence.csv",
+            "issuer-security-history.csv",
+            "historical-listing-evidence.csv",
+            "delisting-evidence-register.csv",
             "iepf-issuer-filing-index.csv",
+            "issuer-iepfevidence-register.csv",
+            "issuer-year-coverage.csv",
+            "issuer-rta-contact-directory.csv",
+            "issuer-rta-contacts.csv",
+            "issuer-verification-register.csv",
+            "national-source-coverage-register.csv",
+            "official-data-access-register.csv",
         )
         for filename in expected:
             self.assertIn(filename, self.html)
@@ -63,7 +78,7 @@ class IndividualWealthFinderPrivacyTests(unittest.TestCase):
             with path.open(encoding="utf-8-sig", newline="") as handle:
                 rows = list(csv.DictReader(handle))
             self.assertTrue(rows, filename)
-        self.assertEqual(self.html.count('file:"data/forgotten-shareholders/'), 5)
+        self.assertEqual(self.html.count('file:"data/forgotten-shareholders/'), 19)
 
     def test_official_personal_search_handoffs_are_present(self):
         for url in (
