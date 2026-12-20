@@ -338,7 +338,7 @@ class ForgottenShareholdersEvidenceTests(unittest.TestCase):
 
     def test_issuer_iepf_evidence_csv_has_consistent_row_width_and_unique_record_ids(self):
         rows = read_rows(DATA / "issuer-iepfevidence-register.csv")
-        self.assertEqual(len(rows), 16)
+        self.assertEqual(len(rows), 18)
         self.assertTrue(rows)
         ids = [r.get("record_id", "") for r in rows]
         self.assertTrue(all(ids))
@@ -858,7 +858,7 @@ class ForgottenShareholdersEvidenceTests(unittest.TestCase):
             self.assertIn("No holder names", row["review_note"])
         ids = [row["record_id"] for row in rows]
         self.assertEqual(len(ids), len(set(ids)))
-        self.assertEqual(len(rows), 41)
+        self.assertEqual(len(rows), 43)
 
     def test_new_issuer_disclosures_are_primary_sourced_and_aggregate_only(self):
         rows = read_rows(DATA / "issuer-dividend-disclosures.csv")
@@ -1024,6 +1024,20 @@ class ForgottenShareholdersEvidenceTests(unittest.TestCase):
         self.assertIn("no amounts", transfer[0]["verification_note"].lower())
 
 
+    def test_ultratech_fy2025_26_transfer_and_past_due_notice_remain_distinct(self):
+        rows = read_rows(DATA / "issuer-dividend-disclosures.csv")
+        annual = [row for row in rows if row["record_id"] == "DIV-0042"]
+        notice = [row for row in rows if row["record_id"] == "DIV-0043"]
+        self.assertEqual(len(annual), 1)
+        self.assertEqual(len(notice), 1)
+        self.assertEqual(annual[0]["unpaid_amount"], "12500000")
+        self.assertEqual(annual[0]["dividend_year_or_period"], "FY2017-18")
+        self.assertIn("quantity is not stated", annual[0]["security_or_share_note"])
+        self.assertEqual(notice[0]["transfer_due_date"], "On or before 2026-08-24")
+        self.assertIn("not proof", notice[0]["security_or_share_note"].lower())
+        self.assertIn("AR_2025_26_5b24d29358", annual[0]["source_url"])
+        self.assertIn("letter-to-shareholder-transfer-of-dividend", notice[0]["source_url"])
+
     def test_blue_star_fy2025_26_iepf_transfer_keeps_amount_and_shares_separate(self):
         rows = read_rows(DATA / "issuer-dividend-disclosures.csv")
         matches = [row for row in rows if row["record_id"] == "DIV-0041"]
@@ -1048,6 +1062,17 @@ class ForgottenShareholdersEvidenceTests(unittest.TestCase):
         self.assertIn("Primary issuer notice", row["evidence_status"])
         self.assertTrue(row["source_url"].startswith("https://"))
         self.assertIn("No holder names", row["personal_data_policy"])
+
+    def test_ultratech_annual_report_and_notice_are_in_public_iepf_evidence_register(self):
+        rows = read_rows(DATA / "issuer-iepfevidence-register.csv")
+        annual = [row for row in rows if row["record_id"] == "IEPF-0017"]
+        notice = [row for row in rows if row["record_id"] == "IEPF-0018"]
+        self.assertEqual(len(annual), 1)
+        self.assertEqual(len(notice), 1)
+        self.assertIn("₹1.25 crore", annual[0]["public_evidence_description"])
+        self.assertIn("on or before 24-Aug-2026", notice[0]["public_evidence_description"])
+        self.assertIn("not proof", notice[0]["public_evidence_description"].lower())
+        self.assertIn("No holder names", notice[0]["personal_data_policy"])
 
     def test_blue_star_annual_report_is_in_public_iepf_evidence_register(self):
         rows = read_rows(DATA / "issuer-iepfevidence-register.csv")
