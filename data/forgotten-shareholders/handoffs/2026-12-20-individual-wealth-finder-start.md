@@ -204,3 +204,33 @@ The three entries have corresponding issuer-level IEPF-2 / IEPF-4 workqueue rows
 3. Complete CIN/name history and exchange/depository ISIN lifecycle crosswalks, especially former-name and successor relationships; do not infer old physical certificate continuity from a name match alone.
 4. Continue accessibility review with real assistive technology and contrast testing across the remaining shareholder pages; current automated browser checks cover the Finder and IEPF index pages.
 5. Keep the Individual Wealth Finder as the sole VARTA development priority until these gates are addressed. Never claim nationwide person-wise coverage or a confirmed personal holding based on issuer-level evidence.
+
+
+## Additional IEPF source batch — ACC, Birla Corporation and Infosys (20 December 2026)
+
+- Added three source-backed issuer identity records: VFS-0134 ACC Limited (CIN L26940GJ1936PLC149771), VFS-0135 Birla Corporation Limited (CIN L01132WB1919PLC003334), and VFS-0136 Infosys Limited (CIN L85110KA1981PLC013115).
+- ACC's FY2025-26 annual report gives a seven-period unclaimed-dividend transfer due-date schedule; earliest date 28-Apr-2026. It does not prove that any transfer was completed.
+- Birla Corporation's FY2025-26 annual report reports ₹34,14,704.55 cumulative unpaid dividend transferred to IEPF through 31-Mar-2026; shares are reported separately and the captured summary does not state their quantity.
+- Infosys's FY2025-26 annual report reports IEPF share-transfer events on 10-Oct-2025, 09-Jan-2026 and 20-Mar-2026 and separately states 14,35,117 Infosys shares were held by IEPF at 31-Mar-2026. The year-end balance is not the number transferred during FY2025-26.
+- Added DIV-0044 to DIV-0046, three public IEPF history rows, six IEPF workqueue form rows, three master identity records and three CIN-only security-history observations. No original MCA form receipt or holder-level list is copied.
+- Current counts on this branch: 46 issuer dividend disclosure records across 24 issuer names; 23 public IEPF history rows; 164 IEPF workqueue rows across 82 issuer IDs; 136 unique master issuer IDs.
+
+
+## Additional source batch — ACC, Birla Corporation and Infosys (20 December 2026)
+
+- Added VFS-0134 ACC Limited (CIN L26940GJ1936PLC149771), VFS-0135 Birla Corporation Limited (CIN L01132WB1919PLC003334) and VFS-0136 Infosys Limited (CIN L85110KA1981PLC013115). These are supplemental current listed-issuer identity records, not historical SEBI starter-cohort additions.
+- ACC's FY2025-26 annual report lists seven dividend periods with IEPF transfer due dates; earliest listed date 28-Apr-2026. The due-date schedule is not evidence of completed transfers.
+- Birla Corporation's FY2025-26 annual report reports ₹34,14,704.55 cumulative unclaimed dividend transferred to IEPF through 31-Mar-2026; share transfers are reported separately and quantity is not stated in the captured summary.
+- Infosys's FY2025-26 annual report reports IEPF share-transfer events on 10-Oct-2025, 09-Jan-2026 and 20-Mar-2026 and separately states 14,35,117 shares held by IEPF at 31-Mar-2026. The year-end balance is not the number transferred during FY2025-26.
+- Added DIV-0044 to DIV-0046, three public IEPF index rows, six IEPF workqueue rows, three master identity records and three CIN-only security-history observations. Original MCA IEPF-2/IEPF-4 receipts and investor-level lists remain unverified/not copied.
+- Candidate branch counts: 46 issuer dividend disclosure records across 24 issuer names; 23 public IEPF history rows; 164 IEPF workqueue rows across 82 issuer IDs; 136 unique master issuer IDs. IEPF original MCA form rows independently verified remain 0.
+
+
+## Historical name matching expansion — ACC, Birla Corporation and Infosys
+
+- Added seven source-backed former-name aliases (ALIAS-0007–0013) and seven legal-name history events (NAME-0004–0010).
+- ACC: The Associated Cement Companies Limited → ACC Limited (2006; exact effective day not stated in issuer report).
+- Birla Corporation: The Birla Jute Manufacturing Company Limited → Birla Jute & Industries Limited (7-Feb-1983) → Birla Corp Limited (31-Mar-1997) → Birla Corporation Limited (27-Oct-1998; ROC certificate).
+- Infosys: Infosys Consultants Private Limited → Infosys Technologies Private Limited (Apr-1992) → Infosys Technologies Limited (Jun-1992) → Infosys Limited (effective 16-Jun-2011).
+- Finder already loads the alias evidence register and successor events as fixed public CSV sources; browser tests now exercise these former names.
+- Exact dates are left partial where the source gives only month/year. No old/new ISIN continuity or physical-certificate conversion is inferred; those require exchange/depository lifecycle records.

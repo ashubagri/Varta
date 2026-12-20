@@ -725,10 +725,37 @@ class ForgottenShareholdersEvidenceTests(unittest.TestCase):
         self.assertIn("interpretation_limits", schema["required"])
         self.assertIn("source", schema["required"])
 
+    def test_acc_birla_infosys_historical_name_events_are_source_backed(self):
+        aliases = read_rows(DATA / "issuer-alias-evidence-register.csv")
+        events = read_rows(DATA / "company-name-successor-events.csv")
+        self.assertEqual(len(aliases), 13)
+        self.assertEqual(len(events), 10)
+        alias_ids = {row["alias_id"] for row in aliases}
+        self.assertTrue({f"ALIAS-{n:04d}" for n in range(7, 14)}.issubset(alias_ids))
+        event_ids = {row["event_id"] for row in events}
+        self.assertTrue({f"NAME-{n:04d}" for n in range(4, 11)}.issubset(event_ids))
+        required_aliases = {
+            ("VFS-0134", "THE ASSOCIATED CEMENT COMPANIES LIMITED"),
+            ("VFS-0135", "THE BIRLA JUTE MANUFACTURING COMPANY LIMITED"),
+            ("VFS-0135", "BIRLA JUTE & INDUSTRIES LIMITED"),
+            ("VFS-0135", "BIRLA CORP LIMITED"),
+            ("VFS-0136", "INFOSYS TECHNOLOGIES LIMITED"),
+            ("VFS-0136", "INFOSYS TECHNOLOGIES PRIVATE LIMITED"),
+            ("VFS-0136", "INFOSYS CONSULTANTS PRIVATE LIMITED"),
+        }
+        self.assertTrue(required_aliases.issubset({(row["varta_id"], row["alias_or_related_name"]) for row in aliases}))
+        for row in aliases:
+            if row["alias_id"] in {f"ALIAS-{n:04d}" for n in range(7, 14)}:
+                self.assertTrue(row["source_url"].startswith("https://"))
+                self.assertIn("Supported", row["evidence_status"])
+                self.assertIn("ISIN", row["what_it_does_not_prove"])
+        self.assertTrue(all(row["CIN"] for row in events if row["event_id"] in {f"NAME-{n:04d}" for n in range(4, 11)}))
+        self.assertTrue(all(row["source_url"].startswith("https://") for row in events if row["event_id"] in {f"NAME-{n:04d}" for n in range(4, 11)}))
+
     def test_iepf_public_disclosure_page_contains_new_issuer_sources_and_notices(self):
         rows = read_rows(DATA / "iepf-public-disclosures.csv")
-        self.assertEqual(len(rows), 20)
-        expected_ids = {f"VFS-{n:04d}" for n in range(125, 134)}
+        self.assertEqual(len(rows), 23)
+        expected_ids = {f"VFS-{n:04d}" for n in range(125, 137)}
         self.assertTrue(expected_ids.issubset({row["varta_id"] for row in rows}))
         self.assertTrue(all(row["source_url"].startswith("https://") for row in rows))
         cohance = [row for row in rows if "Cohance Lifesciences Limited — Notice" in row["source_title"]]
@@ -877,7 +904,7 @@ class ForgottenShareholdersEvidenceTests(unittest.TestCase):
             self.assertIn("No holder names", row["review_note"])
         ids = [row["record_id"] for row in rows]
         self.assertEqual(len(ids), len(set(ids)))
-        self.assertEqual(len(rows), 43)
+        self.assertEqual(len(rows), 46)
 
     def test_new_issuer_disclosures_are_primary_sourced_and_aggregate_only(self):
         rows = read_rows(DATA / "issuer-dividend-disclosures.csv")
@@ -969,9 +996,9 @@ class ForgottenShareholdersEvidenceTests(unittest.TestCase):
         security = read_rows(DATA / "issuer-security-history.csv")
         self.assertTrue(ids.issubset({row["varta_id"] for row in security}))
         index = read_rows(DATA / "iepf-issuer-filing-index.csv")
-        self.assertEqual(len(index), 158)
+        self.assertEqual(len(index), 164)
         index_ids = {row["varta_id"] for row in index}
-        self.assertEqual(len(index_ids), 79)
+        self.assertEqual(len(index_ids), 82)
         self.assertTrue(index_ids.issubset(set(master_ids)))
         for varta_id in index_ids:
             forms = {row["form_type"] for row in index if row["varta_id"] == varta_id}
@@ -1056,6 +1083,18 @@ class ForgottenShareholdersEvidenceTests(unittest.TestCase):
         self.assertIn("not proof", notice[0]["security_or_share_note"].lower())
         self.assertIn("ultratech_annual_reports_fy2025_26_5b24d29358", annual[0]["source_url"])
         self.assertIn("letter-to-shareholder-transfer-of-dividend", notice[0]["source_url"])
+
+    def test_acc_birla_infosys_issuer_disclosures_preserve_evidence_boundaries(self):
+        rows = read_rows(DATA / "issuer-dividend-disclosures.csv")
+        by_id = {row["record_id"]: row for row in rows}
+        self.assertEqual(by_id["DIV-0044"]["issuer_name"], "ACC LIMITED")
+        self.assertIn("not evidence", by_id["DIV-0044"]["security_or_share_note"].lower())
+        self.assertEqual(by_id["DIV-0045"]["unpaid_amount"], "3414704.55")
+        self.assertIn("shares transferred are reported separately", by_id["DIV-0045"]["security_or_share_note"].lower())
+        self.assertEqual(by_id["DIV-0046"]["issuer_name"], "INFOSYS LIMITED")
+        self.assertIn("14,35,117 Infosys shares held by IEPF", by_id["DIV-0046"]["security_or_share_note"])
+        self.assertIn("not the number transferred", by_id["DIV-0046"]["security_or_share_note"])
+        self.assertTrue(all(by_id[k]["source_url"].startswith("https://") for k in ("DIV-0044", "DIV-0045", "DIV-0046")))
 
     def test_blue_star_fy2025_26_iepf_transfer_keeps_amount_and_shares_separate(self):
         rows = read_rows(DATA / "issuer-dividend-disclosures.csv")

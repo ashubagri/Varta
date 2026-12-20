@@ -132,27 +132,54 @@ def main():
             # Normalised company-name matching accepts punctuation and legal-suffix variants.
             page.locator("#company").fill("Akshar-Spintex Limited")
             page.locator("#find").click()
-            page.wait_for_function("document.querySelector('#resultSummary').textContent.includes('record(s) matched')", timeout=30000)
+            page.wait_for_function("(needle) => document.querySelector('#results').innerText.toLowerCase().includes(needle)", arg="akshar spintex", timeout=30000)
             assert "akshar spintex" in page.locator("#results").inner_text().lower()
 
             # Former legal name must find the issuer's successor record.
             page.locator("#company").fill("Suven Pharmaceuticals Limited")
             page.locator("#find").click()
-            page.wait_for_function("document.querySelector('#resultSummary').textContent.includes('record(s) matched')", timeout=30000)
+            page.wait_for_function("(needle) => document.querySelector('#results').innerText.toLowerCase().includes(needle)", arg="cohance lifesciences", timeout=30000)
             assert "cohance lifesciences" in page.locator("#results").inner_text().lower()
 
             # Historical aliases from the separate evidence register must be searchable and remain source-labelled.
             page.locator("#company").fill("Interactive Financial Services Limited")
             page.locator("#find").click()
-            page.wait_for_function("document.querySelector('#resultSummary').textContent.includes('record(s) matched')", timeout=30000)
+            page.wait_for_function("(needle) => document.querySelector('#results').innerText.toLowerCase().includes(needle)", arg="ideaum technologies limited", timeout=30000)
             alias_result = page.locator("#results").inner_text().lower()
             assert "ideaum technologies limited" in alias_result
             assert "provisional" in alias_result
 
+            # Primary-source historical legal names must resolve to the current issuer.
+            for old_name, current_name in [
+                ("The Associated Cement Companies Limited", "ACC Limited"),
+                ("The Birla Jute Manufacturing Company Limited", "Birla Corporation Limited"),
+                ("Infosys Technologies Limited", "Infosys Limited"),
+                ("Infosys Consultants Private Limited", "Infosys Limited"),
+            ]:
+                page.locator("#company").fill(old_name)
+                page.locator("#find").click()
+                page.wait_for_function("(needle) => document.querySelector('#results').innerText.toLowerCase().includes(needle)", arg=current_name.lower(), timeout=30000)
+                results_text = page.locator("#results").inner_text().lower()
+                assert current_name.lower() in results_text, f"Historical name did not resolve: {old_name}"
+
+            # The latest supplemental issuers must resolve from the public issuer evidence.
+            for company, expected, source_title in [
+                ("ACC Limited", "seven dividend periods", "ACC Limited Annual Report 2025-26"),
+                ("Birla Corporation Limited", "34,14,704.55", "Birla Corporation Limited Annual Report 2025-26"),
+                ("Infosys Limited", "14,35,117", "Infosys Limited Integrated Annual Report 2025-26"),
+            ]:
+                page.locator("#company").fill(company)
+                page.locator("#find").click()
+                page.wait_for_function("(needle) => document.querySelector('#results').innerText.toLowerCase().includes(needle)", arg=expected.lower(), timeout=30000)
+                results_text = page.locator("#results").inner_text().lower()
+                assert expected in results_text, f"Missing expected evidence for {company}: {results_text}"
+                assert source_title.lower() in results_text, f"Missing source title for {company}"
+                assert "open supporting source" in results_text, f"Missing source link for {company}"
+
             # IEPF workqueue results should expose the issuer's primary annual report, not only the MCA portal.
             page.locator("#company").fill("Apollo Hospitals Enterprise Limited")
             page.locator("#find").click()
-            page.wait_for_function("document.querySelector('#resultSummary').textContent.includes('record(s) matched')", timeout=30000)
+            page.wait_for_function("document.querySelector('#results a[href*=\"AR_30122_APOLLOHOSP\"]') !== null", timeout=30000)
             assert page.locator('#results a[href*="AR_30122_APOLLOHOSP"]').count() >= 1, "Primary Apollo annual report link missing from IEPF results"
 
             # A full legal suffix must not collapse a private company into a public-company name.
@@ -179,12 +206,12 @@ def main():
                 page.set_viewport_size({"width": width, "height": 844})
                 response = page.goto(f"{base}/iepf-filing-index.html", wait_until="domcontentloaded")
                 assert response and response.status == 200
-                page.wait_for_function("document.querySelector('#issuerRows').textContent.trim() === '158'", timeout=30000)
-                assert page.locator("#issuerCount").inner_text() == "79"
-                assert page.locator("#issuerRowsText").inner_text() == "158"
-                assert page.locator("#iepf2ChecksText").inner_text() == "79"
+                page.wait_for_function("document.querySelector('#issuerRows').textContent.trim() === '164'", timeout=30000)
+                assert page.locator("#issuerCount").inner_text() == "82"
+                assert page.locator("#issuerRowsText").inner_text() == "164"
+                assert page.locator("#iepf2ChecksText").inner_text() == "82"
                 assert page.locator("#verifiedForms").inner_text() == "0"
-                assert "20 dated public issuer disclosure(s) shown." in page.locator("#disclosureCount").inner_text()
+                assert "23 dated public issuer disclosure(s) shown." in page.locator("#disclosureCount").inner_text()
                 assert page.locator("#count").get_attribute("role") == "status"
                 assert page.locator("table caption").inner_text() == "Issuer-level IEPF filing research workqueue"
                 assert page.get_by_role("navigation", name="Primary navigation").count() == 1
