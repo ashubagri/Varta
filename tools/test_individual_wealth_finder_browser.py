@@ -140,6 +140,12 @@ def main():
             page.wait_for_function("document.querySelector('#resultSummary').textContent.includes('record(s) matched')", timeout=30000)
             assert "cohance lifesciences" in page.locator("#results").inner_text().lower()
 
+            # IEPF workqueue results should expose the issuer's primary annual report, not only the MCA portal.
+            page.locator("#company").fill("Apollo Hospitals Enterprise Limited")
+            page.locator("#find").click()
+            page.wait_for_function("document.querySelector('#resultSummary').textContent.includes('record(s) matched')", timeout=30000)
+            assert page.locator('#results a[href*="AR_30122_APOLLOHOSP"]').count() >= 1, "Primary Apollo annual report link missing from IEPF results"
+
             # A full legal suffix must not collapse a private company into a public-company name.
             page.locator("#company").fill("Akshar Spintex Private Limited")
             page.locator("#find").click()
