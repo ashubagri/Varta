@@ -837,7 +837,7 @@ class ForgottenShareholdersEvidenceTests(unittest.TestCase):
             self.assertIn("No holder names", row["review_note"])
         ids = [row["record_id"] for row in rows]
         self.assertEqual(len(ids), len(set(ids)))
-        self.assertEqual(len(rows), 33)
+        self.assertEqual(len(rows), 36)
 
     def test_new_issuer_disclosures_are_primary_sourced_and_aggregate_only(self):
         rows = read_rows(DATA / "issuer-dividend-disclosures.csv")
@@ -863,6 +863,29 @@ class ForgottenShareholdersEvidenceTests(unittest.TestCase):
             self.assertEqual({r["form_type"] for r in matching}, {"IEPF-2", "IEPF-4"})
             self.assertTrue(all(r["disclosure_source_url"].startswith("https://") for r in matching))
             self.assertTrue(all("not verified" in r["issuer_filing_status"].lower() for r in matching))
+
+    def test_sandesh_cohance_and_allied_blenders_disclosures_are_bounded(self):
+        rows = read_rows(DATA / "issuer-dividend-disclosures.csv")
+        by_id = {row["record_id"]: row for row in rows}
+        self.assertEqual(by_id["DIV-0034"]["issuer_name"], "THE SANDESH LIMITED")
+        self.assertEqual(by_id["DIV-0034"]["unpaid_amount"], "154285")
+        self.assertIn("6,194 shares", by_id["DIV-0034"]["security_or_share_note"])
+        self.assertEqual(by_id["DIV-0035"]["issuer_name"], "COHANCE LIFESCIENCES LIMITED")
+        self.assertEqual(by_id["DIV-0035"]["unpaid_amount"], "619168")
+        self.assertIn("72,367 shares", by_id["DIV-0035"]["security_or_share_note"])
+        self.assertIn("formerly Suven Pharmaceuticals", by_id["DIV-0035"]["security_or_share_note"])
+        self.assertEqual(by_id["DIV-0036"]["issuer_name"], "ALLIED BLENDERS AND DISTILLERS LIMITED")
+        self.assertIn("no dividend/equity shares", by_id["DIV-0036"]["security_or_share_note"])
+        for record_id in ("DIV-0034", "DIV-0035", "DIV-0036"):
+            self.assertTrue(by_id[record_id]["source_url"].startswith("https://"))
+            self.assertTrue(by_id[record_id]["review_note"])
+        aliases = read_rows(DATA / "company-name-successor-events.csv")
+        suven = [r for r in aliases if r["event_id"] == "NAME-0003"]
+        self.assertEqual(len(suven), 1)
+        self.assertEqual(suven[0]["old_legal_name"], "SUVEN PHARMACEUTICALS LIMITED")
+        self.assertEqual(suven[0]["new_legal_name"], "COHANCE LIFESCIENCES LIMITED")
+        self.assertEqual(suven[0]["new_ISIN"], "INE03QK01018")
+        self.assertIn("Do not assume old ISIN continuity", suven[0]["review_note"])
 
     def test_mca_national_source_register_enforces_dataset_access_and_privacy_classes(self):
         register = json.loads((DATA / "mca-national-issuer-source-register.json").read_text(encoding="utf-8"))
