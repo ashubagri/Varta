@@ -48,3 +48,6 @@ No real shareholder/client personal data was added. No claim, email, registrar c
 - CI / Pages status is not yet confirmed; do not describe this branch as deployed or test-passed.
 
 - Pull-request workflow run observed: `50567148896` (VARTA site checks) was in progress for the PR-opening commit `b813342cbf768a42ef3eafdfb155196941e9bcd7`; a check for the latest head SHA has not yet appeared. Do not treat this older run as validation of the final branch head.
+
+## Official search-flow correction (20 December 2026)
+MCA's official IEPF services page lists the personal “Search Unclaimed/ Unpaid Amount and Shares” service. MCA21 help documents Investor Name, Father/Husband Name, Folio Number and DP ID–Client ID–Account Number fields, including name+father/husband or exact folio search combinations. Updated the finder instructions to guide users directly to that MCA route and not collect PAN or other sensitive identifiers. Primary source references are linked from the finder.
