@@ -174,6 +174,8 @@ class IndividualWealthFinderPrivacyTests(unittest.TestCase):
         self.assertIn("iepf-5-Claimant.html", self.html)
         self.assertIn("MCA legacy investor-search help", self.html)
         self.assertIn("IEPFA's personal search is a separate official service", self.html)
+        self.assertIn("Official routes and guidance last checked: 20 December 2026", self.html)
+        self.assertIn("VARTA does not collect fees or accept claims", self.html)
 
     def test_results_are_explicitly_not_proof_of_ownership(self):
         for phrase in ("not proof of ownership", "does not prove personal ownership",
