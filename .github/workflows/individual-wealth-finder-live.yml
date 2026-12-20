@@ -55,16 +55,40 @@ jobs:
               ]
               if matches:
                   deployment = matches[0]
+                  jobs_url = (
+                      "https://api.github.com/repos/ashubagri/Varta/actions/runs/"
+                      + str(deployment["id"]) + "/jobs?per_page=100"
+                  )
+                  with urlopen(Request(jobs_url, headers=headers), timeout=30) as response:
+                      jobs_payload = json.load(response)
+                  deploy_jobs = [
+                      job for job in jobs_payload.get("jobs", [])
+                      if job.get("name") == "deploy"
+                  ]
+                  successful_deploy = any(
+                      job.get("status") == "completed"
+                      and job.get("conclusion") == "success"
+                      for job in deploy_jobs
+                  )
                   print(
                       "Pages run for exact SHA:",
                       deployment.get("html_url"),
                       deployment.get("status"),
                       deployment.get("conclusion"),
+                      "deploy job:",
+                      [(job.get("status"), job.get("conclusion")) for job in deploy_jobs],
                   )
-                  if deployment.get("status") == "completed":
-                      if deployment.get("conclusion") != "success":
-                          sys.exit("Pages deployment for this SHA did not succeed")
+                  # The Pages workflow's separate report-build-status job can be
+                  # cancelled even after the actual deploy job succeeds. Gate on
+                  # the deploy job itself, not the aggregate workflow conclusion.
+                  if successful_deploy:
                       break
+                  if (
+                      deployment.get("status") == "completed"
+                      and deploy_jobs
+                      and all(job.get("status") == "completed" for job in deploy_jobs)
+                  ):
+                      sys.exit("Pages deploy job for this SHA did not succeed")
               time.sleep(10)
           else:
               sys.exit("Timed out waiting for successful Pages deployment for this SHA")
