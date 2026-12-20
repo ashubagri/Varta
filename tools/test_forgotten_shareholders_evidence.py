@@ -725,6 +725,33 @@ class ForgottenShareholdersEvidenceTests(unittest.TestCase):
         self.assertIn("interpretation_limits", schema["required"])
         self.assertIn("source", schema["required"])
 
+    def test_acc_birla_infosys_historical_name_events_are_source_backed(self):
+        aliases = read_rows(DATA / "issuer-alias-evidence-register.csv")
+        events = read_rows(DATA / "company-name-successor-events.csv")
+        self.assertEqual(len(aliases), 13)
+        self.assertEqual(len(events), 10)
+        alias_ids = {row["alias_id"] for row in aliases}
+        self.assertTrue({f"ALIAS-{n:04d}" for n in range(7, 14)}.issubset(alias_ids))
+        event_ids = {row["event_id"] for row in events}
+        self.assertTrue({f"NAME-{n:04d}" for n in range(4, 11)}.issubset(event_ids))
+        required_aliases = {
+            ("VFS-0134", "THE ASSOCIATED CEMENT COMPANIES LIMITED"),
+            ("VFS-0135", "THE BIRLA JUTE MANUFACTURING COMPANY LIMITED"),
+            ("VFS-0135", "BIRLA JUTE & INDUSTRIES LIMITED"),
+            ("VFS-0135", "BIRLA CORP LIMITED"),
+            ("VFS-0136", "INFOSYS TECHNOLOGIES LIMITED"),
+            ("VFS-0136", "INFOSYS TECHNOLOGIES PRIVATE LIMITED"),
+            ("VFS-0136", "INFOSYS CONSULTANTS PRIVATE LIMITED"),
+        }
+        self.assertTrue(required_aliases.issubset({(row["varta_id"], row["alias_or_related_name"]) for row in aliases}))
+        for row in aliases:
+            if row["alias_id"] in {f"ALIAS-{n:04d}" for n in range(7, 14)}:
+                self.assertTrue(row["source_url"].startswith("https://"))
+                self.assertIn("Supported", row["evidence_status"])
+                self.assertIn("ISIN continuity", row["what_this_does_not_prove"])
+        self.assertTrue(all(row["CIN"] for row in events if row["event_id"] in {f"NAME-{n:04d}" for n in range(4, 11)}))
+        self.assertTrue(all(row["source_url"].startswith("https://") for row in events if row["event_id"] in {f"NAME-{n:04d}" for n in range(4, 11)}))
+
     def test_iepf_public_disclosure_page_contains_new_issuer_sources_and_notices(self):
         rows = read_rows(DATA / "iepf-public-disclosures.csv")
         self.assertEqual(len(rows), 23)
