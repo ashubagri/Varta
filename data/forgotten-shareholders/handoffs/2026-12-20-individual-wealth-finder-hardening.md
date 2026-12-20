@@ -4,7 +4,7 @@
 - Repository: `ashubagri/Varta`
 - Main SHA at branch creation and last pre-edit re-fetch: `26fbc9b875f91f9831d1fde2ba8b5fa272523ddc`
 - Branch: `iwf-completion-hardening-20261220-1015`
-- Current branch head before this checkpoint update: `43a3f44d8aa4c469dc5014166fc17b65a39e6dc7`.
+- Current branch head before this checkpoint update: `e6e1f08531a5c9d2bba3f389cb3c8a7810355825`.
 - No force-push; no main files overwritten.
 
 ## Sole scope
@@ -56,13 +56,13 @@ Existing main push checks at base SHA `26fbc9b875f91f9831d1fde2ba8b5fa272523ddc`
 
 ## Latest file and workflow checkpoint
 - Latest changed files: `individual-wealth-finder.html`, `tools/test_individual_wealth_finder.py`, `tools/test_individual_wealth_finder_browser.py`, `data/forgotten-shareholders/research/individual-wealth-finder-privacy-model.md`, and this handoff.
-- Latest-head site-check run: [50584027994](https://github.com/ashubagri/Varta/actions/runs/50584027994) — success.
-- Python unittest discovery: **161 tests passed**.
+- Latest-head site-check run: [50584832036](https://github.com/ashubagri/Varta/actions/runs/50584832036) — success.
+- Python unittest discovery: **161 tests passed**. Evidence status normalization distinguishes Verified, Partial, Unresolved, Conflicting, Restricted / inaccessible and Not checked; Unverified cannot be promoted to Verified.
 - HTML/local-link validation and XML sitemap validation: passed.
 - Site-wide responsive smoke: **87 page/viewport checks across 29 pages and 3 widths**; nine recovery journeys smoke-tested.
 - Individual Wealth Finder Playwright: passed at **360, 390, 768, 1280 and 1366 px**; all **39 source registers loaded**; duplicate-name/CIN separation, HTTPS-only URL safety, hostile `javascript:` rejection, partial-source failure, no-result, clear, local-only personal clues, keyboard navigation, labels and WCAG AA contrast checks passed.
-- PR/CodeQL workflow [50584024469](https://github.com/ashubagri/Varta/actions/runs/50584024469): success.
-- GitLab mirror [50584024235](https://github.com/ashubagri/Varta/actions/runs/50584024235): success.
+- PR/CodeQL workflow [50584827537](https://github.com/ashubagri/Varta/actions/runs/50584827537): success.
+- GitLab mirror [50584827328](https://github.com/ashubagri/Varta/actions/runs/50584827328): success.
 - No client or personal investor data was added.
 - Remaining release gate: merge PR #126, wait for GitHub Pages deployment, and independently verify the deployed Finder and Forgotten Shareholders pages.
 
