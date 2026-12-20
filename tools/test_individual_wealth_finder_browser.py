@@ -190,7 +190,7 @@ def main():
 
             # Live coverage disclosure is generated from the five registers actually loaded.
             assert page.locator("#coveragePanel").is_visible(), "Coverage panel did not appear after a successful search"
-            assert page.locator("#coverageRows tr").count() == 5, "Coverage must report each of the five loaded registers"
+            assert page.locator("#coverageRows tr").count() == 19, "Coverage must report each of the 19 loaded registers"
             assert "coverage denominator: not available" in page.locator("#coveragePanel").inner_text().lower()
             assert "not a national coverage denominator" in page.locator("#coverageSummary").inner_text().lower()
 
@@ -228,8 +228,10 @@ def main():
             page.route("**/issuer-dividend-disclosures.csv", lambda route: route.abort())
             page.locator("#company").fill("RADICO KHAITAN")
             page.locator("#find").click()
-            page.wait_for_function("document.querySelector('#resultSummary').textContent.includes('could not all be loaded')", timeout=30000)
-            assert "official search links below" in page.locator("#resultSummary").inner_text()
+            page.wait_for_function("document.querySelector('#resultSummary').textContent.includes('register(s) were unavailable')", timeout=30000)
+            assert "coverage is partial" in page.locator("#resultSummary").inner_text().lower()
+            assert page.locator("#coveragePanel").is_visible()
+            assert "unavailable" in page.locator("#coverageRows").inner_text().lower()
             # The IEPF index page must expose live counts, a keyboard skip link and a named data table.
             for width in (360, 768):
                 page.set_viewport_size({"width": width, "height": 844})
