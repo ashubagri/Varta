@@ -1092,7 +1092,7 @@ class ForgottenShareholdersEvidenceTests(unittest.TestCase):
         self.assertEqual(by_id["DIV-0045"]["unpaid_amount"], "3414704.55")
         self.assertIn("shares transferred are reported separately", by_id["DIV-0045"]["security_or_share_note"].lower())
         self.assertEqual(by_id["DIV-0046"]["issuer_name"], "INFOSYS LIMITED")
-        self.assertIn("14,35,117 Infosys shares held by IEPF", by_id["DIV-0046"]["security_or_share_note"])
+        self.assertIn("14,35,117 shares held by IEPF", by_id["DIV-0046"]["security_or_share_note"])
         self.assertIn("not the number transferred", by_id["DIV-0046"]["security_or_share_note"])
         self.assertTrue(all(by_id[k]["source_url"].startswith("https://") for k in ("DIV-0044", "DIV-0045", "DIV-0046")))
 
