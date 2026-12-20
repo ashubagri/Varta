@@ -170,7 +170,7 @@
     const fields=item.source.labelFields||[];
     const labels=new Set(item.rows.flatMap(row=>fields.map(field=>row[field])).filter(Boolean).map(normaliseName));
     const dateFields=["last_reviewed","last_checked","checked_on","retrieved_at","retrieval_date","retrieved_date","disclosure_date","announcement_date","publication_date","publication_or_effective_date","public_evidence_date","effective_date","reported_effective_date","listing_or_admission_date","effective_or_observed_date","reviewed_on","source_api_updated_at","sync_observed_at_utc","order_date","notice_date","scheme_document_upload_date","answer_date","event_date","committee_order_date","source_date"];
-    const dates=item.rows.flatMap(row=>dateFields.map(field=>row[field]||"")).map(v=>String(v).slice(0,10)).filter(v=>/^\\d{4}-\\d{2}-\\d{2}$/.test(v)).sort();
+    const dates=item.rows.flatMap(row=>dateFields.map(field=>row[field]||"")).map(v=>String(v).slice(0,10)).filter(v=>/^\d{4}-\d{2}-\d{2}$/.test(v)).sort();
     return {kind:item.source.kind,rows:item.rows.length,issuers:labels.size,latest:dates.length?dates[dates.length-1]:"Not recorded",status:item.error?"Unavailable":"Loaded",error:item.error};
   }
   function renderCoverage(loaded){
