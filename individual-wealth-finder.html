@@ -49,7 +49,7 @@
 <h2>Public evidence coverage loaded for this search</h2>
 <p id="coverageSummary" class="muted" role="status" aria-live="polite"></p>
 <div style="overflow-x:auto"><table class="coverage-table"><caption>VARTA public issuer registers loaded for this search</caption><thead><tr><th scope="col">Register</th><th scope="col">Rows loaded</th><th scope="col">Issuer labels</th><th scope="col">Latest source/review date</th><th scope="col">Load status</th></tr></thead><tbody id="coverageRows"></tbody></table></div>
-<p class="muted">Coverage denominator: not available. These are the records currently held in VARTA's public issuer and source registers, not a count or percentage of all Indian companies, investors, folios or securities. Restricted investor-wise filings are not searched.</p>
+<p class="muted">Coverage denominator: not available. These are the records currently held in VARTA's public issuer and source registers, not a count or percentage of all Indian companies, investors, folios or securities. Restricted investor-wise filings are not searched.</p><p class="muted"><strong>Evidence-status key:</strong> Verified = the stated field is supported by the cited source; Partial = evidence is incomplete; Unresolved = identity or fact is not established; Conflicting = sources disagree; Restricted / inaccessible = official access is limited; Not checked = not yet reviewed. A no-match is not evidence that no holding exists.</p>
 </section>
 <section class="panel">
 <h2>3. Complete the personal investor search on official services</h2>
@@ -191,11 +191,23 @@
     byId("coverageSummary").textContent=available+" of "+sources.length+" public registers loaded; "+issuerRows+" issuer evidence/workqueue rows across "+new Set(issuerSets).size+" distinct issuer labels; "+metaRows+" source-access/coverage rows. "+(unavailable?unavailable+" register(s) unavailable; coverage is partial. ":"")+"No nationwide company/investor denominator is available.";
     byId("coveragePanel").hidden=false;
   }
+  function classifyEvidenceStatus(raw){
+    const s=normaliseName(raw);
+    if(!s)return "Not checked";
+    if(s.includes("RESTRICT")||s.includes("INACCESS")||s.includes("CAPTCHA")||s.includes("LOGIN REQUIRED"))return "Restricted / inaccessible";
+    if(s.includes("CONFLICT")||s.includes("DISPUT")||s.includes("MISMATCH"))return "Conflicting";
+    if(s.includes("NOT CHECK")||s.includes("NOT REVIEW")||s.includes("NOT YET")||s.includes("PENDING")||s.includes("NOT VERIFIED"))return "Not checked";
+    if(s.includes("PARTIAL")||s.includes("INCOMPLETE"))return "Partial";
+    if(s.includes("VERIFIED")||s.includes("CONFIRMED"))return "Verified";
+    if(s.includes("UNRESOLVED")||s.includes("NO EXACT NAME MATCH")||s.includes("NO MATCH")||s.includes("NOT FOUND")||s.includes("CANDIDATE")||s==="NO")return "Unresolved";
+    return "Unresolved";
+  }
   function renderCard(src,row,match,sourceRow){
     const name=row[src.name]||row.new_legal_name||row.issuer_name||row.current_issuer_name||row.canonical_issuer_label||row.candidate_entity_name||row.historical_issuer_name||row.notice_name||row.historical_notice_name||row.company_name||row.company_name_as_published||"Issuer not stated";
     const detail=row[src.detail]||"Public record";
     const date=row[src.date]||"Date not stated";
-    const status=row[src.status]||row.evidence_status||row.verification_status||row.identity_status||row.record_status||"Not stated";
+    const rawStatus=row[src.status]||row.evidence_status||row.verification_status||row.identity_status||row.record_status||"Not stated";
+    const status=classifyEvidenceStatus(rawStatus);
     const rawUrl=row.disclosure_source_url||row[src.url]||row.primary_source_urls||row.other_source_urls||"";
     const url=safeExternalUrl(rawUrl);
     const secondaryUrl=safeExternalUrl(row.claim_instructions_url||"");
@@ -226,7 +238,7 @@
       +(coverageStatus.length?'<p class="muted"><strong>Issuer-year coverage:</strong> '+coverageStatus.map(x=>esc(x[0]+": "+x[1])).join(" · ")+'</p>':"")
       +(identifiers.length?'<p><strong>Identifiers in source:</strong> '+identifiers.map(x=>esc(x[0]+": "+x[1])).join(" · ")+'</p>':"")
       +(amount?'<p><strong>Reported aggregate amount:</strong> '+esc(amount)+'</p>':"")
-      +'<p class="muted">Date / period: '+esc(date)+'<br>Evidence status: '+esc(status)+'<br>Publisher / evidence class: '+esc(publisher)+' / '+esc(evidenceClass)+'<br>Confidence / identity assessment: '+esc(confidence)+'<br>Publication date: '+esc(published)+'<br>Source vintage: '+esc(vintage)+'<br>Retrieved / last reviewed: '+esc(retrieved)+'<br>Source page / row: '+esc(locator)+'<br>VARTA source row: '+sourceRow+'</p>'
+      +'<p class="muted">Date / period: '+esc(date)+'<br>Evidence status: '+esc(status)+' (source status: '+esc(rawStatus)+')<br>Publisher / evidence class: '+esc(publisher)+' / '+esc(evidenceClass)+'<br>Confidence / identity assessment: '+esc(confidence)+'<br>Publication date: '+esc(published)+'<br>Source vintage: '+esc(vintage)+'<br>Retrieved / last reviewed: '+esc(retrieved)+'<br>Source page / row: '+esc(locator)+'<br>VARTA source row: '+sourceRow+'</p>'
       +(note?'<p>'+esc(note)+'</p>':"")
       +(nextStep?'<p><strong>Next verification:</strong> '+esc(nextStep)+'</p>':"")
       +(limitation?'<p class="muted">'+esc(limitation)+'</p>':"")
