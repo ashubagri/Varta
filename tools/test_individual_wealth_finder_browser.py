@@ -70,6 +70,26 @@ def main():
             assert page.evaluate("document.activeElement.id") == "main-content", "Skip link does not reach main content"
             assert page.locator("#privacyStatus").get_attribute("aria-live") == "polite"
             assert page.locator("#resultSummary").get_attribute("aria-live") == "polite"
+
+            # Distinct recovery categories must remain visible and route to the
+            # responsible official channel; these are guidance tests, not claims
+            # that VARTA can inspect private investor records.
+            recovery_guidance = page.locator("body").inner_text().lower()
+            required_routes = [
+                "shares still with issuer / rta",
+                "unpaid dividend still with issuer",
+                "iepf-transferred amount or shares",
+                "suspense / unclaimed account",
+                "demat holding / corporate-action credit",
+                "joint holder or deceased holder",
+                "official iepfa search facility",
+                "common landing portal",
+                "depository participant",
+            ]
+            for route_label in required_routes:
+                assert route_label in recovery_guidance, f"Missing distinct recovery route: {route_label}"
+            assert "legal-heir" in recovery_guidance or "legal heir" in recovery_guidance, "Deceased-holder/legal-heir route is not explained"
+            assert "folio" in recovery_guidance and "physical" in recovery_guidance, "Physical folio route is not explained"
             contrast = page.evaluate("""() => {
               const ratio = (a,b) => {
                 const rgb = s => s.match(/[\\d.]+/g).slice(0,3).map(Number).map(v => {
