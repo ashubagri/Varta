@@ -338,6 +338,7 @@ class ForgottenShareholdersEvidenceTests(unittest.TestCase):
 
     def test_issuer_iepf_evidence_csv_has_consistent_row_width_and_unique_record_ids(self):
         rows = read_rows(DATA / "issuer-iepfevidence-register.csv")
+        self.assertEqual(len(rows), 16)
         self.assertTrue(rows)
         ids = [r.get("record_id", "") for r in rows]
         self.assertTrue(all(ids))
