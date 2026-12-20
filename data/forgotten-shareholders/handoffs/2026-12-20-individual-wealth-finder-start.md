@@ -43,6 +43,8 @@ No real shareholder/client personal data was added. No claim, email, registrar c
 ## Current branch / review checkpoint
 - Draft PR: https://github.com/ashubagri/Varta/pull/122
 - Added static privacy/routing test file: `tools/test_individual_wealth_finder.py` (7 test cases; CI execution still required).
-- Latest known branch commit after the test addition: `2b756bcc01264661e0086163328ff574d52122fb`.
+- Latest branch checkpoint after the test assertion correction: `aacbad545f54738ad96359fc412c967f313f76a2`.
 - Added the new page to `sitemap.xml` so the existing site checker can validate the canonical URL.
 - CI / Pages status is not yet confirmed; do not describe this branch as deployed or test-passed.
+
+- Pull-request workflow run observed: `50567148896` (VARTA site checks) was in progress for the PR-opening commit `b813342cbf768a42ef3eafdfb155196941e9bcd7`; a check for the latest head SHA has not yet appeared. Do not treat this older run as validation of the final branch head.
