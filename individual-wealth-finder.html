@@ -100,6 +100,7 @@
     const date=row[src.date]||"Date not stated";
     const status=row[src.status]||"Not stated";
     const url=row.disclosure_source_url||row[src.url]||"";
+    const sourceTitle=row.source_title||row.disclosure_source_title||"";
     const recordType=row.record_type||row.relationship_type||row.event_type||"";
     let amount=row.unpaid_amount||"";
     if(amount&&amount.toLowerCase()!=="not stated"){
@@ -114,7 +115,7 @@
       +'<p class="muted">Date / period: '+esc(date)+'<br>Evidence status: '+esc(status)+'</p>'
       +(note?'<p>'+esc(note)+'</p>':"")
       +(limitation?'<p class="muted">'+esc(limitation)+'</p>':"")
-      +(url?'<p><a href="'+esc(url)+'" target="_blank" rel="noopener noreferrer">Open supporting source</a></p>':"")
+      +(url?'<p><a href="'+esc(url)+'" target="_blank" rel="noopener noreferrer">Open supporting source'+(sourceTitle?": "+esc(sourceTitle):"")+"</a></p>":")
       +'<p class="muted">Issuer-level evidence only; personal ownership is not established.</p></article>';
   }
   byId("find").addEventListener("click",async()=>{
