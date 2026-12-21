@@ -99,6 +99,10 @@ def main():
             assert page.get_by_role("button", name="Find public company evidence and next steps").count() == 1
             assert page.get_by_role("button", name="Clear clues").count() == 1
 
+            # Reset focus after the preceding form interactions so the first Tab
+            # is measured from a fresh document, not from the last clicked control.
+            page.reload(wait_until="domcontentloaded")
+
             # Keyboard navigation, landmarks, live status and contrast checks.
             assert page.locator("a.skip-link").inner_text() == "Skip to main content"
             assert page.locator("main#main-content").count() == 1
