@@ -88,8 +88,56 @@ def main():
                 for clue_key, field_id in field_map.items():
                     if clue_key in clues:
                         assert page.locator(f"#{field_id}").input_value() == str(clues[clue_key]), f"{scenario['id']} did not accept {clue_key}"
-                assert page.evaluate("Object.keys(localStorage).length + Object.keys(sessionStorage).length") == 0
-                assert page.evaluate("location.search === ''"), f"{scenario['id']} changed the URL"
+
+                # Assert that each fixture reaches the correct guided-search state.
+                # Personal clues remain local; only the optional company clue can
+                # select the public issuer-register search path.
+                assert page.locator("#familyRelation").input_value() == relation, scenario["id"]
+                expected_holding = holding_map.get(clues.get("holding_type"), "unknown")
+                assert page.locator("#holdingType").input_value() == expected_holding, scenario["id"]
+                expected_status = (
+                    "deceased" if clues.get("holder_status") == "deceased" or
+                    clues.get("relationship") == "synthetic_legal_heir"
+                    else "joint" if clues.get("joint_holder_count") else "alive"
+                )
+                assert page.locator("#holderStatus").input_value() == expected_status, scenario["id"]
+
+                page.locator("#find").click()
+                if clues.get("company"):
+                    page.wait_for_function(
+                        """() => {
+                          const s = document.querySelector('#resultSummary').textContent;
+                          return s.includes('public issuer-level record(s) matched') ||
+                                 s.includes('could not all be loaded');
+                        }""",
+                        timeout=60000,
+                    )
+                    summary = page.locator("#resultSummary").inner_text().lower()
+                    assert "not transmitted or used for matching" in summary, scenario["id"]
+                    assert "lead only" in summary, scenario["id"]
+                else:
+                    assert page.locator("#noResults").is_visible(), scenario["id"]
+                    assert page.locator("#resultSummary").inner_text().startswith(
+                        "No company clue entered."
+                    ), scenario["id"]
+
+                state = page.evaluate("""() => ({
+                  url: location.href,
+                  local: Object.keys(localStorage),
+                  session: Object.keys(sessionStorage)
+                })""")
+                assert state["url"].split("?", 1)[0].endswith(f"/{PAGE}"), scenario["id"]
+                assert state["local"] == [] and state["session"] == [], scenario["id"]
+                for clue_key, clue_value in clues.items():
+                    if clue_key == "company" or not isinstance(clue_value, str):
+                        continue
+                    for request in requests:
+                        assert clue_value.lower() not in request["url"].lower(), (
+                            f"{scenario['id']} leaked {clue_key} into URL: {request['url']}"
+                        )
+                        assert clue_value.lower() not in request["body"].lower(), (
+                            f"{scenario['id']} leaked {clue_key} into request body"
+                        )
             page.locator("#clear").click()
 
             # Basic accessible structure: every form control has an associated label,
