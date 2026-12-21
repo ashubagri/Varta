@@ -1,0 +1,183 @@
+# VARTA Individual Wealth Finder — final acceptance report
+
+**Audit date:** 21 December 2026 (IST)  
+**Audited code/data baseline:** `8265d6ce6a0c064fc55bfeab83367d440758d986`  
+**Repository:** https://github.com/ashubagri/Varta  
+**Decision:** **Scope-limited technical acceptance; full requested acceptance withheld.**
+
+## Executive decision
+
+The exact-main Pages deployment and live browser journey now pass. The Finder is deployed as a privacy-preserving **public issuer-evidence discovery and official personal-verification guide**.
+
+It is not, and must not be described as, an exhaustive nationwide personal-investor discovery service. It does not search private investor-wise IEPF attachments, physical folios held by issuers/RTAs, or private demat accounts. Holder name, name variants, father/husband name, former address and certificate clues are local notes only. The company clue is the only clue used to search public issuer-level CSVs. A public company-name result is not proof of a person's ownership, and no result is not proof that no holding exists.
+
+The technical deployment/browser gate is passed. The requested overall completion gate remains **open** because row-level provenance is incomplete for part of the source snapshot, historical security continuity is not fully reconciled, and no external independent human privacy/false-positive/accessibility review has been obtained. The automated checks below are useful evidence but are not a substitute for that independent review.
+
+## 1. Exact-main deployment and browser acceptance
+
+Audited baseline SHA: `8265d6ce6a0c064fc55bfeab83367d440758d986`.
+
+| Check | Result | Evidence |
+|---|---|---|
+| GitHub Pages deployment for exact SHA | **Passed** | [Pages run 50766294180](https://github.com/ashubagri/Varta/actions/runs/50766294180) |
+| Finder live-browser acceptance for exact SHA | **Passed** | [Live acceptance run 50766295630](https://github.com/ashubagri/Varta/actions/runs/50766295630) |
+| Site checks for exact SHA | **Passed** | [Site checks run 50766295446](https://github.com/ashubagri/Varta/actions/runs/50766295446) |
+| GitLab mirror | **Passed** | [Mirror run 50766295713](https://github.com/ashubagri/Varta/actions/runs/50766295713) |
+
+Live-browser test output confirms:
+- Forgotten Shareholders → Individual Wealth Finder click-through.
+- 390px mobile and 1366px desktop layout.
+- Official links and English/Hindi/Marwari content.
+- Synthetic personal-clue privacy: no personal clue in URL, browser storage, cookies or network requests.
+- Clear/reset behaviour.
+
+Site-check output confirms:
+- 87 responsive page/viewport checks across 29 pages and 3 widths.
+- Nine recovery-journey smoke checks.
+- Finder privacy/failure-state browser checks passed, including 39 source-register loads, duplicate-name separation, unsafe-link rejection, partial-source failure, no-result, clear, keyboard and contrast checks.
+- HTML/local-link validation and XML sitemap validation passed.
+
+The skip-link test was corrected to reload the document before measuring the first Tab key, so it starts from a clean focus state rather than the last form control clicked. The subsequent exact-main workflow passed.
+
+Live entry points:
+- https://ashubagri.github.io/Varta/individual-wealth-finder.html
+- https://ashubagri.github.io/Varta/forgotten-shareholders.html
+
+## 2. Audit of all 39 configured public registers
+
+All 39 CSV files declared by the Finder were fetched from the audited GitHub main snapshot and parsed. The actual snapshot contains **2,831 non-empty data rows**:
+- **2,740 issuer/evidence/candidate/workqueue rows** across 35 issuer-scoped registers.
+- **91 metadata rows** across four metadata registers (regional exchange, national source coverage, official data access, and RTA provider directory).
+
+This corrects the older 2,821-row figure in the 20-Dec report. The count is a mixed-record total, not a unique-issuer count, not a verified-identity count, and not a count of investor holdings or claims.
+
+The “source links” column below counts populated values in the URL field configured for that register. It does not certify that the link is still live or that the linked source independently proves every field in the row. Across the 39 files, **2,293 of 2,831 rows** have a value in that configured source URL field; **538 do not**. Some workqueue/candidate rows intentionally have no direct source URL, and some registers carry additional source notes/URLs in other columns. Therefore, the audit does not claim complete row-level provenance.
+
+| # | Register | Rows | Configured source URL rows | Date / vintage field and observed range |
+|---:|---|---:|---:|---|
+| 1 | issuer-dividend-disclosures.csv | 46 | 46 | disclosure_date: 2022-08-26 to 2026-12-17 |
+| 2 | iepf-public-disclosures.csv | 23 | 23 | publication_date: 2022-09-02 to 2026-12-17 |
+| 3 | corporate-action-history.csv | 8 | 8 | effective_date: 2003-02-20 to 2026-12-11 |
+| 4 | company-name-successor-events.csv | 12 | 12 | effective_date: 1983-02-07 to 2025-02-20; some source dates are stated as “not stated” or month/year only |
+| 5 | company-history-events.csv | 33 | 33 | effective_date: 1994-10-24 to 2026-11-18 |
+| 6 | company-identity-aliases.csv | 84 | 0 | No effective_date populated; candidate alias register, not a primary-source ledger |
+| 7 | issuer-alias-evidence-register.csv | 14 | 14 | Configured date field is relationship_type, not a date; source date needs a schema correction |
+| 8 | issuer-identity-evidence.csv | 115 | 105 | No configured date field; row-level evidence status and next-verification notes are present |
+| 9 | issuer-security-history.csv | 114 | 114 | effective_or_observed_date: 1937-04-21 to 2026-12-09 |
+| 10 | historical-listing-evidence.csv | 63 | 63 | listing_or_admission_date: 1986-11-13 to 1997-03-02 |
+| 11 | delisting-evidence-register.csv | 155 | 155 | reported_effective_date: year-only 2003 to 2026-11-17 |
+| 12 | iepf-issuer-filing-index.csv | 164 | 164 | financial_year: 2025-26; workqueue period, not a retrieval date |
+| 13 | issuer-iepfevidence-register.csv | 18 | 18 | public_evidence_date: 2021-10-22 to 2026-12-17 |
+| 14 | issuer-year-coverage.csv | 352 | 16 | last_checked: 2026-12-12 to 2026-12-18 |
+| 15 | issuer-rta-contact-directory.csv | 71 | 3 | checked_on: 2026-12-15 to 2026-12-18 |
+| 16 | issuer-rta-contacts.csv | 5 | 4 | last_checked_date: 2018-12 to 2026-12-10 |
+| 17 | issuer-rta-evidence.csv | 6 | 6 | source_date: 2023-09-05 to 2026-07-31 |
+| 18 | issuer-verification-register.csv | 136 | 97 | No configured date field; identity assessments and next-verification fields vary |
+| 19 | bse-2017-delisting-55.csv | 55 | 55 | effective_date: 2017-08-23 |
+| 20 | bse-2023-compulsory-delisting-73.csv | 73 | 73 | effective_date: 2023-11-23 |
+| 21 | bse-delisting-status-corrections.csv | 8 | 8 | effective_date: 2018-10-12 to 2026-09-09 |
+| 22 | cse-2023-rule21b-delist.csv | 217 | 217 | notice_date: 2023-03-23 |
+| 23 | cse-217-issuer-research-queue.csv | 217 | 217 | notice_date: 2023-03-23 |
+| 24 | cse-217-ogd-company-master-candidates.csv | 228 | 228 | sync_observed_at_utc: 2026-12-18 13:14 to 18:46 UTC |
+| 25 | nse-70-cohort-index-crosscheck-2026-12-11.csv | 70 | 70 | checked_on: 2026-12-11 |
+| 26 | nse-delisting-committee-order-index.csv | 32 | 32 | committee_order_date: 2021-06-26 to 2026-10-09 |
+| 27 | nse-delisting-committee-orders-2016-2018.csv | 74 | 74 | order_date: 2016-08-25 to 2018-05-18 |
+| 28 | nse-delisting-committee-orders-2020.csv | 27 | 27 | order_date: 2020-02-07 to 2020-11-27 |
+| 29 | nse-scheme-document-index-sample.csv | 20 | 20 | scheme_document_upload_date: 2026-02-02 to 2026-11-09 |
+| 30 | sebi-capital-market-debarment-1999.csv | 49 | 49 | event_date: 1999-12-17 |
+| 31 | sebi-debarred-companies-1999.csv | 49 | 49 | order_date: 1999-12-17 |
+| 32 | sebi-vanishing-notice-1999.csv | 70 | 70 | notice_date: 1999-09-14 |
+| 33 | ogd-company-master-candidates.csv | 70 | 70 | source_api_updated_at: 2026-10-13 |
+| 34 | lok-sabha-2000-142-company-status-crosswalk.csv | 49 | 49 | answer_date: 2000-02-28 |
+| 35 | lok-sabha-2000-not-traceable-24-crosswalk.csv | 13 | 13 | answer_date: 2000-07-27 |
+| 36 | regional-exchange-register.csv | 24 | 24 | last_reviewed: 2026-12-13 |
+| 37 | national-source-coverage-register.csv | 10 | 10 | No row-level date column; review/retrieval dates are described in notes |
+| 38 | official-data-access-register.csv | 53 | 53 | reviewed_on: 2026-12-10 to 2026-12-20 |
+| 39 | rta-directory.csv | 4 | 4 | No row-level review date field |
+
+### Freshness conclusion
+
+The files are present and parseable, but the table's date range is not equivalent to a live freshness guarantee. Many records are historical event dates by design (1999 SEBI notice, 2000 Lok Sabha records, old delisting notices). Some registers lack a proper retrieval/review date field, and some source rows have no direct URL. The OGD company-master candidate source has an underlying-data vintage limitation: the catalogue's 2026 update date must not be confused with the underlying company-data cutoff of 2023-11-03. The national coverage register itself records several sources as partial, not started, or linked without bulk extraction.
+
+No nationwide issuer denominator is established. The 70-name SEBI cohort, 217-company CSE notice, 228 CSE/OGD candidate rows and 2,831 mixed records must not be added together as unique nationwide companies.
+
+## 3. Historical company and successor-security reconciliation
+
+The audited snapshot contains:
+- 12 company-name/successor events.
+- 33 company-history events.
+- 14 issuer-alias evidence rows.
+- 114 issuer/security history rows.
+- 136 issuer verification records.
+
+The evidence supports selected identity/name links, but it does not support a fully reconciled national security-lineage graph. Important open items include:
+
+1. **Hi-Tech Winding Systems → Gujarat Winding Systems:** issuer filings identify the former name, CIN and BSE scrip; the available BSE notice copy is hosted by a third party. Retrieve the original BSE archive notice and confirm depository/ISIN continuity.
+2. **Suven Pharmaceuticals → Cohance Lifesciences:** the issuer annual report identifies former/current names, current CIN and current ISIN. The legal effective date and old-ISIN continuity still require MCA and depository evidence.
+3. **Indian Beverages → IB Infotech Enterprises:** SEBI's ISIN directory supplies a name/ISIN cross-reference, but the effective legal name-change date and depository confirmation are not established by that row alone.
+4. **ACC / The Associated Cement Companies:** the issuer report supports the historical name abridgement in 2006; exact effective date and certified MCA change record remain outstanding.
+5. **Birla Jute → Birla Corporation:** issuer history and an ROC certificate support the name chronology; no old/new ISIN continuity or specific physical-certificate conversion is inferred.
+6. **Infosys historical names:** issuer announcement and Form 20-F support the name chronology; the old/new security identifier chain is not fully captured.
+7. **Abhishek Cements → Radico Khaitan:** the issuer-published ROC certificate reproduces the BIFR reverse-merger/name-change record dated 20-Feb-2003. This establishes a corporate-history lead only. It does not establish any particular holder's allotment, certificate validity, folio balance, dividend payment or IEPF transfer.
+8. **Historical CSE/DSE issuers:** several rows preserve contradictory listing dates and statuses (for example, CSE profile “Suspended” versus CSE database “De-listed”). Those observations must remain separate until the operative order and security history resolve them.
+9. **NSE suspension/delisting timelines:** the SecUR records include separate suspension notices and later delisting-order dates whose chronology is explicitly unresolved. Do not collapse them into one event.
+
+The issuer-verification register includes unresolved, provisional, conflicting and secondary-only assessments. At least one CIN-prefix conflict is explicitly unresolved; two candidate identities are marked “do not merge.” The 1999 SEBI notice name, a similar modern company name, an exchange code or an active ISIN alone is not enough to prove legal succession or physical-certificate continuity.
+
+**Conclusion:** historical lineage reconciliation is partial, not complete. Unresolved/conflicting links are retained as such; no holder entitlement is inferred.
+
+## 4. Privacy, false-positive and accessibility review
+
+### Automated/internal checks that passed
+
+- Synthetic personal clues were entered into the actual browser form; requests were restricted to GET/HEAD and no request body carried the clue values.
+- Test assertions found no personal clue in the page URL, localStorage, sessionStorage or cookies.
+- Personal clues are not used by the issuer-name matching function. The company clue alone searches issuer-name/alias fields.
+- Private Limited and Limited are kept distinct by the matcher.
+- Duplicate display names with distinct issuer identifiers are not silently merged; the UI warns users to verify each identity.
+- Unsafe external URLs (including a synthetic javascript: URL) are rejected.
+- Partial-source failure and no-result states are distinct; a missing public row is not represented as “no holding.”
+- Form controls have associated labels; actions have accessible names; skip link, main landmark, navigation landmark, polite live regions and visible focus indicator are tested.
+- Text/button contrast checks in the browser suite passed the configured WCAG AA 4.5:1 threshold.
+- Responsive checks passed at the site-wide test widths and Finder tests exercised 360, 390, 768, 1280 and 1366 px.
+
+### Limits and independent review status
+
+These are repository CI/browser tests and an internal source/data audit. They do not constitute an external independent human audit, full WCAG conformance certification, assistive-technology testing across screen readers, or a legal/privacy opinion. No external reviewer has been engaged or supplied. Therefore the user-requested **independent** privacy, false-positive and accessibility review is not certified complete.
+
+## 5. Acceptance matrix
+
+| Requested item | Status |
+|---|---|
+| Successful exact-main Pages deployment | **Passed** for SHA 8265d6ce6a0c064fc55bfeab83367d440758d986 |
+| Live browser test of published Finder | **Passed** for the same SHA |
+| Verify all 39 public registers | **File presence/parse/row-count audit passed**; direct source-link completeness and live source revalidation remain partial |
+| Verify row counts | **Passed**; corrected snapshot total is 2,831 |
+| Verify freshness and provenance | **Partial**; historic dates and review-date gaps are disclosed; 538 rows lack a value in their configured direct-source URL field |
+| Reconcile historical company/successor-security relationships against primary evidence | **Partial**; supported links are identified, unresolved conflicts and ISIN continuity gaps remain |
+| Independent privacy/false-positive/accessibility review | **Not certified**; automated/internal tests passed, external independent review not obtained |
+| Publish final acceptance report | **Published by this report** |
+| Avoid exhaustive nationwide personal-investor claim | **Passed**; explicit product boundary is retained |
+
+## 6. Final product wording
+
+Approved description:
+
+> VARTA Individual Wealth Finder helps organise private clues locally, search a limited set of public issuer-level evidence registers by company name, explain the source and limitations of issuer matches, and route personal holding checks to official MCA/IEPFA, issuer/RTA and depository services.
+
+Prohibited descriptions:
+- “Searches every Indian shareholder.”
+- “Finds all forgotten shares nationwide.”
+- “No result means no shares.”
+- “A company-name match proves ownership.”
+- “2,831 verified issuers” or “2,831 investor records.”
+
+## 7. Remaining closure conditions
+
+1. Add direct-source URLs or an explicit “no direct public source / workqueue only” reason to rows that currently have no configured source URL; correct the date-field schema for issuer-alias evidence and add review dates to registers that lack them.
+2. Retrieve/verify original primary records for the outstanding name-change, exchange-status, ISIN and depository continuity conflicts listed above.
+3. Obtain a genuinely independent reviewer for privacy, false-positive and accessibility sign-off, including screen-reader/keyboard review and documented findings.
+4. Keep private investor-level searches on official authenticated channels; do not build or imply a public personal-investor database.
+5. Re-run exact-main CI/Pages/live acceptance after any changes and update this report with the new SHA.
+
+**Final verdict:** The deployed public-evidence Finder has passed its exact-main technical deployment and browser gate. It is accepted only for the narrow issuer-evidence and official-handoff scope stated above. The broader completion request is **not fully accepted** until the remaining provenance, lineage and independent-review conditions are closed.

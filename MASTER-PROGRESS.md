@@ -459,3 +459,18 @@ The Finder is the only permitted VARTA development workstream until all acceptan
 - Exact-head workflows for code SHA `c00c925922a9a401814e42bedacfd95657fa3e1c` were queued at 14:29 IST: site checks [50765559515](https://github.com/ashubagri/Varta/actions/runs/50765559515), Finder live acceptance [50765559523](https://github.com/ashubagri/Varta/actions/runs/50765559523), GitLab mirror [50765559524](https://github.com/ashubagri/Varta/actions/runs/50765559524). No latest-SHA Pages deployment or live verification is claimed yet.
 - Acceptance remains **NOT ACCEPTED**. Remaining blockers: exact-head CI/deployment; per-register provenance/freshness and row-count audit; primary-source reconciliation of issuer/successor/security links; independent privacy, false-positive and accessibility review; final completion report and user acceptance.
 - Keep all unrelated VARTA work paused. Do not resume until all ten Finder criteria pass.
+
+
+## 21 December 2026 — Individual Wealth Finder final acceptance audit
+
+- Audited code/data baseline: `8265d6ce6a0c064fc55bfeab83367d440758d986`.
+- Exact-main GitHub Pages deploy: [50766294180](https://github.com/ashubagri/Varta/actions/runs/50766294180) — success.
+- Exact-main live Finder acceptance: [50766295630](https://github.com/ashubagri/Varta/actions/runs/50766295630) — success.
+- Exact-main site checks: [50766295446](https://github.com/ashubagri/Varta/actions/runs/50766295446) — success.
+- GitLab mirror: [50766295713](https://github.com/ashubagri/Varta/actions/runs/50766295713) — success.
+- Re-fetched and parsed all 39 configured Finder CSVs. Corrected snapshot: 2,831 rows (2,740 issuer/evidence/candidate/workqueue + 91 metadata), not 2,821. Configured direct-source URL fields populated for 2,293 rows; 538 are blank. Date/provenance caveats are detailed in the final report.
+- Historical lineage review: 12 successor/name events, 33 company-history events, 14 alias-evidence rows, 114 security-history rows and 136 issuer-verification records. Multiple links/statuses remain provisional, conflicting or without complete ISIN/depository continuity.
+- Automated/internal privacy, false-positive and accessibility browser checks passed. No external independent human review has been obtained; do not mark that gate complete.
+- Final report: [Individual Wealth Finder final acceptance report — 21-Dec-2026](data/forgotten-shareholders/research/individual-wealth-finder-final-acceptance-report-2026-12-21.md).
+- Decision: **scope-limited technical acceptance only**. No exhaustive nationwide personal-investor discovery claim. Overall requested acceptance remains open until row-level provenance gaps, primary security-lineage conflicts and independent review are closed.
+- Keep Individual Wealth Finder as the sole VARTA workstream; no unrelated feature, case, research, automation or cosmetic work advanced.
