@@ -1,7 +1,7 @@
 # VARTA Individual Wealth Finder — final acceptance report
 
 **Audit date:** 21 December 2026 (IST)  
-**Audited code/data baseline:** `62cb3a737f1fdcd100e9a9dd1db2f45bb6e1953b`  
+**Audited code/data baseline:** `0589518f4685e08daa7021934f2deff49482014a`  
 **Repository:** https://github.com/ashubagri/Varta  
 **Decision:** **Scope-limited technical acceptance; full requested acceptance withheld.**
 
@@ -15,14 +15,14 @@ The technical deployment/browser gate is passed. The requested overall completio
 
 ## 1. Exact-main deployment and browser acceptance
 
-Audited baseline SHA: `62cb3a737f1fdcd100e9a9dd1db2f45bb6e1953b`.
+Audited baseline SHA: `0589518f4685e08daa7021934f2deff49482014a`.
 
 | Check | Result | Evidence |
 |---|---|---|
-| GitHub Pages deployment for exact SHA | **Passed** | [Pages run 50769109285](https://github.com/ashubagri/Varta/actions/runs/50769109285) |
-| Finder live-browser acceptance for exact SHA | **Passed** | [Live acceptance run 50769111201](https://github.com/ashubagri/Varta/actions/runs/50769111201) |
-| Site checks for exact SHA | **Passed** | [Site checks run 50769111291](https://github.com/ashubagri/Varta/actions/runs/50769111291) |
-| GitLab mirror | **Passed** | [Mirror run 50769111351](https://github.com/ashubagri/Varta/actions/runs/50769111351) |
+| GitHub Pages deployment for exact SHA | **Passed** | [Pages run 50769982584](https://github.com/ashubagri/Varta/actions/runs/50769982584) |
+| Finder live-browser acceptance for exact SHA | **Passed** | [Live acceptance run 50769984902](https://github.com/ashubagri/Varta/actions/runs/50769984902) |
+| Site checks for exact SHA | **Passed** | [Site checks run 50769984722](https://github.com/ashubagri/Varta/actions/runs/50769984722) |
+| GitLab mirror | **Passed** | [Mirror run 50769984815](https://github.com/ashubagri/Varta/actions/runs/50769984815) |
 
 Live-browser test output confirms:
 - Forgotten Shareholders → Individual Wealth Finder click-through.
@@ -63,7 +63,7 @@ The “source links” column below counts populated values in the URL field con
 | 6 | company-identity-aliases.csv | 84 | 0 | No effective_date populated; candidate alias register, not a primary-source ledger |
 | 7 | issuer-alias-evidence-register.csv | 14 | 14 | varta_reviewed_on: 2026-12-21; relationship_type is no longer treated as a date |
 | 8 | issuer-identity-evidence.csv | 115 | 105 | No configured date field; row-level evidence status and next-verification notes are present |
-| 9 | issuer-security-history.csv | 120 | 114 | effective_or_observed_date: 1937-04-21 to 2026-12-09 |
+| 9 | issuer-security-history.csv | 120 | 120 | effective_or_observed_date: 1937-04-21 to 2026-12-21 |
 | 10 | historical-listing-evidence.csv | 63 | 63 | listing_or_admission_date: 1986-11-13 to 1997-03-02 |
 | 11 | delisting-evidence-register.csv | 155 | 155 | reported_effective_date: year-only 2003 to 2026-11-17 |
 | 12 | iepf-issuer-filing-index.csv | 164 | 164 | financial_year: 2025-26; workqueue period, not a retrieval date |
@@ -149,7 +149,7 @@ These are repository CI/browser tests and an internal source/data audit. They do
 
 | Requested item | Status |
 |---|---|
-| Successful exact-main Pages deployment | **Passed** for SHA 62cb3a737f1fdcd100e9a9dd1db2f45bb6e1953b |
+| Successful exact-main Pages deployment | **Passed** for SHA 0589518f4685e08daa7021934f2deff49482014a |
 | Live browser test of published Finder | **Passed** for the same SHA |
 | Verify all 39 public registers | **File presence/parse/row-count audit passed**; direct source-link completeness and live source revalidation remain partial |
 | Verify row counts | **Passed**; corrected snapshot total is 2,837 |

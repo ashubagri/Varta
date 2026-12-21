@@ -509,3 +509,14 @@ The Finder is the only permitted VARTA development workstream until all acceptan
 - Exact-SHA GitLab mirror: [50769111351](https://github.com/ashubagri/Varta/actions/runs/50769111351) — success.
 - Public independent-review request [issue #128](https://github.com/ashubagri/Varta/issues/128) remains open with no reviewer response. Do not mark independent review complete.
 - Scope remains limited to public issuer-level evidence and official personal-verification handoffs; no exhaustive nationwide personal-investor discovery claim.
+
+
+### 21 December 2026 — corrected final row totals and exact-main verification
+
+- Final audited code/data baseline: `0589518f4685e08daa7021934f2deff49482014a`.
+- Final 39-register mixed snapshot: 2,837 rows (2,746 issuer/evidence/candidate/workqueue + 91 metadata); 120 security-history rows. Configured source URLs populated: 2,299; configured URL fields blank: 454; 84 alias-candidate rows have no configured direct-source URL field.
+- Exact-SHA Pages deployment: [50769982584](https://github.com/ashubagri/Varta/actions/runs/50769982584) — success.
+- Exact-SHA live browser acceptance: [50769984902](https://github.com/ashubagri/Varta/actions/runs/50769984902) — success.
+- Exact-SHA site checks: [50769984722](https://github.com/ashubagri/Varta/actions/runs/50769984722) — success; 168 Python evidence tests, responsive/browser and Finder privacy/failure checks passed.
+- Exact-SHA GitLab mirror: [50769984815](https://github.com/ashubagri/Varta/actions/runs/50769984815) — success.
+- Independent reviewer still outstanding; [issue #128](https://github.com/ashubagri/Varta/issues/128) is open with no reviewer response.
