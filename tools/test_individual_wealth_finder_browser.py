@@ -54,6 +54,44 @@ def main():
                 assert dimensions["document"] <= dimensions["viewport"] + 2, f"Horizontal overflow at {width}px: {dimensions}"
                 assert dimensions["body"] <= dimensions["viewport"] + 2, f"Body overflow at {width}px: {dimensions}"
 
+            # Exercise every synthetic scenario's optional clue fields in the actual UI.
+            scenario_rows = json.loads((ROOT / "tools" / "fixtures" / "individual-wealth-finder-synthetic-scenarios.json").read_text(encoding="utf-8"))
+            assert len(scenario_rows) == 14
+            for scenario in scenario_rows:
+                page.locator("#clear").click()
+                clues = scenario["private_clues"]
+                field_map = {
+                    "holder": "holderName",
+                    "family_name": "familyName",
+                    "former_city": "oldAddress",
+                    "company": "company",
+                    "certificate_era": "certificateClue",
+                }
+                for clue_key, field_id in field_map.items():
+                    if clue_key in clues:
+                        page.locator(f"#{field_id}").fill(str(clues[clue_key]))
+                relation = clues.get("family_relation", "unknown")
+                if relation in ("father", "husband"):
+                    page.locator("#familyRelation").select_option(relation)
+                holding_map = {
+                    "physical_certificate": "physical",
+                    "possible_iepf_transfer": "iepf",
+                    "possible_unpaid_dividend": "dividend",
+                    "demat": "demat",
+                }
+                if clues.get("holding_type") in holding_map:
+                    page.locator("#holdingType").select_option(holding_map[clues["holding_type"]])
+                if clues.get("holder_status") == "deceased" or clues.get("relationship") == "synthetic_legal_heir":
+                    page.locator("#holderStatus").select_option("deceased")
+                elif clues.get("joint_holder_count"):
+                    page.locator("#holderStatus").select_option("joint")
+                for clue_key, field_id in field_map.items():
+                    if clue_key in clues:
+                        assert page.locator(f"#{field_id}").input_value() == str(clues[clue_key]), f"{scenario['id']} did not accept {clue_key}"
+                assert page.evaluate("Object.keys(localStorage).length + Object.keys(sessionStorage).length") == 0
+                assert page.evaluate("location.search === ''"), f"{scenario['id']} changed the URL"
+            page.locator("#clear").click()
+
             # Basic accessible structure: every form control has an associated label,
             # and primary actions expose readable names.
             for control in ["holderName", "nameVariants", "familyRelation", "familyName", "oldAddress", "company", "certificateClue", "holdingType", "holderStatus"]:
@@ -122,6 +160,8 @@ def main():
                 "oldAddress": "SYNTHETIC ADDRESS PRIVACY 839203",
                 "company": "SYNTHETIC ISSUER PRIVACY 839207",
                 "certificateClue": "SYNTHETIC CERTIFICATE DESCRIPTION 839206",
+                "holdingType": "demat",
+                "holderStatus": "deceased",
             }
             for field, value in sentinel_values.items():
                 page.locator(f"#{field}").fill(value)
