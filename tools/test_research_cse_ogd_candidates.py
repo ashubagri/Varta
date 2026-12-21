@@ -1,4 +1,4 @@
-""""Offline tests for the CSE-to-MCA OGD candidate resolver."""
+"""Offline tests for the CSE-to-MCA OGD candidate resolver."""
 import csv
 import tempfile
 import unittest
