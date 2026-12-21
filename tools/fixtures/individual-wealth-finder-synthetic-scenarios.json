@@ -1,0 +1,142 @@
+[
+  {
+    "id": "IWF-SYN-01",
+    "scenario": "exact_company_name",
+    "private_clues": {"company": "SYNTHETIC ORBIT TEXTILES LIMITED"},
+    "expected_public_behavior": "Search only issuer-name fields; return issuer evidence as a lead, never as personal ownership.",
+    "result_category": "issuer_public_evidence",
+    "verification_route": "official_issuer_or_rta",
+    "evidence_state": "partial",
+    "false_positive_control": "Require exact legal-entity context and source provenance."
+  },
+  {
+    "id": "IWF-SYN-02",
+    "scenario": "company_name_variant",
+    "private_clues": {"company": "Synthetic Orbit Textile Ltd"},
+    "expected_public_behavior": "Normalize harmless punctuation and suffix variants while preserving legal-entity ambiguity.",
+    "result_category": "issuer_public_evidence",
+    "verification_route": "official_issuer_or_rta",
+    "evidence_state": "partial",
+    "false_positive_control": "Do not merge entities solely because normalized names resemble each other."
+  },
+  {
+    "id": "IWF-SYN-03",
+    "scenario": "father_name_distinct_from_husband_name",
+    "private_clues": {"holder": "SYNTHETIC HOLDER A", "family_relation": "father", "family_name": "SYNTHETIC PARENT A"},
+    "expected_public_behavior": "Keep relationship type explicit; do not treat father and husband fields as interchangeable.",
+    "result_category": "official_personal_verification",
+    "verification_route": "official_mca_iepfa_search",
+    "evidence_state": "restricted",
+    "false_positive_control": "No personal-record match is claimed by VARTA."
+  },
+  {
+    "id": "IWF-SYN-04",
+    "scenario": "old_address_clue",
+    "private_clues": {"former_city": "SYNTHETIC OLD TOWN"},
+    "expected_public_behavior": "Retain address clue locally and never transmit or use it as an issuer match key.",
+    "result_category": "official_personal_verification",
+    "verification_route": "official_issuer_or_rta",
+    "evidence_state": "not_checked",
+    "false_positive_control": "A shared locality is not evidence of identity."
+  },
+  {
+    "id": "IWF-SYN-05",
+    "scenario": "joint_holders",
+    "private_clues": {"holder": "SYNTHETIC HOLDER B", "joint_holder_count": 2},
+    "expected_public_behavior": "Explain that order and all joint-holder identities must be verified against official folio records.",
+    "result_category": "physical_or_issuer_folio",
+    "verification_route": "official_issuer_or_rta",
+    "evidence_state": "restricted",
+    "false_positive_control": "Do not infer joint ownership from a single similar name."
+  },
+  {
+    "id": "IWF-SYN-06",
+    "scenario": "duplicate_common_names",
+    "private_clues": {"holder": "SYNTHETIC COMMON NAME"},
+    "expected_public_behavior": "Show ambiguity and request official verification; never rank a common-name coincidence as ownership.",
+    "result_category": "ambiguous_candidate",
+    "verification_route": "official_mca_iepfa_search",
+    "evidence_state": "conflicting",
+    "false_positive_control": "Name-only matches cannot be promoted to verified holdings."
+  },
+  {
+    "id": "IWF-SYN-07",
+    "scenario": "former_company_name_and_merger",
+    "private_clues": {"company": "SYNTHETIC LEGACY INDUSTRIES LIMITED"},
+    "expected_public_behavior": "Show predecessor/successor only when primary merger/name-change evidence supports the link.",
+    "result_category": "historical_issuer_security_trail",
+    "verification_route": "issuer_successor_and_rta",
+    "evidence_state": "unresolved",
+    "false_positive_control": "Preserve conflicting CIN, ISIN and effective-date evidence."
+  },
+  {
+    "id": "IWF-SYN-08",
+    "scenario": "physical_folio",
+    "private_clues": {"holding_type": "physical_certificate", "certificate_era": "synthetic_pre_1996"},
+    "expected_public_behavior": "Explain issuer/RTA physical-folio verification and safe document preparation without collecting certificate identifiers.",
+    "result_category": "physical_or_issuer_folio",
+    "verification_route": "official_issuer_or_rta",
+    "evidence_state": "not_checked",
+    "false_positive_control": "A certificate description alone does not establish a live holding."
+  },
+  {
+    "id": "IWF-SYN-09",
+    "scenario": "iepf_transferred_shares",
+    "private_clues": {"holding_type": "possible_iepf_transfer"},
+    "expected_public_behavior": "Direct personal lookup to official IEPFA/MCA; do not access restricted investor-wise attachments.",
+    "result_category": "iepf_transferred_shares_or_dividend",
+    "verification_route": "official_mca_iepfa_search",
+    "evidence_state": "restricted",
+    "false_positive_control": "Issuer-level filing evidence is not a personal entitlement confirmation."
+  },
+  {
+    "id": "IWF-SYN-10",
+    "scenario": "issuer_held_unpaid_dividend",
+    "private_clues": {"holding_type": "possible_unpaid_dividend"},
+    "expected_public_behavior": "Separate issuer-held unpaid dividend from amounts already transferred to IEPF.",
+    "result_category": "issuer_held_unpaid_dividend",
+    "verification_route": "official_issuer_or_rta",
+    "evidence_state": "partial",
+    "false_positive_control": "Aggregate company disclosure does not identify the claimant."
+  },
+  {
+    "id": "IWF-SYN-11",
+    "scenario": "demat_handoff",
+    "private_clues": {"holding_type": "demat"},
+    "expected_public_behavior": "Hand off to the investor's authorised DP/NSDL/CDSL channel; VARTA never requests credentials.",
+    "result_category": "demat_holding_or_corporate_action_credit",
+    "verification_route": "investor_authorised_dp_nsdl_cdsl",
+    "evidence_state": "restricted",
+    "false_positive_control": "No private demat account access or balance inference."
+  },
+  {
+    "id": "IWF-SYN-12",
+    "scenario": "missing_or_restricted_source",
+    "private_clues": {"company": "SYNTHETIC UNAVAILABLE ISSUER"},
+    "expected_public_behavior": "Display restricted, inaccessible, not checked or failed distinctly; never convert missing data to no holding.",
+    "result_category": "restricted_or_insufficient_data",
+    "verification_route": "official_issuer_or_rta",
+    "evidence_state": "restricted",
+    "false_positive_control": "Absence from the public index is not proof of absence."
+  },
+  {
+    "id": "IWF-SYN-13",
+    "scenario": "false_positive_candidate",
+    "private_clues": {"company": "SYNTHETIC ORBIT"},
+    "expected_public_behavior": "Explain weak similarity and suppress unsupported candidate ownership claims.",
+    "result_category": "ambiguous_candidate",
+    "verification_route": "official_issuer_or_rta",
+    "evidence_state": "unresolved",
+    "false_positive_control": "Reject candidates without a distinctive issuer-name/evidence match."
+  },
+  {
+    "id": "IWF-SYN-14",
+    "scenario": "deceased_holder_legal_heir",
+    "private_clues": {"holder_status": "deceased", "relationship": "synthetic_legal_heir"},
+    "expected_public_behavior": "Provide issuer/RTA transmission and succession-document guidance; keep identity and documents off VARTA.",
+    "result_category": "transmission_or_legal_heir_route",
+    "verification_route": "official_issuer_or_rta_and_iepfa_if_transferred",
+    "evidence_state": "not_checked",
+    "false_positive_control": "Do not assert heirship or entitlement without official document review."
+  }
+]
