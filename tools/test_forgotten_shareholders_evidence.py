@@ -1163,6 +1163,26 @@ class ForgottenShareholdersEvidenceTests(unittest.TestCase):
         self.assertEqual(feed["coverage"]["supplemental_issuer_cases"], 2)
 
 
+    def test_primary_issuer_successor_and_isin_crosswalks_keep_conflicts_explicit(self):
+        events = {row["event_id"]: row for row in read_rows(DATA / "company-name-successor-events.csv")}
+        ib = events["NAME-0001"]
+        self.assertEqual(ib["effective_date"], "2000-05-15")
+        self.assertEqual(ib["new_ISIN"], "INE162901016")
+        self.assertEqual(ib["demat_ISIN"], "INE678B01013")
+        self.assertEqual(ib["old_ISIN"], "")
+        self.assertIn("INE555201016 belongs to IB Industries", ib["review_note"])
+        acc = events["NAME-0004"]
+        self.assertEqual(acc["CIN"], "L26940MH1936PLC002515")
+        self.assertEqual(acc["effective_date"], "2006-09-01")
+        self.assertIn("ACC CEMENTS LIMITED", acc["alternate_old_name"])
+        self.assertIn("conflict", acc["review_note"].lower())
+        security = {row["record_id"]: row for row in read_rows(DATA / "issuer-security-history.csv")}
+        self.assertEqual(security["SEC-0116"]["varta_id"], "EXT-IBINFOTECH-001")
+        self.assertEqual(security["SEC-0116"]["identifier_value"], "INE162901016")
+        self.assertIn("predecessor ISIN", security["SEC-0116"]["what_it_does_not_prove"])
+        self.assertEqual(security["SEC-0119"]["identifier_value"], "INE009A01021")
+        self.assertEqual(security["SEC-0120"]["identifier_value"], "INE012A01025")
+
 if __name__ == "__main__":
     unittest.main()
 
