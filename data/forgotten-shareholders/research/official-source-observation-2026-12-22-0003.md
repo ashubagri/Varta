@@ -38,3 +38,16 @@ The same live alphabet-I page contains distinct entries for Infosys Technologies
 ## Acceptance impact
 
 This observation refreshes two official verification endpoints and records the currently visible SEBI ISIN rows. It does not close the known Infosys lifecycle gap, the Suven/Cohance CIN conflict, the ACC former-name conflict, or the 39-register row-level provenance/freshness requirement. No unique issuer count is inferred from mixed CSV rows. No private investor information was accessed or added.
+
+
+## SEBI investor FAQ — authoritative route cross-check
+
+- Document: SEBI Investor FAQ, Chapter VIII — Miscellaneous, January 2026 PDF, page 43.
+- Publisher: Securities and Exchange Board of India.
+- URL: https://www.sebi.gov.in/sebi_data/faqfiles/jan-2026/1767611333081.pdf#page=43
+- Retrieved: 22-Dec-2026.
+- The FAQ directs investors to BSE/NSE corporate-action and company-directory pages for dividend, annual-report, company and RTA details, and to MCA Master Data for company details. It separately describes checking listing status through exchange sources.
+- This provides a regulator-published verification-route cross-check for the Finder's official hand-offs. It does not establish any individual's shareholding, dividend entitlement or completeness of a public issuer register.
+- The FAQ is dated January 2026; the 22-Dec-2026 date is the retrieval date, not the document publication date.
+
+This strengthens the provenance for the Finder's guidance routes. It does not close row-level register provenance, historical successor-security conflicts or the independent review gate.
