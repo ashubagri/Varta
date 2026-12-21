@@ -160,13 +160,15 @@ def main():
                 "oldAddress": "SYNTHETIC ADDRESS PRIVACY 839203",
                 "company": "SYNTHETIC ISSUER PRIVACY 839207",
                 "certificateClue": "SYNTHETIC CERTIFICATE DESCRIPTION 839206",
-                "holdingType": "demat",
-                "holderStatus": "deceased",
             }
             for field, value in sentinel_values.items():
                 page.locator(f"#{field}").fill(value)
             page.locator("#familyRelation").select_option("father")
+            page.locator("#holdingType").select_option("demat")
+            page.locator("#holderStatus").select_option("deceased")
             sentinel_values["familyRelation"] = "father"
+            sentinel_values["holdingType"] = "demat"
+            sentinel_values["holderStatus"] = "deceased"
             page.locator("#find").click()
             page.wait_for_function("document.querySelector('#resultSummary').textContent.includes('record(s) matched') || document.querySelector('#resultSummary').textContent.includes('could not all be loaded')", timeout=30000)
             assert not page.locator("#resultsPanel").is_hidden()
