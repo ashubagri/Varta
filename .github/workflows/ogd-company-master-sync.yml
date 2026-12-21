@@ -1,8 +1,6 @@
 name: VARTA Government Company Data Sync
 
 on:
-  schedule:
-    - cron: "17 * * * *" # Every hour at minute 47 IST
   workflow_dispatch:
     inputs:
       refresh_cohort:
@@ -10,14 +8,6 @@ on:
         required: false
         default: false
         type: boolean
-  push:
-    branches:
-      - main
-    paths:
-      - ".github/workflows/ogd-company-master-sync.yml"
-      - "tools/import_ogd_company_master.py"
-      - "tools/run_ogd_company_master_windows.ps1"
-      - "data/forgotten-shareholders/sebi-vanishing-notice-1999.csv"
 
 permissions:
   contents: write
