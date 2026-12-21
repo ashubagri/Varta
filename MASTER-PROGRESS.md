@@ -446,3 +446,16 @@ The Finder is the only permitted VARTA development workstream until all acceptan
 **Detailed current handoff:** [data/forgotten-shareholders/handoffs/2026-12-21-individual-wealth-finder-acceptance.md](data/forgotten-shareholders/handoffs/2026-12-21-individual-wealth-finder-acceptance.md). Official MCA/IEPFA source refresh and exact-SHA run details are recorded there.
 
 **Next action:** inventory and close the missing Finder synthetic scenarios and coverage accounting. Re-fetch main before every edit, preserve concurrent work and unrelated PRs, rerun exact-SHA CI/Pages/live acceptance, and only then reassess completion. No other VARTA work may resume before acceptance.
+
+
+## 14:29 IST — Individual Wealth Finder only
+
+- Code checkpoint: `c00c925922a9a401814e42bedacfd95657fa3e1c`.
+- Latest handoff: [2026-12-21 14:29 Individual Wealth Finder run](data/forgotten-shareholders/handoffs/2026-12-21-1429-individual-wealth-finder-run.md).
+- Handoff commit: `5c53b583ea9b98c57774ad32be01c1904cc5d93e`.
+- Files changed in this run: `individual-wealth-finder.html`, `tools/test_individual_wealth_finder_browser.py`, this handoff, and this master progress record.
+- Finder page: genericized Hindi/Marwari company-history guidance, textarea styling, and complete privacy notice for holding-type and holder-status clues.
+- Browser tests: synthetic input exercise for all 14 fixture scenarios; case-specific public example removed; privacy sentinels include select clues; Playwright uses select_option for select fields.
+- Exact-head workflows for code SHA `c00c925922a9a401814e42bedacfd95657fa3e1c` were queued at 14:29 IST: site checks [50765559515](https://github.com/ashubagri/Varta/actions/runs/50765559515), Finder live acceptance [50765559523](https://github.com/ashubagri/Varta/actions/runs/50765559523), GitLab mirror [50765559524](https://github.com/ashubagri/Varta/actions/runs/50765559524). No latest-SHA Pages deployment or live verification is claimed yet.
+- Acceptance remains **NOT ACCEPTED**. Remaining blockers: exact-head CI/deployment; per-register provenance/freshness and row-count audit; primary-source reconciliation of issuer/successor/security links; independent privacy, false-positive and accessibility review; final completion report and user acceptance.
+- Keep all unrelated VARTA work paused. Do not resume until all ten Finder criteria pass.
