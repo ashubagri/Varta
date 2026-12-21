@@ -112,9 +112,9 @@ The audited snapshot contains:
 
 The evidence supports selected identity/name links, but it does not support a fully reconciled national security-lineage graph. Important open items include:
 
-1. **Hi-Tech Winding Systems → Gujarat Winding Systems:** issuer filings identify the former name, CIN and BSE scrip; the available BSE notice copy is hosted by a third party. Retrieve the original BSE archive notice and confirm depository/ISIN continuity.
-2. **Suven Pharmaceuticals → Cohance Lifesciences:** the issuer annual report identifies former/current names, current CIN and current ISIN. The legal effective date and old-ISIN continuity still require MCA and depository evidence.
-3. **Indian Beverages → IB Infotech Enterprises:** SEBI's ISIN directory supplies a name/ISIN cross-reference, but the effective legal name-change date and depository confirmation are not established by that row alone.
+1. **Hi-Tech Winding Systems → Gujarat Winding Systems:** issuer filings identify the former name, CIN and BSE scrip; the available copy is hosted by a third party, not the original BSE archive. Legal name link remains issuer-declared; retrieve the original BSE notice and MCA name-change filing. No ISIN continuity is inferred.
+2. **Suven Pharmaceuticals → Cohance Lifesciences:** primary 2025 issuer/exchange filings now establish the merger of unlisted Cohance into listed Suven effective 01-May-2025, listed issuer name change effective 07-May-2025, NSE/BSE name-symbol trading change effective 19-May-2025, BSE scrip 543064 unchanged and listed equity ISIN INE03QK01018 unchanged. The old SEBI offer statement reports Suven CIN L24299TG2018PLC128171; the current Cohance annual report reports CIN L24299MH2018PLC422236. The CIN difference remains unresolved pending certified MCA registered-office/name history. Do not conflate the unlisted Cohance transferor with the surviving listed issuer.
+3. **Indian Beverages → IB Infotech Enterprises:** corrected using SEBI's 2013 detailed public statement and SEBI's ISIN directory. Legal name change is effective 15-May-2000; CIN L30006MH1987PLC045529; active equity ISIN INE162901016; separate Demat ISIN field INE678B01013. The earlier record incorrectly assigned INE555201016 (which the same SEBI directory lists for IB Industries Ltd.) as the successor and treated the demat field as a predecessor ISIN. No predecessor ISIN is asserted.
 4. **ACC / The Associated Cement Companies:** the issuer report supports the historical name abridgement in 2006; exact effective date and certified MCA change record remain outstanding.
 5. **Birla Jute → Birla Corporation:** issuer history and an ROC certificate support the name chronology; no old/new ISIN continuity or specific physical-certificate conversion is inferred.
 6. **Infosys historical names:** issuer announcement and Form 20-F support the name chronology; the old/new security identifier chain is not fully captured.
@@ -122,7 +122,7 @@ The evidence supports selected identity/name links, but it does not support a fu
 8. **Historical CSE/DSE issuers:** several rows preserve contradictory listing dates and statuses (for example, CSE profile “Suspended” versus CSE database “De-listed”). Those observations must remain separate until the operative order and security history resolve them.
 9. **NSE suspension/delisting timelines:** the SecUR records include separate suspension notices and later delisting-order dates whose chronology is explicitly unresolved. Do not collapse them into one event.
 
-The issuer-verification register includes unresolved, provisional, conflicting and secondary-only assessments. At least one CIN-prefix conflict is explicitly unresolved; two candidate identities are marked “do not merge.” The 1999 SEBI notice name, a similar modern company name, an exchange code or an active ISIN alone is not enough to prove legal succession or physical-certificate continuity.
+The issuer-verification register includes unresolved, provisional, conflicting and secondary-only assessments. Two security-history records were added for the Suven/Cohance listed share class and IB Infotech; these strengthen specific primary-source links but do not close the remaining nationwide lineage gaps. At least one CIN-prefix conflict is explicitly unresolved; two candidate identities are marked “do not merge.” The 1999 SEBI notice name, a similar modern company name, an exchange code or an active ISIN alone is not enough to prove legal succession or physical-certificate continuity.
 
 **Conclusion:** historical lineage reconciliation is partial, not complete. Unresolved/conflicting links are retained as such; no holder entitlement is inferred.
 
@@ -175,9 +175,16 @@ Prohibited descriptions:
 ## 7. Remaining closure conditions
 
 1. Provenance-status and VARTA review-date fields are now added to the issuer-year, RTA, identity and verification registers; the alias evidence date mapping is corrected. Rows without source URLs remain explicitly unresolved/workqueue/access-blocked rather than being filled with invented links. Retrieve primary source documents to close remaining gaps.
-2. Retrieve/verify original primary records for the outstanding name-change, exchange-status, ISIN and depository continuity conflicts listed above.
+2. Retrieve the original BSE archive notice and certified MCA name-history records for Hi-Tech Winding Systems; resolve the Suven/Cohance CIN discrepancy using certified MCA records; continue the remaining ISIN/depository crosswalks listed above.
 3. Obtain a genuinely independent reviewer for privacy, false-positive and accessibility sign-off, including screen-reader/keyboard review and documented findings.
 4. Keep private investor-level searches on official authenticated channels; do not build or imply a public personal-investor database.
 5. Re-run exact-main CI/Pages/live acceptance after any changes and update this report with the new SHA.
 
 **Final verdict:** The deployed public-evidence Finder has passed its exact-main technical deployment and browser gate. It is accepted only for the narrow issuer-evidence and official-handoff scope stated above. The broader completion request is **not fully accepted** until the remaining provenance, lineage and independent-review conditions are closed.
+
+
+## 8. Primary-source lineage corrections added in follow-up audit
+
+- **Indian Beverages / IB Infotech:** the previous row's ISIN mapping was incorrect. SEBI's 2013 detailed public statement confirms CIN L30006MH1987PLC045529 and the name change effective 15-May-2000. The SEBI ISIN directory distinguishes active equity ISIN INE162901016 from Demat ISIN INE678B01013. INE555201016 belongs to IB Industries Ltd. The record now leaves predecessor ISIN blank and records the separate demat identifier.
+- **Suven / Cohance:** primary sources establish the merger effective 01-May-2025, listed issuer name change effective 07-May-2025 and exchange trading name/symbol effective 19-May-2025. BSE scrip 543064 and listed equity ISIN INE03QK01018 remain the same. The old and current CIN values differ across the 2022 SEBI offer statement and 2025 annual report; this remains explicitly unresolved until certified MCA history is obtained.
+- An independent-review request is open as [VARTA issue #128](https://github.com/ashubagri/Varta/issues/128). It requests synthetic-data-only review and does not claim an independent sign-off.

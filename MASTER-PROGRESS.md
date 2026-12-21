@@ -482,3 +482,11 @@ The Finder is the only permitted VARTA development workstream until all acceptan
 - Added `provenance_status` and `varta_reviewed_on=2026-12-21` to issuer-year coverage, RTA contact directory, issuer identity evidence, issuer verification and issuer RTA contacts. Added the audit date to all 14 issuer-alias evidence rows.
 - Corrected Finder metadata so issuer-alias evidence uses `varta_reviewed_on`, not `relationship_type`, as its date field.
 - Missing sources remain explicit access blockers, workqueue-only or unresolved records; no URLs were invented.
+
+
+### 21 December 2026 — primary-source security-lineage corrections
+
+- Corrected NAME-0001 Indian Beverages → IB Infotech: SEBI DPS confirms 15-May-2000 legal name change and CIN L30006MH1987PLC045529; SEBI directory distinguishes active ISIN INE162901016 from Demat ISIN INE678B01013. Removed incorrect predecessor/successor ISIN mapping; INE555201016 is IB Industries Ltd.
+- Updated NAME-0003 Suven → Cohance: merger effective 01-May-2025; name change 07-May-2025; NSE/BSE trading name change 19-May-2025; BSE scrip 543064 and equity ISIN INE03QK01018 retained. Old/current CIN mismatch is explicitly unresolved pending certified MCA history.
+- Added two primary-source security-history rows (SEC-0115 and SEC-0116). Security history now has 116 rows.
+- Public independent-review request: [GitHub issue #128](https://github.com/ashubagri/Varta/issues/128); no reviewer sign-off claimed.
