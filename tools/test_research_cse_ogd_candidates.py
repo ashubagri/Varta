@@ -1,4 +1,4 @@
-"""Offline tests for the CSE-to-MCA OGD candidate resolver."""
+""""Offline tests for the CSE-to-MCA OGD candidate resolver."""
 import csv
 import tempfile
 import unittest
@@ -53,15 +53,16 @@ class CSEOGDCandidateTests(unittest.TestCase):
         self.assertTrue(first["cse_research_id"])
         self.assertTrue(first["historical_company_name"])
 
-    def test_hourly_workflow_is_scheduled_and_manual(self):
+    def test_unrelated_workflow_is_manual_only_while_finder_is_priority(self):
         root = Path(__file__).resolve().parents[1]
         workflow = (root / ".github/workflows/mca-cse-ogd-issuer-research.yml").read_text(encoding="utf-8")
-        self.assertIn("workflow_dispatch:",workflow)
-        self.assertIn('cron: "37 * * * *"',workflow)
-        self.assertIn("secrets.DATA_GOV_IN_API_KEY",workflow)
-        self.assertNotIn("echo $DATA_GOV_IN_API_KEY",workflow)
-        self.assertIn("if: always()",workflow)
-        self.assertIn("Commit CSE candidate checkpoint, including partial results",workflow)
+        self.assertIn("workflow_dispatch:", workflow)
+        self.assertNotIn("\n  schedule:", workflow)
+        self.assertNotIn("\n  push:", workflow)
+        self.assertIn("secrets.DATA_GOV_IN_API_KEY", workflow)
+        self.assertNotIn("echo $DATA_GOV_IN_API_KEY", workflow)
+        self.assertIn("if: always()", workflow)
+        self.assertIn("Commit CSE candidate checkpoint, including partial results", workflow)
 
 if __name__ == "__main__":
     unittest.main()
