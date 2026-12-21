@@ -1,7 +1,7 @@
 # VARTA Individual Wealth Finder — final acceptance report
 
 **Audit date:** 21 December 2026 (IST)  
-**Audited code/data baseline:** `8265d6ce6a0c064fc55bfeab83367d440758d986`  
+**Audited code/data baseline:** `62cb3a737f1fdcd100e9a9dd1db2f45bb6e1953b`  
 **Repository:** https://github.com/ashubagri/Varta  
 **Decision:** **Scope-limited technical acceptance; full requested acceptance withheld.**
 
@@ -15,14 +15,14 @@ The technical deployment/browser gate is passed. The requested overall completio
 
 ## 1. Exact-main deployment and browser acceptance
 
-Audited baseline SHA: `8265d6ce6a0c064fc55bfeab83367d440758d986`.
+Audited baseline SHA: `62cb3a737f1fdcd100e9a9dd1db2f45bb6e1953b`.
 
 | Check | Result | Evidence |
 |---|---|---|
-| GitHub Pages deployment for exact SHA | **Passed** | [Pages run 50766294180](https://github.com/ashubagri/Varta/actions/runs/50766294180) |
-| Finder live-browser acceptance for exact SHA | **Passed** | [Live acceptance run 50766295630](https://github.com/ashubagri/Varta/actions/runs/50766295630) |
-| Site checks for exact SHA | **Passed** | [Site checks run 50766295446](https://github.com/ashubagri/Varta/actions/runs/50766295446) |
-| GitLab mirror | **Passed** | [Mirror run 50766295713](https://github.com/ashubagri/Varta/actions/runs/50766295713) |
+| GitHub Pages deployment for exact SHA | **Passed** | [Pages run 50769109285](https://github.com/ashubagri/Varta/actions/runs/50769109285) |
+| Finder live-browser acceptance for exact SHA | **Passed** | [Live acceptance run 50769111201](https://github.com/ashubagri/Varta/actions/runs/50769111201) |
+| Site checks for exact SHA | **Passed** | [Site checks run 50769111291](https://github.com/ashubagri/Varta/actions/runs/50769111291) |
+| GitLab mirror | **Passed** | [Mirror run 50769111351](https://github.com/ashubagri/Varta/actions/runs/50769111351) |
 
 Live-browser test output confirms:
 - Forgotten Shareholders → Individual Wealth Finder click-through.
@@ -37,7 +37,7 @@ Site-check output confirms:
 - Finder privacy/failure-state browser checks passed, including 39 source-register loads, duplicate-name separation, unsafe-link rejection, partial-source failure, no-result, clear, keyboard and contrast checks.
 - HTML/local-link validation and XML sitemap validation passed.
 
-The skip-link test was corrected to reload the document before measuring the first Tab key, so it starts from a clean focus state rather than the last form control clicked. The subsequent exact-main workflow passed.
+The skip-link test was corrected to reload the document before measuring the first Tab key, so it starts from a clean focus state rather than the last form control clicked. The final exact-main site check also passed all 168 Python evidence tests, 87 responsive page/viewport checks, nine recovery-journey smoke checks, and the Finder's 39-register privacy/failure-state browser checks.
 
 Live entry points:
 - https://ashubagri.github.io/Varta/individual-wealth-finder.html
@@ -58,7 +58,7 @@ The “source links” column below counts populated values in the URL field con
 | 1 | issuer-dividend-disclosures.csv | 46 | 46 | disclosure_date: 2022-08-26 to 2026-12-17 |
 | 2 | iepf-public-disclosures.csv | 23 | 23 | publication_date: 2022-09-02 to 2026-12-17 |
 | 3 | corporate-action-history.csv | 8 | 8 | effective_date: 2003-02-20 to 2026-12-11 |
-| 4 | company-name-successor-events.csv | 12 | 12 | effective_date: 1983-02-07 to 2025-02-20; some source dates are stated as “not stated” or month/year only |
+| 4 | company-name-successor-events.csv | 12 | 12 | effective_date: 1983-02-07 to 2025-05-07; some source dates are stated as “not stated” or month/year only |
 | 5 | company-history-events.csv | 33 | 33 | effective_date: 1994-10-24 to 2026-11-18 |
 | 6 | company-identity-aliases.csv | 84 | 0 | No effective_date populated; candidate alias register, not a primary-source ledger |
 | 7 | issuer-alias-evidence-register.csv | 14 | 14 | varta_reviewed_on: 2026-12-21; relationship_type is no longer treated as a date |
@@ -149,7 +149,7 @@ These are repository CI/browser tests and an internal source/data audit. They do
 
 | Requested item | Status |
 |---|---|
-| Successful exact-main Pages deployment | **Passed** for SHA 8265d6ce6a0c064fc55bfeab83367d440758d986 |
+| Successful exact-main Pages deployment | **Passed** for SHA 62cb3a737f1fdcd100e9a9dd1db2f45bb6e1953b |
 | Live browser test of published Finder | **Passed** for the same SHA |
 | Verify all 39 public registers | **File presence/parse/row-count audit passed**; direct source-link completeness and live source revalidation remain partial |
 | Verify row counts | **Passed**; corrected snapshot total is 2,831 |
@@ -175,7 +175,7 @@ Prohibited descriptions:
 ## 7. Remaining closure conditions
 
 1. Provenance-status and VARTA review-date fields are now added to the issuer-year, RTA, identity and verification registers; the alias evidence date mapping is corrected. Rows without source URLs remain explicitly unresolved/workqueue/access-blocked rather than being filled with invented links. Retrieve primary source documents to close remaining gaps.
-2. Retrieve the original BSE archive notice and certified MCA name-history records for Hi-Tech Winding Systems; resolve the Suven/Cohance CIN discrepancy using certified MCA records; continue the remaining ISIN/depository crosswalks listed above.
+2. Retrieve the original BSE archive notice and certified MCA name-history records for Hi-Tech Winding Systems; resolve the Suven/Cohance CIN discrepancy and ACC former-name discrepancy using certified MCA records; continue the Infosys old/current ISIN and remaining depository crosswalks listed above.
 3. Obtain a genuinely independent reviewer for privacy, false-positive and accessibility sign-off, including screen-reader/keyboard review and documented findings.
 4. Keep private investor-level searches on official authenticated channels; do not build or imply a public personal-investor database.
 5. Re-run exact-main CI/Pages/live acceptance after any changes and update this report with the new SHA.
@@ -188,4 +188,9 @@ Prohibited descriptions:
 - **Indian Beverages / IB Infotech:** the previous row's ISIN mapping was incorrect. SEBI's 2013 detailed public statement confirms CIN L30006MH1987PLC045529 and the name change effective 15-May-2000. The SEBI ISIN directory distinguishes active equity ISIN INE162901016 from Demat ISIN INE678B01013. INE555201016 belongs to IB Industries Ltd. The record now leaves predecessor ISIN blank and records the separate demat identifier.
 - **Suven / Cohance:** primary sources establish the merger effective 01-May-2025, listed issuer name change effective 07-May-2025 and exchange trading name/symbol effective 19-May-2025. BSE scrip 543064 and listed equity ISIN INE03QK01018 remain the same. The old and current CIN values differ across the 2022 SEBI offer statement and 2025 annual report; this remains explicitly unresolved until certified MCA history is obtained.
 - An independent-review request is open as [VARTA issue #128](https://github.com/ashubagri/Varta/issues/128). It requests synthetic-data-only review and does not claim an independent sign-off.
-\n\n## 9. ACC and Infosys primary-source corrections\n\n- **ACC:** corrected the prior VARTA CIN from the erroneous `L26940GJ1936PLC149771` to the SEBI-confirmed `L26940MH1936PLC002515`. SEBI 2017 and 2022 records agree on the 01-Sep-2006 effective name change but conflict on whether the predecessor name was The Associated Cement Companies Limited or ACC Cements Limited. Both names remain searchable and explicitly conflicted pending certified ROC history. Current equity ISIN: `INE012A01025`.\n- **Infosys:** separate SEBI directory records for FV Rs.10 and FV Rs.5 under Infosys Technologies Limited are recorded separately from current Infosys Limited ISIN `INE009A01021`. No ISIN succession or physical certificate conversion is inferred without depository lifecycle evidence.\n
+
+
+## 9. ACC and Infosys primary-source corrections
+
+- **ACC:** corrected the prior VARTA CIN from the erroneous `L26940GJ1936PLC149771` to the SEBI-confirmed `L26940MH1936PLC002515`. SEBI 2017 and 2022 records agree on the 01-Sep-2006 effective name change but conflict on whether the predecessor name was The Associated Cement Companies Limited or ACC Cements Limited. Both names remain searchable and explicitly conflicted pending certified ROC history. Current equity ISIN: `INE012A01025`.
+- **Infosys:** separate SEBI directory records for FV Rs.10 and FV Rs.5 under Infosys Technologies Limited are recorded separately from current Infosys Limited ISIN `INE009A01021`. No ISIN succession or physical certificate conversion is inferred without depository lifecycle evidence.

@@ -488,6 +488,24 @@ The Finder is the only permitted VARTA development workstream until all acceptan
 
 - Corrected NAME-0001 Indian Beverages → IB Infotech: SEBI DPS confirms 15-May-2000 legal name change and CIN L30006MH1987PLC045529; SEBI directory distinguishes active ISIN INE162901016 from Demat ISIN INE678B01013. Removed incorrect predecessor/successor ISIN mapping; INE555201016 is IB Industries Ltd.
 - Updated NAME-0003 Suven → Cohance: merger effective 01-May-2025; name change 07-May-2025; NSE/BSE trading name change 19-May-2025; BSE scrip 543064 and equity ISIN INE03QK01018 retained. Old/current CIN mismatch is explicitly unresolved pending certified MCA history.
-- Added two primary-source security-history rows (SEC-0115 and SEC-0116). Security history now has 116 rows.
+- Rebuilt the valid 114-row security-history base, added SEC-0115–SEC-0120 and corrected the ACC CIN. Security history now has 120 rows.
 - Public independent-review request: [GitHub issue #128](https://github.com/ashubagri/Varta/issues/128); no reviewer sign-off claimed.
-\n\n### 21 December 2026 — ACC and Infosys identity corrections\n\n- Corrected ACC CIN across active identity, verification, alias, successor-event and security-history records from `L26940GJ1936PLC149771` to primary-source-confirmed `L26940MH1936PLC002515`. SEBI 2017/2022 filings conflict on former legal name but agree on 01-Sep-2006 effective change to ACC Limited; both variants retained as searchable leads. Current equity ISIN INE012A01025.\n- Added separate Infosys historical SEBI ISIN directory records (FV Rs.10 and FV Rs.5) and current ISIN INE009A01021; no old-to-current ISIN link asserted.\n- Rebuilt issuer-security-history from the last valid 114-row snapshot, corrected malformed appended records, and added six primary-source security rows (SEC-0115–SEC-0120). Total: 120 rows.\n- Independent review request: [GitHub issue #128](https://github.com/ashubagri/Varta/issues/128).\n
+
+
+### 21 December 2026 — ACC and Infosys identity corrections
+
+- Corrected ACC CIN across active identity, verification, alias, successor-event and security-history records from `L26940GJ1936PLC149771` to primary-source-confirmed `L26940MH1936PLC002515`. SEBI 2017/2022 filings conflict on former legal name but agree on 01-Sep-2006 effective change to ACC Limited; both variants retained as searchable leads. Current equity ISIN INE012A01025.
+- Added separate Infosys historical SEBI ISIN directory records (FV Rs.10 and FV Rs.5) and current ISIN INE009A01021; no old-to-current ISIN link asserted.
+- Rebuilt issuer-security-history from the last valid 114-row snapshot, corrected malformed appended records, and added six primary-source security rows (SEC-0115–SEC-0120). Total: 120 rows.
+- Independent review request: [GitHub issue #128](https://github.com/ashubagri/Varta/issues/128).
+
+
+### 21 December 2026 — exact-main verification after provenance and lineage corrections
+
+- Code/data baseline: `62cb3a737f1fdcd100e9a9dd1db2f45bb6e1953b`.
+- Exact-SHA Pages deployment: [50769109285](https://github.com/ashubagri/Varta/actions/runs/50769109285) — success.
+- Exact-SHA live Finder acceptance: [50769111201](https://github.com/ashubagri/Varta/actions/runs/50769111201) — success; 390px mobile and 1366px desktop, official links, Hindi/Marwari and synthetic clue privacy checks passed.
+- Exact-SHA site checks: [50769111291](https://github.com/ashubagri/Varta/actions/runs/50769111291) — success; 168 Python evidence tests, 87 responsive checks, nine recovery-journey smoke checks, 39-register Finder privacy/failure tests, HTML/local-link and sitemap validation passed.
+- Exact-SHA GitLab mirror: [50769111351](https://github.com/ashubagri/Varta/actions/runs/50769111351) — success.
+- Public independent-review request [issue #128](https://github.com/ashubagri/Varta/issues/128) remains open with no reviewer response. Do not mark independent review complete.
+- Scope remains limited to public issuer-level evidence and official personal-verification handoffs; no exhaustive nationwide personal-investor discovery claim.
