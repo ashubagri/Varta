@@ -75,8 +75,8 @@ class IndividualWealthFinderSyntheticScenarioTests(unittest.TestCase):
                 for index, child in enumerate(value):
                     walk(child, f"{path}[{index}]")
             elif isinstance(value, str):
-                self.assertNotRegex(value, r"(?i)\\b(?:PAN|Aadhaar|OTP)\\s*[:=]")
-                self.assertNotRegex(value, r"\\b[A-Z]{5}[0-9]{4}[A-Z]\\b")
+                self.assertNotRegex(value, r"(?i)\b(?:PAN|Aadhaar|OTP)\s*[:=]")
+                self.assertNotRegex(value, r"\b[A-Z]{5}[0-9]{4}[A-Z]\b")
         walk(self.rows)
 
     def test_father_and_husband_are_not_collapsed(self):
