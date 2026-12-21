@@ -187,5 +187,61 @@ class IndividualWealthFinderPrivacyTests(unittest.TestCase):
             self.assertIn(phrase, self.html.lower())
 
 
+    def test_all_39_public_registers_match_audited_row_counts_and_have_no_exact_duplicate_rows(self):
+        expected_rows = {
+            "issuer-dividend-disclosures.csv": 46,
+            "iepf-public-disclosures.csv": 23,
+            "corporate-action-history.csv": 8,
+            "company-name-successor-events.csv": 12,
+            "company-history-events.csv": 33,
+            "company-identity-aliases.csv": 84,
+            "issuer-alias-evidence-register.csv": 14,
+            "issuer-identity-evidence.csv": 115,
+            "issuer-security-history.csv": 120,
+            "historical-listing-evidence.csv": 63,
+            "delisting-evidence-register.csv": 155,
+            "iepf-issuer-filing-index.csv": 164,
+            "issuer-iepfevidence-register.csv": 18,
+            "issuer-year-coverage.csv": 352,
+            "issuer-rta-contact-directory.csv": 71,
+            "issuer-rta-contacts.csv": 5,
+            "issuer-rta-evidence.csv": 6,
+            "issuer-verification-register.csv": 136,
+            "bse-2017-delisting-55.csv": 55,
+            "bse-2023-compulsory-delisting-73.csv": 73,
+            "bse-delisting-status-corrections.csv": 8,
+            "cse-2023-rule21b-delist.csv": 217,
+            "cse-217-issuer-research-queue.csv": 217,
+            "cse-217-ogd-company-master-candidates.csv": 228,
+            "nse-70-cohort-index-crosscheck-2026-12-11.csv": 70,
+            "nse-delisting-committee-order-index.csv": 32,
+            "nse-delisting-committee-orders-2016-2018.csv": 74,
+            "nse-delisting-committee-orders-2020.csv": 27,
+            "nse-scheme-document-index-sample.csv": 20,
+            "sebi-capital-market-debarment-1999.csv": 49,
+            "sebi-debarred-companies-1999.csv": 49,
+            "sebi-vanishing-notice-1999.csv": 70,
+            "ogd-company-master-candidates.csv": 70,
+            "lok-sabha-2000-142-company-status-crosswalk.csv": 49,
+            "lok-sabha-2000-not-traceable-24-crosswalk.csv": 13,
+            "regional-exchange-register.csv": 24,
+            "national-source-coverage-register.csv": 10,
+            "official-data-access-register.csv": 53,
+            "rta-directory.csv": 4,
+        }
+        self.assertEqual(len(expected_rows), 39)
+        total_rows = 0
+        for filename, expected_count in expected_rows.items():
+            path = ROOT / "data" / "forgotten-shareholders" / filename
+            with self.subTest(register=filename):
+                with path.open(encoding="utf-8-sig", newline="") as handle:
+                    rows = list(csv.DictReader(handle))
+                self.assertEqual(len(rows), expected_count)
+                self.assertEqual(len(rows), len({tuple(sorted(row.items())) for row in rows}),
+                                 "Exact duplicate full rows must be reviewed, not silently retained")
+                total_rows += len(rows)
+        self.assertEqual(total_rows, 2837)
+
+
 if __name__ == "__main__":
     unittest.main()
