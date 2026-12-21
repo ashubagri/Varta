@@ -51,7 +51,7 @@ All 39 CSV files declared by the Finder were fetched from the audited GitHub mai
 
 This corrects the older 2,821-row figure in the 20-Dec report. The count is a mixed-record total, not a unique-issuer count, not a verified-identity count, and not a count of investor holdings or claims.
 
-The “source links” column below counts populated values in the URL field configured for that register. It does not certify that the link is still live or that the linked source independently proves every field in the row. Across the 39 files, **2,293 of 2,831 rows** have a value in that configured source URL field; **538 do not**. Some workqueue/candidate rows intentionally have no direct source URL, and some registers carry additional source notes/URLs in other columns. Therefore, the audit does not claim complete row-level provenance.
+The “source links” column below counts populated values in the URL field configured for that register. It does not certify that the link is still live or that the linked source independently proves every field in the row. Across the 39 files, **2,293 rows** have a value in the configured direct-source URL field. **454 rows in registers that define a URL field have that field blank**; 13 of those have a URL in another column and 441 have no other URL recorded. A further **84 company-identity-aliases.csv rows have no configured direct-source URL field at all**, because that file is a candidate-alias register, not an evidence ledger. Thus 538 rows in total lack a populated configured direct-source URL, but 84 are not missing values in a configured field.
 
 | # | Register | Rows | Configured source URL rows | Date / vintage field and observed range |
 |---:|---|---:|---:|---|
@@ -61,7 +61,7 @@ The “source links” column below counts populated values in the URL field con
 | 4 | company-name-successor-events.csv | 12 | 12 | effective_date: 1983-02-07 to 2025-02-20; some source dates are stated as “not stated” or month/year only |
 | 5 | company-history-events.csv | 33 | 33 | effective_date: 1994-10-24 to 2026-11-18 |
 | 6 | company-identity-aliases.csv | 84 | 0 | No effective_date populated; candidate alias register, not a primary-source ledger |
-| 7 | issuer-alias-evidence-register.csv | 14 | 14 | Configured date field is relationship_type, not a date; source date needs a schema correction |
+| 7 | issuer-alias-evidence-register.csv | 14 | 14 | varta_reviewed_on: 2026-12-21; relationship_type is no longer treated as a date |
 | 8 | issuer-identity-evidence.csv | 115 | 105 | No configured date field; row-level evidence status and next-verification notes are present |
 | 9 | issuer-security-history.csv | 114 | 114 | effective_or_observed_date: 1937-04-21 to 2026-12-09 |
 | 10 | historical-listing-evidence.csv | 63 | 63 | listing_or_admission_date: 1986-11-13 to 1997-03-02 |
@@ -97,7 +97,7 @@ The “source links” column below counts populated values in the URL field con
 
 ### Freshness conclusion
 
-The files are present and parseable, but the table's date range is not equivalent to a live freshness guarantee. Many records are historical event dates by design (1999 SEBI notice, 2000 Lok Sabha records, old delisting notices). Some registers lack a proper retrieval/review date field, and some source rows have no direct URL. The OGD company-master candidate source has an underlying-data vintage limitation: the catalogue's 2026 update date must not be confused with the underlying company-data cutoff of 2023-11-03. The national coverage register itself records several sources as partial, not started, or linked without bulk extraction.
+The files are present and parseable, but the table's date range is not equivalent to a live freshness guarantee. A `varta_reviewed_on` audit field dated 2026-12-21 was added to the alias-evidence, issuer-year, RTA-directory, identity-evidence, issuer-verification and RTA-contact registers. This records the current audit pass only; it does not mean an underlying annual report, RTA mandate or identity was newly verified. Many records are historical event dates by design (1999 SEBI notice, 2000 Lok Sabha records, old delisting notices). Some registers lack a proper retrieval/review date field, and some source rows have no direct URL. The OGD company-master candidate source has an underlying-data vintage limitation: the catalogue's 2026 update date must not be confused with the underlying company-data cutoff of 2023-11-03. The national coverage register itself records several sources as partial, not started, or linked without bulk extraction.
 
 No nationwide issuer denominator is established. The 70-name SEBI cohort, 217-company CSE notice, 228 CSE/OGD candidate rows and 2,831 mixed records must not be added together as unique nationwide companies.
 
@@ -153,7 +153,7 @@ These are repository CI/browser tests and an internal source/data audit. They do
 | Live browser test of published Finder | **Passed** for the same SHA |
 | Verify all 39 public registers | **File presence/parse/row-count audit passed**; direct source-link completeness and live source revalidation remain partial |
 | Verify row counts | **Passed**; corrected snapshot total is 2,831 |
-| Verify freshness and provenance | **Partial**; historic dates and review-date gaps are disclosed; 538 rows lack a value in their configured direct-source URL field |
+| Verify freshness and provenance | **Partial**; historic dates and review-date gaps are disclosed; 454 rows in registers with a configured URL field have that field blank; 84 alias-candidate rows have no configured URL field |
 | Reconcile historical company/successor-security relationships against primary evidence | **Partial**; supported links are identified, unresolved conflicts and ISIN continuity gaps remain |
 | Independent privacy/false-positive/accessibility review | **Not certified**; automated/internal tests passed, external independent review not obtained |
 | Publish final acceptance report | **Published by this report** |
@@ -174,7 +174,7 @@ Prohibited descriptions:
 
 ## 7. Remaining closure conditions
 
-1. Add direct-source URLs or an explicit “no direct public source / workqueue only” reason to rows that currently have no configured source URL; correct the date-field schema for issuer-alias evidence and add review dates to registers that lack them.
+1. Provenance-status and VARTA review-date fields are now added to the issuer-year, RTA, identity and verification registers; the alias evidence date mapping is corrected. Rows without source URLs remain explicitly unresolved/workqueue/access-blocked rather than being filled with invented links. Retrieve primary source documents to close remaining gaps.
 2. Retrieve/verify original primary records for the outstanding name-change, exchange-status, ISIN and depository continuity conflicts listed above.
 3. Obtain a genuinely independent reviewer for privacy, false-positive and accessibility sign-off, including screen-reader/keyboard review and documented findings.
 4. Keep private investor-level searches on official authenticated channels; do not build or imply a public personal-investor database.
