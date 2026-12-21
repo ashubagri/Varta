@@ -53,3 +53,10 @@ No personal/client identifiers were added. No emails were sent, registrars conta
 ## Next action
 
 Obtain an external independent reviewer for privacy, false-positive and accessibility sign-off; close only those provenance and historical-security items that can be supported by primary evidence; then repeat exact-main acceptance. Do not resume unrelated VARTA work until every required acceptance gate and user acceptance are evidenced.
+
+
+## Follow-up in the same completion sprint
+
+- Added `data/forgotten-shareholders/research/independent-reviewer-checklist.md` in commit `9ef1cbc697f9ef28886dd9e3ebbdfb1232552211`. It gives an external reviewer reproducible privacy, false-positive, provenance, accessibility and security checks, required evidence, and a sign-off attestation. It deliberately contains no reviewer identity or fabricated result.
+- The hourly VARTA Individual Wealth Finder automation was updated and remains enabled in Asia/Kolkata. It now targets all remaining release gates A–H, requires an external human sign-off, rechecks current main and exact-SHA workflows each run, and is instructed to stop recommending further work only after genuine final acceptance. Immediate run was also requested.
+- At main SHA `86d93b4369080ba3e4f70c32c32c668f02b80e7d`, exact-SHA site checks, Pages deployment, Finder live acceptance, CodeQL and GitLab mirror all completed successfully. The later reviewer-checklist commit has triggered a fresh workflow cycle; its exact-SHA results must be rechecked before release acceptance.
