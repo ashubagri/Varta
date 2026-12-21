@@ -225,7 +225,7 @@ class IndividualWealthFinderPrivacyTests(unittest.TestCase):
             "lok-sabha-2000-142-company-status-crosswalk.csv": 49,
             "lok-sabha-2000-not-traceable-24-crosswalk.csv": 13,
             "regional-exchange-register.csv": 24,
-            "national-source-coverage-register.csv": 10,
+            "national-source-coverage-register.csv": 11,
             "official-data-access-register.csv": 53,
             "rta-directory.csv": 4,
         }
@@ -240,7 +240,7 @@ class IndividualWealthFinderPrivacyTests(unittest.TestCase):
                 self.assertEqual(len(rows), len({tuple(sorted(row.items())) for row in rows}),
                                  "Exact duplicate full rows must be reviewed, not silently retained")
                 total_rows += len(rows)
-        self.assertEqual(total_rows, 2837)
+        self.assertEqual(total_rows, 2838)
 
 
 if __name__ == "__main__":
