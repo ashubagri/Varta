@@ -4,6 +4,7 @@ Uses synthetic sentinel values only. Verifies browser-local handling, fixed publ
 CSV requests, no URL/storage leakage, clear/no-result/error states and keyboard navigation, landmarks, live status, contrast and labels.
 """
 from functools import partial
+import json
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from threading import Thread
@@ -41,8 +42,10 @@ def main():
                 assert page.locator("h1").inner_text().strip() == "Individual Wealth Finder"
                 assert page.locator("#language-guidance [lang='hi']").count() == 1, "Hindi Finder guidance missing"
                 assert page.locator("#language-guidance [lang='mwr']").count() == 1, "Marwari Finder guidance missing"
-                assert "अभिषेक" in page.locator("#language-guidance [lang='hi']").inner_text(), "Hindi Radico historical-name guidance missing"
-                assert "Abhishek Cements Limited" in page.locator("#language-guidance [lang='mwr']").inner_text(), "Marwari Radico historical-name guidance missing"
+                guidance_text = page.locator("#language-guidance").inner_text().lower()
+                assert "पुराना शेयर प्रमाणपत्र" in guidance_text, "Hindi generic certificate guidance missing"
+                assert "पुराणो शेयर प्रमाणपत्र" in guidance_text, "Marwari generic certificate guidance missing"
+                assert "radico khaitan" not in guidance_text and "abhishek cements" not in guidance_text, "Case-specific shareholder example must not appear in public guidance"
                 dimensions = page.evaluate("""() => ({
                   viewport: document.documentElement.clientWidth,
                   document: document.documentElement.scrollWidth,
@@ -117,7 +120,7 @@ def main():
                 "nameVariants": "SYNTHETIC HOLDER VARIANT 839205",
                 "familyName": "SYNTHETIC FAMILY PRIVACY 839202",
                 "oldAddress": "SYNTHETIC ADDRESS PRIVACY 839203",
-                "company": "RADICO KHAITAN",
+                "company": "SYNTHETIC ISSUER PRIVACY 839207",
                 "certificateClue": "SYNTHETIC CERTIFICATE DESCRIPTION 839206",
             }
             for field, value in sentinel_values.items():
@@ -274,20 +277,9 @@ def main():
                 assert "synthetic duplicate issuer 839205" not in request["url"].lower()
                 assert "synthetic duplicate issuer 839205" not in request["body"].lower()
 
-            # Primary-source-backed Radico / Abhishek historical-name lineage must be discoverable.
-            for old_name, expected_name in [
-                ("Abhishek Cements Private Limited", "Abhishek Cements Limited"),
-                ("Abhishek Cements Limited", "Radico Khaitan Limited"),
-                ("Radico Khaitan Limited", "Abhishek Cements Limited"),
-            ]:
-                page.locator("#company").fill(old_name)
-                page.locator("#find").click()
-                page.wait_for_function("(needle) => document.querySelector('#results').innerText.toLowerCase().includes(needle)", arg=expected_name.lower(), timeout=30000)
-                result_text = page.locator("#results").inner_text().lower()
-                assert expected_name.lower() in result_text, f"Radico historical name link missing: {old_name}"
-                assert "roc certificate" in result_text or "bifr" in result_text, f"Primary source description missing for {old_name}"
-                assert "open supporting source" in result_text, f"Primary source link missing for {old_name}"
-            # No private holder details are part of this public-company regression fixture.
+            # The public guidance must remain generic and must not embed a real claimant's case narrative.
+            guidance_text = page.locator("#language-guidance").inner_text().lower()
+            assert "radico khaitan" not in guidance_text and "abhishek cements" not in guidance_text
 
             # Clear removes all clue values and closes the results panel.
             page.locator("#clear").click()
@@ -299,7 +291,7 @@ def main():
 
             # Network failure must produce a usable message, not a blank or false success.
             page.route("**/issuer-dividend-disclosures.csv", lambda route: route.abort())
-            page.locator("#company").fill("RADICO KHAITAN")
+            page.locator("#company").fill("SYNTHETIC NETWORK FAILURE ISSUER")
             page.locator("#find").click()
             page.wait_for_function("document.querySelector('#resultSummary').textContent.includes('register(s) were unavailable')", timeout=30000)
             assert "coverage is partial" in page.locator("#resultSummary").inner_text().lower()
