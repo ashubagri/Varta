@@ -1182,6 +1182,7 @@ class ForgottenShareholdersEvidenceTests(unittest.TestCase):
         self.assertIn("predecessor ISIN", security["SEC-0116"]["what_it_does_not_prove"])
         self.assertEqual(security["SEC-0119"]["identifier_value"], "INE009A01021")
         self.assertEqual(security["SEC-0120"]["identifier_value"], "INE012A01025")
+        self.assertEqual(len(security), 120)
 
 if __name__ == "__main__":
     unittest.main()

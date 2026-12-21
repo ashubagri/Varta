@@ -468,7 +468,7 @@ The Finder is the only permitted VARTA development workstream until all acceptan
 - Exact-main live Finder acceptance: [50766295630](https://github.com/ashubagri/Varta/actions/runs/50766295630) — success.
 - Exact-main site checks: [50766295446](https://github.com/ashubagri/Varta/actions/runs/50766295446) — success.
 - GitLab mirror: [50766295713](https://github.com/ashubagri/Varta/actions/runs/50766295713) — success.
-- Re-fetched and parsed all 39 configured Finder CSVs. Corrected snapshot: 2,831 rows (2,740 issuer/evidence/candidate/workqueue + 91 metadata), not 2,821. Configured direct-source URL fields populated for 2,293 rows; 454 configured fields are blank (13 rows have another URL column populated; 441 have no other URL recorded); 84 alias-candidate rows have no configured URL field. Date/provenance caveats are detailed in the final report.
+- Re-fetched and parsed all 39 configured Finder CSVs. Corrected snapshot: 2,837 rows (2,746 issuer/evidence/candidate/workqueue + 91 metadata), not 2,821. Configured direct-source URL fields populated for 2,299 rows; 454 configured fields are blank (13 rows have another URL column populated; 441 have no other URL recorded); 84 alias-candidate rows have no configured URL field. Date/provenance caveats are detailed in the final report.
 - Historical lineage review: 12 successor/name events, 33 company-history events, 14 alias-evidence rows, 114 security-history rows and 136 issuer-verification records. Multiple links/statuses remain provisional, conflicting or without complete ISIN/depository continuity.
 - Automated/internal privacy, false-positive and accessibility browser checks passed. No external independent human review has been obtained; do not mark that gate complete.
 - Final report: [Individual Wealth Finder final acceptance report — 21-Dec-2026](data/forgotten-shareholders/research/individual-wealth-finder-final-acceptance-report-2026-12-21.md).
@@ -478,7 +478,7 @@ The Finder is the only permitted VARTA development workstream until all acceptan
 
 ### 21 December 2026 — provenance-schema correction
 
-- Re-audited all 39 configured Finder CSV URL fields: 2,293 configured URL fields populated; 454 configured fields blank; 84 alias-candidate rows have no configured direct-source URL field. Of the 454 blanks, 13 have another URL column populated and 441 have no other URL recorded.
+- Re-audited all 39 configured Finder CSV URL fields: 2,299 configured URL fields populated; 454 configured fields blank; 84 alias-candidate rows have no configured direct-source URL field. Of the 454 blanks, 13 have another URL column populated and 441 have no other URL recorded.
 - Added `provenance_status` and `varta_reviewed_on=2026-12-21` to issuer-year coverage, RTA contact directory, issuer identity evidence, issuer verification and issuer RTA contacts. Added the audit date to all 14 issuer-alias evidence rows.
 - Corrected Finder metadata so issuer-alias evidence uses `varta_reviewed_on`, not `relationship_type`, as its date field.
 - Missing sources remain explicit access blockers, workqueue-only or unresolved records; no URLs were invented.

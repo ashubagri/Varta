@@ -45,13 +45,13 @@ Live entry points:
 
 ## 2. Audit of all 39 configured public registers
 
-All 39 CSV files declared by the Finder were fetched from the audited GitHub main snapshot and parsed. The actual snapshot contains **2,831 non-empty data rows**:
-- **2,740 issuer/evidence/candidate/workqueue rows** across 35 issuer-scoped registers.
+All 39 CSV files declared by the Finder were fetched from the audited GitHub main snapshot and parsed. The actual snapshot contains **2,837 non-empty data rows**:
+- **2,746 issuer/evidence/candidate/workqueue rows** across 35 issuer-scoped registers.
 - **91 metadata rows** across four metadata registers (regional exchange, national source coverage, official data access, and RTA provider directory).
 
 This corrects the older 2,821-row figure in the 20-Dec report. The count is a mixed-record total, not a unique-issuer count, not a verified-identity count, and not a count of investor holdings or claims.
 
-The “source links” column below counts populated values in the URL field configured for that register. It does not certify that the link is still live or that the linked source independently proves every field in the row. Across the 39 files, **2,293 rows** have a value in the configured direct-source URL field. **454 rows in registers that define a URL field have that field blank**; 13 of those have a URL in another column and 441 have no other URL recorded. A further **84 company-identity-aliases.csv rows have no configured direct-source URL field at all**, because that file is a candidate-alias register, not an evidence ledger. Thus 538 rows in total lack a populated configured direct-source URL, but 84 are not missing values in a configured field.
+The “source links” column below counts populated values in the URL field configured for that register. It does not certify that the link is still live or that the linked source independently proves every field in the row. Across the 39 files, **2,299 rows** have a value in the configured direct-source URL field. **454 rows in registers that define a URL field have that field blank**; 13 of those have a URL in another column and 441 have no other URL recorded. A further **84 company-identity-aliases.csv rows have no configured direct-source URL field at all**, because that file is a candidate-alias register, not an evidence ledger. Thus 538 rows in total lack a populated configured direct-source URL, but 84 are not missing values in a configured field.
 
 | # | Register | Rows | Configured source URL rows | Date / vintage field and observed range |
 |---:|---|---:|---:|---|
@@ -63,7 +63,7 @@ The “source links” column below counts populated values in the URL field con
 | 6 | company-identity-aliases.csv | 84 | 0 | No effective_date populated; candidate alias register, not a primary-source ledger |
 | 7 | issuer-alias-evidence-register.csv | 14 | 14 | varta_reviewed_on: 2026-12-21; relationship_type is no longer treated as a date |
 | 8 | issuer-identity-evidence.csv | 115 | 105 | No configured date field; row-level evidence status and next-verification notes are present |
-| 9 | issuer-security-history.csv | 114 | 114 | effective_or_observed_date: 1937-04-21 to 2026-12-09 |
+| 9 | issuer-security-history.csv | 120 | 114 | effective_or_observed_date: 1937-04-21 to 2026-12-09 |
 | 10 | historical-listing-evidence.csv | 63 | 63 | listing_or_admission_date: 1986-11-13 to 1997-03-02 |
 | 11 | delisting-evidence-register.csv | 155 | 155 | reported_effective_date: year-only 2003 to 2026-11-17 |
 | 12 | iepf-issuer-filing-index.csv | 164 | 164 | financial_year: 2025-26; workqueue period, not a retrieval date |
@@ -99,7 +99,7 @@ The “source links” column below counts populated values in the URL field con
 
 The files are present and parseable, but the table's date range is not equivalent to a live freshness guarantee. A `varta_reviewed_on` audit field dated 2026-12-21 was added to the alias-evidence, issuer-year, RTA-directory, identity-evidence, issuer-verification and RTA-contact registers. This records the current audit pass only; it does not mean an underlying annual report, RTA mandate or identity was newly verified. Many records are historical event dates by design (1999 SEBI notice, 2000 Lok Sabha records, old delisting notices). Some registers lack a proper retrieval/review date field, and some source rows have no direct URL. The OGD company-master candidate source has an underlying-data vintage limitation: the catalogue's 2026 update date must not be confused with the underlying company-data cutoff of 2023-11-03. The national coverage register itself records several sources as partial, not started, or linked without bulk extraction.
 
-No nationwide issuer denominator is established. The 70-name SEBI cohort, 217-company CSE notice, 228 CSE/OGD candidate rows and 2,831 mixed records must not be added together as unique nationwide companies.
+No nationwide issuer denominator is established. The 70-name SEBI cohort, 217-company CSE notice, 228 CSE/OGD candidate rows and 2,837 mixed records must not be added together as unique nationwide companies.
 
 ## 3. Historical company and successor-security reconciliation
 
@@ -152,7 +152,7 @@ These are repository CI/browser tests and an internal source/data audit. They do
 | Successful exact-main Pages deployment | **Passed** for SHA 62cb3a737f1fdcd100e9a9dd1db2f45bb6e1953b |
 | Live browser test of published Finder | **Passed** for the same SHA |
 | Verify all 39 public registers | **File presence/parse/row-count audit passed**; direct source-link completeness and live source revalidation remain partial |
-| Verify row counts | **Passed**; corrected snapshot total is 2,831 |
+| Verify row counts | **Passed**; corrected snapshot total is 2,837 |
 | Verify freshness and provenance | **Partial**; historic dates and review-date gaps are disclosed; 454 rows in registers with a configured URL field have that field blank; 84 alias-candidate rows have no configured URL field |
 | Reconcile historical company/successor-security relationships against primary evidence | **Partial**; supported links are identified, unresolved conflicts and ISIN continuity gaps remain |
 | Independent privacy/false-positive/accessibility review | **Not certified**; automated/internal tests passed, external independent review not obtained |
@@ -170,7 +170,7 @@ Prohibited descriptions:
 - “Finds all forgotten shares nationwide.”
 - “No result means no shares.”
 - “A company-name match proves ownership.”
-- “2,831 verified issuers” or “2,831 investor records.”
+- “2,837 verified issuers” or “2,837 investor records.”
 
 ## 7. Remaining closure conditions
 
