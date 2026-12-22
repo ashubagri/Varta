@@ -1179,7 +1179,7 @@ class ForgottenShareholdersEvidenceTests(unittest.TestCase):
         self.assertEqual(acc["CIN"], "L26940GJ1936PLC149771")
         self.assertEqual(acc["old_CIN"], "L26940MH1936PLC002515")
         self.assertIn("registered-office/ROC jurisdiction transition", acc["review_note"])
-        self.assertIn("exact ROC transfer certificate/effective date", acc["review_note"])
+        self.assertIn("Exact ROC transfer certificate/effective date", acc["review_note"])
         self.assertEqual(acc["effective_date"], "2006-09-01")
         self.assertIn("ACC CEMENTS LIMITED", acc["alternate_old_name"])
         self.assertIn("conflict", acc["review_note"].lower())
