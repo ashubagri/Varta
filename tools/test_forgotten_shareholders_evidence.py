@@ -1182,7 +1182,7 @@ class ForgottenShareholdersEvidenceTests(unittest.TestCase):
         self.assertIn("Exact ROC transfer certificate/effective date", acc["review_note"])
         self.assertEqual(acc["effective_date"], "2006-09-01")
         self.assertIn("ACC CEMENTS LIMITED", acc["alternate_old_name"])
-        self.assertIn("conflict", acc["review_note"].lower())
+        self.assertIn("contradictory filing statement", acc["review_note"].lower())
         security = {row["record_id"]: row for row in read_rows(DATA / "issuer-security-history.csv")}
         self.assertEqual(security["SEC-0116"]["varta_id"], "EXT-IBINFOTECH-001")
         self.assertEqual(security["SEC-0116"]["identifier_value"], "INE162901016")
