@@ -1176,7 +1176,10 @@ class ForgottenShareholdersEvidenceTests(unittest.TestCase):
         self.assertEqual(ib["old_ISIN"], "")
         self.assertIn("INE555201016 belongs to IB Industries", ib["review_note"])
         acc = events["NAME-0004"]
-        self.assertEqual(acc["CIN"], "L26940MH1936PLC002515")
+        self.assertEqual(acc["CIN"], "L26940GJ1936PLC149771")
+        self.assertEqual(acc["predecessor_CIN"], "L26940MH1936PLC002515")
+        self.assertIn("registered-office/ROC jurisdiction transition", acc["review_note"])
+        self.assertIn("exact ROC transfer certificate/effective date", acc["review_note"])
         self.assertEqual(acc["effective_date"], "2006-09-01")
         self.assertIn("ACC CEMENTS LIMITED", acc["alternate_old_name"])
         self.assertIn("conflict", acc["review_note"].lower())
