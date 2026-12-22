@@ -51,3 +51,21 @@ This observation refreshes two official verification endpoints and records the c
 - The FAQ is dated January 2026; the 22-Dec-2026 date is the retrieval date, not the document publication date.
 
 This strengthens the provenance for the Finder's guidance routes. It does not close row-level register provenance, historical successor-security conflicts or the independent review gate.
+
+
+## MCA Find CIN — old-name search capability observed
+
+- Official service: https://www.mca.gov.in/content/mca/global/en/mca/fo-llp-services/findCinFinalSingleCom.html
+- Publisher: Ministry of Corporate Affairs, Government of India.
+- Retrieved/observed: 22-Dec-2026.
+- The live service exposes a distinct **Search Based on Old Company/LLP Name** path. Its displayed result fields include old name, new name, current company/LLP name, CIN/LLPIN, start date, end date and company/LLP status.
+- The page also displays a CAPTCHA field. No CAPTCHA was solved or bypassed, no search was submitted, and no issuer-specific result was inferred in this observation.
+- Evidence class: primary-source description of an official interactive identity-verification capability; not a retrieved issuer result.
+- Relevance: this is the appropriate official route to pursue old-name/CIN questions such as the ACC former-name and Suven/Cohance CIN discrepancies. A result must still be captured with its official filing/document context and checked against certified historical MCA records before a lineage field is changed.
+- Limitation: the visible interface description does not itself resolve any of the named company conflicts and does not supply a bulk historical crosswalk.
+
+The MCA V3 help documentation also describes Find CIN searches using existing and old company/LLP names (MCA21 Application — Online Help, p.29): https://www.mca.gov.in/MCA21/dca/WebHelp/Help_MCA21_English.pdf#page=29. This help PDF is legacy navigation guidance; the live V3 Find CIN page is the current observed interface. Treat the current page as the live route and the PDF as procedural background, not proof that all historical records are available.
+
+## SEBI directory cross-check — distinction retained
+
+The current SEBI alphabet-I page explicitly lists IB Infotech Enterprises Ltd as formerly Indian Beverages Limited, with equity ISIN INE162901016 and separate Demat ISIN INE678B01013: https://www.sebi.gov.in/isin/isin_i.html. Retrieved 22-Dec-2026. This remains a current directory observation only. It does not identify a predecessor ISIN or prove physical-certificate conversion or individual ownership.
