@@ -952,7 +952,11 @@ class ForgottenShareholdersEvidenceTests(unittest.TestCase):
         self.assertEqual(suven[0]["old_legal_name"], "SUVEN PHARMACEUTICALS LIMITED")
         self.assertEqual(suven[0]["new_legal_name"], "COHANCE LIFESCIENCES LIMITED")
         self.assertEqual(suven[0]["new_ISIN"], "INE03QK01018")
-        self.assertIn("Do not assume old ISIN continuity", suven[0]["review_note"])
+        self.assertIn("Listed equity ISIN continuity is supported", suven[0]["review_note"])
+        self.assertIn("CIN/ROC-jurisdiction transition", suven[0]["review_note"])
+        self.assertIn("before asserting CIN continuity", suven[0]["review_note"])
+        self.assertIn("L24299TG2018PLC128171", suven[0]["review_note"])
+        self.assertIn("L24299MH2018PLC422236", suven[0]["review_note"])
 
     def test_additional_issuer_iepf_disclosures_are_primary_and_separate_units(self):
         rows = read_rows(DATA / "issuer-dividend-disclosures.csv")
