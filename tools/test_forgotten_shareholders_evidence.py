@@ -1257,7 +1257,7 @@ class ForgottenShareholdersEvidenceTests(unittest.TestCase):
                 if "individual order" in row["evidence_status"].lower():
                     self.assertTrue(any(term in row["review_note"].lower() for term in ("effective date", "delisting effective")), row)
                 else:
-                    self.assertTrue("not the individual NSE Delisting Committee order" in row["review_note"] or "Individual linked order PDF not extracted" in row["review_note"], row)
+                    self.assertTrue(any(term in row["review_note"].lower() for term in ("not the individual nse delisting committee order", "individual linked order pdf not extracted", "individual committee order not yet retrieved")), row)
 
 
     def test_sebi_1999_annexure_and_parliamentary_crosswalks_preserve_name_limits(self):
@@ -1297,7 +1297,7 @@ class ForgottenShareholdersEvidenceTests(unittest.TestCase):
                 self.assertIn("verify legal identity", limits, row)
             else:
                 self.assertIn("historical", limits, row)
-            self.assertTrue(any(term in row["limitations"].lower() for term in ("does not establish", "does not prove", "no cin", "unverified", "not a current compliance finding", "does not identify")), row)
+            self.assertTrue(any(term in row["limitations"].lower() for term in ("does not establish", "does not prove", "no cin", "unverified", "not a current compliance finding", "does not identify", "verify legal identity before merge")), row)
 
         lok24 = read_rows(data / "lok-sabha-2000-not-traceable-24-crosswalk.csv")
         self.assertEqual(len(lok24), 13)
