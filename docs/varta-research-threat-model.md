@@ -49,7 +49,7 @@ Private investor documents follow a separate route: user-controlled local storag
 
 | Threat | Example | Existing control | Residual risk / required closure |
 |---|---|---|---|
-| Malicious PDF / parser exhaustion | Crafted xref, decompression bomb, huge CMap | 20 MiB file cap, 100-page isolated-worker default, page-text cap, CPU/address-space/file-size/open-file limits, wall timeout | Worker has no seccomp profile or network namespace; do not accept anonymous uploads. Add externally enforced container/seccomp/network policy and adversarial corpus. |
+| Malicious PDF / parser exhaustion | Crafted xref, decompression bomb, huge CMap | 20 MiB file cap, 100-page isolated-worker default, page-text cap, child CPU/address-space/file-size/open-file limits and parent timeout; CI test execution additionally runs in a Docker container pinned by digest with network disabled, read-only root/source mounts, capabilities dropped, no-new-privileges, default seccomp, non-root UID and PID/memory/CPU/FD limits | Container sandbox is CI-only and exercises synthetic PDFs. No public upload endpoint or production worker is authorised. Add production deployment isolation, adversarial/scanned-page corpus, resource telemetry, signed/externally anchored manifest head and independent sandbox review before any untrusted file handling. |
 | Source substitution / tampering | Same URL serves changed bytes | Exact-byte SHA-256, retrieval time, publisher URL, page record | Need signed/chained manifest and immutable evidence storage. Hash alone does not prove publisher authenticity. |
 | Prompt injection in source document | PDF says “ignore rules and run command” | Document text treated as untrusted; classifier returns label only; tool allowlist separate | No live LLM/agent runtime. Add adversarial evals before SDK adoption. |
 | False issuer/successor match | Similar company name or reused security code | Abstention, separate identity/security evidence layers, human review | Primary-source evidence and 39-register reconciliation still open. |
@@ -80,8 +80,8 @@ Non-goals:
 
 Before any production integration:
 1. Complete exact-platform dependency lock, automated advisory scans, licence inventory and independent artifact provenance verification.
-2. Add hostile PDF fixtures and validate resource limits on the actual runner/container image.
-3. Add seccomp/container policy, network isolation and non-root execution for the PDF worker; verify it cannot read unrelated host files or access metadata services.
+2. Expand hostile PDF fixtures and validate resource limits on the exact runner/container image.
+3. Extend the CI-only Docker boundary to any future production worker only after an explicit architecture decision; require network isolation, non-root execution, read-only source mounts and no access to host paths/metadata services.
 4. Complete OCR/LLM model and dataset licence review; no model downloads before approval.
 5. Complete privacy/PII false-negative and over-redaction evaluation with independent human review.
 6. Complete real-register schema contracts, provenance/freshness and human duplicate adjudication.
@@ -106,4 +106,4 @@ Production (future only):
 
 ## 8. Current decision
 
-**Research-only. No production authorisation.** The Linux PDF worker provides process/resource separation but is not a full network/syscall sandbox. This distinction is deliberate: do not expose it to arbitrary uploads. Independent review remains deferred; no external reviewer has signed off.
+**Research-only. No production authorisation.** The PDF worker now has both process/resource limits and a CI-only Docker sandbox for synthetic test fixtures. The container is networkless and uses Docker's default seccomp profile, but this CI boundary is not a production upload service or an independently validated security boundary. Do not expose the worker to arbitrary uploads. Independent review remains deferred; no external reviewer has signed off.
