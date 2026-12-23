@@ -85,7 +85,7 @@ _CATALOGUE = {
          "next_verification", "provenance_status", "varta_reviewed_on"),
         ("varta_id", "notice_name", "source_class", "source_url", "identity_assessment",
          "provenance_status", "varta_reviewed_on"),
-        ("varta_id", "source_class", "source_url"),
+        ("varta_id", "notice_name", "source_class", "source_url"),
     ),
     "company-name-successor-events.csv": _contract(
         "varta_company_name_successor_events",
@@ -158,7 +158,7 @@ _CATALOGUE = {
          "identity_status", "evidence_source", "effective_date", "merge_decision"),
         ("varta_id", "canonical_issuer_label", "alias_or_variant", "alias_type",
          "identity_status", "evidence_source", "merge_decision"),
-        ("varta_id", "alias_or_variant", "alias_type"),
+        ("varta_id", "alias_or_variant", "alias_type", "evidence_source"),
     ),
     "issuer-rta-contacts.csv": _contract(
         "varta_issuer_rta_contacts",
