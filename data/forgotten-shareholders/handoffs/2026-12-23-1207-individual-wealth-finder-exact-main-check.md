@@ -118,3 +118,14 @@ After this handoff was committed, the current main provenance and structural CSV
 - Latest main before this handoff: `d61c94f5c3214c75bb72b320a7325800cc380cf6`. Exact-SHA site checks [51307182831](https://github.com/ashubagri/Varta/actions/runs/51307182831), Finder live acceptance [51307182792](https://github.com/ashubagri/Varta/actions/runs/51307182792), GitLab mirror [51307183086](https://github.com/ashubagri/Varta/actions/runs/51307183086) were queued; Pages deployment [51307180397](https://github.com/ashubagri/Varta/actions/runs/51307180397) was pending. No green result claimed.
 - Independent review remains an external dependency. Issue #128 now explicitly asks the project owner to nominate an independent reviewer or arrange one; no reviewer is assigned and no signed report exists.
 - Next: inspect exact-SHA workflows for this handoff and fix only evidenced failures; continue the remaining 9 OPEN register audits and issuer/security lineage work. Do not claim acceptance or disable hourly automation.
+
+
+## 23-Dec-2026 16:01 IST — latest exact-main test repair
+
+- Re-fetched main at `e67639b872e6056f1cb3e61da1d176f535bb649e` and the affected test file before editing.
+- Exact-SHA site-check run [51307241856](https://github.com/ashubagri/Varta/actions/runs/51307241856) failed in the 177-test suite with one assertion omission: the ESSKAY TELECOM parliamentary crosswalk row says “Historical ROC statement only; legal suffix/CIN not supplied.” The test's accepted limitation phrases omitted this explicit caveat.
+- Changed only `tools/test_forgotten_shareholders_evidence.py` to accept that exact legal-suffix/CIN limitation. No issuer mapping, source data, product code or personal data changed.
+- Test repair commit: `e67639b872e6056f1cb3e61da1d176f535bb649e`. New exact-SHA site checks, Pages deployment and Finder live acceptance are required; results are not yet available at handoff time.
+- Latest prior SHA `ff6e726828c690add299e1a88988cae877e31fa1`: Finder live acceptance [51307242094](https://github.com/ashubagri/Varta/actions/runs/51307242094) and GitLab mirror [51307241814](https://github.com/ashubagri/Varta/actions/runs/51307241814) passed; site checks [51307241856](https://github.com/ashubagri/Varta/actions/runs/51307241856) failed as described. Exact-SHA Pages deployment was cancelled [51307180397](https://github.com/ashubagri/Varta/actions/runs/51307180397).
+- Open release gates remain: register source-level audits, primary issuer/security lineage conflicts, independent human review (issue #128; no reviewer/sign-off), full final privacy/accessibility evidence, and explicit user acceptance.
+- Next: inspect exact-SHA site checks and live acceptance for this repair; then continue an unresolved register audit only after tests pass. Do not claim acceptance or disable the recurring task.
