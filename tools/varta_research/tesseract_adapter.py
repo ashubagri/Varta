@@ -34,7 +34,7 @@ def _limits(cpu_seconds: int, memory_bytes: int, output_bytes: int, open_files: 
 
 
 def _minimal_env(executable: str) -> dict[str, str]:
-    env = {"PATH": str(Path(executable).parent), "LANG": "C.UTF-8"}
+    env = {"PATH": str(Path(executable).parent) + ":/usr/bin:/bin", "LANG": "C.UTF-8"}
     tessdata = os.environ.get("TESSDATA_PREFIX")
     if tessdata:
         env["TESSDATA_PREFIX"] = tessdata
