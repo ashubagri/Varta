@@ -2,7 +2,7 @@
 
 **Review date:** 2026-12-23  
 **Scope:** The two direct runtime dependencies currently imported by the research prototype: pandas and pypdf.  
-**Decision:** Direct version ranges narrowed; dependency installation and dependency-backed CI remain **BLOCKED** until the environment-specific transitive lock, artifact hashes, complete advisory scan and licence/provenance record are independently verified.
+**Decision:** A platform-specific five-package hash lock has now been created for CPython 3.14.4 / Linux glibc x86-64. Dependency-backed CI may run only in a separate, read-only, hash-enforced job on that exact target. This is not a general-purpose or production dependency approval; PDF hostile-input isolation and full ongoing advisory automation remain separate gates.
 
 ## 1. Existing dependency risk
 
@@ -31,16 +31,16 @@ Sources:
 - https://pypi.org/project/pypdf/7.4.2/
 - https://github.com/py-pdf/pypdf/security/advisories
 
-## 3. Transitive dependency candidates
+## 3. Exact platform lock and transitive dependency review
 
-For a CPython 3.14 Linux x86-64 CI target, the expected required pandas runtime dependencies are:
+For the observed CPython 3.14.4 / Linux glibc x86-64 CI target, the locked graph is:
 
 | Package | Candidate | Licence / provenance notes |
 |---|---:|---|
 | numpy | 2.5.5 | PyPI SPDX expression: BSD-3-Clause AND 0BSD AND MIT AND Zlib AND CC0-1.0; release files report provenance. |
-| python-dateutil | 4.0.0 | PSF licence; release files report provenance. Version 4.0.0 requires Python >=3.11 and removed the six dependency. |
+| python-dateutil | 4.0.0 | BSD-3-Clause SPDX expression; PyPI release files report provenance. Version 4.0.0 requires Python >=3.11, removes the six dependency and declares tzdata as a dependency. |
 
-Pandas documentation identifies NumPy and python-dateutil as required dependencies; tzdata is only required for Windows and Pyodide/Emscripten. pypdf's typing-extensions dependency must be checked against the exact selected Python marker and resolver output rather than guessed.
+Pandas documentation identifies NumPy and python-dateutil as required dependencies; tzdata is only required for Windows and Pyodide/Emscripten. pypdf 7.4.2 declares typing-extensions only when Python is below 3.11; that marker is false for the locked Python 3.14.4 target. pandas 3.1.2 requires NumPy >=2.3.3 on Python 3.14 (the general >=2.0.2 floor applies to older supported Python versions). python-dateutil 4.0.0 declares tzdata, so tzdata 2026.6 is explicitly included. The resulting five-package lock is `tools/varta_research/requirements-ci-py314-linux-x86_64.lock`.
 
 Sources:
 - https://pypi.org/project/numpy/2.5.5/
@@ -49,9 +49,12 @@ Sources:
 - https://dateutil.readthedocs.io/en/stable/changelog.html
 - https://pypi.org/project/typing-extensions/
 
-These are candidate versions, **not** a completed lock. The complete resolver output must include every conditional/transitive package actually selected for the exact interpreter, OS, architecture and wheel policy.
+All five packages are exact pins and the lock contains one SHA-256 for the exact permitted wheel for this target. `pip --require-hashes --no-deps --only-binary=:all:` is required: dependencies are enumerated explicitly, source distributions are forbidden, and the Python/OS/architecture guard must run before installation. This lock is not valid for other Python versions, OSes, architectures or runner images.
 
-## 4. pypdf security advisory findings
+## 4. Advisory snapshot and pypdf security findings
+
+An OSV search snapshot was reviewed on 2026-12-23 for the exact package names in the locked graph. The NumPy results surfaced older upstream advisories whose affected versions were fixed before 2.5.5. The pandas results showed similarly named malicious packages, not the canonical pandas package. The python-dateutil search surfaced a malicious lookalike package named `python-dateutil2`, not the canonical `python-dateutil` distribution. No direct tzdata advisory was returned by the reviewed search. These are search results at a point in time, not a guarantee of absence; repeat a package-version-aware OSV scan on every lock refresh.
+
 
 The upstream advisory feed showed multiple 2026 parser resource-exhaustion issues. Relevant examples:
 
@@ -91,29 +94,30 @@ The pandas project states that pickle-backed readers can execute arbitrary Pytho
 
 Source: https://github.com/pandas-dev/pandas/security
 
-## 6. Required lock and CI gate
+## 6. Lock verification and remaining CI gate
 
-Before enabling dependency installation, complete all of the following:
+Completed for the single research CI target:
+1. Recorded CPython 3.14.4, Linux glibc x86-64 and the observed Ubuntu 26.04 hosted runner image. The job must assert these values and fail closed if they change.
+2. Resolved the full runtime graph from the upstream project metadata: pandas -> NumPy + python-dateutil; python-dateutil -> tzdata; pypdf has no extra dependency on Python >=3.11. The exact five packages are in the lock.
+3. Recorded SHA-256 hashes for the exact compatible wheels. Install only with `--require-hashes --no-deps --only-binary=:all:`; no source builds or resolver-selected transitive dependencies.
+4. PyPI release pages report provenance attestations for the selected pandas, NumPy, pypdf, python-dateutil and tzdata wheel artifacts. The hashes in the lock are copied from those PyPI release pages; this review did not independently run Sigstore verification.
+5. Recorded the OSV search snapshot above. A package-version-aware automated OSV scan and repeatable update gate remain to be added.
+6. Recorded SPDX/licence data for all five packages; preserve notices and recheck on every update.
 
-1. Freeze the CI target: exact CPython patch, runner image, OS, architecture and supported wheel tags.
-2. Resolve the full dependency graph in a clean isolated builder. Record all direct and transitive packages, exact versions, environment markers and package URLs.
-3. Generate SHA-256 hashes for every permitted wheel; prefer binary wheels only. Do not build source distributions in CI.
-4. Verify PyPI provenance attestations for selected artifacts where available and preserve upstream licence notices.
-5. Run a complete current OSV/GitHub advisory scan against the resolved graph; record scan timestamp, database/source and exceptions. Re-run on every dependency update.
-6. Verify licences for every transitive package and any bundled native libraries.
-7. Add a separate dependency-backed CI job with no secrets, read-only repository permissions, no persisted checkout credentials, no external data access and a short timeout.
-8. Add hostile PDF regression cases with strict file-size, page-count, memory and wall-clock limits in an isolated process. The current extractor has no such resource boundary yet, so do not expose it to arbitrary public uploads.
-9. Keep the existing standard-library-only job independent, so dependency failure cannot suppress safety-contract tests.
-
-The lock must be reviewed against the exact platform before it is committed. A direct pin or a green standard-library-only job is not a substitute for this gate.
+Still open:
+- Verify the actual downloaded wheel hashes in CI after download, even though pip's hash enforcement will reject mismatches.
+- Add a package-version-aware automated advisory scan before the dependency job is considered a long-term release gate.
+- Add hostile PDF regression cases with strict file-size, page-count, memory and wall-clock limits in an isolated process. The current extractor has no such resource boundary yet, so do not expose it to arbitrary public uploads.
+- Keep the standard-library-only job independent, so dependency failure cannot suppress safety-contract tests.
 
 ## 7. Current disposition
 
-- Direct candidate pins: **recorded**.
-- Transitive graph: **not resolved**.
-- Complete artifact hashes: **not generated/verified**.
-- Full current advisory scan for every transitive dependency: **not completed**.
-- Complete transitive licence inventory: **not completed**.
-- Dependency-backed test job: **blocked**.
+- Direct pins: **recorded**.
+- Exact CPython 3.14.4 / Linux glibc x86-64 transitive graph: **locked to five packages**.
+- SHA-256 wheel hashes: **recorded for the selected artifacts; pip hash enforcement required**.
+- PyPI provenance: **reported by PyPI for the selected release artifacts; independent Sigstore verification remains open**.
+- Licence inventory: **recorded for all five packages; notices must be preserved**.
+- OSV: **manual search snapshot recorded; automated version-aware scanning remains open**.
+- Dependency-backed CI: **permitted only as a separate hash-enforced job on the exact target; not a production approval**.
 - pypdf hostile-input resource limits and isolated execution: **open**.
-- No packages were installed or executed as part of this review.
+- No packages were installed or executed as part of the review up to this report update; CI installation will be the first controlled execution.
