@@ -71,3 +71,10 @@ ACC primary-source additions checked in this batch: BSE-hosted 2006 annual repor
 - Direct checks included IFIN issuer Information Memorandum and 2025 BSE filing, CSE company database and 217-company notice, Lok Sabha Q533, NSDL June-2003 bulletin, JMA NSE-hosted post-buyback announcement and Radico issuer-published ROC documents. Several MCA/Lok Sabha/BSE/Ganesh PDFs were not readable through the web reader; an access error is not treated as proof of invalidity.
 - Added the 20th unique provenance entry and marked the matching structural row individually audited. The repaired ledgers parse as 39 structural rows and 20 unique provenance rows, leaving 19 configured files without individual provenance entries.
 - Files additionally changed: `company-history-events.csv`, the provenance audit CSV and the structural audit CSV.
+
+
+## CI feedback and schema repair
+
+- The exact-SHA site-check run for `7cca50821bd473ead6eab668ef442e1af49b1bc0` failed in the Python maintenance-test compilation stage (169 tests ran; 4 evidence assertions failed). The failures were caused by this batch's ACC evidence wording/schema edits and the Suven limitation text: the ACC alias evidence status no longer began with the repository's required `Supported —` prefix, the SEC-0112 source URL had been placed in the wrong CSV column, and ALIAS-0006 no longer contained the explicit old-ISIN-continuity limitation expected by the test.
+- Repaired ALIAS-0007's required evidence-status prefix and explicit ISIN limitation; restored SEC-0112's 14-column schema with the source URL in `source_url`; restored the explicit `old ISIN continuity` limitation for ALIAS-0006. These repairs are committed at `534f56387df2e42f20256d763c53b66f11d72eb0` and `8e73384a9b928e194640013f63c41411cec2c627`.
+- The failure is not being hidden or treated as passed. The new exact-main site-check and live-acceptance runs must pass before any release claim; they were queued at the time of this handoff update.
