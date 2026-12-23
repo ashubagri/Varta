@@ -108,6 +108,48 @@ def main():
                     )
 
             page.locator("#clear").click()
+
+            # Regression journey: two different historical CSE issuers must not
+            # collapse into one internal identity. Only public company names are used.
+            page.locator("#company").fill("BLUE DIAMOND SECURITIES AND FINANCE LTD")
+            page.locator("#find").click()
+            page.wait_for_function(
+                """() => {
+                    const s = document.querySelector('#resultSummary').textContent;
+                    return s.includes('record(s) matched') ||
+                           s.includes('could not all be loaded');
+                }""",
+                timeout=45000,
+            )
+            blue_results = page.locator("#results").inner_text().upper()
+            assert "BLUE DIAMOND" in blue_results, "Blue Diamond public issuer evidence did not appear"
+            assert "BHUVAN TRIPURA" not in blue_results, (
+                "False-positive regression: Bhuvan Tripura evidence is attached to Blue Diamond"
+            )
+            assert "CSE 12083" in blue_results, "Blue Diamond CSE scrip 12083 missing from evidence"
+            assert "INE454C01017" in blue_results, "Blue Diamond SEBI ISIN evidence missing"
+            assert "A COMPANY-NAME MATCH IS A LEAD ONLY" in (
+                page.locator("#resultSummary").inner_text().upper()
+            )
+
+            page.locator("#clear").click()
+            page.locator("#company").fill("BHUVAN TRIPURA INDUSTRIES LTD")
+            page.locator("#find").click()
+            page.wait_for_function(
+                """() => {
+                    const s = document.querySelector('#resultSummary').textContent;
+                    return s.includes('record(s) matched') ||
+                           s.includes('could not all be loaded');
+                }""",
+                timeout=45000,
+            )
+            bhuvan_results = page.locator("#results").inner_text().upper()
+            assert "BHUVAN TRIPURA" in bhuvan_results, "Bhuvan Tripura public issuer evidence did not appear"
+            assert "BLUE DIAMOND" not in bhuvan_results, (
+                "False-positive regression: Blue Diamond evidence is attached to Bhuvan Tripura"
+            )
+            assert "CSE 12053" in bhuvan_results, "Bhuvan Tripura CSE scrip 12053 missing from evidence"
+            page.locator("#clear").click()
             for field in ["holderName", "familyName", "oldAddress", "company"]:
                 assert page.locator(f"#{field}").input_value() == "", (
                     f"Clear did not reset {field}"

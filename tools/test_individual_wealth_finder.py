@@ -206,7 +206,7 @@ class IndividualWealthFinderPrivacyTests(unittest.TestCase):
             "issuer-rta-contact-directory.csv": 71,
             "issuer-rta-contacts.csv": 5,
             "issuer-rta-evidence.csv": 6,
-            "issuer-verification-register.csv": 136,
+            "issuer-verification-register.csv": 137,
             "bse-2017-delisting-55.csv": 55,
             "bse-2023-compulsory-delisting-73.csv": 73,
             "bse-delisting-status-corrections.csv": 8,
@@ -240,7 +240,38 @@ class IndividualWealthFinderPrivacyTests(unittest.TestCase):
                 self.assertEqual(len(rows), len({tuple(sorted(row.items())) for row in rows}),
                                  "Exact duplicate full rows must be reviewed, not silently retained")
                 total_rows += len(rows)
-        self.assertEqual(total_rows, 2840)
+        self.assertEqual(total_rows, 2841)
+
+
+    def test_bhuvan_and_blue_diamond_have_separate_issuer_ids(self):
+        data = ROOT / "data" / "forgotten-shareholders"
+        with (data / "issuer-identity-evidence.csv").open(encoding="utf-8-sig", newline="") as handle:
+            identity = list(csv.DictReader(handle))
+        bhuvan = [r for r in identity if r["varta_id"] == "VFS-0096"]
+        blue = [r for r in identity if r["varta_id"] == "VFS-0137"]
+        self.assertTrue(bhuvan)
+        self.assertTrue(blue)
+        self.assertEqual({r["notice_name"] for r in bhuvan}, {"BHUVAN TRIPURA INDUSTRIES LTD"})
+        self.assertEqual({r["notice_name"] for r in blue}, {"BLUE DIAMOND SECURITIES AND FINANCE LTD"})
+
+        with (data / "issuer-security-history.csv").open(encoding="utf-8-sig", newline="") as handle:
+            securities = list(csv.DictReader(handle))
+        blue_security = {r["record_id"]: r for r in securities if r["record_id"] in {"SEC-0048", "SEC-0049"}}
+        self.assertEqual(set(blue_security), {"SEC-0048", "SEC-0049"})
+        self.assertTrue(all(r["varta_id"] == "VFS-0137" for r in blue_security.values()))
+        self.assertTrue(all("BLUE DIAMOND" in r["issuer_name"] for r in blue_security.values()))
+
+        with (data / "historical-listing-evidence.csv").open(encoding="utf-8-sig", newline="") as handle:
+            listings = {r["evidence_id"]: r for r in csv.DictReader(handle)}
+        self.assertEqual(listings["HLE-0033"]["varta_id"], "VFS-0096")
+        self.assertEqual(listings["HLE-0034"]["varta_id"], "VFS-0137")
+
+        with (data / "issuer-verification-register.csv").open(encoding="utf-8-sig", newline="") as handle:
+            verification = list(csv.DictReader(handle))
+        by_id = {r["varta_id"]: r for r in verification if r["varta_id"] in {"VFS-0096", "VFS-0137"}}
+        self.assertEqual(by_id["VFS-0096"]["candidate_exchange_code"], "CSE 12053")
+        self.assertEqual(by_id["VFS-0137"]["candidate_exchange_code"], "CSE 12083; SEBI ISIN INE454C01017")
+        self.assertEqual(by_id["VFS-0137"]["candidate_entity_name"], "BLUE DIAMOND SECURITIES & FINANCE LTD")
 
 
 if __name__ == "__main__":
