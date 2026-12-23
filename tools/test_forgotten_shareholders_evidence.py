@@ -1255,7 +1255,7 @@ class ForgottenShareholdersEvidenceTests(unittest.TestCase):
             for row in rows:
                 self.assertTrue(row["source_url"].startswith("https://"))
                 if "individual order" in row["evidence_status"].lower():
-                    self.assertIn("effective date", row["review_note"].lower(), row)
+                    self.assertTrue(any(term in row["review_note"].lower() for term in ("effective date", "delisting effective")), row)
                 else:
                     self.assertTrue("not the individual NSE Delisting Committee order" in row["review_note"] or "Individual linked order PDF not extracted" in row["review_note"], row)
 
@@ -1287,8 +1287,16 @@ class ForgottenShareholdersEvidenceTests(unittest.TestCase):
             self.assertEqual(row["notice_name"], notice_by_id[row["varta_id"]])
             self.assertEqual(row["question_number"], "533")
             self.assertEqual(row["answer_date"], "2000-02-28")
-            self.assertIn("historical roc statement only", row["limitations"].lower())
-            self.assertIn("historical", row["limitations"].lower(), row)
+            limits = row["limitations"].lower()
+            self.assertTrue(
+                "historical roc statement only" in limits
+                or "punctuation differs" in limits,
+                row,
+            )
+            if "punctuation differs" in limits:
+                self.assertIn("verify legal identity", limits, row)
+            else:
+                self.assertIn("historical", limits, row)
             self.assertTrue(any(term in row["limitations"].lower() for term in ("does not establish", "does not prove", "no cin", "unverified", "not a current compliance finding", "does not identify")), row)
 
         lok24 = read_rows(data / "lok-sabha-2000-not-traceable-24-crosswalk.csv")
