@@ -122,6 +122,56 @@ class EvidenceAndAgentContractTests(unittest.TestCase):
                          {"read_public_register": {"required": ("shell",), "allowed": ()}}),
                          ["required tool arguments must also be allowlisted"])
 
+
+    def test_typed_tool_contract_rejects_type_confusion_and_oversized_values(self):
+        contracts = {
+            "lookup_public_issuer": {
+                "required": ("register_id", "limit", "include_history"),
+                "allowed": ("register_id", "limit", "include_history"),
+                "types": {
+                    "register_id": "str",
+                    "limit": "int",
+                    "include_history": "bool",
+                },
+            }
+        }
+        valid = {
+            "register_id": "SYNTH-REGISTER-01",
+            "limit": 25,
+            "include_history": False,
+        }
+        self.assertEqual(
+            validate_tool_request("lookup_public_issuer", valid, contracts), []
+        )
+        for arguments in (
+            {**valid, "limit": True},
+            {**valid, "include_history": 0},
+            {**valid, "register_id": " "},
+            {**valid, "register_id": "X" * 1025},
+        ):
+            with self.subTest(arguments=arguments):
+                self.assertIn(
+                    "tool argument has invalid type or value: " + (
+                        "limit" if arguments.get("limit") is True else
+                        "include_history" if arguments.get("include_history") == 0 else
+                        "register_id"
+                    ),
+                    validate_tool_request("lookup_public_issuer", arguments, contracts),
+                )
+
+    def test_typed_tool_contract_must_cover_every_allowed_argument(self):
+        contracts = {
+            "lookup": {
+                "required": ("register_id",),
+                "allowed": ("register_id", "as_of"),
+                "types": {"register_id": "str"},
+            }
+        }
+        errors = validate_tool_request("lookup", {"register_id": "SYNTH"}, contracts)
+        self.assertIn(
+            "every allowlisted tool argument must have an explicit type", errors
+        )
+
     def test_non_abstaining_answer_requires_page_citation(self):
         self.assertIn("non-abstaining answer requires at least one page citation",
                       validate_answer_citations("The filing says X.", []))
