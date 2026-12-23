@@ -3,7 +3,7 @@
 **Audit commit:** \`7b8eadc876b43234adb155dbd5115ab1ae09f240\`  
 **Source snapshot:** main \`28dd4cfd42024044f71437b6bbca292653bd181e\`  
 **CI run:** \`51398598843\`  
-**Scope:** offline syntactic inspection of URL-bearing cells only. No network requests, redirects, page retrieval or publisher verification were performed.
+**Scope:** the automated register audit is offline and made no network requests. Separately, the eight CSE URLs listed below were manually opened and checked against official CSE database/profile pages and the 23 March 2023 notice on 2026-12-23. No systematic reachability check of all 2,619 URL references was performed.
 
 ## 1. Structural baseline
 
@@ -58,7 +58,7 @@ Row inspection found three remaining patterns: VFS-0012 has the literal value `2
 
 ## 4. Interpretation and next steps
 
-1. Resolve the 11 citation-text cells by locating the original public documents or exchange records and adding exact, reviewed URLs; otherwise explicitly mark the record as source-link unavailable.
+1. Resolve the three remaining issuer-verification URL-field mapping defects (VFS-0012, VFS-0045, VFS-0116) after human review; do not infer or promote links between primary/other fields.
 2. Review the 68 RTA contact-directory rows with no URL metadata. A contact email/phone alone does not establish that the contact is current or official.
 3. Review the 336 issuer-year coverage rows with no document URL. Record whether the filing was not found, not applicable, not yet checked, or available from a verified source; do not infer non-filing from an empty link.
 4. Add register-specific URL expectations and freshness policies. Not every URL-bearing field should have the same policy.
