@@ -133,7 +133,7 @@ Still open:
 - Installed versions matched all five lock entries.
 - Dependency-backed research suite at initial lock validation: **20 tests passed**.
 - Standard-library-only safety suite at initial lock validation: **42 tests passed**.
-- Expanded exact-branch run 51392414306: **32 dependency-backed tests and 47 standard-library tests passed**.
+- Expanded exact-branch run 51394942150: **32 dependency-backed tests and 67 standard-library tests passed** after adding the 30-register catalogue, manifest chain and bounded Tesseract adapter tests.
 - The first attempt correctly exposed contamination from runner-global packages; the job was changed to use a dedicated venv. The next attempt exposed a test fixture that failed to pass the invalid window cases into the function; the fixture was corrected. No moving-average calculation code change was needed. The passing run is after both corrections.
 
 
@@ -143,7 +143,7 @@ Still open:
 - PyPI provenance: **reported by PyPI for the selected release artifacts; independent Sigstore verification remains open**.
 - Licence inventory: **recorded for all five packages; notices must be preserved**.
 - OSV: **automated weekly/PR/push scan active; run 51392815833 scanned five locked packages and reported no issues**.
-- Dependency-backed CI: **passed in the isolated, hash-enforced job on the exact target; 32 tests in the expanded run; not a production approval**.
+- Dependency-backed CI: **passed in the isolated, hash-enforced job on the exact target; 32 tests in run 51394942150; not a production approval**.
 - pypdf process/resource isolation: **prototype implemented and tested; external container/seccomp/network sandbox remains open**.
 - No packages were installed locally. The first controlled CI installation and dependency-backed tests passed; the job remains locked to the single recorded platform.
 
