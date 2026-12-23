@@ -5,7 +5,7 @@ import unittest
 from pathlib import Path
 
 import pandas as pd
-from pypdf import PdfReader, PdfWriter
+from pypdf import PdfWriter
 
 from tools.varta_research.document_extract import extract_pdf_pages, write_jsonl
 from tools.varta_research.financial_indicators import daily_wap_moving_averages
@@ -86,10 +86,6 @@ class PdfExtractionTests(unittest.TestCase):
             self.assertEqual(json.loads(destination.read_text(encoding="utf-8")), rows[0])
 
 
-if __name__ == "__main__":
-    unittest.main()
-
-
 class ProvenanceManifestTests(unittest.TestCase):
     def valid_manifest(self):
         return {
@@ -126,9 +122,41 @@ class ProvenanceManifestTests(unittest.TestCase):
         self.assertIn("data_vintage must be an ISO-8601 date", errors)
         self.assertIn("record_count must be a non-negative integer", errors)
 
-    def test_hashes_exact_file_bytes(self):
-        from tools.varta_research.provenance import sha256_file
+    def test_rejects_naive_timestamp_and_embedded_credentials(self):
+        from tools.varta_research.provenance import validate_source_manifest
+        manifest = self.valid_manifest()
+        manifest.update(retrieved_at="2026-12-23T10:00:00", source_url="https://user:secret@example.org/file.csv")
+        errors = validate_source_manifest(manifest)
+        self.assertIn("retrieved_at must include an explicit timezone", errors)
+        self.assertIn("source_url must be a valid HTTPS URL without embedded credentials", errors)
+
+    def test_rejects_boolean_record_count_and_whitespace_only_note(self):
+        from tools.varta_research.provenance import validate_source_manifest
+        manifest = self.valid_manifest()
+        manifest.update(record_count=True, review_note="   ")
+        errors = validate_source_manifest(manifest)
+        self.assertIn("missing required field: review_note", errors)
+        self.assertIn("record_count must be a non-negative integer", errors)
+
+    def test_binds_manifest_hash_to_exact_source_bytes(self):
+        from tools.varta_research.provenance import sha256_file, validate_source_manifest
         with tempfile.TemporaryDirectory() as tmp:
             path = Path(tmp) / "source.csv"
-            path.write_bytes(b"issuer,amount\\nSynthetic Ltd,10\\n")
-            self.assertEqual(sha256_file(path), hashlib.sha256(path.read_bytes()).hexdigest())
+            path.write_bytes(b"issuer,amount\nSynthetic Ltd,10\n")
+            manifest = self.valid_manifest()
+            manifest["sha256"] = sha256_file(path)
+            self.assertEqual(validate_source_manifest(manifest, source_path=path), [])
+            manifest["sha256"] = "b" * 64
+            self.assertIn("sha256 does not match source file bytes",
+                          validate_source_manifest(manifest, source_path=path))
+
+    def test_missing_source_file_is_not_treated_as_verified(self):
+        from tools.varta_research.provenance import validate_source_manifest
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "missing.csv"
+            errors = validate_source_manifest(self.valid_manifest(), source_path=path)
+            self.assertIn("source file is missing; byte hash cannot be verified", errors)
+
+
+if __name__ == "__main__":
+    unittest.main()
