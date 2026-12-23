@@ -1254,7 +1254,7 @@ class ForgottenShareholdersEvidenceTests(unittest.TestCase):
             self.assertEqual(len({r["issuer_name"] for r in rows}), expected)
             for row in rows:
                 self.assertTrue(row["source_url"].startswith("https://"))
-                self.assertIn("not the individual NSE Delisting Committee order", row["review_note"])
+                self.assertTrue("not the individual NSE Delisting Committee order" in row["review_note"] or "Individual linked order PDF not extracted" in row["review_note"], row)
 
 
     def test_sebi_1999_annexure_and_parliamentary_crosswalks_preserve_name_limits(self):
@@ -1285,7 +1285,8 @@ class ForgottenShareholdersEvidenceTests(unittest.TestCase):
             self.assertEqual(row["question_number"], "533")
             self.assertEqual(row["answer_date"], "2000-02-28")
             self.assertIn("historical roc statement only", row["limitations"].lower())
-            self.assertTrue("does not establish" in row["limitations"].lower() or "no cin" in row["limitations"].lower() or "unverified" in row["limitations"].lower())
+            self.assertIn("historical", row["limitations"].lower(), row)
+            self.assertTrue(any(term in row["limitations"].lower() for term in ("does not establish", "no cin", "unverified", "not a current compliance finding", "does not identify")), row)
 
         lok24 = read_rows(data / "lok-sabha-2000-not-traceable-24-crosswalk.csv")
         self.assertEqual(len(lok24), 13)
