@@ -4,7 +4,9 @@ This package is an offline research layer, not a production service and not part
 
 ## 1. Individual Wealth Finder data engineering
 
-Use `register_audit.audit_registers()` to produce repeatable structural checks for configured public issuer-evidence CSVs: row count, column count, exact duplicate rows, blank cells and read failures. Structural checks do **not** prove source freshness, legal issuer identity, security continuity, investor ownership or nationwide coverage. Keep the source-provenance ledger and human evidence review as separate gates.
+- `register_audit.audit_registers()` reports rows, columns, blank cells and exact duplicate rows. Optional per-file schema contracts use normalised column names; duplicate normalisation collisions, missing required fields and duplicate business-key rows are surfaced separately.
+- `provenance.validate_source_manifest()` validates publisher, source URL, retrieval timestamp, data vintage, record count, evidence status, review note and SHA-256 metadata. It rejects credential-bearing URLs and timezone-naive timestamps. When given a local source path, it verifies the manifest digest against exact file bytes.
+- These checks report structural/provenance metadata only. They do **not** prove publisher authority, source completeness, legal issuer identity, security continuity, investor ownership, entitlement or nationwide coverage. Source evidence and human review remain separate gates.
 
 ## 2. Financial research
 
