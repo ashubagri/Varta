@@ -1,2 +1,4 @@
-pandas>=2.2,<4
-pypdf>=5,<7
+# Direct dependency candidates only — NOT a transitive lockfile.
+# Do not install until requirements.lock has exact transitive pins and artifact hashes.
+pandas==3.1.2
+pypdf==7.4.2
