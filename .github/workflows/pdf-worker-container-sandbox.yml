@@ -70,9 +70,9 @@ jobs:
       - name: Pull immutable official Python image
         run: |
           docker pull --platform linux/amd64 \
-            docker.io/library/python@sha256:52badcac16c10aa55e491251d4f20310afb33e06a4c20aa8fb2b9a61335ab849
+            docker.io/library/python@sha256:8548aabd3961a19911cca28aabb3791b9301a018a99af27e5105b49db1b15b12
           docker image inspect \
-            docker.io/library/python@sha256:52badcac16c10aa55e491251d4f20310afb33e06a4c20aa8fb2b9a61335ab849 \
+            docker.io/library/python@sha256:8548aabd3961a19911cca28aabb3791b9301a018a99af27e5105b49db1b15b12 \
             --format '{{.Id}} {{.Os}}/{{.Architecture}}'
 
       - name: Install wheels offline and run PDF worker tests in restricted container
@@ -97,7 +97,7 @@ jobs:
             --env HOME=/tmp/home \
             --env PIP_NO_CACHE_DIR=1 \
             --env PYTHONDONTWRITEBYTECODE=1 \
-            docker.io/library/python@sha256:52badcac16c10aa55e491251d4f20310afb33e06a4c20aa8fb2b9a61335ab849 \
+            docker.io/library/python@sha256:8548aabd3961a19911cca28aabb3791b9301a018a99af27e5105b49db1b15b12 \
             /bin/sh -eu -c '
               mkdir -p "$HOME"
               python -m venv /opt/venv
