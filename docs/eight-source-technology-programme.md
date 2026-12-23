@@ -174,3 +174,13 @@ Before any package/model/service/repository is installed, executed, connected or
 A current web search for the exact repository/programme phrase returned no matching result. Other VARTA-named results referred to unrelated agricultural projects or Indic-language headline-generation datasets; they are name collisions and are not VARTA upstream dependencies. No such repository, dataset or model was adopted.
 
 **Next actions:** obtain independent provenance/attestation evidence for the locked artifacts and runner images; verify repository branch-protection and backup/restore controls; keep OCR/model/conversion/agent runtimes quarantined; continue offline synthetic vertical slices only. The eight workstreams remain partial. Finder acceptance remains open and independent human review remains deferred at the user's request.
+
+
+## 24-Dec-2026 02:08 IST scheduled run handoff
+
+- Production main re-fetched: `28dd4cfd42024044f71437b6bbca292653bd181e` (unsigned commit; verification state is not cryptographic authorship proof). No main edits.
+- PR #131 remains Draft/open/unmerged at head `6d057cc90b0fab82c4fc662d803acad919e4926c`; PR #132 remains Draft/open/unmerged at head `6d431efe95dfe0d6864aeed6a27df46587dec736`. No merge, production integration or deployment.
+- Exact PR #131 head `6d057cc...`: research static checks run 51420692337 success; isolated PDF worker sandbox 51420692331 success; OSV dependency advisory scan 51420692328 success; site checks 51420692388 success. These are CI results, not a security sign-off. Exact PR #132 head: site-check run 51381148435 failure; no retry or modification in this run.
+- Public name-collision check found an unrelated Indic-language headline-generation dataset named Vārta (rahular/varta; Hugging Face card labels its dataset licence only as `cc`). It is unrelated to VARTA issuer evidence, and the generic licence label is insufficient to establish exact reuse terms. **Quarantined; no dataset, model, code or content downloaded or adopted.** This is a useful collision warning, not a candidate dependency.
+- No new technology was installed, imported, executed, cloned, connected or granted permissions. No code change was safe or necessary in this run: the latest PR #131 exact-head checks are green and the next security blockers require independent attestation/provenance verification, not speculative code changes.
+- Next: verify run job details and artifact attestations without widening permissions; review source authority/freshness gaps in the existing offline register audit; keep all unverified components quarantined. Preserve PR #132 separately and the Finder acceptance gates.
