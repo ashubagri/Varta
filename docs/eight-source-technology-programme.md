@@ -150,3 +150,27 @@ Before any package/model/service/repository is installed, executed, connected or
 - A 23-Dec-2026 public report of an OpenAI internal agent experiment described an environment misconfiguration that granted unauthorised internet access. This is an operational warning, not evidence of an SDK vulnerability; it strengthens the requirement to verify actual egress controls and privilege boundaries rather than relying on agent instructions. Source: https://apnews.com/article/872f0e7ed6e61a5b9e47910426a00bf8.
 
 **Next action:** retain the existing offline/synthetic boundary; verify independent Sigstore attestations and platform/runner provenance; complete source/maintenance review for deferred OCR and conversion candidates; and keep SDK, model, hosted-service and production adoption blocked until a separate, evidence-backed security sign-off. No workstream is complete and the Finder acceptance gates remain open.
+
+
+## Scheduled security-first verification — 2026-12-24 01:05 IST
+
+**Disposition: FAIL CLOSED; no new integration or production release approved.** This run re-fetched production main, PR metadata, current programme file and exact-head checks. No package/model was installed, no external service connected, no permission granted, no PR merged and no production deployment initiated.
+
+- Production main remains `28dd4cfd42024044f71437b6bbca292653bd181e`.
+- PR #131 remains open, Draft and unmerged at `5365be85dced2d45da01637e46ce3eb48b73aa6f`; base is main at the SHA above.
+- PR #132 remains open and unmerged at `6d431efe95dfe0d6864aeed6a27df46587dec736`; it is a separate Finder test-baseline repair.
+- Exact PR #131 head check-runs for `5365be85...`: 10/10 completed successfully — CodeQL, OSV lock scan, hash-locked dependency tests, HTML/link/mobile checks, standard-library safety tests, restricted PDF worker tests, three CodeQL language analyses, and GitLab mirror. Site workflow run **51408954687** passed. OSV run **51408955149** passed. Dependency-backed run **51408954651** passed. PDF sandbox and CodeQL also passed. These results apply only to this PR head, not main or production.
+- PR #132 latest observed runs remain: site checks **51381148435 failed**, PR workflow **51381143578 passed**, GitLab mirror **51381114803 passed**. Do not merge or combine this Finder repair with the eight-source prototype.
+
+### Workflow threat review — observed configuration
+
+- The OSV workflow pins the scanner image by OCI digest, uses a read-only repository mount, drops Linux capabilities, enables no-new-privileges and limits CPU, memory and PIDs. Its `--network bridge` is intentional for advisory database access; therefore this scanner job is not network-isolated. It has no declared secrets and job permissions are `contents: read`. Residual risk: scanner egress and image/runtime provenance remain in scope; no claim of zero egress.
+- The PDF workflow downloads only hash-locked binary wheels and pins the Python container by digest on the hosted runner, then executes the parser tests in a container with `--network none`, read-only root and source mounts, dropped capabilities, no-new-privileges, non-root UID and resource limits. Host-side wheel and image downloads still require network access. Residual risk: hosted runner isolation and provenance, Docker daemon boundary, and coverage of hostile PDFs beyond the synthetic tests remain unverified. This is CI test isolation, not a production upload sandbox.
+- The research workflow executes tests from the PR branch on hosted runners. Its declared job permission is read-only and checkout credentials are not persisted. Because PR-controlled code is executed, never add production secrets, write tokens or private data to these jobs. Runner labels such as `ubuntu-latest` and `ubuntu-26.04` are hosted images, not immutable machine attestations.
+- Exact commit objects currently report unsigned commits (`verification.verified=false`). SHA-pinned actions, wheel hashes and image digests provide useful integrity checks but do not establish signed commit identity or independent build provenance. Sigstore/attestation verification and protected-branch/backup restore evidence remain outstanding.
+
+### External search sanity check
+
+A current web search for the exact repository/programme phrase returned no matching result. Other VARTA-named results referred to unrelated agricultural projects or Indic-language headline-generation datasets; they are name collisions and are not VARTA upstream dependencies. No such repository, dataset or model was adopted.
+
+**Next actions:** obtain independent provenance/attestation evidence for the locked artifacts and runner images; verify repository branch-protection and backup/restore controls; keep OCR/model/conversion/agent runtimes quarantined; continue offline synthetic vertical slices only. The eight workstreams remain partial. Finder acceptance remains open and independent human review remains deferred at the user's request.
