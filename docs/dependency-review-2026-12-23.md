@@ -2,7 +2,7 @@
 
 **Review date:** 2026-12-23  
 **Scope:** The two direct runtime dependencies currently imported by the research prototype: pandas and pypdf.  
-**Decision:** A platform-specific five-package hash lock has now been created for CPython 3.14.4 / Linux glibc x86-64. Dependency-backed CI may run only in a separate, read-only, hash-enforced job on that exact target. This is not a general-purpose or production dependency approval; PDF hostile-input isolation and full ongoing advisory automation remain separate gates.
+**Decision:** A platform-specific five-package hash lock has been created and validated for CPython 3.14.4 / Linux glibc x86-64. The separate, read-only, hash-enforced dependency-backed CI job passed on 2026-12-23 (20 dependency-backed tests; pip check clean). This is not a general-purpose or production dependency approval; PDF hostile-input isolation and full ongoing advisory automation remain separate gates.
 
 ## 1. Existing dependency risk
 
@@ -113,7 +113,7 @@ Completed for the single research CI target:
 1. Recorded CPython 3.14.4, Linux glibc x86-64 and the observed Ubuntu 26.04 hosted runner image. The job must assert these values and fail closed if they change.
 2. Resolved the full runtime graph from the upstream project metadata: pandas -> NumPy + python-dateutil; python-dateutil -> tzdata; pypdf has no extra dependency on Python >=3.11. The exact five packages are in the lock.
 3. Recorded SHA-256 hashes for all five exact compatible wheels in `requirements-ci-py314-linux-x86_64.lock`. Install only with `--require-hashes --no-deps --only-binary=:all:`; no source builds or resolver-selected transitive dependencies.
-4. PyPI release pages report provenance attestations for the selected pandas, NumPy, pypdf, python-dateutil and tzdata wheel artifacts. The hashes in the lock are copied from those PyPI release pages; this review did not independently run Sigstore verification.
+4. PyPI release pages report provenance attestations for the selected pandas, NumPy, pypdf, python-dateutil and tzdata wheel artifacts. The hashes in the lock are copied from those PyPI release pages; pip's `--require-hashes` accepted all five downloads in CI. This review did not independently run Sigstore verification.
 5. Recorded the OSV search snapshot above. A package-version-aware automated OSV scan and repeatable update gate remain to be added.
 6. Recorded SPDX/licence data for all five packages; preserve notices and recheck on every update.
 
@@ -123,7 +123,18 @@ Still open:
 - Add hostile PDF regression cases with strict file-size, page-count, memory and wall-clock limits in an isolated process. The current extractor has no such resource boundary yet, so do not expose it to arbitrary public uploads.
 - Keep the standard-library-only job independent, so dependency failure cannot suppress safety-contract tests.
 
-## 7. Current disposition
+## 7. CI verification and current disposition
+
+**Passing dependency-backed run:** [51390539875](https://github.com/ashubagri/Varta/actions/runs/51390539875), exact tested commit `9f3cd50e7ecc479f4ac215ce29df4aa29414dc2e`.
+
+- Platform guard passed: CPython 3.14.4, Linux x86-64, glibc 2.43 on Ubuntu 26.04.
+- Five exact wheels installed from PyPI under `--require-hashes --no-deps --only-binary=:all:`; no hash mismatch.
+- Isolated virtual environment confirmed; `pip check` reported no broken requirements.
+- Installed versions matched all five lock entries.
+- Dependency-backed research suite: **20 tests passed**.
+- Standard-library-only safety suite: **42 tests passed** in the same workflow run.
+- The first attempt correctly exposed contamination from runner-global packages; the job was changed to use a dedicated venv. The next attempt exposed a test fixture that failed to pass the invalid window cases into the function; the fixture was corrected. No moving-average calculation code change was needed. The passing run is after both corrections.
+
 
 - Direct pins: **recorded**.
 - Exact CPython 3.14.4 / Linux glibc x86-64 transitive graph: **locked to five packages**.
@@ -131,6 +142,6 @@ Still open:
 - PyPI provenance: **reported by PyPI for the selected release artifacts; independent Sigstore verification remains open**.
 - Licence inventory: **recorded for all five packages; notices must be preserved**.
 - OSV: **manual search snapshot recorded; automated version-aware scanning remains open**.
-- Dependency-backed CI: **implemented as a separate hash-enforced job on the exact target; first run pending; not a production approval**.
+- Dependency-backed CI: **passed in the isolated, hash-enforced job on the exact target; 20 tests; not a production approval**.
 - pypdf hostile-input resource limits and isolated execution: **open**.
-- No packages were installed locally as part of the review. The new CI job is the first controlled dependency installation and must pass before this workstream can be marked validated.
+- No packages were installed locally. The first controlled CI installation and dependency-backed tests passed; the job remains locked to the single recorded platform.
