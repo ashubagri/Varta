@@ -323,3 +323,17 @@ A further alternate-source pass has closed two important old/new ISIN gaps and i
 These are company-level corporate-action and depository records. They do not prove any individual's record-date holding, entitlement, tender allocation or actual credit. Depository record counts are not unique investor counts and must not be added across NSDL and CDSL.
 
 **Updated verdict:** two corporate-action ISIN transitions are now reconciled with primary depository evidence; the Vesuvius and India Glycols old/current security gaps are closed at issuer/security level. Charms' final NCLT documents and other source-access gaps remain open. Finder acceptance is still withheld.
+
+
+## 15. 23-Dec-2026 follow-up — Charms capital-reduction status independently corroborated
+
+A regulator-filed SEBI Draft Letter of Offer (Nov-2026) now provides a readable primary-source route for the Charms Industries capital reduction, even though the original NCLT order PDF remains unreadable in this pass.
+
+- SEBI's DLoF §8.3 (pp.29-30) states that the NCLT Ahmedabad order dated 26-Mar-2026 in CP 4 of 2025 sanctioned reduction from 41,06,100 shares of ₹10 to the same number of ₹1 shares; the ROC registered the order on 21-Apr-2026; the record date was 20-May-2026; and BSE granted listing approval on 14-Aug-2026.
+- The same SEBI filing states that old ISIN `INE442C01012` was suspended, new ₹1 ISIN `INE442C01020` was allotted, and temporary ISIN `IN8442C01029` was disclosed.
+- Critically, as of the Nov-2026 DLoF, the corporate action to credit the new ₹1 shares to demat accounts and BSE trading approval were still pending. Shares remained suspended from trading. Only shares actually credited under the new ISIN could be tendered in the open offer.
+- Added SEC-0136 to SEC-0139 for old/new/temporary ISINs and CIN. Updated CAH-0004 to distinguish legal effectiveness from pending depository credit and trading approval.
+
+Source: [SEBI Draft Letter of Offer, Charms Industries Limited](https://www.sebi.gov.in/sebi_data/commondocs/nov-2026/Charms%20Industries%20Limited_DLO_p.pdf#page=29).
+
+This closes the earlier gap in regulator-level evidence for the NCLT/ROC/record-date chronology, but it does **not** prove any holder's new-ISIN credit. Current post-Nov-2026 depository and BSE status must still be rechecked. The original NCLT order PDF remains a separate source-access item.
