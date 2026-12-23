@@ -1,0 +1,44 @@
+name: VARTA research utilities
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - "tools/varta_research/**"
+      - ".github/workflows/research-utilities.yml"
+  push:
+    branches:
+      - "research/**"
+    paths:
+      - "tools/varta_research/**"
+      - ".github/workflows/research-utilities.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: varta-research-utilities-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test-research-utilities:
+    name: Test isolated research utilities
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: "pip"
+          cache-dependency-path: tools/varta_research/requirements.txt
+      - name: Install research dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -r tools/varta_research/requirements.txt
+      - name: Compile research package
+        run: python -m compileall -q tools/varta_research
+      - name: Run isolated unit tests
+        run: python -m unittest discover -s tools/varta_research/tests -p "test_*.py" -v
