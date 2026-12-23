@@ -206,7 +206,7 @@ class IndividualWealthFinderPrivacyTests(unittest.TestCase):
             "issuer-rta-contact-directory.csv": 71,
             "issuer-rta-contacts.csv": 5,
             "issuer-rta-evidence.csv": 6,
-            "issuer-verification-register.csv": 137,
+            "issuer-verification-register.csv": 136,
             "bse-2017-delisting-55.csv": 55,
             "bse-2023-compulsory-delisting-73.csv": 73,
             "bse-delisting-status-corrections.csv": 8,
@@ -240,7 +240,7 @@ class IndividualWealthFinderPrivacyTests(unittest.TestCase):
                 self.assertEqual(len(rows), len({tuple(sorted(row.items())) for row in rows}),
                                  "Exact duplicate full rows must be reviewed, not silently retained")
                 total_rows += len(rows)
-        self.assertEqual(total_rows, 2841)
+        self.assertEqual(total_rows, 2840)
 
 
     def test_bhuvan_and_blue_diamond_have_separate_issuer_ids(self):
@@ -307,6 +307,41 @@ class IndividualWealthFinderPrivacyTests(unittest.TestCase):
                 self.assertIn(notice_url, row["primary_source_urls"])
                 self.assertIn("notice-name only", (row.get("source_assessment") or "").lower())
                 self.assertIn("unresolved", (row.get("provenance_status") or "").lower())
+
+
+    def test_cilson_cross_cohort_records_share_one_issuer_id(self):
+        data = ROOT / "data" / "forgotten-shareholders"
+        with (data / "issuer-identity-evidence.csv").open(encoding="utf-8-sig", newline="") as handle:
+            identity = list(csv.DictReader(handle))
+        cilson = [r for r in identity if r["varta_id"] == "VFS-0014"]
+        self.assertTrue(any("CILSON FINANCE & INVST." in r["notice_name"] for r in cilson))
+        self.assertTrue(any("CILSON FINANCE And INVESTMENT" in r["notice_name"] for r in cilson))
+        self.assertFalse(any(r["varta_id"] == "VFS-0105" for r in identity))
+        self.assertTrue(all(r["candidate_CIN"] == "L65921DL1994PLC056823" for r in cilson))
+
+        with (data / "issuer-security-history.csv").open(encoding="utf-8-sig", newline="") as handle:
+            securities = list(csv.DictReader(handle))
+        sec = next(r for r in securities if r["record_id"] == "SEC-0058")
+        self.assertEqual(sec["varta_id"], "VFS-0014")
+
+        with (data / "historical-listing-evidence.csv").open(encoding="utf-8-sig", newline="") as handle:
+            listings = list(csv.DictReader(handle))
+        listing_by_id = {r["evidence_id"]: r for r in listings}
+        self.assertEqual(listing_by_id["HLE-0004"]["varta_id"], "VFS-0014")
+        self.assertEqual(listing_by_id["HLE-0043"]["varta_id"], "VFS-0014")
+        self.assertEqual(listing_by_id["HLE-0004"]["listing_or_admission_date"], "1995-08-05")
+        self.assertEqual(listing_by_id["HLE-0043"]["listing_or_admission_date"], "1995-08-03")
+        evidence_ids = [r["evidence_id"] for r in listings]
+        self.assertEqual(len(evidence_ids), len(set(evidence_ids)))
+        self.assertEqual(listing_by_id["HLE-0003"]["varta_id"], "VFS-0039")
+        self.assertEqual(listing_by_id["HLE-0064"]["varta_id"], "VFS-0007")
+
+        with (data / "issuer-verification-register.csv").open(encoding="utf-8-sig", newline="") as handle:
+            verification = list(csv.DictReader(handle))
+        cilson_verification = [r for r in verification if r["varta_id"] == "VFS-0014"]
+        self.assertEqual(len(cilson_verification), 1)
+        self.assertIn("CSE 13069", cilson_verification[0]["candidate_exchange_code"])
+        self.assertFalse(any(r["varta_id"] == "VFS-0105" for r in verification))
 
 
 if __name__ == "__main__":
