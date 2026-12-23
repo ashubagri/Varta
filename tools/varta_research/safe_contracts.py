@@ -177,10 +177,22 @@ def validate_answer_citations(answer: str, cited_pages: list[tuple[str, int]],
 
 # This is a deliberately limited synthetic-fixture redactor, not a complete DLP system.
 _PII_PATTERNS = (
-    ("PAN", re.compile(r"\b[A-Z]{5}[0-9]{4}[A-Z]\b")),
+    ("PAN", re.compile(
+        r"\bPAN(?:\s*(?:NO\.?|NUMBER))?\s*[:#-]?\s*"
+        r"[A-Z](?:[ -]?[A-Z]){4}\s*[0-9](?:[ -]?[0-9]){3}[0-9]\s*[A-Z]\b",
+        re.I,
+    )),
     ("EMAIL", re.compile(r"\b[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}\b", re.I)),
-    ("AADHAAR_LIKE", re.compile(r"(?<!\d)(?:\d[ -]?){11}\d(?!\d)")),
-    ("INDIAN_PHONE_LIKE", re.compile(r"(?<!\d)(?:\+91[ -]?)?[6-9]\d{9}(?!\d)")),
+    ("AADHAAR_LIKE", re.compile(
+        r"\b(?:AADHAAR|UID)\s*(?:NO\.?|NUMBER)?\s*[:#-]?\s*"
+        r"(?:\d[ -]?){11}\d\b",
+        re.I,
+    )),
+    ("INDIAN_PHONE_LIKE", re.compile(
+        r"\b(?:PHONE|MOBILE|MOB|CONTACT)\s*(?:NO\.?|NUMBER)?\s*[:#-]?\s*"
+        r"(?:\+91[ -]?)?[6-9]\d{9}\b",
+        re.I,
+    )),
 )
 
 
@@ -197,3 +209,39 @@ def redact_synthetic_pii(text: str) -> dict[str, Any]:
     return {"redacted_text": redacted, "categories": sorted(set(found)),
             "status": "limited_pattern_redaction",
             "warning": "Not comprehensive; human review and a separately approved DLP system are required."}
+
+
+
+def evaluate_redaction_cases(cases: list[dict[str, Any]]) -> dict[str, Any]:
+    """Measure category-level detection on synthetic, pre-labelled test cases.
+
+    Input text is never copied into the returned metrics. This measures only
+    category presence, not exact span quality or real-world DLP effectiveness.
+    """
+    if not isinstance(cases, list):
+        raise TypeError("cases must be a list")
+    labels = {label for label, _ in _PII_PATTERNS}
+    totals = {label: {"true_positive": 0, "false_positive": 0, "false_negative": 0}
+              for label in sorted(labels)}
+    for index, case in enumerate(cases):
+        if not isinstance(case, dict) or not isinstance(case.get("text"), str):
+            raise ValueError(f"case {index} must contain text")
+        expected = case.get("expected_categories")
+        if (not isinstance(expected, (list, tuple, set))
+                or any(not isinstance(label, str) or label not in labels for label in expected)):
+            raise ValueError(f"case {index} has invalid expected_categories")
+        actual = set(expected)
+        predicted = set(redact_synthetic_pii(case["text"])["categories"])
+        for label in labels:
+            totals[label]["true_positive"] += int(label in actual and label in predicted)
+            totals[label]["false_positive"] += int(label not in actual and label in predicted)
+            totals[label]["false_negative"] += int(label in actual and label not in predicted)
+    for values in totals.values():
+        tp, fp, fn = values["true_positive"], values["false_positive"], values["false_negative"]
+        values["precision"] = round(tp / (tp + fp), 4) if tp + fp else 0.0
+        values["recall"] = round(tp / (tp + fn), 4) if tp + fn else 0.0
+    return {
+        "case_count": len(cases),
+        "categories": totals,
+        "warning": "Synthetic category-level evaluation only; not a validated DLP system.",
+    }
