@@ -40,3 +40,14 @@ Main SHA before this handoff: `23f062a2deed5baeef0a64a36acc81a52d119061`
 ## Post-commit provenance ledger reconciliation
 
 After this handoff was committed, the current main provenance and structural CSVs were parsed directly with a quote-aware CSV reader. Both contain 39 data rows; the provenance ledger contains 39 unique register_file values and every structural row has a corresponding provenance entry. This supersedes the older 24-entry / 15-missing-entry statement in the preceding handoff body. The structural status distribution still has 10 rows marked `OPEN — structural count only`; therefore 39/39 files have provenance ledger entries, but not all 39 have a completed source-level freshness, missingness and coverage audit. The remaining 29 rows have individually recorded audit outcomes, several of which explicitly retain source access, primary evidence, or lineage gaps. The 39-file denominator also includes metadata and research-queue files, not 39 verified issuer registers. No claim of complete 39-register acceptance is made.
+
+
+## 23-Dec-2026 13:08 IST — site-check regression repair
+
+- Main at start of batch: `e375f52110f1d25e5e6cbb5d2bb76a2c80afbb0c`; implementation commits: `2cafbbf7512a373de62c44468413ffc80c76c684` and `1e336291d924d50633cfb354d4731919524d02ff`.
+- Re-fetched affected test files and main immediately before editing. No application or source-register data was changed.
+- Diagnosed exact-SHA site-check failure run 51267719562. The 177-test suite had 1 NameError and 2 stale assertions: missing local `read_rows` helper in `tools/test_individual_wealth_finder.py`; NSE circular test expected old wording after the source note was strengthened; parliamentary crosswalk test assumed every row used the same limitations phrase despite explicit row-level caveats.
+- Restored the CSV helper and aligned the evidence tests with the current primary-source limitations. This changes test correctness only; it does not upgrade any issuer evidence or close lineage gaps.
+- Exact main SHA after these edits must be re-fetched before any further change. New site-check, Pages and live-browser workflows are required for that SHA; do not infer results from earlier runs.
+- Independent reviewer issue #128 remains open/unassigned with no independent sign-off. No other VARTA work was advanced.
+- Next: inspect the new exact-SHA site-check result and its logs; repair any remaining demonstrated test failures. Then continue one unresolved source-level register audit and record only primary evidence. Keep release gate open.
