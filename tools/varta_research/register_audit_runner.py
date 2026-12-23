@@ -22,6 +22,7 @@ def audit_row_url_metadata(header: list[str], rows: list[tuple[str, ...]]) -> di
         "rows_with_url_metadata": 0,
         "rows_missing_url_metadata": 0,
         "url_references": 0,
+        "url_cells_without_references": 0,
         "invalid_url_references": 0,
         "non_https_url_references": 0,
     }
@@ -37,7 +38,7 @@ def audit_row_url_metadata(header: list[str], rows: list[tuple[str, ...]]) -> di
         for cell in populated:
             matches = re.findall(r"https?://[^\s;,]+", cell)
             if not matches:
-                metrics["invalid_url_references"] += 1
+                metrics["url_cells_without_references"] += 1
                 continue
             for value in matches:
                 metrics["url_references"] += 1
@@ -154,7 +155,8 @@ def audit_public_register_files(repository_root: str | Path) -> dict[str, Any]:
 
         url_metrics = audit_row_url_metadata(normalised_header, rows)
         for metric in ("rows_missing_url_metadata", "url_references",
-                       "invalid_url_references", "non_https_url_references"):
+                       "url_cells_without_references", "invalid_url_references",
+                       "non_https_url_references"):
             totals[metric] += int(url_metrics[metric])
 
         if structural_errors:
