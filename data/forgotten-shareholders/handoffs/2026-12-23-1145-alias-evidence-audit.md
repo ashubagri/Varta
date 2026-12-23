@@ -52,3 +52,8 @@ Main SHA before handoff: `48dfa146fea3daba7236241472668595ebc45e48`
 ## Next action
 
 Continue the remaining 20 individual provenance audits, prioritising identity/security history and delisting evidence that can be verified from primary issuer/exchange/regulator sources. Do not declare acceptance or claim nationwide personal-investor discovery.
+
+
+## Post-handoff integrity correction
+
+After the first handoff commit, a CSV quoting issue in the structural-audit row was detected during the 39-file reconciliation. The structural ledger was restored from the pre-edit main snapshot and the alias audit row was re-applied with valid CSV quoting. The repaired file parses as 39 data rows with 9 columns. The provenance ledger parses as 19 unique entries with no duplicate register names; exactly 20 structural files remain without an individual provenance entry. The correction is committed at `5f139737a9f392456b4363aa2f123adb231437e8`. This is a data-ledger integrity correction only; no application or test code changed.
