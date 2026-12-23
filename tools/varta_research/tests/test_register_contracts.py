@@ -1,6 +1,6 @@
 import unittest
 
-from tools.varta_research.register_contracts import audit_csv_text
+from tools.varta_research.register_contracts import audit_csv_text, normalise_csv_records
 
 
 CONTRACT = {
@@ -69,6 +69,50 @@ class RegisterContractTests(unittest.TestCase):
         ):
             with self.subTest(invalid=invalid), self.assertRaises(ValueError):
                 audit_csv_text("Issuer Name,ISIN,Record Date\nA,X,2026\n", invalid)
+
+
+    def test_record_normalisation_trims_edges_and_preserves_case(self):
+        result = normalise_csv_records(
+            "Issuer Name,ISIN,Record Date\\n  Acme Ltd  ,ineX, 2026 \\n",
+            CONTRACT,
+        )
+        self.assertEqual(result["status"], "normalised")
+        self.assertEqual(result["records"][0]["values"]["issuer_name"], "Acme Ltd")
+        self.assertEqual(result["records"][0]["values"]["isin"], "ineX")
+
+    def test_duplicate_key_groups_are_reported_without_dropping_rows(self):
+        result = normalise_csv_records(
+            "Issuer Name,ISIN,Record Date\\nA,X,2026\\nB,X,2026\\n",
+            CONTRACT,
+        )
+        self.assertEqual(result["status"], "normalised_with_duplicates")
+        self.assertEqual(len(result["records"]), 2)
+        self.assertEqual(result["duplicate_key_groups"], [
+            {"key": ["X", "2026"], "source_rows": [2, 3]}
+        ])
+
+    def test_schema_errors_prevent_record_normalisation(self):
+        result = normalise_csv_records(
+            "Issuer Name,ISIN\\nA,X\\n",
+            CONTRACT,
+        )
+        self.assertEqual(result["status"], "review_required")
+        self.assertEqual(result["records"], [])
+
+    def test_unicode_values_are_nfc_normalised(self):
+        result = normalise_csv_records(
+            "Issuer Name,ISIN,Record Date\\nCafe\\u0301,X,2026\\n",
+            CONTRACT,
+        )
+        self.assertEqual(result["records"][0]["values"]["issuer_name"], "Café")
+
+    def test_identical_records_remain_separate(self):
+        result = normalise_csv_records(
+            "Issuer Name,ISIN,Record Date\\nA,X,2026\\nA,X,2026\\n",
+            CONTRACT,
+        )
+        self.assertEqual(len(result["records"]), 2)
+        self.assertEqual(result["duplicate_key_groups"][0]["source_rows"], [2, 3])
 
     def test_maximum_row_limit_is_enforced(self):
         result = audit_csv_text(
