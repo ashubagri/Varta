@@ -13,6 +13,11 @@ ROOT = Path(__file__).resolve().parents[1]
 PAGE = ROOT / "individual-wealth-finder.html"
 
 
+def read_rows(path):
+    with path.open(encoding="utf-8-sig", newline="") as handle:
+        return list(csv.DictReader(handle))
+
+
 class LinkCollector(HTMLParser):
     def __init__(self):
         super().__init__()
