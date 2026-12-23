@@ -38,6 +38,30 @@ jobs:
         run: python3 -m compileall -q tools/varta_research
       - name: Run standard-library-only safety contract tests
         run: python3 -m unittest tools.varta_research.tests.test_safe_contracts tools.varta_research.tests.test_dividend_statistics tools.varta_research.tests.test_freshness tools.varta_research.tests.test_register_contracts tools.varta_research.tests.test_evidence_records tools.varta_research.tests.test_ocr_evaluation tools.varta_research.tests.test_manifest_chain tools.varta_research.tests.test_tesseract_adapter tools.varta_research.tests.test_public_register_audit -v
+      - name: Emit 39-register structural audit summary (no row content)
+        run: |
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          from tools.varta_research.register_audit_runner import audit_public_register_files
+
+          report = audit_public_register_files(Path.cwd())
+          summary = {
+              "source_revision": report["source_revision"],
+              "totals": report["totals"],
+              "registers": [
+                  {
+                      "register_file": row["register_file"],
+                      "status": row["status"],
+                      "row_count": row["row_count"],
+                      "file_sha256": row["file_sha256"],
+                      "issues": row["issues"],
+                  }
+                  for row in report["registers"]
+              ],
+          }
+          print(json.dumps(summary, ensure_ascii=False, sort_keys=True))
+          PY
 
   dependency-backed-tests:
     name: Hash-locked dependency-backed research tests (CPython 3.14.4 / Ubuntu 26.04 x86-64)
