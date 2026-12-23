@@ -174,3 +174,8 @@ These runs target the pre-handoff SHA only. Fresh exact-main runs are required f
 6. Keep independent review deferred and outstanding as requested by the project owner.
 
 **Acceptance remains withheld.**
+
+
+### Security-history identifier integrity correction
+
+A post-commit uniqueness check found that the newly appended issuer observations reused IDs already held by other 2026 records. Corrected the new observations to SEC-0121 through SEC-0129 while preserving all earlier record IDs. Re-parsed the file: 129 rows, 129 unique record IDs, zero duplicate composite keys and zero blank source URLs. The final acceptance report now records this correction.
