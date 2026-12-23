@@ -79,7 +79,8 @@ def verify_evidence_chain(chain: list[dict[str, Any]]) -> list[str]:
         if not isinstance(item, dict):
             errors.append(f"entry {expected_sequence} must be an object")
             continue
-        if item.get("sequence") != expected_sequence:
+        sequence = item.get("sequence")
+        if isinstance(sequence, bool) or not isinstance(sequence, int) or sequence != expected_sequence:
             errors.append(f"entry {expected_sequence} has an invalid sequence number")
         if item.get("previous_hash") != previous_hash:
             errors.append(f"entry {expected_sequence} has an invalid previous hash")
