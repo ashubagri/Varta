@@ -194,3 +194,44 @@ Prohibited descriptions:
 
 - **ACC:** corrected the prior VARTA CIN from the erroneous `L26940GJ1936PLC149771` to the SEBI-confirmed `L26940MH1936PLC002515`. SEBI 2017 and 2022 records agree on the 01-Sep-2006 effective name change but conflict on whether the predecessor name was The Associated Cement Companies Limited or ACC Cements Limited. Both names remain searchable and explicitly conflicted pending certified ROC history. Current equity ISIN: `INE012A01025`.
 - **Infosys:** separate SEBI directory records for FV Rs.10 and FV Rs.5 under Infosys Technologies Limited are recorded separately from current Infosys Limited ISIN `INE009A01021`. No ISIN succession or physical certificate conversion is inferred without depository lifecycle evidence.
+
+## 10. 23-Dec-2026 follow-up — register audit closure and source corrections
+
+**Pre-report-update implementation/data baseline:** `c8cf7912bc824d2cf7677e453e0d21dde98fd3a6`. This SHA contains the new OGD candidate regression test; its exact-main GitHub workflows were queued at the time of this update. A report-only commit creates a new SHA and requires fresh exact-main checks.
+
+### 10.1 All 39 structural audit entries now have recorded outcomes
+
+The structural ledger contains 39 rows. **Zero rows remain marked “OPEN — structural count only.”** One row is metadata-only; the other 38 have individual audit/data-quality/source-access outcomes. This is a closure of the structural-audit workqueue, **not** a claim that all 39 files are fully primary-source verified or that all records are true/complete. Several audit outcomes explicitly retain source-access errors, missing evidence, identity conflicts or coverage gaps. The denominator includes metadata and workqueue files, not 39 verified issuer registers.
+
+### 10.2 Source and data corrections
+
+- **IEPF public disclosures (23 rows / 23 URLs):** all 23 URL targets attempted; 12 readable and 11 reader-inaccessible/verification challenged. Corrected Cohance VFS-0129 from an unrelated IREDA-hosted PDF to the NSE-hosted Business Standard newspaper PDF containing the 17-Dec-2026 Cohance notice. The 05-Mar-2027 claim deadline and post-19-Mar-2027 prospective transfer remain a pre-transfer notice, not a completed transfer.
+- **Issuer dividend disclosures (46 rows / 37 URLs):** all 37 distinct URLs attempted; 18 readable and 19 reader-inaccessible/verification challenged. Corrected DIV-0040 to the same correct NSE-hosted newspaper PDF. Seven transfer_due_date fields remain blank; blank is not zero. Annual-report aggregate balances, future due dates, completed transfers and paid-dividend disclosures remain separate evidence classes.
+- **Corporate action history (8 rows / 13 URL targets):** 6 readable and 7 reader-inaccessible. Fixed duplicate action ID: India Glycols proposed split retains CA-0003; Radico Khaitan historical legal-identity event is now CA-0008. Added a regression test requiring unique action IDs. Vesuvius old ISIN, Charms execution/depository evidence, IFSL individual rights allotment, JMA exact dividend payment date and Radico holder-specific certificate mapping remain unresolved.
+- **Company identity aliases (84 rows):** 70 distinct VARTA IDs and all 70 canonical issuer labels match the SEBI 14-Sep-1999 notice cohort exactly. Fourteen additional candidate/variant rows remain unverified. VFS-0039 retains two same-name rows because their CSE and SEBI evidence sources differ; they are not exact duplicate full rows.
+- **IEPF issuer filing index (164 rows):** 82 VARTA IDs, exactly 82 IEPF-2 and 82 IEPF-4 rows, no invalid pairs or exact duplicate rows. Only 28 rows have issuer-specific aggregate disclosure fields; 136 do not. **Zero original MCA IEPF-2/IEPF-4 filing receipts are verified.** The generic MCA service URL is guidance, not issuer filing proof.
+- **Issuer-year coverage (352 rows / 71 VARTA IDs):** six FY labels from FY2020-21 through FY2025-26; 16 direct report URLs, 336 without document_url; 331 annual-report rows remain “Not yet checked”; 336 IEPF-2 and 336 IEPF-4 statuses remain “Not yet checked”; 340 suspense and 340 RTA statuses remain “Not yet checked.” VFS-0021 has six FY rows while VFS-0124 has one, so the matrix is not rectangular. “Not yet checked” and access-restricted are not proof of no filing.
+- **CSE 217 / OGD crosswalk:** 217 CSE notice rows reconcile exactly by serial, scrip code, historical company name and notice reference. The candidate file has 228 rows across 217 research IDs because 11 CSE IDs have two different-CIN OGD candidates. Match statuses: 109 no match, 100 alias candidates and 19 exact-name candidates; none is verified legal identity.
+- **SEBI 1999 / OGD candidates:** 70 OGD rows map to all 70 SEBI notice VARTA IDs. Statuses: 35 no match, 34 alias candidates and 1 exact-name candidate. ACME VFS-0001 OGD CIN `U01711KA1992PLC013218` conflicts with the `L01711KA1992PLC013218` CIN in an official MCA company-name list cited in the issuer-year research note. This L/U prefix conflict remains unresolved; neither candidate is selected.
+- **Hi-Tech Winding / Gujarat Winding:** the issuer FY2024-25 annual report filed with BSE corroborates the current name, former name and CIN `L22122GJ1988PLC010503`, and reports the name-change special resolution dated 26-Dec-2024. The 20-Feb-2025 date remains carried from a BSE notice copy; the ROC fresh certificate and exact legal effective date were not retrieved. No ISIN continuity is inferred.
+
+Dated audit notes for the source-access and candidate datasets are stored under `data/forgotten-shareholders/research/register-audits/`.
+
+### 10.3 Exact-main workflows after the OGD regression test
+
+For pre-report-update SHA `c8cf7912bc824d2cf7677e453e0d21dde98fd3a6`:
+- Site checks run [51329056027](https://github.com/ashubagri/Varta/actions/runs/51329056027): **queued**.
+- Finder live acceptance run [51329055999](https://github.com/ashubagri/Varta/actions/runs/51329055999): **queued**.
+- GitLab mirror run [51329056238](https://github.com/ashubagri/Varta/actions/runs/51329056238): **pending**.
+
+No green result is claimed for this SHA. The test suite includes new assertions for the CSE/OGD crosswalk, all 11 multiple-CIN groups, the SEBI cohort and the ACME CIN conflict. Fresh exact-main site checks, Pages deployment and live browser acceptance must pass on the final report commit before technical acceptance can be updated.
+
+### 10.4 Remaining release blockers
+
+1. Independent human review issue [#128](https://github.com/ashubagri/Varta/issues/128) remains open and unassigned. The project owner must nominate/arrange a reviewer who did not develop the Finder. Automated tests do not substitute for signed independent privacy, false-positive and accessibility findings.
+2. Suven/Cohance CIN/ROC transfer history, ACC predecessor-name conflict, ACME CIN-prefix conflict, selected historical ISIN/security continuity and holder-specific physical-certificate conversion remain unresolved pending primary evidence.
+3. Eleven IEPF-public-disclosure URLs, nineteen dividend-register URLs and seven corporate-action URL targets were reader-inaccessible in the respective passes. Access errors are not proof of dead links; alternate issuer/exchange retrieval remains needed.
+4. The issuer-year workqueue remains largely unreviewed (331 annual-report rows not yet checked); original issuer-specific IEPF-2/IEPF-4 receipts are not verified in the 164-row filing index.
+5. No nationwide personal-investor search or exhaustive nationwide issuer coverage is claimed.
+
+**Updated verdict:** the 39-file structural audit workqueue is closed in the sense that every file has a recorded audit outcome and no structural-only OPEN row remains. Source verification, historical lineage and independent human review are still incomplete. The Finder remains limited to public issuer-evidence discovery and official personal-verification guidance. Overall acceptance remains withheld.
