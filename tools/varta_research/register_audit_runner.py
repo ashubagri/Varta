@@ -23,7 +23,6 @@ def audit_row_url_metadata(header: list[str], rows: list[tuple[str, ...]]) -> di
         "rows_missing_url_metadata": 0,
         "url_references": 0,
         "url_cells_without_references": 0,
-        "url_cells_without_references": 0,
         "invalid_url_references": 0,
         "non_https_url_references": 0,
     }
@@ -72,6 +71,7 @@ def audit_public_register_files(repository_root: str | Path) -> dict[str, Any]:
         "recoverable_trailing_optional_omissions": 0,
         "rows_missing_url_metadata": 0,
         "url_references": 0,
+        "url_cells_without_references": 0,
         "invalid_url_references": 0,
         "non_https_url_references": 0,
     }
