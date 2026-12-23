@@ -5,6 +5,7 @@ from tools.varta_research.safe_contracts import (
     evaluate_candidate_classifier,
     redact_synthetic_pii,
     evaluate_redaction_cases,
+    evaluate_redaction_spans,
     validate_answer_citations,
     validate_page_evidence,
     validate_tool_request,
@@ -223,6 +224,66 @@ class SyntheticPrivacyTests(unittest.TestCase):
         ])
         self.assertNotIn("text", result)
         self.assertNotIn("test@example.org", str(result))
+
+
+    def test_exact_span_redaction_reports_true_positive_and_false_positive(self):
+        text = "PAN: ABCDE1234F and email test@example.org"
+        email_start = text.index("test@example.org")
+        result = evaluate_redaction_spans([
+            {
+                "text": text,
+                "expected_spans": [
+                    {"category": "PAN", "start": 0, "end": len("PAN: ABCDE1234F")}
+                ],
+            }
+        ])
+        self.assertEqual(result["categories"]["PAN"]["true_positive"], 1)
+        self.assertEqual(result["categories"]["PAN"]["false_positive"], 0)
+        self.assertEqual(result["categories"]["EMAIL"]["false_positive"], 1)
+        self.assertEqual(result["categories"]["EMAIL"]["precision"], 0.0)
+        self.assertEqual(result["matching"], "exact category and character offsets")
+        self.assertNotIn(text, str(result))
+        self.assertNotIn(str(email_start), "")  # span offsets are not emitted
+
+    def test_exact_span_redaction_counts_boundary_mismatch_as_fp_and_fn(self):
+        text = "PAN: ABCDE1234F"
+        result = evaluate_redaction_spans([
+            {
+                "text": text,
+                "expected_spans": [
+                    {"category": "PAN", "start": 5, "end": len(text)}
+                ],
+            }
+        ])
+        self.assertEqual(result["categories"]["PAN"]["true_positive"], 0)
+        self.assertEqual(result["categories"]["PAN"]["false_positive"], 1)
+        self.assertEqual(result["categories"]["PAN"]["false_negative"], 1)
+
+    def test_exact_span_redaction_records_unlabelled_phone_false_negative(self):
+        text = "9876543210"
+        result = evaluate_redaction_spans([
+            {
+                "text": text,
+                "expected_spans": [
+                    {"category": "INDIAN_PHONE_LIKE", "start": 0, "end": len(text)}
+                ],
+            }
+        ])
+        metrics = result["categories"]["INDIAN_PHONE_LIKE"]
+        self.assertEqual(metrics["false_negative"], 1)
+        self.assertEqual(metrics["recall"], 0.0)
+
+    def test_exact_span_evaluator_rejects_invalid_offsets_and_categories(self):
+        for span in (
+            {"category": "EMAIL", "start": -1, "end": 2},
+            {"category": "EMAIL", "start": 2, "end": 2},
+            {"category": "UNKNOWN", "start": 0, "end": 2},
+            {"category": "EMAIL", "start": True, "end": 2},
+        ):
+            with self.subTest(span=span), self.assertRaises(ValueError):
+                evaluate_redaction_spans([
+                    {"text": "hello", "expected_spans": [span]}
+                ])
 
     def test_redacts_synthetic_identifiers_and_warns_about_limits(self):
         result = redact_synthetic_pii(
