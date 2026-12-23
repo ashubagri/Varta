@@ -295,10 +295,13 @@ class IndividualWealthFinderPrivacyTests(unittest.TestCase):
                 self.assertEqual(row["notice_name"], notice_by_id[row["varta_id"]]["company_name_as_published"])
         newly_linked_identity_ids = {"VFS-0009", "VFS-0013", "VFS-0015", "VFS-0017", "VFS-0022",
                                      "VFS-0025", "VFS-0026", "VFS-0030", "VFS-0031", "VFS-0034"}
-        for row in identity:
-            if row["varta_id"] in newly_linked_identity_ids:
-                self.assertIn(notice_url, row["source_url"])
-                self.assertIn("notice-name only", (row.get("provenance_status") or "").lower())
+        for varta_id in newly_linked_identity_ids:
+            matching = [row for row in identity if row["varta_id"] == varta_id]
+            self.assertTrue(matching, varta_id)
+            notice_rows = [row for row in matching if notice_url in (row.get("source_url") or "")]
+            self.assertTrue(notice_rows, varta_id)
+            self.assertTrue(all("notice-name only" in (row.get("provenance_status") or "").lower()
+                                for row in notice_rows), varta_id)
 
         newly_linked_verification_ids = {
             "VFS-0009", "VFS-0013", "VFS-0015", "VFS-0017", "VFS-0022", "VFS-0025",
@@ -308,8 +311,13 @@ class IndividualWealthFinderPrivacyTests(unittest.TestCase):
         for row in verification:
             if notice_url in (row.get("primary_source_urls") or ""):
                 self.assertEqual(row["notice_name"], notice_by_id[row["varta_id"]]["company_name_as_published"])
-            if row["varta_id"] in newly_linked_verification_ids:
-                self.assertIn(notice_url, row["primary_source_urls"])
+        for varta_id in newly_linked_verification_ids:
+            matching = [row for row in verification if row["varta_id"] == varta_id]
+            self.assertTrue(matching, varta_id)
+            notice_rows = [row for row in matching
+                           if notice_url in (row.get("primary_source_urls") or "")]
+            self.assertTrue(notice_rows, varta_id)
+            for row in notice_rows:
                 self.assertIn("notice-name only", (row.get("source_assessment") or "").lower())
                 self.assertIn("unresolved", (row.get("provenance_status") or "").lower())
 
