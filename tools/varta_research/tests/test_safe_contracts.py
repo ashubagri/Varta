@@ -78,12 +78,23 @@ class EvidenceAndAgentContractTests(unittest.TestCase):
                       validate_tool_request("read_public_register",
                                             {"register_id": "SYNTH", "command": "rm -rf"},
                                             contracts))
+        self.assertEqual(validate_tool_request("read_public_register", [], contracts),
+                         ["tool arguments must be an object"])
+        self.assertEqual(validate_tool_request("read_public_register", {},
+                         {"read_public_register": {"required": ("shell",), "allowed": ()}}),
+                         ["required tool arguments must also be allowlisted"])
 
     def test_non_abstaining_answer_requires_page_citation(self):
         self.assertIn("non-abstaining answer requires at least one page citation",
                       validate_answer_citations("The filing says X.", []))
         self.assertEqual(validate_answer_citations("No supported result.", [], abstained=True), [])
         self.assertEqual(validate_answer_citations("Evidence summary.", [("SYNTH-01", 2)]), [])
+        self.assertEqual(validate_answer_citations("Evidence summary.", [(" ", 2)]),
+                         ["citation must contain a source id and positive page number"])
+        self.assertEqual(validate_answer_citations("Evidence summary.", ["not-a-pair"]),
+                         ["citation must contain a source id and positive page number"])
+        self.assertEqual(validate_answer_citations("Evidence summary.", "SYNTH-01:2"),
+                         ["citations must be a list"])
 
 
 class SyntheticPrivacyTests(unittest.TestCase):
