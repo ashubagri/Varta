@@ -18,7 +18,7 @@
 | Upstream | Observed licence / terms | Use decision | Open checks |
 |---|---|---|---|
 | Tesseract engine | Apache-2.0 | Assessed; not installed in VARTA CI | Pin exact release and distro build; inventory Leptonica and native libraries. |
-| Tesseract tessdata | Repository LICENSE is Apache-2.0 | Assessed; no traineddata downloaded | Verify exact language file, version, model provenance and any submodule/source terms before use. |
+| Tesseract tessdata / tessdata_best / tessdata_fast / langdata | Each repository LICENSE is Apache-2.0; tessdata README states its language data files are Apache-2.0 and based on tesseract-ocr/langdata | Assessed; no traineddata downloaded | Verify exact language file, version, model provenance and any upstream language-data changes before use. |
 | Gemma implementation repository | Apache-2.0 code licence | Code licence alone does not authorise model weights | Obtain exact model-card and weight terms for the chosen version; no weights downloaded. |
 | Gemma model weights | Version-specific Gemma terms/model card, not inferred from source repository licence | Not adopted | Legal/usage terms, acceptable use, redistribution, safety, model card, hardware and retention review required. |
 
@@ -29,6 +29,7 @@ References:
 - https://github.com/tesseract-ocr/tessdata
 - https://github.com/tesseract-ocr/tessdata_best
 - https://github.com/tesseract-ocr/tessdata_fast
+- https://github.com/tesseract-ocr/langdata
 - https://tesseract-ocr.github.io/tessdoc/Installation.html
 - https://tesseract-ocr.github.io/tessdoc/Data-Files
 - https://github.com/google-deepmind/gemma
