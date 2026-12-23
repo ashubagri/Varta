@@ -228,7 +228,6 @@ class SyntheticPrivacyTests(unittest.TestCase):
 
     def test_exact_span_redaction_reports_true_positive_and_false_positive(self):
         text = "PAN: ABCDE1234F and email test@example.org"
-        email_start = text.index("test@example.org")
         result = evaluate_redaction_spans([
             {
                 "text": text,
