@@ -15,7 +15,7 @@ Main SHA before handoff: `48dfa146fea3daba7236241472668595ebc45e48`
 - Birla Corporation issuer/ROC chronology and the Radico issuer-published ROC certificate were checked. The SEBI 1999 notice was directly opened; it is a historical notice/lead, not a legal name-change certificate.
 - Secondary/mirrored sources for Hi-Tech Winding/Gujarat Winding, Interactive Financial Services/Ideaum, and the Acme U-prefix CIN remain provisional. The MCA-hosted historical-list URL returned an access error in this web-reader check and is not represented as freshly revalidated.
 - Corrected the provenance ledger's duplicate `issuer-rta-contact-directory.csv` entry: retained the newer 2026-12-23 audit and removed the older 2026-12-22 structural-only duplicate.
-- Added the 19th unique provenance entry for `issuer-alias-evidence-register.csv`; updated its structural audit outcome. The 39 structural rows now reconcile to 20 unique provenance entries and 19 configured files without an individual provenance entry. The 39-file denominator includes metadata/queue files and must not be described as 39 fully verified public issuer registers.
+- Added the 19th unique provenance entry for `issuer-alias-evidence-register.csv`; updated its structural audit outcome. The 39 structural rows now reconcile to 21 unique provenance entries and 18 configured files without an individual provenance entry. The 39-file denominator includes metadata/queue files and must not be described as 39 fully verified public issuer registers.
 
 ## Source references checked
 
@@ -42,7 +42,7 @@ Main SHA before handoff: `48dfa146fea3daba7236241472668595ebc45e48`
 
 ## Remaining release blockers
 
-- 19 configured files still have no individual provenance entry; some are research queues or metadata, not public issuer registers. Continue one file at a time and preserve access/source limitations.
+- 18 configured files still have no individual provenance entry; some are research queues or metadata, not public issuer registers. Continue one file at a time and preserve access/source limitations.
 - ACC certified ROC history and old security/depository lineage remain unresolved.
 - Suven/Cohance certified MCA registered-office/ROC transfer history and transferor security treatment remain unresolved; listed equity ISIN continuity is supported, not a blanket physical-certificate or holder-continuity conclusion.
 - Independent reviewer issue #128 remains a hard gate. No independent reviewer report or signed findings have been received. The project author must not fill in reviewer identity or sign-off.
@@ -78,3 +78,13 @@ ACC primary-source additions checked in this batch: BSE-hosted 2006 annual repor
 - The exact-SHA site-check run for `7cca50821bd473ead6eab668ef442e1af49b1bc0` failed in the Python maintenance-test compilation stage (169 tests ran; 4 evidence assertions failed). The failures were caused by this batch's ACC evidence wording/schema edits and the Suven limitation text: the ACC alias evidence status no longer began with the repository's required `Supported —` prefix, the SEC-0112 source URL had been placed in the wrong CSV column, and ALIAS-0006 no longer contained the explicit old-ISIN-continuity limitation expected by the test.
 - Repaired ALIAS-0007's required evidence-status prefix and explicit ISIN limitation; restored SEC-0112's 14-column schema with the source URL in `source_url`; restored the explicit `old ISIN continuity` limitation for ALIAS-0006. These repairs are committed at `534f56387df2e42f20256d763c53b66f11d72eb0` and `8e73384a9b928e194640013f63c41411cec2c627`.
 - The failure is not being hidden or treated as passed. The new exact-main site-check and live-acceptance runs must pass before any release claim; they were queued at the time of this handoff update.
+
+
+## Additional national source coverage audit (12:10 IST)
+
+- Individually assessed all 12 rows in `national-source-coverage-register.csv`: 12 distinct official URLs across BSE, NSE, SEBI and MCA; this is a metadata-only source inventory, not an issuer register.
+- Direct page checks succeeded for NSE delisting-order index, compulsory-delisting notice route, corporate-action page and scheme-document page. The NSE pages expose the official route but their dynamic issuer/order datasets were not surfaced by the reader; do not treat route availability as full ingestion.
+- SEBI January-2026 RTA FAQ is readable and confirms the Q105 routes: BSE/NSE for dividend, annual report and company/RTA information; MCA Master Data for company details. BSE archive, SEBI ISIN directory and MCA IEPF/MCA V3 URLs returned reader access errors. MCA CAPTCHA restrictions remain respected; no bypass attempted.
+- The source inventory still records BSE notice annexures as unparsed, NSE 131 delisting-order entries and 20 scheme leads as requiring document-level verification, corporate-action bulk history as pending, SEBI ISIN crosswalk as partial, and nationwide MCA master-data extraction as not started.
+- Added the 21st unique provenance entry and marked the structural row individually audited. The 39 structural files now reconcile to 21 unique provenance entries and 18 files without individual provenance entries. This 39-file count includes metadata and queues, not 39 public issuer registers.
+- Files additionally changed: `national-source-coverage-register.csv`, provenance audit CSV and structural audit CSV.
