@@ -18,7 +18,7 @@ class RegisterContractTests(unittest.TestCase):
 
     def test_catalogue_contracts_match_captured_main_register_headers(self):
         catalogue = public_register_contracts()
-        self.assertEqual(len(catalogue), 30)
+        self.assertEqual(len(catalogue), 39)
         self.assertEqual(SOURCE_REVISION, "28dd4cfd42024044f71437b6bbca292653bd181e")
         for filename, contract in catalogue.items():
             with self.subTest(filename=filename):
