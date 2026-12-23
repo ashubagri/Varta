@@ -51,3 +51,21 @@ After this handoff was committed, the current main provenance and structural CSV
 - Exact main SHA after these edits must be re-fetched before any further change. New site-check, Pages and live-browser workflows are required for that SHA; do not infer results from earlier runs.
 - Independent reviewer issue #128 remains open/unassigned with no independent sign-off. No other VARTA work was advanced.
 - Next: inspect the new exact-SHA site-check result and its logs; repair any remaining demonstrated test failures. Then continue one unresolved source-level register audit and record only primary evidence. Keep release gate open.
+
+
+## 23-Dec-2026 14:09 IST — evidence-test regression repair
+
+- Main before this batch: `b3ffc15ad15fb51a1becedb92d0d9e2b0fbf29c0`.
+- Exact-SHA site checks run [51278164971](https://github.com/ashubagri/Varta/actions/runs/51278164971) failed after the prior repair. The 177-test run had three failures, all in stale assertions rather than product code:
+  1. NSE order-index rows use two valid limitation phrasings: circular rows say they are not the individual committee order; index-only rows say the linked order PDF was not extracted.
+  2. Parliamentary crosswalk rows use different historical evidence limitations; some state only that the historical filing position is not a current compliance finding.
+  3. Multiple source rows can exist for one VARTA issuer ID; the test incorrectly required every duplicate identity/verification row to repeat the SEBI notice URL instead of checking that the notice-backed row exists.
+- Re-fetched both affected test files and the source CSVs on main before editing. Changed only:
+  - `tools/test_forgotten_shareholders_evidence.py`
+  - `tools/test_individual_wealth_finder.py`
+- Commits: `5e92e00bbc5aaf819285a050522f2d3a3fa5ab2d` (row-level source-limit assertions) and `6c561c2689bb1b9fd32fe464621288f7f8019edf` (notice provenance assertions across duplicate evidence rows).
+- No production UI, personal-data, issuer-source or lineage data changed. These edits do not resolve any issuer identity conflict.
+- At check time, run [51288998492](https://github.com/ashubagri/Varta/actions/runs/51288998492) (site checks) and run [51288998685](https://github.com/ashubagri/Varta/actions/runs/51288998685) (Finder live acceptance) were in progress for the earlier test-fix commit `5e92e00...`; the latest test commit `6c561c2...` had no push run returned yet. No green result is claimed for the latest main SHA.
+- The handoff commit itself will create another SHA; re-fetch main and require exact-SHA site checks, Pages deployment and Finder live acceptance for that final SHA.
+- Remaining hard gates unchanged: 39-file audit still has 10 source-level OPEN entries; issuer/security lineage conflicts remain; external independent reviewer issue #128 has no written sign-off; final user acceptance not recorded.
+- Next: inspect the in-progress 5e92e00 workflow logs/results, then verify fresh exact-main workflows after this handoff. Continue the next open source-level audit only after the test suite is green.
