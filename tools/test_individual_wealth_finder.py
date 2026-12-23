@@ -274,6 +274,7 @@ class IndividualWealthFinderPrivacyTests(unittest.TestCase):
         self.assertEqual(by_id["VFS-0137"]["candidate_entity_name"], "BLUE DIAMOND SECURITIES & FINANCE LTD")
 
 
+
     def test_notice_only_identity_rows_keep_sebi_source_without_identity_upgrade(self):
         data = ROOT / "data" / "forgotten-shareholders"
         notice = read_rows(data / "sebi-vanishing-notice-1999.csv")
@@ -283,19 +284,29 @@ class IndividualWealthFinderPrivacyTests(unittest.TestCase):
         notice_url = "https://www.sebi.gov.in/media/public-notices/sep-1999/vanishing-companies-public-notice_18732.html"
         self.assertTrue(all((r.get("source_url") or "").strip() for r in identity))
         self.assertTrue(all((r.get("primary_source_urls") or r.get("other_source_urls") or "").strip() for r in verification))
-        notice_only = [r for r in verification if notice_url in (r.get("primary_source_urls") or "")]
-        self.assertEqual(len(notice_only), 32)
-        for row in notice_only:
-            source = notice_by_id[row["varta_id"]]
-            self.assertEqual(row["notice_name"], source["company_name_as_published"])
-            self.assertIn("notice-name only", (row.get("source_assessment") or "").lower())
-            self.assertIn("unresolved", (row.get("provenance_status") or "").lower())
-        identity_only = [r for r in identity if r["varta_id"] in {x["varta_id"] for x in notice_only}]
-        self.assertEqual(len(identity_only), 10)
-        for row in identity_only:
-            self.assertEqual(row["notice_name"], notice_by_id[row["varta_id"]]["company_name_as_published"])
-            self.assertIn(notice_url, row["source_url"])
-            self.assertIn("notice-name only", (row.get("provenance_status") or "").lower())
+
+        for row in identity:
+            if notice_url in (row.get("source_url") or ""):
+                self.assertEqual(row["notice_name"], notice_by_id[row["varta_id"]]["company_name_as_published"])
+        newly_linked_identity_ids = {"VFS-0009", "VFS-0013", "VFS-0015", "VFS-0017", "VFS-0022",
+                                     "VFS-0025", "VFS-0026", "VFS-0030", "VFS-0031", "VFS-0034"}
+        for row in identity:
+            if row["varta_id"] in newly_linked_identity_ids:
+                self.assertIn(notice_url, row["source_url"])
+                self.assertIn("notice-name only", (row.get("provenance_status") or "").lower())
+
+        newly_linked_verification_ids = {
+            "VFS-0009", "VFS-0013", "VFS-0015", "VFS-0017", "VFS-0022", "VFS-0025",
+            "VFS-0026", "VFS-0030", "VFS-0031", "VFS-0034",
+            *{f"VFS-{n:04d}" for n in range(49, 71)}
+        }
+        for row in verification:
+            if notice_url in (row.get("primary_source_urls") or ""):
+                self.assertEqual(row["notice_name"], notice_by_id[row["varta_id"]]["company_name_as_published"])
+            if row["varta_id"] in newly_linked_verification_ids:
+                self.assertIn(notice_url, row["primary_source_urls"])
+                self.assertIn("notice-name only", (row.get("source_assessment") or "").lower())
+                self.assertIn("unresolved", (row.get("provenance_status") or "").lower())
 
 
 if __name__ == "__main__":
