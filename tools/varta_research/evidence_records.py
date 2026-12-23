@@ -46,7 +46,10 @@ def validate_page_evidence_record(record: dict[str, Any]) -> list[str]:
             errors.append(f"{field} must be a non-empty trimmed string")
 
     url = record.get("source_url")
-    parsed = urlparse(url) if isinstance(url, str) else None
+    try:
+        parsed = urlparse(url) if isinstance(url, str) else None
+    except ValueError:
+        parsed = None
     if (parsed is None or parsed.scheme != "https" or not parsed.hostname
             or parsed.username is not None or parsed.password is not None):
         errors.append("source_url must be HTTPS without embedded credentials")
@@ -67,7 +70,8 @@ def validate_page_evidence_record(record: dict[str, Any]) -> list[str]:
     if isinstance(page, bool) or not isinstance(page, int) or page < 1:
         errors.append("page_number must be a positive integer")
 
-    if record.get("content_kind") not in _CONTENT_KINDS:
+    content_kind = record.get("content_kind")
+    if not isinstance(content_kind, str) or content_kind not in _CONTENT_KINDS:
         errors.append("content_kind must be extracted_text, model_inference or human_annotation")
 
     confidence = record.get("confidence")
@@ -79,7 +83,8 @@ def validate_page_evidence_record(record: dict[str, Any]) -> list[str]:
     if not isinstance(anchor, str) or not _ANCHOR.fullmatch(anchor):
         errors.append("citation_anchor must be a stable locator of 1-128 safe characters")
 
-    if record.get("review_status") not in _REVIEW_STATES:
+    review_status = record.get("review_status")
+    if not isinstance(review_status, str) or review_status not in _REVIEW_STATES:
         errors.append("review_status is not an allowed review state")
 
     return errors
