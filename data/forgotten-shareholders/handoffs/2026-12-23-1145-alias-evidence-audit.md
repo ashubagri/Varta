@@ -15,7 +15,7 @@ Main SHA before handoff: `48dfa146fea3daba7236241472668595ebc45e48`
 - Birla Corporation issuer/ROC chronology and the Radico issuer-published ROC certificate were checked. The SEBI 1999 notice was directly opened; it is a historical notice/lead, not a legal name-change certificate.
 - Secondary/mirrored sources for Hi-Tech Winding/Gujarat Winding, Interactive Financial Services/Ideaum, and the Acme U-prefix CIN remain provisional. The MCA-hosted historical-list URL returned an access error in this web-reader check and is not represented as freshly revalidated.
 - Corrected the provenance ledger's duplicate `issuer-rta-contact-directory.csv` entry: retained the newer 2026-12-23 audit and removed the older 2026-12-22 structural-only duplicate.
-- Added the 19th unique provenance entry for `issuer-alias-evidence-register.csv`; updated its structural audit outcome. The 39 structural rows now reconcile to 22 unique provenance entries and 18 configured files without an individual provenance entry. The 39-file denominator includes metadata/queue files and must not be described as 39 fully verified public issuer registers.
+- Added the 19th unique provenance entry for `issuer-alias-evidence-register.csv`; updated its structural audit outcome. The 39 structural rows now reconcile to 23 unique provenance entries and 18 configured files without an individual provenance entry. The 39-file denominator includes metadata/queue files and must not be described as 39 fully verified public issuer registers.
 
 ## Source references checked
 
@@ -86,7 +86,7 @@ ACC primary-source additions checked in this batch: BSE-hosted 2006 annual repor
 - Direct page checks succeeded for NSE delisting-order index, compulsory-delisting notice route, corporate-action page and scheme-document page. The NSE pages expose the official route but their dynamic issuer/order datasets were not surfaced by the reader; do not treat route availability as full ingestion.
 - SEBI January-2026 RTA FAQ is readable and confirms the Q105 routes: BSE/NSE for dividend, annual report and company/RTA information; MCA Master Data for company details. BSE archive, SEBI ISIN directory and MCA IEPF/MCA V3 URLs returned reader access errors. MCA CAPTCHA restrictions remain respected; no bypass attempted.
 - The source inventory still records BSE notice annexures as unparsed, NSE 131 delisting-order entries and 20 scheme leads as requiring document-level verification, corporate-action bulk history as pending, SEBI ISIN crosswalk as partial, and nationwide MCA master-data extraction as not started.
-- Added the 21st unique provenance entry and marked the structural row individually audited. The 39 structural files now reconcile to 22 unique provenance entries and 18 files without individual provenance entries. This 39-file count includes metadata and queues, not 39 public issuer registers.
+- Added the 21st unique provenance entry and marked the structural row individually audited. The 39 structural files now reconcile to 23 unique provenance entries and 18 files without individual provenance entries. This 39-file count includes metadata and queues, not 39 public issuer registers.
 - Files additionally changed: `national-source-coverage-register.csv`, provenance audit CSV and structural audit CSV.
 
 
@@ -96,5 +96,16 @@ ACC primary-source additions checked in this batch: BSE-hosted 2006 annual repor
 - Charms issuer website currently identifies Bigshare Services Private Limited. Frontline FY2023-24 report names Link in Time; FY2024-25 report names MUFG Intime (formerly Link in Time). This resolves the apparent RTA-name discrepancy as a name transition, not two different RTAs; exact appointment effective date/current mandate remains unverified. The FY2022-23 report URL was not readable in the latest reader check.
 - Gujarat Winding Systems FY2024-25 issuer report filed with BSE identifies Skyline Financial Services and states the company was formerly Hi-Tech Winding Systems. JMA FY2025-26 annual report filed with NSE identifies MAS Services Limited.
 - Important distinction: the separate Frontline issuer-contact mapping still has a security-code conflict (issuer pages show 531682 versus the other issuer/security record 531685). The RTA name transition is explained; the CIN/security-code mapping is not cleared and contact remains not dispatch-ready.
-- Added the 22nd unique provenance entry and marked the structural row individually audited. The 39 structural files now reconcile to 22 unique provenance entries and 17 files without individual provenance entries.
+- Added the 22nd unique provenance entry and marked the structural row individually audited. The 39 structural files now reconcile to 23 unique provenance entries and 17 files without individual provenance entries.
 - Files additionally changed: `issuer-rta-evidence.csv`, provenance audit CSV and structural audit CSV.
+
+
+## Additional regional exchange history audit (12:30 IST)
+
+- Individually reviewed all 24 rows in `regional-exchange-register.csv`: 24 unique exchange IDs/names across 19 regional, 2 national, 1 other nationwide, 1 inter-connected and 1 other exchange categories; 9 distinct source URLs. This is exchange-history metadata, not an issuer register.
+- The SEBI stock-exchange directory was directly checked and its own page says it was last updated 17-Jan-2020; do not use it as a current recognition-status source.
+- SEBI's 29-Apr-1998 circular was opened and confirms the regional-area assignment of Magadh to Bihar and the historic regional-area table. The 2018 Ahmedabad exit order and 2015 Jaipur exit press release were checked.
+- CSE's 30-Jul-2025 notice and SEBI FY2025-26 annual-report extract state CSE's exit proposal remained under process as at 31-Mar-2026; no completed CSE exit order is evidenced. MSEI's SEBI renewal order dated 09-Sep-2025 ran through 15-Sep-2026; later MSEI circulars show activity in October 2026, but no post-expiry SEBI renewal order was located in this check.
+- The index omits MSEI and several other current recognised/IFSC exchanges and remains a historical exchange list, not a complete current-recognition register. Most other regional-exchange exit dates are still based on the stale SEBI directory; individual exit orders remain to be retrieved.
+- Added the 23rd unique provenance entry and marked the structural row individually audited. The 39 structural files now reconcile to 23 unique provenance entries and 16 files without individual provenance entries.
+- Files additionally changed: `regional-exchange-register.csv`, provenance audit CSV and structural audit CSV.
