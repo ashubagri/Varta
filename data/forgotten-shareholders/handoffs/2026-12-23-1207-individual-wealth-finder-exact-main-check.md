@@ -69,3 +69,16 @@ After this handoff was committed, the current main provenance and structural CSV
 - The handoff commit itself will create another SHA; re-fetch main and require exact-SHA site checks, Pages deployment and Finder live acceptance for that final SHA.
 - Remaining hard gates unchanged: 39-file audit still has 10 source-level OPEN entries; issuer/security lineage conflicts remain; external independent reviewer issue #128 has no written sign-off; final user acceptance not recorded.
 - Next: inspect the in-progress 5e92e00 workflow logs/results, then verify fresh exact-main workflows after this handoff. Continue the next open source-level audit only after the test suite is green.
+
+
+## 23-Dec-2026 14:10 IST — second exact-SHA test diagnosis
+
+- Site-check run [51289018797](https://github.com/ashubagri/Varta/actions/runs/51289018797) for `6c561c2689bb1b9fd32fe464621288f7f8019edf` still failed 177 tests with three assertion mismatches. Logs showed:
+  1. The 2020 NSE file contains an extracted individual committee order for BS Limited, unlike the 2016–18 index/circular-only cohort.
+  2. A parliamentary limitation says “does not prove exchange/security identity” rather than the other previously enumerated wording.
+  3. A notice-only row explicitly says “no legal identity or security continuity inferred” instead of using the literal word “unresolved”.
+- Re-fetched the current test files before the next edits. Updated only the assertions to distinguish primary individual orders from index-only rows and to accept the dataset's explicit non-inference language. No production data or application code changed.
+- New commits: `d193fdc69535b8e98bcd295ad753e54f2c7df824` and `19ebc72b4ba788ffd80a8fc6fba381ed1bd25d04`.
+- The exact-SHA run for `19ebc72...` was not yet returned by GitHub at handoff time. No green site-check result is claimed. Finder live acceptance on the earlier SHA passed, but it does not substitute for latest-main verification.
+- Next: inspect the new site-check run and fix only any further demonstrated failures. After handoff commit, re-fetch the final main SHA and exact-SHA site checks, Pages deployment and Finder live acceptance.
+- Hard release gates remain open: 10 register files have source-level OPEN status; identity/security conflicts remain; independent reviewer issue #128 has no written human sign-off; user acceptance is not recorded.
