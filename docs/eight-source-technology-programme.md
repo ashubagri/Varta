@@ -217,3 +217,40 @@ A current web search for the exact repository/programme phrase returned no match
 5. Continue only synthetic/offline testable slices. No investor recovery workspace until all eight workstream exit criteria pass.
 
 **Programme state:** all eight workstreams remain partial/assessed, none complete. Finder acceptance remains preserved and open; independent human review remains deferred at the user's request. No nationwide personal-investor discovery claim.
+
+
+## Security reassessment — 2026-12-24 05:05 IST
+
+### Repository and branch re-fetch
+- Repository: `ashubagri/Varta`, public, default branch `main`; latest observed main commit: `28dd4cfd42024044f71437b6bbca292653bd181e` (2026-12-23 13:36:39 UTC).
+- Main does **not** contain this programme document at `docs/eight-source-technology-programme.md` (contents API returned 404). The durable programme record currently exists on the isolated PR #131 branch only; do not imply it is already part of production main.
+- PR #131 remains open/Draft/unmerged, based on main SHA `28dd4cfd42024044f71437b6bbca292653bd181e`; current head observed at start of this update: `bfbd7568ce450a4f693a56ca4c326c2a0984fbd4`.
+- PR #132 remains open/Draft/unmerged, separately based on the same main SHA; no Finder repair is merged.
+- Repository metadata reports public visibility and owner `ashubagri`. The connected GitHub integration has repository push/admin permissions; this run used only read and branch-scoped file-update operations. No permission change, secret access or production credential was requested.
+- Branch-protection/ruleset and backup/restore guarantees remain unverified; do not infer them from repository permissions or passing CI.
+
+### Current exact-head CI recheck
+On PR #131 head `bfbd7568ce450a4f693a56ca4c326c2a0984fbd4`, the GitHub Actions API returned four completed successful runs:
+- PDF worker sandbox: `51453808679`
+- OSV dependency advisory scan: `51453808725`
+- Research static checks: `51453809004`
+- Site checks: `51453808710`
+
+These results are attached to the exact PR head above. They are automated CI evidence only, not independent security sign-off, proof of production isolation, or Finder acceptance. The main-branch live Finder acceptance run `51345599801` and site-check run `51345599845` were also re-fetched; their run conclusions must be interpreted against their recorded head SHA, not assumed to represent a new deployment or the current PR head.
+
+### New upstream security deltas — assessment only; no adoption
+- **OpenAI Agents SDK tracing:** official Python SDK documentation states tracing is enabled by default and captures agent/model/tool activity. This creates a data-egress and retention surface for prompts, tool inputs/outputs and sensitive context. For VARTA, any future runtime remains deferred until tracing is explicitly disabled or a reviewed processor is proven to redact/minimise data before export, retention/region/access controls are verified, and synthetic tests demonstrate no private fields enter traces. No SDK or API was installed or called. Source: https://openai.github.io/openai-agents-python/tracing/ and https://developers.openai.com/api/docs/guides/agents/integrations-observability
+- **Gemma terms:** Google's current Gemma terms page is version-sensitive and states Gemma 4 has separate terms. Model implementation-code licensing cannot substitute for the exact model-weight terms. Keep all weights quarantined until exact model/version, card, terms, use restrictions, distribution obligations and data-handling conditions are reviewed. Source: https://ai.google.dev/gemma/terms
+- **Tesseract signing boundary:** upstream states Apache-2.0 for the engine, but its signing policy does not cover trained data. Engine binaries, language data and all transitive native libraries therefore need separate hashes/provenance and licence checks. Tesseract's documented install requires both engine and language traineddata. No binaries or traineddata were downloaded. Sources: https://github.com/tesseract-ocr/tesseract and https://tesseract-ocr.github.io/tessdoc/Installation
+- **Presidio governance/security:** Presidio now identifies as community-owned under Data Privacy Stack, MIT-licensed; its release history includes a security release that addressed a large advisory backlog and dependency fixes. A clean/empty public advisory page is not proof of absence of vulnerabilities. Re-evaluate the exact release, extras, transitive lock, NLP model downloads and container images before use. No package was installed. Sources: https://github.com/data-privacy-stack/presidio and https://github.com/data-privacy-stack/presidio/releases
+- **MarkItDown execution boundary:** upstream explicitly warns conversion performs I/O with the current process privileges. Do not run against untrusted documents in a privileged or network-connected process; any future test must use narrow conversion APIs, synthetic fixtures, isolated filesystem/network, resource limits and no credentials. No package was installed. Source: https://github.com/microsoft/markitdown
+
+### Updated fail-closed decisions
+No new integration is approved. No dependency/model/API/hosted service was installed, imported, executed or connected. Synthetic-only policy remains. The upstream findings above add concrete residual risks to the existing assessments; they do not close any workstream exit criterion.
+
+### Next measurable actions
+1. Obtain independent evidence for main branch rulesets/protection and backup/restore; current integration access is insufficient to verify all admin controls.
+2. Tie every CI conclusion to exact head SHA and inspect the relevant job steps/logs, not just aggregate success.
+3. Extend the synthetic trace-leak test plan before any Agents SDK runtime.
+4. Keep Gemma weights and Tesseract traineddata quarantined pending exact-version provenance/licence checks.
+5. Continue offline source-authority/freshness and URL-provenance work in Workstream 1; keep the 404/missing URL cohort unresolved until evidence is reviewed.
