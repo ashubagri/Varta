@@ -1,8 +1,8 @@
 # VARTA 39-Register Row URL-Provenance Gap Review
 
-**Audit commit:** \`7b8eadc876b43234adb155dbd5115ab1ae09f240\`  
-**Source snapshot:** main \`28dd4cfd42024044f71437b6bbca292653bd181e\`  
-**CI run:** \`51398598843\`  
+**Source URL repair commit:** `a7f75c217c7bd8dd415920928241e54d39289912`  
+**Source snapshot:** main `28dd4cfd42024044f71437b6bbca292653bd181e`  
+**Exact-head CI run after repairs:** `51400066096`  
 **Scope:** the automated register audit is offline and made no network requests. Separately, the eight CSE URLs listed below were manually opened and checked against official CSE database/profile pages and the 23 March 2023 notice on 2026-12-23. No systematic reachability check of all 2,619 URL references was performed.
 
 ## 1. Structural baseline
@@ -12,7 +12,7 @@
 - 39 exact-byte SHA-256 digests recorded.
 - Zero header or row-width schema errors.
 - 38 structural passes.
-- One structural data-quality review: HLE-0061 in \`historical-listing-evidence.csv\` omits the trailing optional \`last_reviewed\` cell. The audit pads only its in-memory tuple; source bytes remain unchanged.
+- One structural data-quality review: HLE-0061 in `historical-listing-evidence.csv` omits the trailing optional `last_reviewed` cell. The audit pads only its in-memory tuple; source bytes remain unchanged.
 - Zero exact duplicate full rows and zero duplicate candidate-key groups after evidence-grain key refinement.
 
 ## 2. URL syntax and coverage metrics
@@ -26,8 +26,8 @@
 | Rows in registers with URL columns but no URL value | 404 |
 
 The 404 missing-URL rows are concentrated in:
-- \`issuer-rta-contact-directory.csv\`: 68 of 71 rows have no URL value in its URL column. These may still contain contact details, but the evidence/source link for most entries is not recorded in that field.
-- \`issuer-year-coverage.csv\`: 336 of 352 rows have no \`document_url\`. A coverage status or research note is not a substitute for a retrievable filing/document source.
+- `issuer-rta-contact-directory.csv`: 68 of 71 rows have no URL value in its URL column. These may still contain contact details, but the evidence/source link for most entries is not recorded in that field.
+- `issuer-year-coverage.csv`: 336 of 352 rows have no `document_url`. A coverage status or research note is not a substitute for a retrievable filing/document source.
 
 These are coverage indicators, not proof that every row is expected to have a URL. They require review against the intended row grain and source policy.
 
