@@ -73,7 +73,7 @@ class RegisterContractTests(unittest.TestCase):
 
     def test_record_normalisation_trims_edges_and_preserves_case(self):
         result = normalise_csv_records(
-            "Issuer Name,ISIN,Record Date\\n  Acme Ltd  ,ineX, 2026 \\n",
+            "Issuer Name,ISIN,Record Date\n  Acme Ltd  ,ineX, 2026 \n",
             CONTRACT,
         )
         self.assertEqual(result["status"], "normalised")
@@ -82,7 +82,7 @@ class RegisterContractTests(unittest.TestCase):
 
     def test_duplicate_key_groups_are_reported_without_dropping_rows(self):
         result = normalise_csv_records(
-            "Issuer Name,ISIN,Record Date\\nA,X,2026\\nB,X,2026\\n",
+            "Issuer Name,ISIN,Record Date\nA,X,2026\nB,X,2026\n",
             CONTRACT,
         )
         self.assertEqual(result["status"], "normalised_with_duplicates")
@@ -93,7 +93,7 @@ class RegisterContractTests(unittest.TestCase):
 
     def test_schema_errors_prevent_record_normalisation(self):
         result = normalise_csv_records(
-            "Issuer Name,ISIN\\nA,X\\n",
+            "Issuer Name,ISIN\nA,X\n",
             CONTRACT,
         )
         self.assertEqual(result["status"], "review_required")
@@ -101,14 +101,14 @@ class RegisterContractTests(unittest.TestCase):
 
     def test_unicode_values_are_nfc_normalised(self):
         result = normalise_csv_records(
-            "Issuer Name,ISIN,Record Date\\nCafe\\u0301,X,2026\\n",
+            "Issuer Name,ISIN,Record Date\nCafe\u0301,X,2026\n",
             CONTRACT,
         )
         self.assertEqual(result["records"][0]["values"]["issuer_name"], "Café")
 
     def test_identical_records_remain_separate(self):
         result = normalise_csv_records(
-            "Issuer Name,ISIN,Record Date\\nA,X,2026\\nA,X,2026\\n",
+            "Issuer Name,ISIN,Record Date\nA,X,2026\nA,X,2026\n",
             CONTRACT,
         )
         self.assertEqual(len(result["records"]), 2)
