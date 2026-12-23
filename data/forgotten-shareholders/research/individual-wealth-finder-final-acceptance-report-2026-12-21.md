@@ -241,3 +241,50 @@ No green result is claimed for this SHA. The test suite includes new assertions 
 An additional independent LEI record was checked after the register audit. The LEI record for `335800QWT92US4D7HR32` identifies Suven Pharmaceuticals Limited as the previous legal name, gives the current CIN `L24299MH2018PLC422236`, lists the Ministry of Corporate Affairs as registration and validation authority, and marks the record `FULLY_CORROBORATED`. It records a legal-address change effective 10-Feb-2025 18:30 UTC and legal-name change effective 06-May-2025 18:30 UTC. The LEI history records the previous CIN `L24299TG2018PLC128171` changing to the current CIN on 11-Feb-2025. The UTC timestamps correspond to the following calendar day in India, consistent with the issuer's 07-May-2025 name-change disclosure. Sources: [Bloomberg LEI record](https://lei.bloomberg.com/leis/view/335800QWT92US4D7HR32), [India LEI record history](https://indialei.in/detailed-information/361338/335800QWT92US4D7HR32/cohance-lifesciences-limited/), and [Cohance issuer disclosure dated 7-May-2025](https://www.cohance.com/wp-content/uploads/2025/06/SuvenPharma_SE_intimation_name_change.pdf).
 
 This materially corroborates that the former/current CINs and Hyderabad/Maharashtra registered-office records are successive observations of the same LEI entity, rather than evidence of a second unrelated company. It narrows the identity gap but does **not** replace the certified MCA INC-22/registered-office transfer filing or a complete ROC event history. The report and register therefore continue to require the certified MCA document before the primary-document lineage gate is marked closed.
+
+
+## 12. 23-Dec-2026 follow-up — source triage, public register correction and MCA VPD route
+
+**Implementation/data baseline before this report refresh:** `868b37608e60c6af0f0c3705800ae6c6a8ff930a`. This report and the cross-device handoff are updated together in the same commit. A new exact-main CI, Pages and live-browser run is required for that resulting commit.
+
+### 12.1 Public register count correction
+
+The live `forgotten-shareholders.html` page had stale starter counts. It now reports **8 corporate-action records, 46 issuer-level dividend-disclosure records and 12 company-name/successor event records**, matching the current CSV row counts. The page explicitly states these are record counts, not unique-issuer or investor counts, and no record proves any individual's entitlement.
+
+### 12.2 Primary-source issuer/security batch
+
+A dated source-triage batch covers seven historic issuer leads and 35 issuer-year workqueue rows: VFS-0004, VFS-0006, VFS-0008, VFS-0009, VFS-0010, VFS-0011 and VFS-0023. The detailed note is `data/forgotten-shareholders/research/register-audits/annual-report-and-lineage-source-triage-2026-12-23-batch-01.md`.
+
+- **ALPS MOTOR FINANCE:** NFRA's government-hosted 31-Mar-2021 listed-company reconciliation records the issuer active on BSE with CIN `L65923DL1987PLC027305`; an issuer-originated 2020 BSE filing identifies scrip 538423 and MCS Share Transfer Agent at that date. This does not resolve the existing ISIN conflict or current listing/RTA status.
+- **AMIGO EXPORTS:** MCA's 2010 vanishing-companies list records incorporation 17-Nov-1989 and issue size ₹3.30 crore; SEBI's Southern Region list corroborates the historical issuer name. No current CIN/security continuity is inferred.
+- **AQUA DEV INDIA:** MCA's 2010 list records incorporation 31-May-1993 and issue size ₹8.30 crore; SEBI's 1999 notice includes the historical name. CIN and security continuity remain open.
+- **ARROW SECURITIES:** SEBI's current ISIN directory lists equity ISIN `INE409601015` as ACTIVE for ARROW SECURITIES LIMITED, alongside the 1999 historical notice name. New security-history record SEC-0100 added. This does not establish BSE/NSE admission or current exchange trading.
+- **AVR SECURITIES:** MCA's 2010 list records incorporation 14-Nov-1994 and issue size ₹2.47 crore; SEBI's ISIN directory lists `INE430701016` as ACTIVE for A V R SECURITIES LIMITED. New security-history record SEC-0101 added. CIN and exchange admission/trading continuity remain unverified.
+- **BHAVNA STEEL CAST:** MCA's 1989 company-registration evidence and Gujarat defaulting-companies list support the historic CIN/company-number lead; SEBI and Lok Sabha sources describe historical regulatory/not-traceable status, not a present liquidation conclusion.
+- **GIRISH HOTELS RESORTS AND HEALTH FARM:** MCA's official company-registration list records CIN `L55101GJ1991PLC015136` and registration date 04-Mar-1991. Current status, listing, ISIN and RTA remain unverified.
+
+The 35 issuer-year rows have updated source-triage dates and a link to the audit note. **No annual-report status was upgraded** because the actual FY reports were not retrieved and reviewed. The annual-report workqueue therefore still has 331 rows marked “Not yet checked”; 5 are access restricted and 16 are reviewed. “Last checked” in this batch means identity/security source triage, not annual-report review.
+
+### 12.3 MCA VPD/GCC is now a required IEPF filing retrieval route
+
+MCA's current V3 FAQ states that company/LLP public documents, including company-filed forms from the beginning to date, can be viewed/downloaded through VPD/GCC Public Documents. The VARTA IEPF-2/IEPF-4 index now directs the next audit pass to search by verified CIN, record the exact filing title/date/SRN and distinguish original forms from annual-report disclosures and nodal-officer directory results.
+
+The 164-row IEPF filing index has been updated with this retrieval instruction. **Zero original issuer-specific IEPF-2/IEPF-4 receipts are newly verified.** The live VPD search was not executed in this pass: the connected browser-research wallet was below zero, so the browser run did not start. No login, payment, investor-wise attachment access or bypass was attempted. The new audit note is `data/forgotten-shareholders/research/register-audits/iepf-vpd-retrieval-path-2026-12-23.md`.
+
+Sources: [MCA V3 company-services FAQ](https://www.mca.gov.in/content/mca/global/en/help-faq/faqs/company-services/others.html), [MCA IEPF FAQ](https://www.mca.gov.in/content/mca/global/en/help-faq/faqs/iepf-website.html), [MCA IEPF services](https://www.mca.gov.in/content/mca/global/en/mca/iepf-related-services.html), [official IEPF-4 form](https://www.mca.gov.in/bin/ebook/dms/getdocument?actionType=open&doc=MTMzNTI%3D&docCategory=Forms), [IEPF-2 instruction kit](https://www.iepf.gov.in/content/dam/iepf/pdf/iepf-forms/Instruction-Kit-Form-No-IEPF-2-20240718.pdf), and [MCA V3 e-filing steps/SRN guidance](https://www.mca.gov.in/content/mca/global/en/help-faq/faqs/e-filing2/steps-for-e-filing.html).
+
+### 12.4 Exact-main technical status at the pre-report baseline
+
+For baseline SHA `868b37608e60c6af0f0c3705800ae6c6a8ff930a`:
+- VARTA site checks run [51334944881](https://github.com/ashubagri/Varta/actions/runs/51334944881): **queued**.
+- Finder live acceptance run [51334944673](https://github.com/ashubagri/Varta/actions/runs/51334944673): **queued**.
+- GitHub Pages deployment run [51334943192](https://github.com/ashubagri/Varta/actions/runs/51334943192): **queued**.
+- GitLab mirror run [51334944750](https://github.com/ashubagri/Varta/actions/runs/51334944750): **pending**.
+
+No green result is claimed. The report/handoff commit creates a new main SHA and therefore requires fresh exact-SHA site checks, Pages deployment and live desktop/mobile acceptance.
+
+### 12.5 Independent review deferred by project owner
+
+The project owner explicitly requested that the independent reviewer be left for the time being. The hourly automation was updated not to repeatedly ask for or arrange a reviewer. The independent privacy/false-positive/accessibility gate remains **outstanding**, is not waived or passed, and will remain deferred until the owner reopens it.
+
+**Updated verdict:** additional primary-source triage, issuer-security observations, MCA VPD retrieval instructions and public-page count corrections have been committed. Annual-report review, original IEPF receipts, remaining source retrieval, primary security continuity and latest exact-main technical acceptance remain incomplete. Overall acceptance remains withheld.

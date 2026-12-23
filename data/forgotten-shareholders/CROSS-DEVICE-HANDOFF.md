@@ -113,3 +113,39 @@ This file is a coordination aid, not evidence of project completion or of any is
 - Added release-gate report: `data/forgotten-shareholders/individual-wealth-finder-release-gate-2026-12-20.md`, commit `57f94d91fb4b2011e0fc9fca4aa2d9c97999a6ed`.
 - Acceptance: NOT ACCEPTED. Live UI/CI gates now pass, but product criteria remain partial: no verified nationwide issuer coverage denominator/freshness ledger, not all distinct requested synthetic category scenarios have end-to-end fixtures, complete primary-evidence security/successor coverage is not demonstrated, and the privacy/accessibility review is not exhaustive. The current tool intentionally does not access private investor-level records.
 - Next action: source-coverage ledger and missing synthetic fixtures, then full test and live deployment acceptance against the refreshed final SHA. No unrelated VARTA work before acceptance.
+
+
+## 23-Dec-2026 — Owner instruction and additional source-audit batch
+
+**Pre-handoff main SHA:** `868b37608e60c6af0f0c3705800ae6c6a8ff930a`.
+
+The project owner instructed that independent review be left for the time being and that all other work continue. The hourly automation prompt now explicitly says not to repeatedly ask for/arrange a reviewer and to keep that gate outstanding until the owner reopens it. No independent sign-off is claimed.
+
+### Committed research and product corrections
+
+- Corrected the public Forgotten Shareholders page's stale register counts to 8 corporate-action records, 46 issuer-level dividend-disclosure records and 12 name/successor event records. The page states that these are record counts, not unique issuers/investors or proof of entitlement.
+- Added Arrow Securities and AVR Securities primary SEBI ISIN observations as SEC-0100 and SEC-0101. Both ISINs appear ACTIVE in the SEBI directory, but exchange listing/trading status and CIN continuity remain unresolved.
+- Added a source-triage note for seven historic issuers covering 35 issuer-year workqueue rows. Updated the 35 rows' source-triage dates and note pointers; did not mark annual reports reviewed.
+- Added the MCA VPD/GCC public-document search as the required next retrieval route for original issuer-specific IEPF-2/IEPF-4 forms. Updated all 164 filing-index rows with CIN-based VPD search instructions. No original filing receipt was newly verified.
+- Added a dedicated MCA VPD retrieval note and refreshed the final acceptance report.
+- The live VPD browser task could not start because the connected browser-research wallet was below zero. No login, payment or investor-wise attachment access was attempted.
+
+### Exact-main technical queue at the pre-handoff SHA
+
+- Site checks run 51334944881: queued.
+- Finder live acceptance run 51334944673: queued.
+- Pages deployment run 51334943192: queued.
+- GitLab mirror run 51334944750: pending.
+
+These runs target the pre-handoff SHA only. Fresh exact-main runs are required for this handoff/report commit; queued/pending is not success.
+
+### Next actions
+
+1. Check the exact-main site checks, Pages deployment and Finder live acceptance; diagnose failures rather than treating queue state as a pass.
+2. Continue FY-by-FY annual-report retrieval, starting with the newly triaged seven issuers; retrieve and review actual documents or record source-specific access blockers.
+3. Use MCA V3 VPD/GCC by verified CIN to locate original IEPF-2/IEPF-4 forms; record form title, filing date and SRN, and never copy investor-wise attachments.
+4. Continue certified MCA name/CIN and NSDL/CDSL/SEBI/BSE/NSE security-lifecycle reconciliation; preserve unresolved conflicts.
+5. Retry reader-inaccessible source documents through issuer/exchange/MCA alternate official routes.
+6. Keep the independent-review gate outstanding and deferred. Do not transition to the Investor Recovery Workspace until all remaining Finder gates and explicit user acceptance are satisfied.
+
+**Acceptance remains withheld.** The Finder is still limited to public issuer-evidence discovery and official personal-verification guidance, not nationwide personal-investor discovery.
