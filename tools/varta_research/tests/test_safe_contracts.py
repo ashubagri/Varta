@@ -1,0 +1,99 @@
+import unittest
+
+from tools.varta_research.safe_contracts import (
+    classify_document_candidate,
+    evaluate_candidate_classifier,
+    redact_synthetic_pii,
+    validate_answer_citations,
+    validate_page_evidence,
+    validate_tool_request,
+)
+
+
+class CandidateClassificationTests(unittest.TestCase):
+    def test_candidate_requires_multiple_signals_and_never_claims_identity(self):
+        result = classify_document_candidate("Annual report and directors' report")
+        self.assertEqual(result["candidate_type"], "annual_report")
+        self.assertEqual(result["status"], "candidate_only")
+        self.assertNotIn("issuer", result)
+        self.assertEqual(classify_document_candidate("Annual report")["status"], "abstain")
+
+    def test_tie_and_empty_input_abstain(self):
+        self.assertEqual(classify_document_candidate("")["status"], "abstain")
+        self.assertEqual(classify_document_candidate(
+            "Annual report directors' report merger bonus issue")["status"], "abstain")
+
+    def test_synthetic_evaluation_reports_precision_and_recall(self):
+        cases = [
+            {"text": "Annual report and directors' report", "expected": "annual_report"},
+            {"text": "Unrelated text", "expected": "annual_report"},
+        ]
+        result = evaluate_candidate_classifier(cases)
+        self.assertEqual(result["case_count"], 2)
+        self.assertEqual(result["labels"]["annual_report"]["true_positive"], 1)
+        self.assertEqual(result["labels"]["annual_report"]["recall"], 1.0)
+        self.assertIn("Synthetic", result["warning"])
+
+
+class EvidenceAndAgentContractTests(unittest.TestCase):
+    def valid_record(self):
+        return {
+            "source_id": "SYNTH-01", "publisher": "Synthetic publisher",
+            "source_url": "https://example.org/sample.pdf",
+            "retrieved_at": "2026-12-23T10:00:00+05:30",
+            "source_sha256": "a" * 64, "page_number": 2,
+            "content_kind": "extracted_text", "review_status": "not_reviewed",
+            "confidence": 0.8,
+        }
+
+    def test_page_evidence_accepts_well_formed_synthetic_record(self):
+        self.assertEqual(validate_page_evidence(self.valid_record()), [])
+
+    def test_page_evidence_rejects_bad_hash_page_and_naive_timestamp(self):
+        record = self.valid_record()
+        record.update(source_sha256="bad", page_number=0,
+                      retrieved_at="2026-12-23T10:00:00")
+        errors = validate_page_evidence(record)
+        self.assertIn("source_sha256 must be 64 lowercase hexadecimal characters", errors)
+        self.assertIn("page_number must be a positive integer", errors)
+        self.assertIn("retrieved_at must include a timezone", errors)
+
+    def test_page_evidence_rejects_embedded_url_credentials_and_unknown_content_kind(self):
+        record = self.valid_record()
+        record.update(source_url="https://name:secret@example.org/a.pdf",
+                      content_kind="guessed_fact", review_status="approved")
+        errors = validate_page_evidence(record)
+        self.assertIn("source_url must be HTTPS without embedded credentials", errors)
+        self.assertIn("content_kind must distinguish extraction, inference or annotation", errors)
+        self.assertIn("review_status is not an allowed review state", errors)
+
+    def test_tool_allowlist_rejects_unknown_tool_and_extra_arguments(self):
+        contracts = {"read_public_register": {
+            "required": ("register_id",), "allowed": ("register_id", "as_of_date")}}
+        self.assertEqual(validate_tool_request("shell", {}, contracts),
+                         ["tool is not allowlisted"])
+        self.assertIn("unexpected tool arguments",
+                      validate_tool_request("read_public_register",
+                                            {"register_id": "SYNTH", "command": "rm -rf"},
+                                            contracts))
+
+    def test_non_abstaining_answer_requires_page_citation(self):
+        self.assertIn("non-abstaining answer requires at least one page citation",
+                      validate_answer_citations("The filing says X.", []))
+        self.assertEqual(validate_answer_citations("No supported result.", [], abstained=True), [])
+        self.assertEqual(validate_answer_citations("Evidence summary.", [("SYNTH-01", 2)]), [])
+
+
+class SyntheticPrivacyTests(unittest.TestCase):
+    def test_redacts_synthetic_identifiers_and_warns_about_limits(self):
+        result = redact_synthetic_pii(
+            "PAN ABCDE1234F, email test@example.org, phone 9876543210")
+        self.assertNotIn("ABCDE1234F", result["redacted_text"])
+        self.assertNotIn("test@example.org", result["redacted_text"])
+        self.assertNotIn("9876543210", result["redacted_text"])
+        self.assertEqual(set(result["categories"]), {"PAN", "EMAIL", "INDIAN_PHONE_LIKE"})
+        self.assertIn("Not comprehensive", result["warning"])
+
+
+if __name__ == "__main__":
+    unittest.main()
