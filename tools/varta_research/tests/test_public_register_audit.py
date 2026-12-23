@@ -17,12 +17,26 @@ class PublicRegisterSnapshotAuditTests(unittest.TestCase):
         ])
         self.assertGreater(totals["rows_total"], 0)
         self.assertEqual(totals["recoverable_trailing_optional_omissions"], 1)
+        self.assertEqual(totals["data_quality_review"], 1)
         historical = next(
             row for row in report["registers"]
             if row["register_file"] == "historical-listing-evidence.csv"
         )
         self.assertEqual(historical["status"], "data_quality_review")
         self.assertEqual(historical["recoverable_trailing_optional_omissions"], 1)
+
+        alias_register = next(
+            row for row in report["registers"]
+            if row["register_file"] == "company-identity-aliases.csv"
+        )
+        identity_register = next(
+            row for row in report["registers"]
+            if row["register_file"] == "issuer-identity-evidence.csv"
+        )
+        self.assertEqual(alias_register["duplicate_candidate_key_rows"], 0)
+        self.assertEqual(identity_register["duplicate_candidate_key_rows"], 0)
+        # Evidence rows with different notice names or source citations are distinct
+        # assertions; they are not collapsed into one issuer-level record.
         self.assertTrue(any("last_reviewed" in issue for issue in historical["issues"]))
         self.assertEqual(len(report["registers"]), 39)
         self.assertTrue(all(len(row["file_sha256"]) == 64 for row in report["registers"]))
