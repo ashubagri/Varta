@@ -37,7 +37,7 @@ jobs:
       - name: Compile research package without installing dependencies
         run: python3 -m compileall -q tools/varta_research
       - name: Run standard-library-only safety contract tests
-        run: python3 -m unittest tools.varta_research.tests.test_safe_contracts tools.varta_research.tests.test_dividend_statistics tools.varta_research.tests.test_freshness tools.varta_research.tests.test_register_contracts tools.varta_research.tests.test_evidence_records tools.varta_research.tests.test_ocr_evaluation tools.varta_research.tests.test_manifest_chain tools.varta_research.tests.test_tesseract_adapter -v
+        run: python3 -m unittest tools.varta_research.tests.test_safe_contracts tools.varta_research.tests.test_dividend_statistics tools.varta_research.tests.test_freshness tools.varta_research.tests.test_register_contracts tools.varta_research.tests.test_evidence_records tools.varta_research.tests.test_ocr_evaluation tools.varta_research.tests.test_manifest_chain tools.varta_research.tests.test_tesseract_adapter tools.varta_research.tests.test_public_register_audit -v
 
   dependency-backed-tests:
     name: Hash-locked dependency-backed research tests (CPython 3.14.4 / Ubuntu 26.04 x86-64)
