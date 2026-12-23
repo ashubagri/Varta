@@ -337,3 +337,17 @@ A regulator-filed SEBI Draft Letter of Offer (Nov-2026) now provides a readable 
 Source: [SEBI Draft Letter of Offer, Charms Industries Limited](https://www.sebi.gov.in/sebi_data/commondocs/nov-2026/Charms%20Industries%20Limited_DLO_p.pdf#page=29).
 
 This closes the earlier gap in regulator-level evidence for the NCLT/ROC/record-date chronology, but it does **not** prove any holder's new-ISIN credit. Current post-Nov-2026 depository and BSE status must still be rechecked. The original NCLT order PDF remains a separate source-access item.
+
+
+## 16. 23-Dec-2026 follow-up — SEBI physical-security special-window checklist
+
+The latest main change in `individual-wealth-finder.html` expands the special-window document checklist. I rechecked the underlying SEBI circular dated 30-Jan-2026 (Circular No. HO/38/13/11(2)2026-MIRSD-POD/I/3750/2026) against the official SEBI circular landing page and the circular text.
+
+- The window runs **05-Feb-2026 through 04-Feb-2027** and covers qualifying physical securities sold/purchased before 01-Apr-2019, including qualifying earlier requests that were rejected, returned or not attended to.
+- The circular requires the original security certificate, transfer deed executed before 01-Apr-2019, available purchase proof, prescribed KYC, a DP-attested Client Master List not older than two months, and the prescribed undertaking-cum-indemnity. The original certificate and qualifying transfer deed are material eligibility conditions; the page should not imply that every old physical certificate qualifies.
+- Securities transferred through the window are credited only in demat form and remain locked in for one year from registration of transfer. IEPF-transferred securities and transferor/transferee disputes are excluded. Listed companies/RTAs are directed to process complete requests within **70 days**.
+- This is a procedural route, not a guarantee of transfer, title or entitlement. It does not replace issuer/RTA verification or the separate IEPF/legal-heir process.
+
+Primary source: [SEBI circular, 30-Jan-2026](https://www.sebi.gov.in/legal/circulars/jan-2026/ease-of-doing-investment-special-window-for-transfer-and-dematerialisation-of-physical-securities_99411.html). The current page wording is consistent with the circular's scope, document list, exclusion, lock-in and 70-day processing direction.
+
+**Acceptance impact:** this is a verified guidance improvement only. It does not close any of the 39-register audit, issuer-lineage, 14-scenario actual-UI, independent-review, or exact-SHA deployment gates. Overall acceptance remains withheld.
