@@ -34,7 +34,7 @@ class WapMovingAverageTests(unittest.TestCase):
         for value in (None, "not-a-price"):
             frame = pd.DataFrame({"Date": ["2026-01-01"], "VAvg": [value], "Close": [10]})
             with self.subTest(value=value), self.assertRaisesRegex(ValueError, "missing or non-numeric"):
-                daily_wap_moving_averages(frame)
+                daily_wap_moving_averages(frame, windows=windows)
 
     def test_non_positive_wap_is_rejected(self):
         with self.assertRaisesRegex(ValueError, "positive prices"):
