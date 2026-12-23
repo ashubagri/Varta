@@ -9,7 +9,7 @@ import pandas as pd
 from pypdf import PdfWriter
 
 from tools.varta_research.document_extract import extract_pdf_pages, extract_pdf_pages_isolated, write_jsonl
-from tools.varta_research.financial_indicators import daily_wap_moving_averages
+from tools.varta_research.financial_indicators import daily_wap_moving_averages, render_wap_chart_svg
 from tools.varta_research.register_audit import audit_registers, normalise_column_names
 
 
@@ -25,6 +25,47 @@ class WapMovingAverageTests(unittest.TestCase):
         self.assertEqual(result["WAP_MA_2"].iloc[2], 25)
         self.assertEqual(result["Date"].tolist(), sorted(result["Date"].tolist()))
         self.assertIn("VAvg", result.attrs["moving_average_basis"])
+
+
+    def test_svg_chart_uses_only_daily_wap_and_wap_moving_average_series(self):
+        frame = pd.DataFrame({
+            "Date": ["2026-01-02", "2026-01-01", "2026-01-03"],
+            "VAvg": [20, 10, 30],
+            "Close": [200, 100, 300],
+            "WAP_MA_2": [None, 15, 20],
+        })
+        svg = render_wap_chart_svg(frame)
+        self.assertIn("Daily WAP / VAvg", svg)
+        self.assertIn("VAvg", svg)
+        self.assertIn("WAP_MA_2", svg)
+        self.assertNotIn("Close", svg)
+        self.assertIn("2026-01-01", svg)
+
+    def test_svg_chart_escapes_title_and_rejects_non_wap_series(self):
+        frame = pd.DataFrame({
+            "Date": ["2026-01-01", "2026-01-02"],
+            "VAvg": [10, 20],
+            "Close_MA_2": [100, 200],
+        })
+        svg = render_wap_chart_svg(frame, title="<script>alert(1)</script>")
+        self.assertIn("&lt;script&gt;", svg)
+        self.assertNotIn("<script>", svg)
+        with self.assertRaisesRegex(ValueError, "WAP_MA"):
+            render_wap_chart_svg(frame, ma_columns=["Close_MA_2"])
+
+    def test_svg_chart_rejects_bad_wap_and_oversized_series(self):
+        bad = pd.DataFrame({
+            "Date": ["2026-01-01", "2026-01-02"],
+            "VAvg": [10, None],
+        })
+        with self.assertRaisesRegex(ValueError, "positive numeric"):
+            render_wap_chart_svg(bad)
+        many = pd.DataFrame({
+            "Date": pd.date_range("2020-01-01", periods=2001),
+            "VAvg": [10] * 2001,
+        })
+        with self.assertRaisesRegex(ValueError, "2000 daily observations"):
+            render_wap_chart_svg(many)
 
     def test_close_only_input_is_rejected(self):
         with self.assertRaisesRegex(ValueError, "not a substitute for WAP"):
