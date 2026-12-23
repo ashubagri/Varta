@@ -1191,6 +1191,24 @@ class ForgottenShareholdersEvidenceTests(unittest.TestCase):
         self.assertEqual(security["SEC-0120"]["identifier_value"], "INE012A01025")
         self.assertEqual(len(security), 120)
 
+    def test_delisting_evidence_register_is_traceable_and_preserves_limits(self):
+        rows = read_rows(DATA / "delisting-evidence-register.csv")
+        self.assertEqual(len(rows), 155)
+        event_ids = [r.get("event_id", "") for r in rows]
+        self.assertEqual(len(event_ids), len(set(event_ids)))
+        for row in rows:
+            self.assertTrue(row.get("issuer_name", "").strip(), row)
+            self.assertTrue(row.get("event_type", "").strip(), row)
+            self.assertTrue(row.get("evidence_status", "").strip(), row)
+            self.assertTrue(row.get("what_is_known", "").strip(), row)
+            self.assertTrue(row.get("what_remains_unverified", "").strip(), row)
+            urls = [u.strip() for u in (row.get("source_url") or "").split(";") if u.strip()]
+            self.assertTrue(urls, row)
+            self.assertTrue(all(u.startswith("https://") for u in urls), row)
+        headers = {normalized_header(k) for k in rows[0]}
+        self.assertFalse(headers & FORBIDDEN_COLUMNS)
+
+
 if __name__ == "__main__":
     unittest.main()
 

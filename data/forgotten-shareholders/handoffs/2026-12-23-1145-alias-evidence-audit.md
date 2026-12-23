@@ -151,3 +151,10 @@ ACC primary-source additions checked in this batch: BSE-hosted 2006 annual repor
 - Primary MCA source: historical NBFC register row 5429, PDF page 150 (printed row number 5429), CIN and registered office. Primary CSE profile confirms scrip 13069, historical name, listing date 05-Aug-1995 and SUSPENDED status. The separate CSE database observation and SEBI order remain source-linked; the SEBI PDF was not independently reopened in this review.
 
 - Post-commit integrity check confirmed the CILSON merge removed only the VFS-0105 duplicate row and retained the separate VFS-0106 issuer row. The exact VFS-0106 record was restored from the pre-merge main snapshot; final verification register is 136 rows / 136 unique VFS IDs with VFS-0105 absent and VFS-0106 present.
+
+## Delisting-event evidence register audit — 23-Dec-2026
+
+- Audited `delisting-evidence-register.csv`: 155 rows, 155 unique event IDs, zero exact duplicate rows, zero blank source URLs, issuer names, event types, known-fact fields or limitation fields.
+- 144 rows are not linked to a VFS issuer ID; only 11 rows link to 9 distinct VFS IDs. This is recorded as an identity-crosswalk gap, not silently filled by name matching. There are 151 distinct issuer-name labels, which is not a verified unique legal-entity count.
+- Three event rows explicitly carry unknown effective dates. Batch-level events for multiple issuers share event type/date/exchange keys by design; they are not duplicate event rows. Secondary-source leads remain provisional.
+- Added the 155-row source-lineage entry, structural audit result and regression test for unique event IDs, source URLs, row completeness and explicit limitations.
