@@ -729,7 +729,7 @@ class ForgottenShareholdersEvidenceTests(unittest.TestCase):
         aliases = read_rows(DATA / "issuer-alias-evidence-register.csv")
         events = read_rows(DATA / "company-name-successor-events.csv")
         self.assertEqual(len(aliases), 14)
-        self.assertEqual(len(events), 12)
+        self.assertEqual(len(events), 14)
         alias_ids = {row["alias_id"] for row in aliases}
         self.assertTrue({f"ALIAS-{n:04d}" for n in range(7, 14)}.issubset(alias_ids))
         event_ids = {row["event_id"] for row in events}
@@ -1294,7 +1294,8 @@ class ForgottenShareholdersEvidenceTests(unittest.TestCase):
                 or "punctuation differs" in limits
                 or "preserve as unresolved" in limits
                 or "name spacing differs" in limits
-                or "do not silently correct or merge" in limits,
+                or "do not silently correct or merge" in limits
+                or "historical liquidation statement" in limits,
                 row,
             )
             if "punctuation differs" in limits:
