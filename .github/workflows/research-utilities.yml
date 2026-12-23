@@ -63,18 +63,22 @@ jobs:
           assert libc == "glibc" and parts >= (2, 27), (libc, version)
           print(f"Locked target verified: Python {platform.python_version()}, {libc} {version}, {platform.machine()}")
           PY
-      - name: Install only hash-locked binary wheels
+      - name: Create an isolated virtual environment
+        run: python3 -m venv "$RUNNER_TEMP/varta-research-venv"
+      - name: Install only hash-locked binary wheels in the isolated environment
         run: |
-          python3 -m pip install --disable-pip-version-check --no-input --no-cache-dir \
+          "$RUNNER_TEMP/varta-research-venv/bin/python" -m pip install --disable-pip-version-check --no-input --no-cache-dir \
             --require-hashes --no-deps --only-binary=:all: \
             --index-url https://pypi.org/simple \
             -r tools/varta_research/requirements-ci-py314-linux-x86_64.lock
-      - name: Verify installed dependency metadata
+      - name: Verify isolated dependency metadata
         run: |
-          python3 -m pip check
-          python3 - <<'PY'
+          "$RUNNER_TEMP/varta-research-venv/bin/python" -m pip check
+          "$RUNNER_TEMP/varta-research-venv/bin/python" - <<'PY'
           from importlib.metadata import version
+          import sys
 
+          assert sys.prefix != sys.base_prefix, "dependency environment is not isolated"
           expected = {
               "numpy": "2.5.5",
               "pandas": "3.1.2",
@@ -88,4 +92,4 @@ jobs:
               print(f"{package}=={actual}")
           PY
       - name: Run dependency-backed research tests
-        run: python3 -m unittest tools.varta_research.tests.test_research_utilities -v
+        run: "$RUNNER_TEMP/varta-research-venv/bin/python" -m unittest tools.varta_research.tests.test_research_utilities -v
