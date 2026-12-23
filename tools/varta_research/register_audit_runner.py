@@ -28,6 +28,7 @@ def audit_public_register_files(repository_root: str | Path) -> dict[str, Any]:
         "structural_pass": 0,
         "rows_total": 0,
         "exact_duplicate_full_rows": 0,
+        "recoverable_trailing_optional_omissions": 0,
     }
     for filename, contract in sorted(public_register_contracts().items()):
         totals["registers_expected"] += 1
@@ -64,10 +65,16 @@ def audit_public_register_files(repository_root: str | Path) -> dict[str, Any]:
         normalised_header = audit["header"]
         rows = []
         malformed_rows = 0
+        recoverable_trailing_optional_omissions = 0
+        optional_columns = set(contract["optional_columns"])
         for row in reader:
             if not row or all(not cell.strip() for cell in row):
                 continue
-            if len(row) != len(header):
+            if (len(row) == len(header) - 1 and header[-1] in optional_columns):
+                # Audit-only padding: preserve source bytes and report the omission.
+                row = [*row, ""]
+                recoverable_trailing_optional_omissions += 1
+            elif len(row) != len(header):
                 malformed_rows += 1
                 continue
             rows.append(tuple(cell.strip() for cell in row))
@@ -93,13 +100,20 @@ def audit_public_register_files(repository_root: str | Path) -> dict[str, Any]:
             error for error in audit["errors"]
             if error not in {"duplicate business keys detected", "one or more rows have blank business-key fields"}
         ]
-        if malformed_rows and "one or more rows have a field-count mismatch" not in structural_errors:
-            structural_errors.append("one or more rows have a field-count mismatch")
+        if (malformed_rows or audit["malformed_rows"] != recoverable_trailing_optional_omissions):
+            if "one or more rows have a field-count mismatch" not in structural_errors:
+                structural_errors.append("one or more rows have a field-count mismatch")
+        else:
+            structural_errors = [
+                error for error in structural_errors
+                if error != "one or more rows have a field-count mismatch"
+            ]
 
         if structural_errors:
             status = "schema_error"
             totals["schema_errors"] += 1
-        elif duplicate_key_rows or blank_key_rows or exact_duplicate_rows:
+        elif (duplicate_key_rows or blank_key_rows or exact_duplicate_rows
+              or recoverable_trailing_optional_omissions):
             status = "data_quality_review"
             totals["data_quality_review"] += 1
         else:
@@ -109,6 +123,7 @@ def audit_public_register_files(repository_root: str | Path) -> dict[str, Any]:
         totals["registers_found"] += 1
         totals["rows_total"] += len(rows)
         totals["exact_duplicate_full_rows"] += exact_duplicate_rows
+        totals["recoverable_trailing_optional_omissions"] += recoverable_trailing_optional_omissions
         results.append({
             "register_file": filename,
             "schema_id": contract["schema_id"],
@@ -120,11 +135,14 @@ def audit_public_register_files(repository_root: str | Path) -> dict[str, Any]:
             "file_sha256": digest,
             "header": normalised_header,
             "malformed_rows": malformed_rows,
+            "recoverable_trailing_optional_omissions": recoverable_trailing_optional_omissions,
             "exact_duplicate_full_rows": exact_duplicate_rows,
             "candidate_key_columns": list(contract["key_columns"]),
             "blank_candidate_key_rows": blank_key_rows,
             "duplicate_candidate_key_rows": duplicate_key_rows,
-            "issues": structural_errors,
+            "issues": structural_errors + ([
+                f"{recoverable_trailing_optional_omissions} row(s) omitted trailing optional field {header[-1]!r}; treated as blank for audit only, source unchanged"
+            ] if recoverable_trailing_optional_omissions else []),
             "warning": (
                 "Structural/row-quality snapshot only. Does not prove source authority, "
                 "freshness, unique issuer count, legal identity, ownership or entitlement."
