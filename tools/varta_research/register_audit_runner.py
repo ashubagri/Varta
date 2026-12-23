@@ -154,7 +154,7 @@ def audit_public_register_files(repository_root: str | Path) -> dict[str, Any]:
         "totals": totals,
         "registers": results,
         "warning": (
-            "Offline snapshot only. Source-vintage, publisher authenticity, retrieval "
-            "freshness and row-level evidence remain separate review tasks."
+            "Offline snapshot only. It does not prove source authority, source vintage, "
+            "publisher authenticity, retrieval freshness or row-level evidence."
         ),
     }
