@@ -114,25 +114,26 @@ Completed for the single research CI target:
 2. Resolved the full runtime graph from the upstream project metadata: pandas -> NumPy + python-dateutil; python-dateutil -> tzdata; pypdf has no extra dependency on Python >=3.11. The exact five packages are in the lock.
 3. Recorded SHA-256 hashes for all five exact compatible wheels in `requirements-ci-py314-linux-x86_64.lock`. Install only with `--require-hashes --no-deps --only-binary=:all:`; no source builds or resolver-selected transitive dependencies.
 4. PyPI release pages report provenance attestations for the selected pandas, NumPy, pypdf, python-dateutil and tzdata wheel artifacts. The hashes in the lock are copied from those PyPI release pages; pip's `--require-hashes` accepted all five downloads in CI. This review did not independently run Sigstore verification.
-5. Recorded the OSV search snapshot above. A package-version-aware automated OSV scan and repeatable update gate remain to be added.
+5. Added a weekly, pull-request, research-push and manual OSV scan against the exact lock using Google OSV-Scanner v2.8.0 pinned by immutable OCI digest. Run 51392815833 scanned five packages and returned `No issues found`; the job fails on findings or scanner errors.
 6. Recorded SPDX/licence data for all five packages; preserve notices and recheck on every update.
 
 Still open:
-- Verify the actual downloaded wheel hashes in CI after download, even though pip's hash enforcement will reject mismatches.
-- Add a package-version-aware automated advisory scan before the dependency job is considered a long-term release gate.
-- Add hostile PDF regression cases with strict file-size, page-count, memory and wall-clock limits in an isolated process. The current extractor has no such resource boundary yet, so do not expose it to arbitrary public uploads.
+- Independently verify PyPI Sigstore attestations and provenance identities for every exact wheel; the hashes are enforced by pip but the attestation signatures have not yet been verified independently.
+- Maintain the weekly OSV scan and retain reviewable scan outputs/results; one clean run is only a point-in-time database match.
+- PDF file/page/text caps and a Linux worker with CPU/address-space/file-size/open-file limits and parent timeout are implemented and tested. External container/seccomp/network isolation, non-root execution and adversarial corpus remain open; do not expose to arbitrary public uploads.
 - Keep the standard-library-only job independent, so dependency failure cannot suppress safety-contract tests.
 
 ## 7. CI verification and current disposition
 
-**Passing dependency-backed run:** [51390539875](https://github.com/ashubagri/Varta/actions/runs/51390539875), exact tested commit `9f3cd50e7ecc479f4ac215ce29df4aa29414dc2e`.
+**Passing dependency-backed run:** [51390539875](https://github.com/ashubagri/Varta/actions/runs/51390539875), initial exact-lock validation. The later expanded run [51392414306](https://github.com/ashubagri/Varta/actions/runs/51392414306) passed 47 standard-library tests and 32 dependency-backed tests after PDF worker, WAP SVG, privacy and classifier test additions.
 
 - Platform guard passed: CPython 3.14.4, Linux x86-64, glibc 2.43 on Ubuntu 26.04.
 - Five exact wheels installed from PyPI under `--require-hashes --no-deps --only-binary=:all:`; no hash mismatch.
 - Isolated virtual environment confirmed; `pip check` reported no broken requirements.
 - Installed versions matched all five lock entries.
-- Dependency-backed research suite: **20 tests passed**.
-- Standard-library-only safety suite: **42 tests passed** in the same workflow run.
+- Dependency-backed research suite at initial lock validation: **20 tests passed**.
+- Standard-library-only safety suite at initial lock validation: **42 tests passed**.
+- Expanded exact-branch run 51392414306: **32 dependency-backed tests and 47 standard-library tests passed**.
 - The first attempt correctly exposed contamination from runner-global packages; the job was changed to use a dedicated venv. The next attempt exposed a test fixture that failed to pass the invalid window cases into the function; the fixture was corrected. No moving-average calculation code change was needed. The passing run is after both corrections.
 
 
@@ -141,9 +142,9 @@ Still open:
 - SHA-256 wheel hashes: **recorded for the selected artifacts; pip hash enforcement required**.
 - PyPI provenance: **reported by PyPI for the selected release artifacts; independent Sigstore verification remains open**.
 - Licence inventory: **recorded for all five packages; notices must be preserved**.
-- OSV: **manual search snapshot recorded; automated version-aware scanning remains open**.
-- Dependency-backed CI: **passed in the isolated, hash-enforced job on the exact target; 20 tests; not a production approval**.
-- pypdf hostile-input resource limits and isolated execution: **open**.
+- OSV: **automated weekly/PR/push scan active; run 51392815833 scanned five locked packages and reported no issues**.
+- Dependency-backed CI: **passed in the isolated, hash-enforced job on the exact target; 32 tests in the expanded run; not a production approval**.
+- pypdf process/resource isolation: **prototype implemented and tested; external container/seccomp/network sandbox remains open**.
 - No packages were installed locally. The first controlled CI installation and dependency-backed tests passed; the job remains locked to the single recorded platform.
 
 
@@ -166,4 +167,4 @@ Upstream references:
 - https://github.com/google/osv-scanner/blob/5c1b03db0f3b2748c69987dccbe5b360ed0135f7/.goreleaser.yml
 - https://google.github.io/osv-scanner/supported-languages-and-lockfiles/
 
-The first automated exact-lock scan is pending. A passing scan is a time-stamped database observation, not a guarantee against undisclosed vulnerabilities. The lock must be re-scanned on schedule and on every update.
+First automated exact-lock scan [51392815833](https://github.com/ashubagri/Varta/actions/runs/51392815833) passed on 2026-12-23. The log confirms the scanner parsed exactly five packages from the lock and reported `No issues found`. This is a time-stamped database observation, not a guarantee against undisclosed vulnerabilities. The lock is re-scanned weekly and on every lock change.
