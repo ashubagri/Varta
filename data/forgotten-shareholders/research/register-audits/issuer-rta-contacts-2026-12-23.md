@@ -29,3 +29,12 @@ Main snapshot checked: `3fc63b1799de074b7bd172eb4d46bb252af15f98`
 
 ## Outcome
 Individual source audit completed with one material conflict resolved: Vesuvius RTA transition effective 08-May-2026. Frontline current RTA remains unverified; Infosys CIN missing in this register; periodic revalidation remains necessary. This is not proof of any investor's holding or entitlement.
+
+## 23-Dec-2026 exact-main workflow recheck
+- Re-fetched repository recent commits; latest main commit before this addendum was `924c08b552312aa91031a84a3be5a6672b84c8cf`.
+- Re-fetched this audit note and the source CSV from main before editing. The source CSV still contains five rows, four populated CIN values, and the same historical/current evidence limitations.
+- Push-triggered workflows for exact SHA `924c08b552312aa91031a84a3be5a6672b84c8cf`: VARTA site checks run 51228846276 **success**; Individual Wealth Finder live acceptance run 51228846207 **success**; GitLab mirror run 51228846327 **success**.
+- These results certify only SHA `924c08b5...`; they do not certify a later commit.
+- Independent reviewer issue #128 was re-fetched: open, zero comments, no external sign-off.
+- The separate 39-file consolidated audit ledgers were not found at the previously assumed paths (GitHub returned 404); do not claim a refreshed 39-file denominator or increment the prior 18/39 figure from this note alone. Locate the current ledger paths before modifying them.
+- No code/browser tests were changed in this documentation-only addendum.
