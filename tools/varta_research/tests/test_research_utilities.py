@@ -88,3 +88,47 @@ class PdfExtractionTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class ProvenanceManifestTests(unittest.TestCase):
+    def valid_manifest(self):
+        return {
+            "source_id": "SYNTH-001",
+            "publisher": "Synthetic test publisher",
+            "source_url": "https://example.org/synthetic.csv",
+            "retrieved_at": "2026-12-23T10:00:00+05:30",
+            "sha256": "a" * 64,
+            "record_count": 3,
+            "data_vintage": "2026-12-01",
+            "verification_status": "partial",
+            "review_note": "Synthetic fixture; not an official source.",
+        }
+
+    def test_accepts_complete_manifest_without_claiming_authority(self):
+        from tools.varta_research.provenance import validate_source_manifest
+        self.assertEqual(validate_source_manifest(self.valid_manifest()), [])
+
+    def test_rejects_missing_source_and_hash_fields(self):
+        from tools.varta_research.provenance import validate_source_manifest
+        manifest = self.valid_manifest()
+        del manifest["source_url"]
+        manifest["sha256"] = "not-a-hash"
+        errors = validate_source_manifest(manifest)
+        self.assertIn("missing required field: source_url", errors)
+        self.assertIn("sha256 must be 64 lowercase hexadecimal characters", errors)
+
+    def test_rejects_invalid_dates_and_negative_record_count(self):
+        from tools.varta_research.provenance import validate_source_manifest
+        manifest = self.valid_manifest()
+        manifest.update(retrieved_at="yesterday", data_vintage="2026/12/01", record_count=-1)
+        errors = validate_source_manifest(manifest)
+        self.assertIn("retrieved_at must be an ISO-8601 datetime", errors)
+        self.assertIn("data_vintage must be an ISO-8601 date", errors)
+        self.assertIn("record_count must be a non-negative integer", errors)
+
+    def test_hashes_exact_file_bytes(self):
+        from tools.varta_research.provenance import sha256_file
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "source.csv"
+            path.write_bytes(b"issuer,amount\\nSynthetic Ltd,10\\n")
+            self.assertEqual(sha256_file(path), hashlib.sha256(path.read_bytes()).hexdigest())
