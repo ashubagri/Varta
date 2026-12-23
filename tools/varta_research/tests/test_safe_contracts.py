@@ -4,6 +4,7 @@ from tools.varta_research.safe_contracts import (
     classify_document_candidate,
     evaluate_candidate_classifier,
     redact_synthetic_pii,
+    evaluate_redaction_cases,
     validate_answer_citations,
     validate_page_evidence,
     validate_tool_request,
@@ -98,6 +99,47 @@ class EvidenceAndAgentContractTests(unittest.TestCase):
 
 
 class SyntheticPrivacyTests(unittest.TestCase):
+
+    def test_labelled_pii_redaction_and_numeric_reference_false_positive_control(self):
+        cases = [
+            {"text": "PAN: ABCDE1234F", "expected_categories": ["PAN"]},
+            {"text": "PAN NUMBER: A B C D E 1 2 3 4 F", "expected_categories": ["PAN"]},
+            {"text": "Email test@example.org", "expected_categories": ["EMAIL"]},
+            {"text": "Mobile: +91 9876543210", "expected_categories": ["INDIAN_PHONE_LIKE"]},
+            {"text": "Aadhaar: 1234 5678 9012", "expected_categories": ["AADHAAR_LIKE"]},
+            {"text": "Internal reference 9876543210", "expected_categories": []},
+            {"text": "Ledger reference 123456789012", "expected_categories": []},
+        ]
+        metrics = evaluate_redaction_cases(cases)
+        self.assertEqual(metrics["case_count"], 7)
+        self.assertEqual(metrics["categories"]["PAN"]["false_negative"], 0)
+        self.assertEqual(metrics["categories"]["EMAIL"]["false_positive"], 0)
+        self.assertEqual(metrics["categories"]["INDIAN_PHONE_LIKE"]["false_positive"], 0)
+        self.assertEqual(metrics["categories"]["AADHAAR_LIKE"]["false_positive"], 0)
+        self.assertIn("not a validated DLP", metrics["warning"])
+
+    def test_redactor_explicitly_reports_unlabelled_mobile_as_false_negative(self):
+        metrics = evaluate_redaction_cases([
+            {"text": "9876543210", "expected_categories": ["INDIAN_PHONE_LIKE"]}
+        ])
+        self.assertEqual(
+            metrics["categories"]["INDIAN_PHONE_LIKE"]["false_negative"], 1
+        )
+        self.assertEqual(
+            metrics["categories"]["INDIAN_PHONE_LIKE"]["recall"], 0.0
+        )
+
+    def test_redaction_evaluator_rejects_invalid_labels_without_returning_text(self):
+        with self.assertRaises(ValueError):
+            evaluate_redaction_cases([
+                {"text": "Synthetic", "expected_categories": ["UNKNOWN"]}
+            ])
+        result = evaluate_redaction_cases([
+            {"text": "Email test@example.org", "expected_categories": ["EMAIL"]}
+        ])
+        self.assertNotIn("text", result)
+        self.assertNotIn("test@example.org", str(result))
+
     def test_redacts_synthetic_identifiers_and_warns_about_limits(self):
         result = redact_synthetic_pii(
             "PAN ABCDE1234F, email test@example.org, phone 9876543210")
