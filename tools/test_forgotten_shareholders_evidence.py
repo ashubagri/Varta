@@ -1257,6 +1257,56 @@ class ForgottenShareholdersEvidenceTests(unittest.TestCase):
                 self.assertIn("Individual linked order PDF not extracted", row["review_note"])
 
 
+    def test_sebi_1999_annexure_and_parliamentary_crosswalks_preserve_name_limits(self):
+        data = DATA
+        capital = read_rows(data / "sebi-capital-market-debarment-1999.csv")
+        annexure = read_rows(data / "sebi-debarred-companies-1999.csv")
+        self.assertEqual(len(capital), 49)
+        self.assertEqual(len(annexure), 49)
+        normalize = lambda value: re.sub(r"[^A-Z0-9]+", " ", (value or "").upper()).strip()
+        capital_names = {normalize(r["sebi_annexure_company_name"]) for r in capital}
+        annexure_names = {normalize(r["company_name_as_in_sebi_annexure_b"]) for r in annexure}
+        self.assertEqual(capital_names, annexure_names)
+        self.assertEqual(len({r["event_id"] for r in capital}), 49)
+        self.assertEqual(len({r["record_id"] for r in annexure}), 49)
+        unmatched = [r for r in capital if not r["varta_id_candidate"]]
+        self.assertEqual(len(unmatched), 1)
+        self.assertEqual(unmatched[0]["sebi_annexure_company_name"], "CALDYN AIRCON LTD.")
+        self.assertIn("do not merge", unmatched[0]["name_link_assessment"].lower())
+        for row in capital + annexure:
+            self.assertTrue(row["source_url"].startswith("https://"))
+
+        notice = read_rows(data / "sebi-vanishing-notice-1999.csv")
+        notice_by_id = {r["varta_id"]: r["company_name_as_published"] for r in notice}
+        lok142 = read_rows(data / "lok-sabha-2000-142-company-status-crosswalk.csv")
+        self.assertEqual(len(lok142), 49)
+        for row in lok142:
+            self.assertEqual(row["notice_name"], notice_by_id[row["varta_id"]])
+            self.assertEqual(row["question_number"], "533")
+            self.assertEqual(row["answer_date"], "2000-02-28")
+            self.assertIn("does not establish", row["limitations"].lower())
+
+        lok24 = read_rows(data / "lok-sabha-2000-not-traceable-24-crosswalk.csv")
+        self.assertEqual(len(lok24), 13)
+        self.assertEqual(len({r["varta_id"] for r in lok24}), 13)
+        self.assertEqual({r["match_type"] for r in lok24},
+                         {"Exact name", "Spelling variant — not merged", "Name variant — not merged",
+                          "Explicit former-name relationship stated by Parliament"})
+        for row in lok24:
+            self.assertIn(row["varta_id"], notice_by_id)
+            self.assertTrue(row["source_url"].startswith("https://"))
+            self.assertIn("does not establish", row["limitations"].lower())
+
+    def test_nse_scheme_index_is_not_treated_as_effective_successor_evidence(self):
+        rows = read_rows(DATA / "nse-scheme-document-index-sample.csv")
+        self.assertEqual(len(rows), 20)
+        self.assertEqual(len({r["issuer_name"] for r in rows}), 20)
+        for row in rows:
+            self.assertTrue(row["source_url"].startswith("https://"))
+            self.assertIn("not a confirmed effective merger", row["event_stage"].lower())
+            self.assertIn("Extract NCLT order", row["review_note"])
+
+
 if __name__ == "__main__":
     unittest.main()
 

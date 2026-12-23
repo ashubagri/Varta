@@ -173,3 +173,11 @@ ACC primary-source additions checked in this batch: BSE-hosted 2006 annual repor
 - `nse-delisting-committee-orders-2016-2018.csv`: 74 unique issuer-name index observations; individual order PDFs not extracted in this pass.
 - `nse-delisting-committee-orders-2020.csv`: 27 unique issuer-name index observations; individual order PDFs not extracted in this pass.
 - All four files have populated HTTPS source URLs, evidence statuses and review/scope notes. Added provenance and structural audit entries and regression tests. Index inclusion is not represented as final delisting without the underlying order/circular and appeal/stay checks.
+
+## NSE scheme, SEBI Annexure B and Lok Sabha crosswalk audit — 23-Dec-2026
+
+- `nse-scheme-document-index-sample.csv`: 20 unique issuer entries, no blank fields or duplicates. Every row is explicitly an index entry, not a confirmed effective merger; NCLT orders, effective dates, allotment ratios, record dates and successor ISINs remain unreviewed.
+- `sebi-capital-market-debarment-1999.csv` and `sebi-debarred-companies-1999.csv`: 49 unique rows each; normalized Annexure B company names reconcile across both files. The official SEBI PR 291/99 states that orders were passed against 49 companies for five years. One row, CALDYN AIRCON LTD., intentionally has no VFS candidate and is explicitly not merged with CALDYN A LTD.
+- `lok-sabha-2000-142-company-status-crosswalk.csv`: 49 unique VFS IDs, all exact notice-name matches to the 1999 SEBI cohort; the answer is historical ROC status as reported on 28-Feb-2000 only.
+- `lok-sabha-2000-not-traceable-24-crosswalk.csv`: 13 unique VFS IDs mapped into the 24-company government group; 9 exact names, 2 spelling variants not merged, 1 name variant not merged and 1 explicit former-name relationship. The file is not the complete 24-company list.
+- Added provenance and structural audit entries and tests. Parliamentary PDFs could not be parsed by the web reader in this review; their official source URLs and page references remain recorded, and no current legal status or security continuity is inferred.
