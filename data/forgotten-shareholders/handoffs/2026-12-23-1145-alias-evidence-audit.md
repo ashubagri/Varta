@@ -118,3 +118,14 @@ ACC primary-source additions checked in this batch: BSE-hosted 2006 annual repor
 - The 2023 Naisargik ISIN conflict remains unresolved. The 2018 notice is a historical rescission-to-suspension correction and needs later status refresh. The 2026 notice-level delisting records do not establish exit-offer completion or holder payment.
 - Added the 24th unique provenance entry and marked the structural row individually audited. The 39 structural files now reconcile to 24 unique provenance entries and 15 files without individual provenance entries.
 - Files additionally changed: `bse-delisting-status-corrections.csv` was not altered; only its provenance and structural audit rows were added.
+
+
+## Identity-ID collision correction — VFS-0096 / VFS-0137 (23-Dec-2026)
+
+- A cross-file consistency audit found that internal ID `VFS-0096` had been assigned to two distinct CSE issuers: **Bhuvan Tripura Industries Ltd** (CSE scrip 12053; 2023 notice serial 25) and **Blue Diamond Securities and Finance Ltd** (CSE scrip 12083; 2023 notice serial 26). This was a material false-positive/identity-collision risk, not a spelling variant.
+- Preserved `VFS-0096` for Bhuvan Tripura Industries Ltd and created `VFS-0137` for Blue Diamond Securities and Finance Ltd. The split is based on the separate exact issuer names, CSE scrips and adjacent but distinct serial entries in the CSE notice.
+- Reassigned Blue Diamond identity observations, security records `SEC-0048` and `SEC-0049`, and historical-listing record `HLE-0034` to `VFS-0137`. Split the issuer-verification row into separate Bhuvan and Blue Diamond rows; corrected the former mixed row's notice name and ID.
+- Bhuvan's candidate CIN `L91110GJ1993PLC020268` remains secondary-only and is explicitly not represented as MCA-certified. SEBI's settlement table has a blank ISIN; no ISIN or physical-certificate bridge is inferred.
+- Blue Diamond retains candidate CIN `U67120WB1994PLC063672`, CSE scrip 12083 and SEBI ISIN `INE454C01017` as issuer-level evidence observations. CSE scrip-to-ISIN/physical-certificate continuity, current legal status and investor-service route remain unverified. RBI NBFC CoR cancellation is not treated as company dissolution or share extinguishment.
+- Updated structural counts: identity evidence remains 115 rows but now maps to 93 internal VFS IDs; security history remains 120 rows; issuer-verification register increases from 136 to 137 rows. Added individual data-quality/provenance ledger entries for identity evidence and security history. These are integrity audits, not claims that every source URL or legal identity has been freshly revalidated.
+- Remaining identity exceptions include ten exact-name unresolved rows with no direct source URL, thirteen blank candidate names, and the VFS-0120 L/U CIN prefix conflict. All remain explicitly unresolved.
