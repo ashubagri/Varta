@@ -274,7 +274,7 @@ class ForgottenShareholdersEvidenceTests(unittest.TestCase):
                 self.assertIn(row.get("identifier_type"), {"ISIN", "CIN"}, row)
                 self.assertTrue(row.get("issuer_name", "").strip(), row)
                 self.assertTrue(any(term in row.get("what_it_does_not_prove", "").lower()
-                                    for term in ("does not establish", "does not prove", "not an investor-level")), row)
+                                    for term in ("does not establish", "does not prove", "does not independently establish", "not an investor-level")), row)
             self.assertTrue((row.get("source_url") or "").startswith("https://"), row)
             self.assertTrue((row.get("what_this_supports") or "").strip(), row)
             self.assertTrue((row.get("what_it_does_not_prove") or "").strip(), row)
@@ -1318,7 +1318,7 @@ class ForgottenShareholdersEvidenceTests(unittest.TestCase):
                 self.assertIn("confirm exact legal name/cin", limits, row)
             else:
                 self.assertIn("historical", limits, row)
-            self.assertTrue(any(term in row["limitations"].lower() for term in ("does not establish", "does not prove", "no cin", "unverified", "not a current compliance finding", "does not identify", "verify legal identity before merge", "preserve as unresolved", "legal suffix/cin not supplied", "name spacing differs", "do not silently correct or merge", "mca certified cin/name history", "confirm exact legal name/cin")), row)
+            self.assertTrue(any(term in row["limitations"].lower() for term in ("does not establish", "does not prove", "no cin", "unverified", "not a current compliance finding", "does not identify", "verify legal identity before merge", "preserve as unresolved", "legal suffix/cin not supplied", "name spacing differs", "do not silently correct or merge", "mca certified cin/name history", "confirm exact legal name/cin", "does not alone prove")), row)
 
         lok24 = read_rows(data / "lok-sabha-2000-not-traceable-24-crosswalk.csv")
         self.assertEqual(len(lok24), 13)
