@@ -3,7 +3,7 @@
 **Historical-listing source URL repair commit:** `a7f75c217c7bd8dd415920928241e54d39289912`  
 **Issuer-verification field mapping correction commit:** `04378a730821f51854d13e07312f383c94fd010d`  
 **Source snapshot:** main `28dd4cfd42024044f71437b6bbca292653bd181e`  
-**Exact-head CI run after both correction sets:** `51401747991`  
+**Exact-head CI run after URL-field cleanup and semantic audit:** `51402559341`  
 **Scope:** the automated register audit is offline and made no network requests. Separately, the eight CSE URLs listed below were manually opened and checked against official CSE database/profile pages and the 23 March 2023 notice on 2026-12-23. No systematic reachability check of all 2,619 URL references was performed.
 
 ## 1. Structural baseline
@@ -23,7 +23,7 @@
 | URL references parsed after verified CSE source repairs | 2,619 |
 | Malformed URL authorities / embedded credentials | 0 |
 | Non-HTTPS URL references | 0 |
-| Non-empty URL-field cells containing no URL token | 1 |
+| Non-empty URL-field cells containing no URL token | 0 |
 | Rows in registers with URL columns but no URL value | 404 |
 
 The 404 missing-URL rows are concentrated in:
@@ -51,13 +51,13 @@ One populated URL-designated cell remains without a URL token in the issuer-veri
 
 | Register | Record ID | Field |
 |---|---|---|
-| issuer-verification-register.csv | VFS-0116 | other_source_urls |
+| issuer-verification-register.csv | VFS-0116 | linked_verified_history_events (contains source URLs rather than event IDs) |
 
-Two issuer-verification URL-field corrections were made on the research branch after row-level review. VFS-0012 now places three directly reviewed official SEBI/BSE links in `primary_source_urls`, retains the MCA registration-list URL in `other_source_urls` as not independently retrieved, and preserves the legacy literal `2` in `source_assessment`. VFS-0045's explanatory prose was moved from `other_source_urls` into `source_assessment`; its official OGD catalogue link remains in `primary_source_urls`. VFS-0116 remains unresolved because its `other_source_urls` cell contains explanatory prose and related URL values appear in the `linked_verified_history_events` field; do not rearrange these fields without a semantic review.
+Three issuer-verification URL-field cleanups were made on the research branch after row-level review. VFS-0012 now places three directly reviewed official SEBI/BSE links in `primary_source_urls`, retains the MCA registration-list URL in `other_source_urls` as not independently retrieved, and preserves the legacy literal `2` in `source_assessment`. VFS-0045's explanatory prose was moved from `other_source_urls` into `source_assessment`; its official OGD catalogue link remains in `primary_source_urls`. VFS-0116's explanatory prose was moved from `other_source_urls` into `source_assessment`; its URL list in `linked_verified_history_events` was retained and flagged because the field may be intended for event IDs rather than source links.
 
 ## 4. Interpretation and next steps
 
-1. Resolve the remaining VFS-0116 field-mapping issue after semantic review; do not rearrange URL values between `linked_verified_history_events`, `primary_source_urls` and `other_source_urls` without source-by-source adjudication.
+1. Resolve the VFS-0116 semantic field-mapping issue after review; do not rearrange URL values between `linked_verified_history_events`, `primary_source_urls` and `other_source_urls` without source-by-source adjudication.
 2. Review the 68 RTA contact-directory rows with no URL metadata. A contact email/phone alone does not establish that the contact is current or official.
 3. Review the 336 issuer-year coverage rows with no document URL. Record whether the filing was not found, not applicable, not yet checked, or available from a verified source; do not infer non-filing from an empty link.
 4. Add register-specific URL expectations and freshness policies. Not every URL-bearing field should have the same policy.
@@ -72,7 +72,7 @@ Two issuer-verification URL-field corrections were made on the research branch a
 |---|---|---|
 | VFS-0012 | Corrected: three directly reviewed SEBI/BSE URLs in `primary_source_urls`; MCA link retained as not independently retrieved; legacy `2` preserved in `source_assessment` | Keep the MCA URL's retrieval status explicit; do not infer a complete source list. |
 | VFS-0045 | Corrected: explanatory prose moved to `source_assessment`; OGD catalogue URL remains in `primary_source_urls` | Future contact/listing evidence still requires issuer history and historic exchange proof. |
-| VFS-0116 | `other_source_urls` contains explanatory prose; URL strings also appear in `linked_verified_history_events` | Human semantic review needed before reassigning URL values or event identifiers. |
+| VFS-0116 | Explanatory prose moved to `source_assessment`; `linked_verified_history_events` still contains a list of source URLs | Human semantic review needed to determine whether this field stores event IDs or source links; do not change the current values until the field contract is approved. |
 
 
 
@@ -89,3 +89,16 @@ Two issuer-verification URL-field corrections were made on the research branch a
 - CSE company database page 510 (Diaruza Exports): https://www.cse-india.com/listi/database/510
 
 The MCA 1980 registration-list URL previously present in HLE-0031's source-title field could not be retrieved in this review; it remains explicitly unverified and was not added as a verified URL.
+
+
+## 7. Exact-head semantic URL audit
+
+Research run `51402559341` passed **76 standard-library tests** and **33 dependency-backed tests**. The audit now reports:
+- 2,619 HTTPS URL references;
+- zero malformed URL authorities or non-HTTPS references;
+- zero non-URL values in URL-designated columns;
+- one URL-bearing value in `linked_verified_history_events`, which is flagged for semantic review rather than silently reassigned;
+- 404 rows without URL metadata in URL-bearing registers;
+- 38 structural passes and one HLE-0061 optional-field omission requiring human review.
+
+No source rows were dropped. Main remains unchanged.
