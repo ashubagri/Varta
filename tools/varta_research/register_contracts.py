@@ -146,3 +146,63 @@ def audit_csv_text(
             "register completeness, issuer identity, ownership or entitlement."
         ),
     }
+
+
+def normalise_csv_records(
+    content: str,
+    contract: Mapping[str, Any],
+) -> dict[str, Any]:
+    """Return NFC/trim-normalised records and duplicate-key groups without deletion.
+
+    Row numbers are logical CSV record numbers (header is row 1). Values are
+    never case-folded or rewritten internally because issuer names and source
+    identifiers must remain inspectable. Duplicate groups are review signals;
+    no row is silently discarded or treated as a superseding record.
+    """
+    import unicodedata
+
+    audit = audit_csv_text(content, contract)
+    if audit["status"] != "schema_valid":
+        return {
+            "status": "review_required",
+            "records": [],
+            "duplicate_key_groups": [],
+            "audit": audit,
+            "warning": "Rows are not normalized when the schema audit fails.",
+        }
+
+    reader = csv.reader(io.StringIO(content, newline=""))
+    header = next(reader)
+    columns = [normalise_header(value) for value in header]
+    key_columns = tuple(contract.get("key_columns", ()))
+    records: list[dict[str, Any]] = []
+    key_rows: dict[tuple[str, ...], list[int]] = {}
+
+    for logical_row, row in enumerate(reader, start=2):
+        if not row or all(not cell.strip() for cell in row):
+            continue
+        values = {
+            column: unicodedata.normalize("NFC", value.strip())
+            for column, value in zip(columns, row)
+        }
+        records.append({"source_row": logical_row, "values": values})
+        if key_columns:
+            key = tuple(values[name] for name in key_columns)
+            key_rows.setdefault(key, []).append(logical_row)
+
+    duplicate_groups = [
+        {"key": list(key), "source_rows": rows}
+        for key, rows in sorted(key_rows.items())
+        if len(rows) > 1
+    ]
+    return {
+        "status": "normalised_with_duplicates" if duplicate_groups else "normalised",
+        "records": records,
+        "duplicate_key_groups": duplicate_groups,
+        "audit": audit,
+        "warning": (
+            "Deterministic trim/NFC normalisation only. Duplicate rows are "
+            "retained for human review; no record is deleted, merged or "
+            "assumed to supersede another."
+        ),
+    }
