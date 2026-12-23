@@ -1329,6 +1329,15 @@ class ForgottenShareholdersEvidenceTests(unittest.TestCase):
             self.assertIn("Extract NCLT order", row["review_note"])
 
 
+    def test_corporate_action_register_uses_unique_event_ids(self):
+        rows = read_rows(DATA / "corporate-action-history.csv")
+        self.assertEqual(len(rows), 8)
+        ids = [row["action_id"] for row in rows]
+        self.assertTrue(all(ids), "every corporate-action/identity event needs an ID")
+        self.assertEqual(len(ids), len(set(ids)), "action_id must uniquely identify a register row")
+        radico = next(row for row in rows if row["issuer_name"] == "RADICO KHAITAN LIMITED")
+        self.assertEqual(radico["action_id"], "CA-0008")
+
 if __name__ == "__main__":
     unittest.main()
 
