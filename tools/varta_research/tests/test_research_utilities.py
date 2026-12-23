@@ -31,7 +31,7 @@ class RegisterAuditTests(unittest.TestCase):
     def test_reports_structure_without_claiming_source_verification(self):
         with tempfile.TemporaryDirectory() as tmp:
             path = Path(tmp) / "sample.csv"
-            path.write_text("issuer,source\\nA,official\\nA,official\\n", encoding="utf-8")
+            path.write_text("issuer,source\nA,official\nA,official\n", encoding="utf-8")
             result = audit_registers([path])
             self.assertEqual(int(result.iloc[0]["rows"]), 2)
             self.assertEqual(int(result.iloc[0]["duplicate_rows"]), 1)
