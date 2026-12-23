@@ -61,7 +61,8 @@ class PublicRegisterSnapshotAuditTests(unittest.TestCase):
         self.assertEqual(metrics["rows_missing_url_metadata"], 1)
         self.assertEqual(metrics["url_references"], 4)
         self.assertEqual(metrics["non_https_url_references"], 1)
-        self.assertEqual(metrics["invalid_url_references"], 2)
+        self.assertEqual(metrics["url_cells_without_references"], 1)
+        self.assertEqual(metrics["invalid_url_references"], 1)
 
     def test_url_metadata_without_url_columns_is_not_applicable(self):
         metrics = audit_row_url_metadata(
