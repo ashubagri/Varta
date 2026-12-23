@@ -35,3 +35,8 @@ Main SHA before this handoff: `23f062a2deed5baeef0a64a36acc81a52d119061`
 - Re-check the queued exact-SHA site-check run; inspect any failure logs and repair only demonstrated defects.
 - Continue the next individual provenance audit from the 39-file ledger, selecting a configured source file with no individual provenance record. Re-fetch main and the target file immediately before editing.
 - Keep the external reviewer gate open; do not self-certify or declare final acceptance.
+
+
+## Post-commit provenance ledger reconciliation
+
+After this handoff was committed, the current main provenance and structural CSVs were parsed directly with a quote-aware CSV reader. Both contain 39 data rows; the provenance ledger contains 39 unique register_file values and every structural row has a corresponding provenance entry. This supersedes the older 24-entry / 15-missing-entry statement in the preceding handoff body. The structural status distribution still has 10 rows marked `OPEN — structural count only`; therefore 39/39 files have provenance ledger entries, but not all 39 have a completed source-level freshness, missingness and coverage audit. The remaining 29 rows have individually recorded audit outcomes, several of which explicitly retain source access, primary evidence, or lineage gaps. The 39-file denominator also includes metadata and research-queue files, not 39 verified issuer registers. No claim of complete 39-register acceptance is made.
