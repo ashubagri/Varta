@@ -152,8 +152,8 @@ class EvidenceAndAgentContractTests(unittest.TestCase):
             with self.subTest(arguments=arguments):
                 self.assertIn(
                     "tool argument has invalid type or value: " + (
-                        "limit" if arguments.get("limit") is True else
-                        "include_history" if arguments.get("include_history") == 0 else
+                        "limit" if isinstance(arguments.get("limit"), bool) else
+                        "include_history" if not isinstance(arguments.get("include_history"), bool) else
                         "register_id"
                     ),
                     validate_tool_request("lookup_public_issuer", arguments, contracts),
