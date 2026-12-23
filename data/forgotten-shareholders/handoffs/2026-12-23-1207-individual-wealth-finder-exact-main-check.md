@@ -129,3 +129,15 @@ After this handoff was committed, the current main provenance and structural CSV
 - Latest prior SHA `ff6e726828c690add299e1a88988cae877e31fa1`: Finder live acceptance [51307242094](https://github.com/ashubagri/Varta/actions/runs/51307242094) and GitLab mirror [51307241814](https://github.com/ashubagri/Varta/actions/runs/51307241814) passed; site checks [51307241856](https://github.com/ashubagri/Varta/actions/runs/51307241856) failed as described. Exact-SHA Pages deployment was cancelled [51307180397](https://github.com/ashubagri/Varta/actions/runs/51307180397).
 - Open release gates remain: register source-level audits, primary issuer/security lineage conflicts, independent human review (issue #128; no reviewer/sign-off), full final privacy/accessibility evidence, and explicit user acceptance.
 - Next: inspect exact-SHA site checks and live acceptance for this repair; then continue an unresolved register audit only after tests pass. Do not claim acceptance or disable the recurring task.
+
+
+## 23-Dec-2026 17:02 IST — spacing-variant crosswalk test repair
+
+- Re-fetched main at `ac91720ec405710693ddc46a3eac73eeeec265b0` and `tools/test_forgotten_shareholders_evidence.py` before editing.
+- Exact-SHA site-check run [51310257399](https://github.com/ashubagri/Varta/actions/runs/51310257399) failed in the 177-test suite. The failing Lok Sabha crosswalk row VFS-0021 explicitly says “Name spacing differs; verify exact legal name/CIN before merging.” The test did not include this valid non-identity limitation wording.
+- Changed only the test's accepted limitation vocabulary to include “name spacing differs”; retained the separate requirement to verify exact legal name/CIN. No production code, issuer mapping, source records or personal data changed.
+- Test repair commit: `e1e0a1657db5c0a7949451e18b2ae4e0095432fa`.
+- On parent SHA `ac91720ec405710693ddc46a3eac73eeeec265b0`, Finder live acceptance [51310257441](https://github.com/ashubagri/Varta/actions/runs/51310257441) passed and GitLab mirror [51310257451](https://github.com/ashubagri/Varta/actions/runs/51310257451) passed. Site checks [51310257399](https://github.com/ashubagri/Varta/actions/runs/51310257399) failed at the Python suite before HTML/mobile/privacy browser steps. The live acceptance workflow waited for the Pages deployment and passed its published Finder journey on that parent SHA.
+- New exact-SHA checks, Pages deployment and Finder live acceptance for `e1e0a165...` remain to be verified. No green result is claimed for this new SHA.
+- Independent human review issue #128 remains open with no reviewer sign-off. The 39-register audit and primary issuer/security lineage gates remain incomplete; no acceptance claim is made.
+- Next: inspect exact-SHA site-check logs for `e1e0a165...`; if green, proceed to the next individually open register audit. Preserve unresolved legal identity/security conflicts and keep the independent-review gate open.
