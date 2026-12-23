@@ -78,8 +78,8 @@ class PublicRegisterSnapshotAuditTests(unittest.TestCase):
 
     def test_url_metadata_without_url_columns_is_not_applicable(self):
         metrics = audit_row_url_metadata(
-            ["record_id", "issuer_name"],
-            [("SYNTH-1", "Synthetic issuer")],
+            ["record_id", "issuer_name", "linked_verified_history_events"],
+            [("SYNTH-1", "Synthetic issuer", "EVT-0001")],
         )
         self.assertFalse(metrics["url_columns_present"])
         self.assertEqual(metrics["rows_missing_url_metadata"], 0)
