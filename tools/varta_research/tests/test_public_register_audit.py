@@ -1,7 +1,10 @@
 from pathlib import Path
 import unittest
 
-from tools.varta_research.register_audit_runner import audit_public_register_files
+from tools.varta_research.register_audit_runner import (
+    audit_public_register_files,
+    audit_row_url_metadata,
+)
 
 
 class PublicRegisterSnapshotAuditTests(unittest.TestCase):
@@ -40,6 +43,33 @@ class PublicRegisterSnapshotAuditTests(unittest.TestCase):
         self.assertTrue(any("last_reviewed" in issue for issue in historical["issues"]))
         self.assertEqual(len(report["registers"]), 39)
         self.assertTrue(all(len(row["file_sha256"]) == 64 for row in report["registers"]))
+
+
+    def test_row_url_metadata_counts_coverage_and_rejects_unsafe_syntax(self):
+        metrics = audit_row_url_metadata(
+            ["record_id", "source_url"],
+            [
+                ("SYNTH-1", "https://example.org/a.pdf ; https://example.org/b.pdf"),
+                ("SYNTH-2", "http://example.org/legacy.pdf"),
+                ("SYNTH-3", "not-a-url"),
+                ("SYNTH-4", ""),
+                ("SYNTH-5", "https://user:secret@example.org/private.pdf"),
+            ],
+        )
+        self.assertTrue(metrics["url_columns_present"])
+        self.assertEqual(metrics["rows_with_url_metadata"], 4)
+        self.assertEqual(metrics["rows_missing_url_metadata"], 1)
+        self.assertEqual(metrics["url_references"], 4)
+        self.assertEqual(metrics["non_https_url_references"], 1)
+        self.assertEqual(metrics["invalid_url_references"], 1)
+
+    def test_url_metadata_without_url_columns_is_not_applicable(self):
+        metrics = audit_row_url_metadata(
+            ["record_id", "issuer_name"],
+            [("SYNTH-1", "Synthetic issuer")],
+        )
+        self.assertFalse(metrics["url_columns_present"])
+        self.assertEqual(metrics["rows_missing_url_metadata"], 0)
 
     def test_snapshot_reports_duplicates_as_review_signals_without_dropping_rows(self):
         repository_root = Path(__file__).resolve().parents[3]
