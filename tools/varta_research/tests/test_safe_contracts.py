@@ -29,9 +29,11 @@ class CandidateClassificationTests(unittest.TestCase):
             {"text": "Unrelated text", "expected": "annual_report"},
         ]
         result = evaluate_candidate_classifier(cases)
+        metrics = result["labels"]["annual_report"]
         self.assertEqual(result["case_count"], 2)
-        self.assertEqual(result["labels"]["annual_report"]["true_positive"], 1)
-        self.assertEqual(result["labels"]["annual_report"]["recall"], 1.0)
+        self.assertEqual(metrics["true_positive"], 1)
+        self.assertEqual(metrics["false_negative"], 1)
+        self.assertEqual(metrics["recall"], 0.5)
         self.assertIn("Synthetic", result["warning"])
 
 
