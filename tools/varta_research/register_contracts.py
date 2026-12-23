@@ -77,12 +77,15 @@ def audit_csv_text(
     header = [normalise_header(value) for value in raw_header]
     collisions = sorted({name for name in header if header.count(name) > 1})
     missing = sorted(set(required) - set(header))
-    unexpected = sorted(set(header) - set(required) - set(contract.get("optional_columns", ())))
     optional = contract.get("optional_columns", ())
     if (not isinstance(optional, Sequence) or isinstance(optional, (str, bytes))
             or any(not isinstance(name, str) or not name or name != normalise_header(name)
                    for name in optional)):
         raise ValueError("optional_columns must contain canonical snake_case names")
+    if len(set(optional)) != len(optional):
+        raise ValueError("optional_columns must not contain duplicates")
+    if set(optional).intersection(required):
+        raise ValueError("optional_columns must not repeat required columns")
     unexpected = sorted(set(header) - set(required) - set(optional))
     errors: list[str] = []
     if not header:
