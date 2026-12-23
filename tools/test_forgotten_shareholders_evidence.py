@@ -1339,6 +1339,45 @@ class ForgottenShareholdersEvidenceTests(unittest.TestCase):
         radico = next(row for row in rows if row["issuer_name"] == "RADICO KHAITAN LIMITED")
         self.assertEqual(radico["action_id"], "CA-0008")
 
+    def test_ogd_company_master_candidates_remain_unverified_and_preserve_ambiguity(self):
+        cse = read_rows(DATA / "cse-217-ogd-company-master-candidates.csv")
+        notice = read_rows(DATA / "cse-2023-rule21b-delist.csv")
+        self.assertEqual(len(notice), 217)
+        self.assertEqual(len(cse), 228)
+        self.assertEqual(len({r["cse_research_id"] for r in cse}), 217)
+        self.assertEqual(len({r["notice_serial"] for r in cse}), 217)
+        self.assertEqual(len({r["cse_scrip_code"] for r in cse}), 217)
+        notice_by_serial = {r["serial_number"]: r for r in notice}
+        for row in cse:
+            source = notice_by_serial[row["notice_serial"]]
+            self.assertEqual(row["cse_scrip_code"], source["cse_scrip_code"])
+            self.assertEqual(row["historical_company_name"], source["historical_company_name"])
+            self.assertEqual(row["notice_reference"], source["notice_reference"])
+            self.assertIn("candidate", row["match_status"].lower())
+            self.assertNotIn("verified", row["match_status"].lower())
+        groups = {}
+        for row in cse:
+            groups.setdefault(row["cse_research_id"], []).append(row)
+        ambiguous = [rows for rows in groups.values() if len(rows) > 1]
+        self.assertEqual(len(ambiguous), 11)
+        for rows in ambiguous:
+            self.assertEqual(len({r["cin"] for r in rows}), 2)
+            self.assertTrue(all("manual legal-identity review required" in r["match_status"].lower() for r in rows))
+
+        ogd = read_rows(DATA / "ogd-company-master-candidates.csv")
+        sebi = read_rows(DATA / "sebi-vanishing-notice-1999.csv")
+        self.assertEqual(len(ogd), 70)
+        self.assertEqual(len({r["varta_id"] for r in ogd}), 70)
+        self.assertEqual({r["varta_id"] for r in ogd}, {r["varta_id"] for r in sebi})
+        self.assertEqual({r["source_data_cutoff_as_published"] for r in ogd}, {"2023-11-03"})
+        self.assertEqual({r["source_api_updated_at"] for r in ogd}, {"2026-10-13T09:47:32Z"})
+        acme = next(r for r in ogd if r["varta_id"] == "VFS-0001")
+        self.assertEqual(acme["cin"], "U01711KA1992PLC013218")
+        self.assertIn("manual legal-identity review required", acme["match_status"].lower())
+        self.assertEqual(sum("no match" in r["match_status"].lower() for r in ogd), 35)
+        self.assertEqual(sum("alias-variant candidate" in r["match_status"].lower() for r in ogd), 34)
+        self.assertEqual(sum("exact-name candidate" in r["match_status"].lower() for r in ogd), 1)
+
 if __name__ == "__main__":
     unittest.main()
 
