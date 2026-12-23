@@ -307,3 +307,19 @@ The 20 issuer-year rows have dated source-triage notes, but **no annual reports 
 ### 13.1 Security-history identifier integrity check
 
 The nine newly appended security observations initially reused identifiers already assigned to earlier issuer records. The duplicate IDs were corrected in the security-history register by assigning the new observations unique IDs SEC-0121 through SEC-0129. The resulting register was re-parsed: **129 rows, 129 unique record IDs, zero duplicate composite keys and zero blank source URLs**. Earlier records (including the JMA, Blue Star and other 2026 issuer observations) retain their original IDs. This correction changes record identifiers only; it does not alter the underlying source conclusions.
+
+
+## 14. 23-Dec-2026 follow-up — corporate-action alternate-source recovery
+
+A further alternate-source pass has closed two important old/new ISIN gaps and improved the primary evidence for several other corporate actions. Full source and limitation notes are in `data/forgotten-shareholders/research/register-audits/corporate-action-alternate-source-retrieval-2026-12-23-batch-01.md`.
+
+- **Vesuvius India (CA-0001):** confirmed old ISIN `INE386A01015` → new ISIN `INE386A01023`, record/ex-date 10-Jun-2025, 1 ₹10 share to 10 ₹1 shares. BSE/NSE issuer notices, NSE circular, CDSL/NSDL activation letters and the issuer's 12-Jun-2025 depository confirmation support aggregate debit/credit execution on 11-Jun-2025. The security-history register now records the old/new ISINs and CIN separately as SEC-0130 to SEC-0132.
+- **India Glycols (CA-0003):** confirmed old ISIN `INE560A01015` → new ISIN `INE560A01023`, member approval 22-Jul-2025, record/ex-date 12-Aug-2025, and 1 ₹10 share to 2 ₹5 shares. NSDL/CDSL confirmations show the aggregate debit/credit execution on 13-Aug-2025. Company share count doubled from 3,09,61,500 to 6,19,23,000 while paid-up capital remained unchanged. Added SEC-0133 to SEC-0135.
+- **Interactive Financial Services (CA-0005):** official issuer Letter of Offer and FY2024-25 annual report were opened and checked. The offer was 13:10 at ₹30; the annual report confirms 39,17,030 shares allotted on 10-Feb-2025. Its FY2024-25 IEPF statement says IEPF provisions were not applicable during that year only.
+- **Jullundur Motor Agency (CA-0006):** the readable 11-Dec-2026 NSE filing contains a joint company/RTA/secretarial-auditor extinguishment certificate and CDSL confirmation. It verifies 12,57,654 demat and 2,100 physical shares, total 12,59,754. Holder-specific physical certificate fields were deliberately excluded from VARTA.
+- **Radico Khaitan (CA-0008):** the issuer MOA/AOA was opened and confirms the BIFR order dated 30-Dec-2002 and ROC certificate dated 20-Feb-2003 for the Abhishek Cements reverse merger/name change.
+- **Charms Industries (CAH-0004):** the official scheme page and FY2023-24 annual report provide accessible alternate evidence for the scheme proposal and list the NCLT order/record-date documents. The FY2025-26 annual-report URL and NCLT order PDF were not readable in this pass; the final 2026 chronology remains recorded in the existing row but still needs alternate primary retrieval for independent revalidation.
+
+These are company-level corporate-action and depository records. They do not prove any individual's record-date holding, entitlement, tender allocation or actual credit. Depository record counts are not unique investor counts and must not be added across NSDL and CDSL.
+
+**Updated verdict:** two corporate-action ISIN transitions are now reconciled with primary depository evidence; the Vesuvius and India Glycols old/current security gaps are closed at issuer/security level. Charms' final NCLT documents and other source-access gaps remain open. Finder acceptance is still withheld.

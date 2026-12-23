@@ -179,3 +179,27 @@ These runs target the pre-handoff SHA only. Fresh exact-main runs are required f
 ### Security-history identifier integrity correction
 
 A post-commit uniqueness check found that the newly appended issuer observations reused IDs already held by other 2026 records. Corrected the new observations to SEC-0121 through SEC-0129 while preserving all earlier record IDs. Re-parsed the file: 129 rows, 129 unique record IDs, zero duplicate composite keys and zero blank source URLs. The final acceptance report now records this correction.
+
+
+## 23-Dec-2026 — corporate-action source recovery batch
+
+**Main SHA before this batch:** `b815d4e3357e28792d5925f262adb01e137601b9`.
+
+### Evidence improvements
+
+- Vesuvius India: closed the old/new ISIN gap with BSE/NSE, CDSL and NSDL evidence. Old INE386A01015 → new INE386A01023, record date 10-Jun-2025, 10:1 split; aggregate depository debit/credit confirmed 11-Jun-2025. Added SEC-0130–SEC-0132.
+- India Glycols: closed the old/new ISIN gap with postal-ballot approval, record-date notice, NSE circular and NSDL/CDSL execution. Old INE560A01015 → new INE560A01023, record date 12-Aug-2025, 2:1 split; aggregate execution confirmed 13-Aug-2025. Added SEC-0133–SEC-0135.
+- IFSL: opened official Letter of Offer and FY2024-25 annual report; rights issue ratio, record date and aggregate allotment verified.
+- JMA: readable NSE 11-Dec-2026 filing includes the joint physical/demat extinguishment certificate and CDSL confirmation. Aggregate 2,100 physical plus 12,57,654 demat shares extinguished. Holder-specific certificate details were not copied.
+- Radico: issuer MOA/AOA opened; BIFR 30-Dec-2002 and ROC 20-Feb-2003 reverse-merger/name-change chronology confirmed.
+- Charms: issuer scheme page and FY2023-24 annual report found; final NCLT order and record-date PDF still need alternate retrieval.
+
+### Next actions
+
+1. Continue alternate primary-source retrieval for Charms NCLT order/record-date documents and remaining blocked corporate-action links.
+2. Continue original issuer-specific IEPF-2/IEPF-4 receipt retrieval through MCA V3 VPD/GCC by verified CIN.
+3. Continue FY-by-FY annual-report review; do not upgrade annual-report status from corporate-action notices alone.
+4. Recheck latest exact-main site checks, Pages deployment and live Finder acceptance; queued/pending is not success.
+5. Keep independent review deferred and outstanding as requested.
+
+**Acceptance remains withheld.**
