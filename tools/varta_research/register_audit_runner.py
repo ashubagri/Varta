@@ -36,6 +36,8 @@ def audit_row_url_metadata(header: list[str], rows: list[tuple[str, ...]]) -> di
         for index in event_reference_indexes:
             if index < len(row) and re.search(r"https?://", row[index]):
                 metrics["url_values_in_event_reference_fields"] += 1
+        if not url_indexes:
+            continue
         cells = [row[index].strip() for index in url_indexes if index < len(row)]
         populated = [cell for cell in cells if cell]
         if not populated:
