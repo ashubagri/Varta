@@ -99,6 +99,15 @@ class RegisterAuditTests(unittest.TestCase):
 
 
 class PdfExtractionTests(unittest.TestCase):
+    @staticmethod
+    def source_metadata():
+        return {
+            "source_id": "SYNTH-PDF-001",
+            "publisher": "Synthetic test archive",
+            "source_url": "https://example.org/synthetic/report.pdf",
+            "retrieved_at": "2026-12-23T10:00:00+05:30",
+        }
+
     def test_page_text_hash_and_review_status_are_preserved(self):
         with tempfile.TemporaryDirectory() as tmp:
             source = Path(tmp) / "source.pdf"
@@ -106,12 +115,80 @@ class PdfExtractionTests(unittest.TestCase):
             writer.add_blank_page(width=300, height=300)
             with source.open("wb") as handle:
                 writer.write(handle)
-            rows = extract_pdf_pages(source)
+            rows = extract_pdf_pages(source, **self.source_metadata())
             self.assertEqual(len(rows), 1)
             self.assertEqual(rows[0]["page_number"], 1)
             self.assertEqual(rows[0]["source_sha256"], hashlib.sha256(source.read_bytes()).hexdigest())
             self.assertEqual(rows[0]["extraction_status"], "NO_TEXT_OCR_REVIEW_REQUIRED")
-            self.assertEqual(rows[0]["review_status"], "NOT_HUMAN_VERIFIED")
+            self.assertEqual(rows[0]["review_status"], "needs_review")
+            self.assertEqual(rows[0]["content_kind"], "extracted_text")
+            self.assertEqual(rows[0]["source_id"], "SYNTH-PDF-001")
+            self.assertEqual(rows[0]["citation_anchor"], "p1:text")
+            self.assertEqual(rows[0]["confidence"], 0.0)
+            self.assertIn("not a probability", rows[0]["review_note"])
+
+
+    def test_rejects_non_pdf_and_oversized_source_before_parser(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            source = Path(tmp) / "not.pdf"
+            source.write_bytes(b"not a pdf")
+            with self.assertRaisesRegex(ValueError, "PDF header"):
+                extract_pdf_pages(source, **self.source_metadata())
+            source.write_bytes(b"%PDF-" + b"x" * 100)
+            with self.assertRaisesRegex(ValueError, "maximum file size"):
+                extract_pdf_pages(source, **self.source_metadata(), max_file_bytes=32)
+
+    def test_rejects_page_count_above_configured_limit(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            source = Path(tmp) / "two-pages.pdf"
+            writer = PdfWriter()
+            writer.add_blank_page(width=300, height=300)
+            writer.add_blank_page(width=300, height=300)
+            with source.open("wb") as handle:
+                writer.write(handle)
+            with self.assertRaisesRegex(ValueError, "maximum page count"):
+                extract_pdf_pages(source, **self.source_metadata(), max_pages=1)
+
+    def test_rejects_encrypted_pdf(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            source = Path(tmp) / "encrypted.pdf"
+            writer = PdfWriter()
+            writer.add_blank_page(width=300, height=300)
+            writer.encrypt("synthetic-password")
+            with source.open("wb") as handle:
+                writer.write(handle)
+            with self.assertRaisesRegex(ValueError, "encrypted PDFs"):
+                extract_pdf_pages(source, **self.source_metadata())
+
+    def test_rejects_malformed_pdf_with_safe_error(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            source = Path(tmp) / "malformed.pdf"
+            source.write_bytes(b"%PDF-1.7\nnot-a-valid-xref")
+            with self.assertRaisesRegex(ValueError, "could not be safely parsed"):
+                extract_pdf_pages(source, **self.source_metadata())
+
+    def test_source_metadata_is_mandatory_and_https_only(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            source = Path(tmp) / "source.pdf"
+            writer = PdfWriter()
+            writer.add_blank_page(width=300, height=300)
+            with source.open("wb") as handle:
+                writer.write(handle)
+            invalid = self.source_metadata()
+            invalid["source_url"] = "http://example.org/report.pdf"
+            with self.assertRaisesRegex(ValueError, "HTTPS"):
+                extract_pdf_pages(source, **invalid)
+
+    def test_rejects_invalid_resource_limits(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            source = Path(tmp) / "source.pdf"
+            writer = PdfWriter()
+            writer.add_blank_page(width=300, height=300)
+            with source.open("wb") as handle:
+                writer.write(handle)
+            for name in ("max_file_bytes", "max_pages", "max_page_text_chars"):
+                with self.subTest(name=name), self.assertRaises(ValueError):
+                    extract_pdf_pages(source, **self.source_metadata(), **{name: True})
 
     def test_jsonl_writer_round_trips_unicode(self):
         rows = [{"page_number": 1, "text": "IEPF दावा — परीक्षण"}]
