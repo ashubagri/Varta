@@ -168,3 +168,19 @@ Upstream references:
 - https://google.github.io/osv-scanner/supported-languages-and-lockfiles/
 
 First automated exact-lock scan [51392815833](https://github.com/ashubagri/Varta/actions/runs/51392815833) passed on 2026-12-23. The log confirms the scanner parsed exactly five packages from the lock and reported `No issues found`. This is a time-stamped database observation, not a guarantee against undisclosed vulnerabilities. The lock is re-scanned weekly and on every lock change.
+
+
+## 9. CI-only PDF sandbox image review
+
+The PDF worker test workflow uses the official Docker Library Python image:
+- Image: `docker.io/library/python@sha256:8548aabd3961a19911cca28aabb3791b9301a018a99af27e5105b49db1b15b12`
+- Platform: linux/amd64; Python 3.14.11; Debian Trixie slim.
+- Official image listing: https://hub.docker.com/layers/library/python/3.14.11-slim/images/sha256-8548aabd3961a19911cca28aabb3791b9301a018a99af27e5105b49db1b15b12
+- Official image Dockerfile source: https://github.com/docker-library/python/blob/9992a90f27bad0eb30bbcacb184aecd202fcb699/3.14/slim-trixie/Dockerfile
+- Docker Library metadata repository: https://github.com/docker-library/official-images/blob/master/library/python
+- Docker Library image metadata licence: MIT. Python itself is PSF-licensed; Debian packages retain their own package licences/notices.
+- Python 3.14.11 source archive SHA-256 in the reviewed Dockerfile: `700b6544c39dab58dcde2d9358e77a3408995aa1bf9fa6eb51105432fe4e6335`.
+
+The workflow downloads the exact five hash-locked binary wheels on the GitHub runner, then installs them offline inside the container. The PDF worker tests execute with `--network none`, a read-only root filesystem, read-only repository and wheelhouse mounts, all capabilities dropped, no-new-privileges, Docker's default seccomp profile, non-root runner UID, PID/memory/CPU/open-file limits and a noexec tmpfs. Run [51401235782](https://github.com/ashubagri/Varta/actions/runs/51401235782) passed all 12 PDF extraction/worker tests.
+
+This is a CI-only sandbox for synthetic fixtures. The base image is pinned by immutable digest but is not separately scanned for OS package CVEs in this workflow; the OSV job scans the five Python lock packages only. Do not treat this as production authorisation or as permission to accept public uploads.
