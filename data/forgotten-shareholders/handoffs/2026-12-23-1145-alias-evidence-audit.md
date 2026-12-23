@@ -15,7 +15,7 @@ Main SHA before handoff: `48dfa146fea3daba7236241472668595ebc45e48`
 - Birla Corporation issuer/ROC chronology and the Radico issuer-published ROC certificate were checked. The SEBI 1999 notice was directly opened; it is a historical notice/lead, not a legal name-change certificate.
 - Secondary/mirrored sources for Hi-Tech Winding/Gujarat Winding, Interactive Financial Services/Ideaum, and the Acme U-prefix CIN remain provisional. The MCA-hosted historical-list URL returned an access error in this web-reader check and is not represented as freshly revalidated.
 - Corrected the provenance ledger's duplicate `issuer-rta-contact-directory.csv` entry: retained the newer 2026-12-23 audit and removed the older 2026-12-22 structural-only duplicate.
-- Added the 19th unique provenance entry for `issuer-alias-evidence-register.csv`; updated its structural audit outcome. The 39 structural rows now reconcile to 19 unique provenance entries and 20 configured files without an individual provenance entry. The 39-file denominator includes metadata/queue files and must not be described as 39 fully verified public issuer registers.
+- Added the 19th unique provenance entry for `issuer-alias-evidence-register.csv`; updated its structural audit outcome. The 39 structural rows now reconcile to 20 unique provenance entries and 19 configured files without an individual provenance entry. The 39-file denominator includes metadata/queue files and must not be described as 39 fully verified public issuer registers.
 
 ## Source references checked
 
@@ -42,7 +42,7 @@ Main SHA before handoff: `48dfa146fea3daba7236241472668595ebc45e48`
 
 ## Remaining release blockers
 
-- 20 configured files still have no individual provenance entry; some are research queues or metadata, not public issuer registers. Continue one file at a time and preserve access/source limitations.
+- 19 configured files still have no individual provenance entry; some are research queues or metadata, not public issuer registers. Continue one file at a time and preserve access/source limitations.
 - ACC certified ROC history and old security/depository lineage remain unresolved.
 - Suven/Cohance certified MCA registered-office/ROC transfer history and transferor security treatment remain unresolved; listed equity ISIN continuity is supported, not a blanket physical-certificate or holder-continuity conclusion.
 - Independent reviewer issue #128 remains a hard gate. No independent reviewer report or signed findings have been received. The project author must not fill in reviewer identity or sign-off.
@@ -60,3 +60,14 @@ After the first handoff commit, a CSV quoting issue in the structural-audit row 
 
 
 ACC primary-source additions checked in this batch: BSE-hosted 2006 annual report (name change and former name) https://www.bseindia.com/HIS_ANN_RPT/HISTANNR/2006/ACC_LTD-500410-DECEMBER-2006.PDF#page=67 and #page=126; ACC issuer history https://www.acclimited.com/-/media/Project/ACC-Limited/sustanability-report/Reports/ACC-SD-Report_02_240816.ashx#page=12. The 2022 SEBI Letter of Offer continues to conflict at https://www.sebi.gov.in/sebi_data/commondocs/aug-2022/ACC%20Limited_Letter%20of%20Offer_p.pdf#page=27. The three repository evidence rows were updated; no conclusion was promoted to fully resolved legal history.
+
+
+## Additional company-history-events audit (12:00 IST)
+
+- Individually assessed all 33 rows in `company-history-events.csv`: 27 VFS identifiers, 29 distinct historical/current name labels, 21 distinct source URL targets and 0 exact duplicate full rows. The rows are events, not 33 unique issuers.
+- Repaired a duplicate event identifier: the Radico reverse-merger record is now `EVT-0033`; all 33 event IDs are unique.
+- Corrected the evidence/status/review-note field alignment for Ganesh Foundry events `EVT-0030` and `EVT-0031`. The 1997 BSE suspension remains an issuer-report statement; the 2022 delisting date remains a secondary lead pending original BSE order.
+- 16 records are parliamentary historical findings/name occurrences. They do not prove current legal status or security continuity. Secondary/mirrored records and access errors remain explicitly labelled.
+- Direct checks included IFIN issuer Information Memorandum and 2025 BSE filing, CSE company database and 217-company notice, Lok Sabha Q533, NSDL June-2003 bulletin, JMA NSE-hosted post-buyback announcement and Radico issuer-published ROC documents. Several MCA/Lok Sabha/BSE/Ganesh PDFs were not readable through the web reader; an access error is not treated as proof of invalidity.
+- Added the 20th unique provenance entry and marked the matching structural row individually audited. The repaired ledgers parse as 39 structural rows and 20 unique provenance rows, leaving 19 configured files without individual provenance entries.
+- Files additionally changed: `company-history-events.csv`, the provenance audit CSV and the structural audit CSV.
