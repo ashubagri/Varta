@@ -1290,14 +1290,17 @@ class ForgottenShareholdersEvidenceTests(unittest.TestCase):
             limits = row["limitations"].lower()
             self.assertTrue(
                 "historical roc statement only" in limits
-                or "punctuation differs" in limits,
+                or "punctuation differs" in limits
+                or "preserve as unresolved" in limits,
                 row,
             )
             if "punctuation differs" in limits:
                 self.assertIn("verify legal identity", limits, row)
+            elif "preserve as unresolved" in limits:
+                self.assertIn("primary legal name history", limits, row)
             else:
                 self.assertIn("historical", limits, row)
-            self.assertTrue(any(term in row["limitations"].lower() for term in ("does not establish", "does not prove", "no cin", "unverified", "not a current compliance finding", "does not identify", "verify legal identity before merge")), row)
+            self.assertTrue(any(term in row["limitations"].lower() for term in ("does not establish", "does not prove", "no cin", "unverified", "not a current compliance finding", "does not identify", "verify legal identity before merge", "preserve as unresolved")), row)
 
         lok24 = read_rows(data / "lok-sabha-2000-not-traceable-24-crosswalk.csv")
         self.assertEqual(len(lok24), 13)
