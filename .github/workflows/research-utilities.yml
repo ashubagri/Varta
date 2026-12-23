@@ -1,4 +1,4 @@
-name: VARTA research utilities
+name: VARTA research static checks
 
 on:
   pull_request:
@@ -18,27 +18,21 @@ permissions:
   contents: read
 
 concurrency:
-  group: varta-research-utilities-${{ github.ref }}
+  group: varta-research-static-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
-  test-research-utilities:
-    name: Test isolated research utilities
+  static-checks:
+    name: Static checks only (dependency installation blocked pending lock review)
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
-      - name: Check out repository
-        uses: actions/checkout@v4
-      - name: Set up Python
-        uses: actions/setup-python@v5
+      - name: Check out repository (read-only token not persisted)
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
-          python-version: "3.12"
-          cache: "pip"
-          cache-dependency-path: tools/varta_research/requirements.txt
-      - name: Install research dependencies
-        run: |
-          python -m pip install --upgrade pip
-          python -m pip install -r tools/varta_research/requirements.txt
-      - name: Compile research package
-        run: python -m compileall -q tools/varta_research
-      - name: Run isolated unit tests
-        run: python -m unittest discover -s tools/varta_research/tests -p "test_*.py" -v
+          persist-credentials: false
+          fetch-depth: 1
+      - name: Check Python availability
+        run: python3 --version
+      - name: Compile research package without importing or installing dependencies
+        run: python3 -m compileall -q tools/varta_research
