@@ -149,3 +149,28 @@ These runs target the pre-handoff SHA only. Fresh exact-main runs are required f
 6. Keep the independent-review gate outstanding and deferred. Do not transition to the Investor Recovery Workspace until all remaining Finder gates and explicit user acceptance are satisfied.
 
 **Acceptance remains withheld.** The Finder is still limited to public issuer-evidence discovery and official personal-verification guidance, not nationwide personal-investor discovery.
+
+
+## 23-Dec-2026 — second primary lineage batch
+
+**Main SHA before this batch commit:** `67f08d8adf7de12117de2ce07844256b27be4617`.
+
+### New evidence committed
+
+- VFS-0013: issuer-published Sadhna Broadcast policy and 2015 EGM notice support the former-name chain Chirau Finance Investment and Leasing Company Limited → Chirau Broadcast Network Limited → Sadhna Broadcast Limited, CIN L92100DL1994PLC059093. ROC effective date still missing.
+- VFS-0014: added SEBI ISIN INE049101012, ACTIVE in the directory, to the existing CILSON CIN/CSE evidence. ACTIVE does not prove exchange trading.
+- VFS-0019: added MCA CIN L67120GJ1994PLC021494, SEBI ISIN INE544701019 (ACTIVE), and CSE scrip 015029 (CSE database says Under Liquidation). The CSE label is not a legal winding-up order.
+- VFS-0020: NSDL May-2020 records Esskay Telecom ISIN INE913C01012 as Listed/Active; RBI 2024 records “Esskay Telecom Ltd (Name as per MCA - ETL Infrastructure Finance Limited)” with CIN U32204WB1993PLC060443. Effective ROC date and CIN/ISIN continuity remain open.
+- Added security-history records SEC-0102 through SEC-0108 and name/successor events NAME-0013 and NAME-0014.
+- Updated 20 issuer-year rows with dated source-triage notes. No annual-report status was changed; actual FY reports were not reviewed.
+
+### Remaining work
+
+1. Retrieve certified ROC name/CIN history for Sadhna/Chirau and Esskay/ETL.
+2. Retrieve operative CSE delisting and court/NCLT liquidation/winding-up orders for EFCON/CILSON.
+3. Verify NSDL/CDSL ISIN lifecycle and current RTA status for the affected issuers.
+4. Continue annual-report review and original IEPF-2/IEPF-4 receipt retrieval through MCA V3 VPD/GCC by verified CIN.
+5. Recheck exact-main workflows and live desktop/mobile acceptance; do not treat queued/pending runs as green.
+6. Keep independent review deferred and outstanding as requested by the project owner.
+
+**Acceptance remains withheld.**

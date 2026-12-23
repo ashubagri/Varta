@@ -288,3 +288,17 @@ No green result is claimed. The report/handoff commit creates a new main SHA and
 The project owner explicitly requested that the independent reviewer be left for the time being. The hourly automation was updated not to repeatedly ask for or arrange a reviewer. The independent privacy/false-positive/accessibility gate remains **outstanding**, is not waived or passed, and will remain deferred until the owner reopens it.
 
 **Updated verdict:** additional primary-source triage, issuer-security observations, MCA VPD retrieval instructions and public-page count corrections have been committed. Annual-report review, original IEPF receipts, remaining source retrieval, primary security continuity and latest exact-main technical acceptance remain incomplete. Overall acceptance remains withheld.
+
+
+## 13. 23-Dec-2026 follow-up — second primary lineage batch
+
+A second source-triage batch covers four additional issuer leads and 20 issuer-year workqueue rows. Detailed evidence and limitations are recorded in `data/forgotten-shareholders/research/register-audits/issuer-lineage-source-triage-2026-12-23-batch-02.md`.
+
+- **Chirau Finance Investment and Leasing / Sadhna Broadcast (VFS-0013):** issuer-published documents identify Sadhna Broadcast Limited as formerly Chirau Broadcast Network Limited and formerly Chirau Finance Investment and Leasing Company Limited, CIN `L92100DL1994PLC059093`. A 2015 EGM notice records a proposal to change the name to Sadhna Broadcast, subject to ROC approval. The exact ROC effective date remains unverified. Added security-history observation SEC-0102 and event NAME-0013.
+- **CILSON Finance (VFS-0014):** SEBI's current ISIN directory lists ISIN `INE049101012` as ACTIVE for CILSON FINANCE & INVESTMENT LIMITED. Existing MCA CIN and CSE scrip 13069 evidence remain separate. Added SEC-0103; no current exchange trading or post-delisting continuity is inferred.
+- **EFCON Securities (VFS-0019):** MCA's 2013 NBFC register records CIN `L67120GJ1994PLC021494`; SEBI's ISIN directory lists `INE544701019` as ACTIVE; CSE's database displays scrip 015029, listing date 06-Jul-1995 and status “Under Liquidation”. Added SEC-0104 through SEC-0106. The CSE status is not treated as a court/NCLT liquidation order, and ACTIVE ISIN status is not proof of exchange trading.
+- **Esskay Telecom / ETL Infrastructure Finance (VFS-0020):** NSDL's May-2020 register lists ESSKAY TELECOM LIMITED, ISIN `INE913C01012`, Listed/Active as at 31-May-2020. RBI's NBFC register as at 31-Dec-2024 records “Esskay Telecom Ltd (Name as per MCA - ETL Infrastructure Finance Limited)” with CIN `U32204WB1993PLC060443`. Added SEC-0107/0108 and event NAME-0014. ROC effective date, CIN-prefix history and post-2020 ISIN continuity remain unresolved; secondary BSE scrip 531478 is not upgraded.
+
+The 20 issuer-year rows have dated source-triage notes, but **no annual reports were reviewed** and no IEPF filing receipt was obtained. The annual-report statuses remain unchanged.
+
+**Updated verdict:** primary lineage evidence has improved, but certified ROC history, operative liquidation/delisting records, current security/RTA continuity, annual-report review, original IEPF receipts, source accessibility and exact-main technical acceptance remain incomplete. The independent reviewer remains deferred by the project owner and outstanding. Overall acceptance remains withheld.
