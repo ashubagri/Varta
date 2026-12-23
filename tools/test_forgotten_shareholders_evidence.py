@@ -1299,6 +1299,8 @@ class ForgottenShareholdersEvidenceTests(unittest.TestCase):
                 self.assertIn("verify legal identity", limits, row)
             elif "preserve as unresolved" in limits:
                 self.assertIn("primary legal name history", limits, row)
+            elif "name spacing differs" in limits:
+                self.assertIn("verify exact legal name/cin", limits, row)
             else:
                 self.assertIn("historical", limits, row)
             self.assertTrue(any(term in row["limitations"].lower() for term in ("does not establish", "does not prove", "no cin", "unverified", "not a current compliance finding", "does not identify", "verify legal identity before merge", "preserve as unresolved", "legal suffix/cin not supplied")), row)
