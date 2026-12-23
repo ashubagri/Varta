@@ -5,6 +5,8 @@ on:
     branches: [main]
     paths:
       - "tools/varta_research/**"
+      - "data/forgotten-shareholders/*.csv"
+      - "data/forgotten-shareholders/**/*.csv"
       - ".github/workflows/research-utilities.yml"
   push:
     branches:
