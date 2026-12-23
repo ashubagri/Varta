@@ -1291,7 +1291,8 @@ class ForgottenShareholdersEvidenceTests(unittest.TestCase):
             self.assertTrue(
                 "historical roc statement only" in limits
                 or "punctuation differs" in limits
-                or "preserve as unresolved" in limits,
+                or "preserve as unresolved" in limits
+                or "name spacing differs" in limits,
                 row,
             )
             if "punctuation differs" in limits:
