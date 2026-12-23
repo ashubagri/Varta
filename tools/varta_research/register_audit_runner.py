@@ -4,11 +4,50 @@ from __future__ import annotations
 import csv
 import hashlib
 import io
+import re
 from pathlib import Path
+from urllib.parse import urlparse
 from typing import Any
 
 from tools.varta_research.register_catalogue import public_register_contracts, SOURCE_REVISION
 from tools.varta_research.register_contracts import audit_csv_text
+
+
+def audit_row_url_metadata(header: list[str], rows: list[tuple[str, ...]]) -> dict[str, int | bool]:
+    """Count URL metadata coverage and syntax issues without making network calls."""
+    url_indexes = [index for index, name in enumerate(header)
+                   if isinstance(name, str) and "url" in name.casefold()]
+    metrics: dict[str, int | bool] = {
+        "url_columns_present": bool(url_indexes),
+        "rows_with_url_metadata": 0,
+        "rows_missing_url_metadata": 0,
+        "url_references": 0,
+        "invalid_url_references": 0,
+        "non_https_url_references": 0,
+    }
+    if not url_indexes:
+        return metrics
+    for row in rows:
+        cells = [row[index].strip() for index in url_indexes if index < len(row)]
+        populated = [cell for cell in cells if cell]
+        if not populated:
+            metrics["rows_missing_url_metadata"] += 1
+            continue
+        metrics["rows_with_url_metadata"] += 1
+        for cell in populated:
+            matches = re.findall(r"https?://[^\s;,]+", cell)
+            if not matches:
+                metrics["invalid_url_references"] += 1
+                continue
+            for value in matches:
+                metrics["url_references"] += 1
+                parsed = urlparse(value.rstrip(".,)"))
+                if parsed.scheme != "https":
+                    metrics["non_https_url_references"] += 1
+                if (not parsed.hostname or parsed.username is not None
+                        or parsed.password is not None):
+                    metrics["invalid_url_references"] += 1
+    return metrics
 
 
 def audit_public_register_files(repository_root: str | Path) -> dict[str, Any]:
@@ -29,6 +68,10 @@ def audit_public_register_files(repository_root: str | Path) -> dict[str, Any]:
         "rows_total": 0,
         "exact_duplicate_full_rows": 0,
         "recoverable_trailing_optional_omissions": 0,
+        "rows_missing_url_metadata": 0,
+        "url_references": 0,
+        "invalid_url_references": 0,
+        "non_https_url_references": 0,
     }
     for filename, contract in sorted(public_register_contracts().items()):
         totals["registers_expected"] += 1
@@ -109,6 +152,11 @@ def audit_public_register_files(repository_root: str | Path) -> dict[str, Any]:
                 if error != "one or more rows have a field-count mismatch"
             ]
 
+        url_metrics = audit_row_url_metadata(normalised_header, rows)
+        for metric in ("rows_missing_url_metadata", "url_references",
+                       "invalid_url_references", "non_https_url_references"):
+            totals[metric] += int(url_metrics[metric])
+
         if structural_errors:
             status = "schema_error"
             totals["schema_errors"] += 1
@@ -140,6 +188,7 @@ def audit_public_register_files(repository_root: str | Path) -> dict[str, Any]:
             "candidate_key_columns": list(contract["key_columns"]),
             "blank_candidate_key_rows": blank_key_rows,
             "duplicate_candidate_key_rows": duplicate_key_rows,
+            "url_metadata": url_metrics,
             "issues": structural_errors + ([
                 f"{recoverable_trailing_optional_omissions} row(s) omitted trailing optional field {header[-1]!r}; treated as blank for audit only, source unchanged"
             ] if recoverable_trailing_optional_omissions else []),
