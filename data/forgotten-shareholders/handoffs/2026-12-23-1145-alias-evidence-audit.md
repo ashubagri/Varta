@@ -15,7 +15,7 @@ Main SHA before handoff: `48dfa146fea3daba7236241472668595ebc45e48`
 - Birla Corporation issuer/ROC chronology and the Radico issuer-published ROC certificate were checked. The SEBI 1999 notice was directly opened; it is a historical notice/lead, not a legal name-change certificate.
 - Secondary/mirrored sources for Hi-Tech Winding/Gujarat Winding, Interactive Financial Services/Ideaum, and the Acme U-prefix CIN remain provisional. The MCA-hosted historical-list URL returned an access error in this web-reader check and is not represented as freshly revalidated.
 - Corrected the provenance ledger's duplicate `issuer-rta-contact-directory.csv` entry: retained the newer 2026-12-23 audit and removed the older 2026-12-22 structural-only duplicate.
-- Added the 19th unique provenance entry for `issuer-alias-evidence-register.csv`; updated its structural audit outcome. The 39 structural rows now reconcile to 21 unique provenance entries and 18 configured files without an individual provenance entry. The 39-file denominator includes metadata/queue files and must not be described as 39 fully verified public issuer registers.
+- Added the 19th unique provenance entry for `issuer-alias-evidence-register.csv`; updated its structural audit outcome. The 39 structural rows now reconcile to 22 unique provenance entries and 18 configured files without an individual provenance entry. The 39-file denominator includes metadata/queue files and must not be described as 39 fully verified public issuer registers.
 
 ## Source references checked
 
@@ -86,5 +86,15 @@ ACC primary-source additions checked in this batch: BSE-hosted 2006 annual repor
 - Direct page checks succeeded for NSE delisting-order index, compulsory-delisting notice route, corporate-action page and scheme-document page. The NSE pages expose the official route but their dynamic issuer/order datasets were not surfaced by the reader; do not treat route availability as full ingestion.
 - SEBI January-2026 RTA FAQ is readable and confirms the Q105 routes: BSE/NSE for dividend, annual report and company/RTA information; MCA Master Data for company details. BSE archive, SEBI ISIN directory and MCA IEPF/MCA V3 URLs returned reader access errors. MCA CAPTCHA restrictions remain respected; no bypass attempted.
 - The source inventory still records BSE notice annexures as unparsed, NSE 131 delisting-order entries and 20 scheme leads as requiring document-level verification, corporate-action bulk history as pending, SEBI ISIN crosswalk as partial, and nationwide MCA master-data extraction as not started.
-- Added the 21st unique provenance entry and marked the structural row individually audited. The 39 structural files now reconcile to 21 unique provenance entries and 18 files without individual provenance entries. This 39-file count includes metadata and queues, not 39 public issuer registers.
+- Added the 21st unique provenance entry and marked the structural row individually audited. The 39 structural files now reconcile to 22 unique provenance entries and 18 files without individual provenance entries. This 39-file count includes metadata and queues, not 39 public issuer registers.
 - Files additionally changed: `national-source-coverage-register.csv`, provenance audit CSV and structural audit CSV.
+
+
+## Additional issuer/RTA evidence audit (12:20 IST)
+
+- Individually assessed all 6 rows in `issuer-rta-evidence.csv`: 6 report/website observations across 4 VFS identifiers; 0 exact duplicate full rows. These are report-period observations, not six current RTA mandates or a national RTA directory.
+- Charms issuer website currently identifies Bigshare Services Private Limited. Frontline FY2023-24 report names Link in Time; FY2024-25 report names MUFG Intime (formerly Link in Time). This resolves the apparent RTA-name discrepancy as a name transition, not two different RTAs; exact appointment effective date/current mandate remains unverified. The FY2022-23 report URL was not readable in the latest reader check.
+- Gujarat Winding Systems FY2024-25 issuer report filed with BSE identifies Skyline Financial Services and states the company was formerly Hi-Tech Winding Systems. JMA FY2025-26 annual report filed with NSE identifies MAS Services Limited.
+- Important distinction: the separate Frontline issuer-contact mapping still has a security-code conflict (issuer pages show 531682 versus the other issuer/security record 531685). The RTA name transition is explained; the CIN/security-code mapping is not cleared and contact remains not dispatch-ready.
+- Added the 22nd unique provenance entry and marked the structural row individually audited. The 39 structural files now reconcile to 22 unique provenance entries and 17 files without individual provenance entries.
+- Files additionally changed: `issuer-rta-evidence.csv`, provenance audit CSV and structural audit CSV.
