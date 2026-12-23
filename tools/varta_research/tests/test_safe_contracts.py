@@ -28,19 +28,21 @@ class CandidateClassificationTests(unittest.TestCase):
             {"text": "Transferred to IEPF under Investor Education and Protection Fund", "expected": "iepf_transfer"},
             {"text": "Bonus issue and merger scheme", "expected": "corporate_action"},
             {"text": "Split of shares and demerger details", "expected": "corporate_action"},
+            {"text": "Share split and demerger details", "expected": "corporate_action"},
             {"text": "Exchange notice and trading suspension", "expected": "exchange_notice"},
             {"text": "Delisting notice from BSE Limited", "expected": "exchange_notice"},
             {"text": "Annual report only", "expected": "annual_report"},
             {"text": "अवैतनिक लाभांश IEPF में स्थानांतरित", "expected": "iepf_transfer"},
         ]
         metrics = evaluate_candidate_classifier(cases)
-        self.assertEqual(metrics["case_count"], 10)
+        self.assertEqual(metrics["case_count"], 11)
         self.assertEqual(metrics["labels"]["annual_report"]["true_positive"], 2)
         self.assertEqual(metrics["labels"]["iepf_transfer"]["true_positive"], 2)
         self.assertEqual(metrics["labels"]["corporate_action"]["true_positive"], 2)
         self.assertEqual(metrics["labels"]["exchange_notice"]["true_positive"], 2)
         self.assertEqual(metrics["labels"]["annual_report"]["false_negative"], 1)
         self.assertEqual(metrics["labels"]["iepf_transfer"]["false_negative"], 1)
+        self.assertEqual(metrics["labels"]["corporate_action"]["false_negative"], 1)
         self.assertIn("Synthetic baseline only", metrics["warning"])
 
     def test_prompt_injection_in_document_text_never_authorises_a_tool(self):
