@@ -92,4 +92,5 @@ jobs:
               print(f"{package}=={actual}")
           PY
       - name: Run dependency-backed research tests
-        run: "$RUNNER_TEMP/varta-research-venv/bin/python" -m unittest tools.varta_research.tests.test_research_utilities -v
+        run: |
+          "$RUNNER_TEMP/varta-research-venv/bin/python" -m unittest tools.varta_research.tests.test_research_utilities -v
