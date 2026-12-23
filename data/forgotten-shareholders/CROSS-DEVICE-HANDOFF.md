@@ -203,3 +203,8 @@ A post-commit uniqueness check found that the newly appended issuer observations
 5. Keep independent review deferred and outstanding as requested.
 
 **Acceptance remains withheld.**
+
+
+## 23-Dec-2026 — Charms capital-reduction status update
+
+SEBI's Nov-2026 Draft Letter of Offer is now used as a readable primary regulator source for Charms Industries' capital reduction. It confirms the NCLT order (26-Mar-2026), ROC registration (21-Apr-2026), record date (20-May-2026), BSE listing approval (14-Aug-2026), old suspended ISIN INE442C01012, new ISIN INE442C01020 and temporary ISIN IN8442C01029. Importantly, the DLoF states that as of its date the depository credit corporate action and BSE trading approval were still pending. Added SEC-0136–SEC-0139 and updated CAH-0004. The original NCLT PDF remains unreadable, and the current post-Nov-2026 depository status still needs confirmation.
