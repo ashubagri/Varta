@@ -1,0 +1,175 @@
+"""Fail-closed, standard-library contracts for VARTA's offline research pipeline.
+
+All classifier outputs are candidates, never proof of issuer identity, ownership or
+entitlement. No network, filesystem, model, or external service access occurs here.
+"""
+from __future__ import annotations
+
+from datetime import datetime
+import re
+from typing import Any
+from urllib.parse import urlparse
+
+_SHA256 = re.compile(r"^[0-9a-f]{64}$")
+_RULES = {
+    "iepf_transfer": (
+        re.compile(r"\btransfer(?:red)?\s+to\s+IEPF\b", re.I),
+        re.compile(r"\bunpaid\s+dividend\b", re.I),
+        re.compile(r"\bInvestor Education and Protection Fund\b", re.I),
+    ),
+    "annual_report": (
+        re.compile(r"\bannual report\b", re.I),
+        re.compile(r"\bdirectors'? report\b", re.I),
+        re.compile(r"\bauditor'?s report\b", re.I),
+    ),
+    "corporate_action": (
+        re.compile(r"\bbonus issue\b", re.I),
+        re.compile(r"\bsplit of shares\b", re.I),
+        re.compile(r"\bmerger\b", re.I),
+        re.compile(r"\bdemerger\b", re.I),
+        re.compile(r"\bright issue\b", re.I),
+    ),
+    "exchange_notice": (
+        re.compile(r"\bexchange notice\b", re.I),
+        re.compile(r"\btrading suspension\b", re.I),
+        re.compile(r"\bdelisting\b", re.I),
+        re.compile(r"\bBSE Limited\b|\bNational Stock Exchange\b", re.I),
+    ),
+}
+
+
+def classify_document_candidate(text: str) -> dict[str, Any]:
+    """Return a conservative document-type candidate; abstain on ties/weak evidence."""
+    if not isinstance(text, str) or not text.strip():
+        return {"candidate_type": None, "score": 0.0, "status": "abstain",
+                "matched_signals": []}
+    scores = {
+        label: [pattern.pattern for pattern in patterns if pattern.search(text)]
+        for label, patterns in _RULES.items()
+    }
+    ranked = sorted(((len(hits), label, hits) for label, hits in scores.items()),
+                    reverse=True)
+    best_count, best_label, hits = ranked[0]
+    second_count = ranked[1][0]
+    if best_count < 2 or best_count == second_count:
+        return {"candidate_type": None, "score": 0.0, "status": "abstain",
+                "matched_signals": []}
+    score = min(0.95, 0.55 + 0.15 * best_count)
+    return {"candidate_type": best_label, "score": round(score, 2),
+            "status": "candidate_only", "matched_signals": hits}
+
+
+def evaluate_candidate_classifier(cases: list[dict[str, str]]) -> dict[str, Any]:
+    """Compute per-label precision/recall on labelled synthetic evaluation cases."""
+    labels = sorted({case["expected"] for case in cases if case.get("expected")})
+    metrics: dict[str, dict[str, int | float]] = {}
+    for label in labels:
+        tp = fp = fn = 0
+        for case in cases:
+            predicted = classify_document_candidate(case.get("text", ""))
+            actual = case.get("expected")
+            guess = predicted["candidate_type"] if predicted["status"] == "candidate_only" else None
+            tp += int(guess == label and actual == label)
+            fp += int(guess == label and actual != label)
+            fn += int(guess != label and actual == label)
+        precision = tp / (tp + fp) if tp + fp else 0.0
+        recall = tp / (tp + fn) if tp + fn else 0.0
+        metrics[label] = {"true_positive": tp, "false_positive": fp,
+                          "false_negative": fn, "precision": round(precision, 4),
+                          "recall": round(recall, 4)}
+    return {"case_count": len(cases), "labels": metrics,
+            "warning": "Synthetic baseline only; not a validated production model."}
+
+
+def validate_page_evidence(record: dict[str, Any]) -> list[str]:
+    """Validate provenance/citation fields without asserting source authority or truth."""
+    errors: list[str] = []
+    for field in ("source_id", "publisher", "source_url", "retrieved_at",
+                  "source_sha256", "page_number", "content_kind", "review_status"):
+        if field not in record or record[field] in (None, ""):
+            errors.append(f"missing required field: {field}")
+    digest = record.get("source_sha256")
+    if digest is not None and (not isinstance(digest, str) or not _SHA256.fullmatch(digest)):
+        errors.append("source_sha256 must be 64 lowercase hexadecimal characters")
+    url = record.get("source_url")
+    if url:
+        parsed = urlparse(url) if isinstance(url, str) else None
+        if (parsed is None or parsed.scheme != "https" or not parsed.hostname
+                or parsed.username is not None or parsed.password is not None):
+            errors.append("source_url must be HTTPS without embedded credentials")
+    retrieved = record.get("retrieved_at")
+    if retrieved:
+        try:
+            timestamp = datetime.fromisoformat(str(retrieved).replace("Z", "+00:00"))
+            if timestamp.tzinfo is None or timestamp.utcoffset() is None:
+                errors.append("retrieved_at must include a timezone")
+        except ValueError:
+            errors.append("retrieved_at must be ISO-8601")
+    page = record.get("page_number")
+    if isinstance(page, bool) or not isinstance(page, int) or page < 1:
+        errors.append("page_number must be a positive integer")
+    if record.get("content_kind") not in ("extracted_text", "model_inference", "human_annotation"):
+        errors.append("content_kind must distinguish extraction, inference or annotation")
+    if record.get("review_status") not in ("not_reviewed", "reviewed", "rejected"):
+        errors.append("review_status is not an allowed review state")
+    confidence = record.get("confidence")
+    if confidence is not None and (isinstance(confidence, bool)
+            or not isinstance(confidence, (int, float)) or not 0 <= confidence <= 1):
+        errors.append("confidence must be between 0 and 1")
+    return errors
+
+
+def validate_tool_request(tool_name: str, arguments: dict[str, Any],
+                          contracts: dict[str, dict[str, tuple[str, ...]]]) -> list[str]:
+    """Enforce an explicit tool allowlist and exact required/allowed argument names."""
+    if tool_name not in contracts:
+        return ["tool is not allowlisted"]
+    contract = contracts[tool_name]
+    required = set(contract.get("required", ()))
+    allowed = set(contract.get("allowed", ()))
+    supplied = set(arguments)
+    errors = []
+    if not required.issubset(supplied):
+        errors.append("missing required tool arguments")
+    if not supplied.issubset(allowed):
+        errors.append("unexpected tool arguments")
+    return errors
+
+
+def validate_answer_citations(answer: str, cited_pages: list[tuple[str, int]],
+                              abstained: bool = False) -> list[str]:
+    """Require at least one page citation for non-abstaining research answers."""
+    if abstained:
+        return []
+    if not isinstance(answer, str) or not answer.strip():
+        return ["answer is empty"]
+    if not cited_pages:
+        return ["non-abstaining answer requires at least one page citation"]
+    if any(not source_id or isinstance(page, bool) or not isinstance(page, int) or page < 1
+           for source_id, page in cited_pages):
+        return ["citation must contain a source id and positive page number"]
+    return []
+
+
+# This is a deliberately limited synthetic-fixture redactor, not a complete DLP system.
+_PII_PATTERNS = (
+    ("PAN", re.compile(r"\b[A-Z]{5}[0-9]{4}[A-Z]\b")),
+    ("EMAIL", re.compile(r"\b[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}\b", re.I)),
+    ("AADHAAR_LIKE", re.compile(r"(?<!\d)(?:\d[ -]?){11}\d(?!\d)")),
+    ("INDIAN_PHONE_LIKE", re.compile(r"(?<!\d)(?:\+91[ -]?)?[6-9]\d{9}(?!\d)")),
+)
+
+
+def redact_synthetic_pii(text: str) -> dict[str, Any]:
+    """Mask common synthetic patterns and report categories; never log original values."""
+    if not isinstance(text, str):
+        raise TypeError("text must be a string")
+    redacted = text
+    found: list[str] = []
+    for label, pattern in _PII_PATTERNS:
+        redacted, count = pattern.subn(f"[REDACTED_{label}]", redacted)
+        if count:
+            found.append(label)
+    return {"redacted_text": redacted, "categories": sorted(set(found)),
+            "status": "limited_pattern_redaction",
+            "warning": "Not comprehensive; human review and a separately approved DLP system are required."}
