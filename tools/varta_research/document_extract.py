@@ -38,4 +38,4 @@ def write_jsonl(rows: list[dict[str, Any]], destination: str | Path) -> None:
     target.parent.mkdir(parents=True, exist_ok=True)
     with target.open("w", encoding="utf-8") as handle:
         for row in rows:
-            handle.write(json.dumps(row, ensure_ascii=False) + "\\n")
+            handle.write(json.dumps(row, ensure_ascii=False) + "\n")
