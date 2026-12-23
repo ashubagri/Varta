@@ -28,7 +28,7 @@ jobs:
     timeout-minutes: 10
     steps:
       - name: Check out repository (read-only token not persisted)
-        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           persist-credentials: false
           fetch-depth: 1
@@ -37,4 +37,4 @@ jobs:
       - name: Compile research package without installing dependencies
         run: python3 -m compileall -q tools/varta_research
       - name: Run standard-library-only safety contract tests
-        run: python3 -m unittest tools.varta_research.tests.test_safe_contracts -v
+        run: python3 -m unittest tools.varta_research.tests.test_safe_contracts tools.varta_research.tests.test_dividend_statistics -v
