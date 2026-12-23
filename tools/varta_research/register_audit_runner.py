@@ -17,6 +17,9 @@ def audit_row_url_metadata(header: list[str], rows: list[tuple[str, ...]]) -> di
     """Count URL metadata coverage and syntax issues without making network calls."""
     url_indexes = [index for index, name in enumerate(header)
                    if isinstance(name, str) and "url" in name.casefold()]
+    event_reference_indexes = [index for index, name in enumerate(header)
+                               if isinstance(name, str) and "event" in name.casefold()
+                               and ("linked" in name.casefold() or "verified" in name.casefold())]
     metrics: dict[str, int | bool] = {
         "url_columns_present": bool(url_indexes),
         "rows_with_url_metadata": 0,
@@ -25,10 +28,14 @@ def audit_row_url_metadata(header: list[str], rows: list[tuple[str, ...]]) -> di
         "url_cells_without_references": 0,
         "invalid_url_references": 0,
         "non_https_url_references": 0,
+        "url_values_in_event_reference_fields": 0,
     }
-    if not url_indexes:
+    if not url_indexes and not event_reference_indexes:
         return metrics
     for row in rows:
+        for index in event_reference_indexes:
+            if index < len(row) and re.search(r"https?://", row[index]):
+                metrics["url_values_in_event_reference_fields"] += 1
         cells = [row[index].strip() for index in url_indexes if index < len(row)]
         populated = [cell for cell in cells if cell]
         if not populated:
@@ -157,7 +164,7 @@ def audit_public_register_files(repository_root: str | Path) -> dict[str, Any]:
         url_metrics = audit_row_url_metadata(normalised_header, rows)
         for metric in ("rows_missing_url_metadata", "url_references",
                        "url_cells_without_references", "invalid_url_references",
-                       "non_https_url_references"):
+                       "non_https_url_references", "url_values_in_event_reference_fields"):
             totals[metric] += int(url_metrics[metric])
 
         if structural_errors:
