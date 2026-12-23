@@ -195,3 +195,25 @@ A current web search for the exact repository/programme phrase returned no match
 - Current public search returned unrelated VARTA-named agriculture/IoT projects and the unrelated Indic-language Vārta dataset. These are name collisions, not relevant dependencies or evidence sources for the issuer archive. No repository, dataset, model, code or content was cloned/downloaded/adopted.
 - No code, dependency, model, workflow or permission change was safe or necessary in this run. The new material finding is the main repository's absent licence, which must be resolved by the owner before any external reuse is represented as permitted. No external component is security-approved for integration.
 - Next: verify protected-branch/backup controls and signed provenance independently; review source authority/freshness gaps in the offline register audit; continue only isolated synthetic work. Eight workstreams remain partial; Finder acceptance remains open; independent human review remains deferred at the user's request.
+
+
+## Scheduled security-first verification — 2026-12-24 04:00 IST
+
+**Disposition: FAIL CLOSED.** No package, model, dataset, agent runtime, external service, permission or deployment component was adopted or connected. No production change, PR merge or deployment was made.
+
+- Re-fetched production main: `28dd4cfd42024044f71437b6bbca292653bd181e`; commit object reports `verification.verified=false` (unsigned). The repository is public, default branch main. The linked GitHub integration can read repository metadata but branch-protection endpoint returned 403, so branch-protection and ruleset configuration are **not verified**; do not infer protection is enabled.
+- Re-fetched PR #131: open, Draft, unmerged; base main at `28dd4cfd42024044f71437b6bbca292653bd181e`; current head `31ee6d8c1d5227f22b54d9601b04c79c37685cbe`. PR #132: open, Draft, unmerged; head `6d431efe95dfe0d6864aeed6a27df46587dec736`. No merge authorised.
+- Exact PR #131 head `31ee6d8c...`: research static checks run **51443319950** success; OSV scan **51443319649** success; isolated PDF worker **51443319807** success; site checks **51443319737** success. These are automated PR checks only, not production security sign-off. The static run and OSV result must not be generalized beyond their declared test set/lock; PDF CI isolation is not production upload isolation.
+- Main's last known push runs are attached to `28dd4cfd...`: site checks **50669997169** success, live Finder acceptance **50669997145** success, GitLab mirror **50669997176** success. These are historical exact-main results, not proof of present live deployment state or Finder final acceptance.
+- Public search surfaced unrelated agricultural/IoT projects using the VARTA name and unrelated Indic-language Vārta datasets. They are name collisions, not relevant upstreams for this issuer-evidence project. No repositories, datasets, code or model assets were downloaded, cloned or adopted. The unrelated datasets' licence descriptions were not sufficiently specific to establish reuse rights; quarantine.
+- Upstream adoption remains fail-closed. Existing offline/synthetic VARTA-specific code can continue only within the current isolated research PR and declared test environment. No external runtime is security-approved.
+
+### New blockers / next actions
+
+1. Obtain an authorised read-only verification route for main branch protection/rulesets and backup/restore evidence; current GitHub connector returned 403 for the protection endpoint. Until then, branch-protection and recovery controls remain unverified.
+2. Independently verify artifact attestations/signatures and runner/image provenance; unsigned main commit and hosted-runner provenance remain limitations.
+3. Continue Workstream 1 source-authority/freshness work: review the optional `last_reviewed` omission, VFS-0116 semantic mapping and 404 missing URL values (68 RTA-directory and 336 issuer-year rows); do not interpret missing URL metadata as proof of non-filing.
+4. Keep OCR binaries/weights, MarkItDown/Presidio, OpenAI SDK runtime and hosted/model connections quarantined pending their complete component-specific assessments and verified mitigations.
+5. Continue only synthetic/offline testable slices. No investor recovery workspace until all eight workstream exit criteria pass.
+
+**Programme state:** all eight workstreams remain partial/assessed, none complete. Finder acceptance remains preserved and open; independent human review remains deferred at the user's request. No nationwide personal-investor discovery claim.
