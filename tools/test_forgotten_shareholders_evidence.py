@@ -1353,7 +1353,14 @@ class ForgottenShareholdersEvidenceTests(unittest.TestCase):
             self.assertEqual(row["cse_scrip_code"], source["cse_scrip_code"])
             self.assertEqual(row["historical_company_name"], source["historical_company_name"])
             self.assertEqual(row["notice_reference"], source["notice_reference"])
-            self.assertIn("candidate", row["match_status"].lower())
+            self.assertIn(
+                row["match_status"],
+                {
+                    "No match across conservative name variants — manual review required",
+                    "Alias-variant candidate — manual legal-identity review required",
+                    "Exact-name candidate — verify CIN and issuer identity",
+                },
+            )
             self.assertNotIn("verified", row["match_status"].lower())
         groups = {}
         for row in cse:
