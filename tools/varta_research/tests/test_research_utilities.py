@@ -1,30 +1,49 @@
+import hashlib
+import json
 import tempfile
 import unittest
 from pathlib import Path
 
 import pandas as pd
+from pypdf import PdfReader, PdfWriter
 
+from tools.varta_research.document_extract import extract_pdf_pages, write_jsonl
 from tools.varta_research.financial_indicators import daily_wap_moving_averages
 from tools.varta_research.register_audit import audit_registers
 
 
 class WapMovingAverageTests(unittest.TestCase):
-    def test_uses_vavg_not_close(self):
-        frame = pd.DataFrame({"Date": ["2026-01-02", "2026-01-01", "2026-01-03"],
-                              "VAvg": [30, 10, 20], "Close": [300, 100, 200]})
+    def test_uses_vavg_not_close_and_sorts_dates(self):
+        frame = pd.DataFrame({
+            "Date": ["2026-01-02", "2026-01-01", "2026-01-03"],
+            "VAvg": [30, 10, 20],
+            "Close": [300, 100, 200],
+        })
         result = daily_wap_moving_averages(frame, windows=(2,))
         self.assertEqual(result["WAP_MA_2"].iloc[1], 20)
         self.assertEqual(result["WAP_MA_2"].iloc[2], 25)
+        self.assertEqual(result["Date"].tolist(), sorted(result["Date"].tolist()))
         self.assertIn("VAvg", result.attrs["moving_average_basis"])
 
     def test_close_only_input_is_rejected(self):
         with self.assertRaisesRegex(ValueError, "not a substitute for WAP"):
             daily_wap_moving_averages(pd.DataFrame({"Date": ["2026-01-01"], "Close": [10]}))
 
-    def test_missing_wap_is_not_filled_from_close(self):
-        frame = pd.DataFrame({"Date": ["2026-01-01"], "VAvg": [None], "Close": [10]})
-        with self.assertRaisesRegex(ValueError, "missing"):
-            daily_wap_moving_averages(frame)
+    def test_missing_or_non_numeric_wap_is_rejected(self):
+        for value in (None, "not-a-price"):
+            frame = pd.DataFrame({"Date": ["2026-01-01"], "VAvg": [value], "Close": [10]})
+            with self.subTest(value=value), self.assertRaisesRegex(ValueError, "missing or non-numeric"):
+                daily_wap_moving_averages(frame)
+
+    def test_non_positive_wap_is_rejected(self):
+        with self.assertRaisesRegex(ValueError, "positive prices"):
+            daily_wap_moving_averages(pd.DataFrame({"Date": ["2026-01-01"], "VAvg": [0]}))
+
+    def test_invalid_windows_are_rejected(self):
+        frame = pd.DataFrame({"Date": ["2026-01-01"], "VAvg": [10]})
+        for windows in ((), (0,), (-2,)):
+            with self.subTest(windows=windows), self.assertRaises(ValueError):
+                daily_wap_moving_averages(frame, windows=windows)
 
 
 class RegisterAuditTests(unittest.TestCase):
@@ -36,6 +55,35 @@ class RegisterAuditTests(unittest.TestCase):
             self.assertEqual(int(result.iloc[0]["rows"]), 2)
             self.assertEqual(int(result.iloc[0]["duplicate_rows"]), 1)
             self.assertIn("SOURCE VALIDATION REQUIRED", result.iloc[0]["status"])
+
+    def test_missing_file_is_reported_not_silently_skipped(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            result = audit_registers([Path(tmp) / "missing.csv"])
+            self.assertFalse(bool(result.iloc[0]["exists"]))
+            self.assertEqual(result.iloc[0]["status"], "MISSING FILE")
+
+
+class PdfExtractionTests(unittest.TestCase):
+    def test_page_text_hash_and_review_status_are_preserved(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            source = Path(tmp) / "source.pdf"
+            writer = PdfWriter()
+            writer.add_blank_page(width=300, height=300)
+            with source.open("wb") as handle:
+                writer.write(handle)
+            rows = extract_pdf_pages(source)
+            self.assertEqual(len(rows), 1)
+            self.assertEqual(rows[0]["page_number"], 1)
+            self.assertEqual(rows[0]["source_sha256"], hashlib.sha256(source.read_bytes()).hexdigest())
+            self.assertEqual(rows[0]["extraction_status"], "NO_TEXT_OCR_REVIEW_REQUIRED")
+            self.assertEqual(rows[0]["review_status"], "NOT_HUMAN_VERIFIED")
+
+    def test_jsonl_writer_round_trips_unicode(self):
+        rows = [{"page_number": 1, "text": "IEPF दावा — परीक्षण"}]
+        with tempfile.TemporaryDirectory() as tmp:
+            destination = Path(tmp) / "nested" / "pages.jsonl"
+            write_jsonl(rows, destination)
+            self.assertEqual(json.loads(destination.read_text(encoding="utf-8")), rows[0])
 
 
 if __name__ == "__main__":
