@@ -243,7 +243,7 @@ class SyntheticPrivacyTests(unittest.TestCase):
         self.assertEqual(result["categories"]["EMAIL"]["precision"], 0.0)
         self.assertEqual(result["matching"], "exact category and character offsets")
         self.assertNotIn(text, str(result))
-        self.assertNotIn(str(email_start), "")  # span offsets are not emitted
+        self.assertNotIn("start", str(result))
 
     def test_exact_span_redaction_counts_boundary_mismatch_as_fp_and_fn(self):
         text = "PAN: ABCDE1234F"
