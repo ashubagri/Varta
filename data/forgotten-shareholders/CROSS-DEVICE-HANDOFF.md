@@ -124,7 +124,7 @@ The project owner instructed that independent review be left for the time being 
 ### Committed research and product corrections
 
 - Corrected the public Forgotten Shareholders page's stale register counts to 8 corporate-action records, 46 issuer-level dividend-disclosure records and 12 name/successor event records. The page states that these are record counts, not unique issuers/investors or proof of entitlement.
-- Added Arrow Securities and AVR Securities primary SEBI ISIN observations as SEC-0100 and SEC-0101. Both ISINs appear ACTIVE in the SEBI directory, but exchange listing/trading status and CIN continuity remain unresolved.
+- Added Arrow Securities and AVR Securities primary SEBI ISIN observations as SEC-0121 and SEC-0122. Both ISINs appear ACTIVE in the SEBI directory, but exchange listing/trading status and CIN continuity remain unresolved.
 - Added a source-triage note for seven historic issuers covering 35 issuer-year workqueue rows. Updated the 35 rows' source-triage dates and note pointers; did not mark annual reports reviewed.
 - Added the MCA VPD/GCC public-document search as the required next retrieval route for original issuer-specific IEPF-2/IEPF-4 forms. Updated all 164 filing-index rows with CIN-based VPD search instructions. No original filing receipt was newly verified.
 - Added a dedicated MCA VPD retrieval note and refreshed the final acceptance report.
@@ -161,7 +161,7 @@ These runs target the pre-handoff SHA only. Fresh exact-main runs are required f
 - VFS-0014: added SEBI ISIN INE049101012, ACTIVE in the directory, to the existing CILSON CIN/CSE evidence. ACTIVE does not prove exchange trading.
 - VFS-0019: added MCA CIN L67120GJ1994PLC021494, SEBI ISIN INE544701019 (ACTIVE), and CSE scrip 015029 (CSE database says Under Liquidation). The CSE label is not a legal winding-up order.
 - VFS-0020: NSDL May-2020 records Esskay Telecom ISIN INE913C01012 as Listed/Active; RBI 2024 records “Esskay Telecom Ltd (Name as per MCA - ETL Infrastructure Finance Limited)” with CIN U32204WB1993PLC060443. Effective ROC date and CIN/ISIN continuity remain open.
-- Added security-history records SEC-0102 through SEC-0108 and name/successor events NAME-0013 and NAME-0014.
+- Added security-history records SEC-0123 through SEC-0129 and name/successor events NAME-0013 and NAME-0014.
 - Updated 20 issuer-year rows with dated source-triage notes. No annual-report status was changed; actual FY reports were not reviewed.
 
 ### Remaining work
