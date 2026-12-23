@@ -33,7 +33,7 @@ These are coverage indicators, not proof that every row is expected to have a UR
 
 ## 3. Eleven cells containing citation text rather than a URL
 
-The following source records have a populated URL-designated field, but its content contains citation prose and no URL token:
+The following source records have a populated URL-designated field, but its content contains citation prose or a non-URL token. This is a field-level provenance defect, not necessarily proof that no source URL exists elsewhere in the row:
 
 | Register | Record ID | Field |
 |---|---|---|
@@ -45,11 +45,11 @@ The following source records have a populated URL-designated field, but its cont
 | historical-listing-evidence.csv | HLE-0042 | source_url |
 | historical-listing-evidence.csv | HLE-0049 | source_url |
 | historical-listing-evidence.csv | HLE-0050 | source_url |
-| issuer-verification-register.csv | VFS-0012 | primary_source_urls |
+| issuer-verification-register.csv | VFS-0012 | primary_source_urls (value is `2`, not a URL) |
 | issuer-verification-register.csv | VFS-0045 | other_source_urls |
 | issuer-verification-register.csv | VFS-0116 | other_source_urls |
 
-No URLs have been guessed or substituted. The citation text should be retained as a research note/source description and a separately verified retrievable URL added only after the source is located and checked.
+Row inspection found three distinct patterns: HLE-0031, HLE-0041 and HLE-0042 have URL strings in `source_title` while `source_url` contains citation prose, suggesting a field-mapping error; VFS-0012 has the literal value `2` in `primary_source_urls` while four source URLs appear in `other_source_urls`; the remaining cells contain source descriptions without a direct URL. Do not automatically swap or move values. Preserve the original row and have a reviewer verify each mapping before any correction. No URLs have been guessed or substituted.
 
 ## 4. Interpretation and next steps
 
@@ -60,3 +60,14 @@ No URLs have been guessed or substituted. The citation text should be retained a
 5. Later run a controlled retrieval/availability check against official publishers only, with retrieval date, response status, final URL, source hash and page evidence. No such reachability check is part of this audit.
 
 **Boundary:** URL syntax is not publisher authority, reachability, freshness, document authenticity, completeness, issuer identity, ownership or entitlement. No investor-level data is involved.
+
+
+## 5. Field-mapping observations requiring manual correction review
+
+| Record | Observed issue | Safe next action |
+|---|---|---|
+| HLE-0031 | `source_title` contains URL strings; `source_url` contains CSE/MCA citation text | Verify each linked document and move titles/URLs only after manual source mapping review. |
+| HLE-0041 | `source_title` contains CSE profile/database and notice URLs; `source_url` contains citation description | Verify official CSE pages and notice, then correct the field mapping with a documented source diff. |
+| HLE-0042 | `source_title` contains CSE profile/database and notice URLs; `source_url` contains status/date summary | Verify the official records and correct fields only after review. |
+| VFS-0012 | `primary_source_urls` contains the literal `2`; four URLs are present in `other_source_urls` | Determine whether `2` was intended as a count, then replace only with verified primary URLs or a blank plus explicit gap status. |
+
