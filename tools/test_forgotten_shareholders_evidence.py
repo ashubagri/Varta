@@ -1209,6 +1209,25 @@ class ForgottenShareholdersEvidenceTests(unittest.TestCase):
         self.assertFalse(headers & FORBIDDEN_COLUMNS)
 
 
+    def test_issuer_iepf_evidence_register_is_source_backed_and_privacy_safe(self):
+        rows = read_rows(DATA / "issuer-iepfevidence-register.csv")
+        self.assertEqual(len(rows), 18)
+        record_ids = [r.get("record_id", "") for r in rows]
+        self.assertEqual(len(record_ids), len(set(record_ids)))
+        for row in rows:
+            self.assertTrue(row.get("issuer_name", "").strip(), row)
+            self.assertTrue(row.get("form_or_evidence_type", "").strip(), row)
+            self.assertTrue(row.get("public_evidence_date", "").strip(), row)
+            self.assertTrue(row.get("public_evidence_description", "").strip(), row)
+            self.assertTrue(row.get("evidence_status", "").strip(), row)
+            self.assertTrue((row.get("source_url") or "").startswith("https://"), row)
+            self.assertTrue(row.get("personal_data_policy", "").strip(), row)
+            self.assertTrue(row.get("verification_note", "").strip(), row)
+        headers = {normalized_header(k) for k in rows[0]}
+        self.assertFalse(headers & FORBIDDEN_COLUMNS)
+        self.assertEqual(len({r["issuer_name"].strip().upper() for r in rows}), 13)
+
+
 if __name__ == "__main__":
     unittest.main()
 

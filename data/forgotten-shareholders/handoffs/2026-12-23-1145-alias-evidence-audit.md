@@ -158,3 +158,10 @@ ACC primary-source additions checked in this batch: BSE-hosted 2006 annual repor
 - 144 rows are not linked to a VFS issuer ID; only 11 rows link to 9 distinct VFS IDs. This is recorded as an identity-crosswalk gap, not silently filled by name matching. There are 151 distinct issuer-name labels, which is not a verified unique legal-entity count.
 - Three event rows explicitly carry unknown effective dates. Batch-level events for multiple issuers share event type/date/exchange keys by design; they are not duplicate event rows. Secondary-source leads remain provisional.
 - Added the 155-row source-lineage entry, structural audit result and regression test for unique event IDs, source URLs, row completeness and explicit limitations.
+
+## Issuer-level IEPF evidence register audit — 23-Dec-2026
+
+- Audited `issuer-iepfevidence-register.csv`: 18 rows, 18 unique record IDs, 13 issuer-name labels, no exact duplicate rows, no blank required fields and 18 HTTPS source URLs.
+- Privacy check found no holder-level names, folios, PAN/Aadhaar, certificate/distinctive numbers, demat identifiers, contact details or other investor data copied into the register.
+- The register deliberately mixes annual-report transfer disclosures, pre-transfer notices, due-date schedules, IEPF-not-applicable statements, an issuer website file index, a historical IEPF nodal-officer entry and NSE delisting indexes. These are not interchangeable: pre-transfer notices are not completed transfers, aggregate figures are not holder records, and delisting indexes are adjacent context rather than proof of IEPF transfer.
+- Added provenance/structural audit entries and regression tests for record IDs, source URLs, required evidence/limitations fields and personal-data exclusion.
