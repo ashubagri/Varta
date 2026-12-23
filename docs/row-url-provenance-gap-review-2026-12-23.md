@@ -1,8 +1,9 @@
 # VARTA 39-Register Row URL-Provenance Gap Review
 
-**Source URL repair commit:** `a7f75c217c7bd8dd415920928241e54d39289912`  
+**Historical-listing source URL repair commit:** `a7f75c217c7bd8dd415920928241e54d39289912`  
+**Issuer-verification field mapping correction commit:** `04378a730821f51854d13e07312f383c94fd010d`  
 **Source snapshot:** main `28dd4cfd42024044f71437b6bbca292653bd181e`  
-**Exact-head CI run after repairs:** `51400066096`  
+**Exact-head CI run after both correction sets:** `51401747991`  
 **Scope:** the automated register audit is offline and made no network requests. Separately, the eight CSE URLs listed below were manually opened and checked against official CSE database/profile pages and the 23 March 2023 notice on 2026-12-23. No systematic reachability check of all 2,619 URL references was performed.
 
 ## 1. Structural baseline
@@ -22,7 +23,7 @@
 | URL references parsed after verified CSE source repairs | 2,619 |
 | Malformed URL authorities / embedded credentials | 0 |
 | Non-HTTPS URL references | 0 |
-| Non-empty URL-field cells containing no URL token | 3 |
+| Non-empty URL-field cells containing no URL token | 1 |
 | Rows in registers with URL columns but no URL value | 404 |
 
 The 404 missing-URL rows are concentrated in:
@@ -46,19 +47,17 @@ The eight historical-listing records listed below were updated on the isolated r
 | HLE-0049 — DHAR INDUSTRIES LTD | CSE database page 520, scrip 14129; notice page 2, serial 41 | CSE database and notice both list the issuer as De-listed. |
 | HLE-0050 — DIARUZA EXPORTS LTD | CSE database page 510, scrip 14036; notice page 2, serial 42 | CSE database and notice both list the issuer as De-listed. |
 
-Three populated URL-designated cells remain without URL tokens in the issuer-verification register:
+One populated URL-designated cell remains without a URL token in the issuer-verification register:
 
 | Register | Record ID | Field |
 |---|---|---|
-| issuer-verification-register.csv | VFS-0012 | primary_source_urls (value is `2`, not a URL) |
-| issuer-verification-register.csv | VFS-0045 | other_source_urls |
 | issuer-verification-register.csv | VFS-0116 | other_source_urls |
 
-Row inspection found three remaining patterns: VFS-0012 has the literal value `2` in `primary_source_urls` while four official URLs appear in `other_source_urls`; VFS-0045 and VFS-0116 have explanatory prose in `other_source_urls`. These cells need manual field mapping review. The eight HLE repairs above were made only after official CSE pages/notice were checked; no inferred URLs were added.
+Two issuer-verification URL-field corrections were made on the research branch after row-level review. VFS-0012 now places three directly reviewed official SEBI/BSE links in `primary_source_urls`, retains the MCA registration-list URL in `other_source_urls` as not independently retrieved, and preserves the legacy literal `2` in `source_assessment`. VFS-0045's explanatory prose was moved from `other_source_urls` into `source_assessment`; its official OGD catalogue link remains in `primary_source_urls`. VFS-0116 remains unresolved because its `other_source_urls` cell contains explanatory prose and related URL values appear in the `linked_verified_history_events` field; do not rearrange these fields without a semantic review.
 
 ## 4. Interpretation and next steps
 
-1. Resolve the three remaining issuer-verification URL-field mapping defects (VFS-0012, VFS-0045, VFS-0116) after human review; do not infer or promote links between primary/other fields.
+1. Resolve the remaining VFS-0116 field-mapping issue after semantic review; do not rearrange URL values between `linked_verified_history_events`, `primary_source_urls` and `other_source_urls` without source-by-source adjudication.
 2. Review the 68 RTA contact-directory rows with no URL metadata. A contact email/phone alone does not establish that the contact is current or official.
 3. Review the 336 issuer-year coverage rows with no document URL. Record whether the filing was not found, not applicable, not yet checked, or available from a verified source; do not infer non-filing from an empty link.
 4. Add register-specific URL expectations and freshness policies. Not every URL-bearing field should have the same policy.
@@ -71,9 +70,9 @@ Row inspection found three remaining patterns: VFS-0012 has the literal value `2
 
 | Record | Observed issue | Safe next action |
 |---|---|---|
-| VFS-0012 | `primary_source_urls` contains the literal `2`; four official URLs are present in `other_source_urls` | Determine whether `2` was intended as a count; do not promote the other URLs to primary without a field-by-field source assessment. |
-| VFS-0045 | `other_source_urls` contains explanatory prose; `primary_source_urls` already contains the OGD company-master catalogue URL | Preserve the note in the appropriate assessment field after reviewer approval; keep URL field URL-only. |
-| VFS-0116 | `other_source_urls` contains explanatory prose; `primary_source_urls` contains SEBI records and a secondary profile URL | Keep official SEBI records distinct from secondary directory leads; move prose to a note field only after reviewer approval. |
+| VFS-0012 | Corrected: three directly reviewed SEBI/BSE URLs in `primary_source_urls`; MCA link retained as not independently retrieved; legacy `2` preserved in `source_assessment` | Keep the MCA URL's retrieval status explicit; do not infer a complete source list. |
+| VFS-0045 | Corrected: explanatory prose moved to `source_assessment`; OGD catalogue URL remains in `primary_source_urls` | Future contact/listing evidence still requires issuer history and historic exchange proof. |
+| VFS-0116 | `other_source_urls` contains explanatory prose; URL strings also appear in `linked_verified_history_events` | Human semantic review needed before reassigning URL values or event identifiers. |
 
 
 
