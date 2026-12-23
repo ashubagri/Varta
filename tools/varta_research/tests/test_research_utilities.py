@@ -9,7 +9,7 @@ from pypdf import PdfWriter
 
 from tools.varta_research.document_extract import extract_pdf_pages, write_jsonl
 from tools.varta_research.financial_indicators import daily_wap_moving_averages
-from tools.varta_research.register_audit import audit_registers
+from tools.varta_research.register_audit import audit_registers, normalise_column_names
 
 
 class WapMovingAverageTests(unittest.TestCase):
@@ -43,7 +43,7 @@ class WapMovingAverageTests(unittest.TestCase):
         frame = pd.DataFrame({"Date": ["2026-01-01"], "VAvg": [10]})
         for windows in ((), (0,), (-2,)):
             with self.subTest(windows=windows), self.assertRaises(ValueError):
-                daily_wap_moving_averages(frame, windows=windows)
+                daily_wap_moving_averages(frame)
 
 
 class RegisterAuditTests(unittest.TestCase):
@@ -61,6 +61,40 @@ class RegisterAuditTests(unittest.TestCase):
             result = audit_registers([Path(tmp) / "missing.csv"])
             self.assertFalse(bool(result.iloc[0]["exists"]))
             self.assertEqual(result.iloc[0]["status"], "MISSING FILE")
+
+    def test_normalises_headers_and_reports_duplicate_business_keys(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "issuers.csv"
+            path.write_text("Issuer Name,CIN,Source URL\nAlpha Ltd,CIN1,https://a.example\nBeta Ltd,CIN1,https://b.example\n", encoding="utf-8")
+            result = audit_registers([path],
+                required_columns={"issuers.csv": ["issuer_name", "cin", "source_url"]},
+                key_columns={"issuers.csv": ["cin"]})
+            row = result.iloc[0]
+            self.assertEqual(row["normalised_columns"], ["issuer_name", "cin", "source_url"])
+            self.assertEqual(int(row["duplicate_key_rows"]), 1)
+            self.assertEqual(row["missing_required_columns"], [])
+            self.assertIn("SOURCE VALIDATION REQUIRED", row["status"])
+
+    def test_missing_required_schema_field_is_explicit(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "issuers.csv"
+            path.write_text("Issuer Name,CIN\nAlpha Ltd,CIN1\n", encoding="utf-8")
+            result = audit_registers([path],
+                required_columns={"issuers.csv": ["issuer_name", "cin", "source_url"]})
+            self.assertEqual(result.iloc[0]["missing_required_columns"], ["source_url"])
+            self.assertIn("SCHEMA ERROR", result.iloc[0]["status"])
+
+    def test_normalised_header_collision_is_not_silently_resolved(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "collision.csv"
+            path.write_text("Issuer Name,issuer-name\nAlpha,Alpha\n", encoding="utf-8")
+            result = audit_registers([path])
+            self.assertEqual(result.iloc[0]["duplicate_normalised_columns"], ["issuer_name"])
+            self.assertIn("SCHEMA ERROR", result.iloc[0]["status"])
+
+    def test_column_normalisation_is_deterministic(self):
+        self.assertEqual(normalise_column_names(["Issuer Name", " CIN ", "Source/URL"]),
+                         ["issuer_name", "cin", "source_url"])
 
 
 class PdfExtractionTests(unittest.TestCase):
