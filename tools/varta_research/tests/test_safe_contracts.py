@@ -27,7 +27,7 @@ class CandidateClassificationTests(unittest.TestCase):
             {"text": "Transfer to IEPF and unpaid dividend", "expected": "iepf_transfer"},
             {"text": "Transferred to IEPF under Investor Education and Protection Fund", "expected": "iepf_transfer"},
             {"text": "Bonus issue and merger scheme", "expected": "corporate_action"},
-            {"text": "Share split and demerger details", "expected": "corporate_action"},
+            {"text": "Split of shares and demerger details", "expected": "corporate_action"},
             {"text": "Exchange notice and trading suspension", "expected": "exchange_notice"},
             {"text": "Delisting notice from BSE Limited", "expected": "exchange_notice"},
             {"text": "Annual report only", "expected": "annual_report"},
