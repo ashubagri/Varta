@@ -38,3 +38,54 @@ jobs:
         run: python3 -m compileall -q tools/varta_research
       - name: Run standard-library-only safety contract tests
         run: python3 -m unittest tools.varta_research.tests.test_safe_contracts tools.varta_research.tests.test_dividend_statistics tools.varta_research.tests.test_freshness tools.varta_research.tests.test_register_contracts tools.varta_research.tests.test_evidence_records -v
+
+  dependency-backed-tests:
+    name: Hash-locked dependency-backed research tests (CPython 3.14.4 / Ubuntu 26.04 x86-64)
+    runs-on: ubuntu-26.04
+    timeout-minutes: 15
+    steps:
+      - name: Check out repository (read-only token not persisted)
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+          fetch-depth: 1
+      - name: Fail closed if the locked platform changed
+        run: |
+          python3 - <<'PY'
+          import platform
+          import sys
+
+          assert sys.version_info[:3] == (3, 14, 4), sys.version
+          assert platform.system() == "Linux", platform.system()
+          assert platform.machine() == "x86_64", platform.machine()
+          libc, version = platform.libc_ver()
+          parts = tuple(int(part) for part in version.split(".")[:2])
+          assert libc == "glibc" and parts >= (2, 27), (libc, version)
+          print(f"Locked target verified: Python {platform.python_version()}, {libc} {version}, {platform.machine()}")
+          PY
+      - name: Install only hash-locked binary wheels
+        run: |
+          python3 -m pip install --disable-pip-version-check --no-input --no-cache-dir \
+            --require-hashes --no-deps --only-binary=:all: \
+            --index-url https://pypi.org/simple \
+            -r tools/varta_research/requirements-ci-py314-linux-x86_64.lock
+      - name: Verify installed dependency metadata
+        run: |
+          python3 -m pip check
+          python3 - <<'PY'
+          from importlib.metadata import version
+
+          expected = {
+              "numpy": "2.5.5",
+              "pandas": "3.1.2",
+              "pypdf": "7.4.2",
+              "python-dateutil": "4.0.0",
+              "tzdata": "2026.6",
+          }
+          for package, pinned in expected.items():
+              actual = version(package)
+              assert actual == pinned, f"{package}: expected {pinned}, got {actual}"
+              print(f"{package}=={actual}")
+          PY
+      - name: Run dependency-backed research tests
+        run: python3 -m unittest tools.varta_research.tests.test_research_utilities -v
