@@ -51,6 +51,6 @@ jobs:
             --mount "type=bind,src=$PWD,dst=/workspace,readonly" \
             --workdir /workspace \
             --env HOME=/tmp/osv-home \
-            ghcr.io/google/osv-scanner-action@sha256:ac5adadd5ad1bedcb2b09b68f7955084237754dbcc2cb77220fdb05d3d71cb7e \
+            ghcr.io/google/osv-scanner@sha256:ac5adadd5ad1bedcb2b09b68f7955084237754dbcc2cb77220fdb05d3d71cb7e \
             scan source \
             --lockfile=requirements.txt:tools/varta_research/requirements-ci-py314-linux-x86_64.lock
