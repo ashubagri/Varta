@@ -141,3 +141,14 @@ After this handoff was committed, the current main provenance and structural CSV
 - New exact-SHA checks, Pages deployment and Finder live acceptance for `e1e0a165...` remain to be verified. No green result is claimed for this new SHA.
 - Independent human review issue #128 remains open with no reviewer sign-off. The 39-register audit and primary issuer/security lineage gates remain incomplete; no acceptance claim is made.
 - Next: inspect exact-SHA site-check logs for `e1e0a165...`; if green, proceed to the next individually open register audit. Preserve unresolved legal identity/security conflicts and keep the independent-review gate open.
+
+## 23-Dec-2026 17:30 IST — latest exact-SHA assertion repair
+
+- Re-fetched the main-branch test file immediately before editing. Parent SHA was `850325ee46707b7a5c8a8b97f9bc4f507402f3c1` (confirmed by the exact-SHA GitHub Actions checkout log for site-check run [51321795470](https://github.com/ashubagri/Varta/actions/runs/51321795470)).
+- Site checks [51321795470](https://github.com/ashubagri/Varta/actions/runs/51321795470) failed in the 177-test Python suite. The sole failure was a stale assertion for VFS-0021: the row explicitly says `Name spacing differs; verify exact legal name/CIN before merging`, while the test's fallback still required the word `historical`.
+- Changed only `tools/test_forgotten_shareholders_evidence.py`: added a dedicated branch requiring `verify exact legal name/cin` for the spacing-variant row. No product code, issuer data, lineage mapping or personal data changed.
+- Implementation commit: `80ee6e94e892b9bef41f7dc76455d0c72062bd2e`.
+- On parent SHA `850325e...`, Finder live acceptance [51321795486](https://github.com/ashubagri/Varta/actions/runs/51321795486) passed and GitLab mirror [51321795438](https://github.com/ashubagri/Varta/actions/runs/51321795438) passed. Site checks failed before HTML, sitemap, mobile and privacy browser steps. The workflow list did not return a Pages deployment run for that SHA.
+- Fresh exact-SHA site checks, Pages deployment and Finder live desktop/mobile acceptance are required for the implementation and subsequent handoff commits. No pass is claimed for the new SHA.
+- Current known release blockers remain: 9 register files were marked OPEN in the 16:01 audit snapshot; primary-source issuer/security lineage conflicts remain; independent human review issue #128 is open and unassigned with no signed report; explicit user acceptance is absent.
+- Next: inspect exact-SHA runs for this repair; if site checks pass, continue the next source-level OPEN register audit. The project owner must nominate/arrange an independent reviewer for issue #128. Do not declare acceptance or start the Investor Recovery Workspace until all Finder gates pass.
