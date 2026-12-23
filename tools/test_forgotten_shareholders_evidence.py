@@ -1228,6 +1228,35 @@ class ForgottenShareholdersEvidenceTests(unittest.TestCase):
         self.assertEqual(len({r["issuer_name"].strip().upper() for r in rows}), 13)
 
 
+    def test_nse_delisting_indexes_preserve_index_only_scope_and_crosscheck_limits(self):
+        data = DATA
+        cohort = read_rows(data / "nse-70-cohort-index-crosscheck-2026-12-11.csv")
+        self.assertEqual(len(cohort), 70)
+        self.assertEqual(len({r["varta_id"] for r in cohort}), 70)
+        self.assertEqual({r["nse_index_exact_name_match"] for r in cohort}, {"No exact name match"})
+        self.assertEqual({r["checked_on"] for r in cohort}, {"2026-12-11"})
+        for row in cohort:
+            self.assertTrue(row["source_url"].startswith("https://"))
+            self.assertIn("does not establish absence", row["scope_note"].lower())
+
+        index = read_rows(data / "nse-delisting-committee-order-index.csv")
+        self.assertEqual(len(index), 30)
+        self.assertEqual(len({(r["issuer_name"], r["committee_order_date"]) for r in index}), 30)
+        for row in index:
+            self.assertTrue(row["source_url"].startswith("https://"))
+            self.assertTrue(row["evidence_status"])
+            self.assertTrue(row["review_note"])
+
+        for filename, expected in (("nse-delisting-committee-orders-2016-2018.csv", 74),
+                                   ("nse-delisting-committee-orders-2020.csv", 27)):
+            rows = read_rows(data / filename)
+            self.assertEqual(len(rows), expected)
+            self.assertEqual(len({r["issuer_name"] for r in rows}), expected)
+            for row in rows:
+                self.assertTrue(row["source_url"].startswith("https://"))
+                self.assertIn("Individual linked order PDF not extracted", row["review_note"])
+
+
 if __name__ == "__main__":
     unittest.main()
 

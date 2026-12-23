@@ -165,3 +165,11 @@ ACC primary-source additions checked in this batch: BSE-hosted 2006 annual repor
 - Privacy check found no holder-level names, folios, PAN/Aadhaar, certificate/distinctive numbers, demat identifiers, contact details or other investor data copied into the register.
 - The register deliberately mixes annual-report transfer disclosures, pre-transfer notices, due-date schedules, IEPF-not-applicable statements, an issuer website file index, a historical IEPF nodal-officer entry and NSE delisting indexes. These are not interchangeable: pre-transfer notices are not completed transfers, aggregate figures are not holder records, and delisting indexes are adjacent context rather than proof of IEPF transfer.
 - Added provenance/structural audit entries and regression tests for record IDs, source URLs, required evidence/limitations fields and personal-data exclusion.
+
+## NSE delisting index and 1999 cohort crosscheck audit — 23-Dec-2026
+
+- `nse-70-cohort-index-crosscheck-2026-12-11.csv`: 70 rows, 70 unique VFS IDs/names, all 70 exact-name checks returned “No exact name match” against 30 distinct issuer/order entries on the NSE official index. This is an exact-name-only negative result; aliases, prior names and individual order PDFs were not reviewed, so it does not prove no NSE listing/order.
+- `nse-delisting-committee-order-index.csv`: found two repeated issuer/order-date pairs (SecUR Credentials and Suumaya Industries). Retained the more detailed index note for each and reduced 32 rows to 30 unique issuer/order-date entries.
+- `nse-delisting-committee-orders-2016-2018.csv`: 74 unique issuer-name index observations; individual order PDFs not extracted in this pass.
+- `nse-delisting-committee-orders-2020.csv`: 27 unique issuer-name index observations; individual order PDFs not extracted in this pass.
+- All four files have populated HTTPS source URLs, evidence statuses and review/scope notes. Added provenance and structural audit entries and regression tests. Index inclusion is not represented as final delisting without the underlying order/circular and appeal/stay checks.
