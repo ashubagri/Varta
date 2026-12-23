@@ -82,3 +82,14 @@ After this handoff was committed, the current main provenance and structural CSV
 - The exact-SHA run for `19ebc72...` was not yet returned by GitHub at handoff time. No green site-check result is claimed. Finder live acceptance on the earlier SHA passed, but it does not substitute for latest-main verification.
 - Next: inspect the new site-check run and fix only any further demonstrated failures. After handoff commit, re-fetch the final main SHA and exact-SHA site checks, Pages deployment and Finder live acceptance.
 - Hard release gates remain open: 10 register files have source-level OPEN status; identity/security conflicts remain; independent reviewer issue #128 has no written human sign-off; user acceptance is not recorded.
+
+
+## 23-Dec-2026 15:02 IST — third exact-main site-check repair
+
+- Main before implementation: `e8a6f8f40b758e95258658871c0013377eaf2bb4`.
+- Exact-SHA site-check run [51289139730](https://github.com/ashubagri/Varta/actions/runs/51289139730) failed in the 177-test suite with two stale evidence assertions. Finder live acceptance [51289139562](https://github.com/ashubagri/Varta/actions/runs/51289139562) passed on `8035d69f13cb48185ec0f3530b9a7c752d68efbc`; GitLab mirror [51289139686](https://github.com/ashubagri/Varta/actions/runs/51289139686) succeeded.
+- Failure evidence: Surana Industries' individual NSE order note states “delisting effective 02-Mar-2020” rather than the literal phrase “effective date”; one parliamentary crosswalk row states punctuation differs and asks for legal-identity verification rather than repeating the historical ROC limitation.
+- Re-fetched `tools/test_forgotten_shareholders_evidence.py` and main immediately before editing. Changed only that test file: accept either effective-date wording while requiring an operative-date statement; allow the punctuation-variant limitation only when it explicitly requires legal-identity verification. No product code or issuer data changed.
+- Implementation commit: `e8a6f8f40b758e95258658871c0013377eaf2bb4`. At handoff check, GitHub had not yet returned push workflow runs for this SHA; no pass is claimed.
+- Remaining hard gates: ten structural entries still marked source-level OPEN; Suven/Cohance, ACC and selected ISIN/security lineage conflicts remain; independent human review issue #128 is open with no signed report; final user acceptance is absent.
+- Next: verify site checks, Pages and live Finder acceptance for the exact latest main SHA. Diagnose only demonstrated failures. Then continue one open register source audit; keep external reviewer gate open.
