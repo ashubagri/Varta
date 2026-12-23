@@ -81,6 +81,7 @@ def audit_public_register_files(repository_root: str | Path) -> dict[str, Any]:
         "url_cells_without_references": 0,
         "invalid_url_references": 0,
         "non_https_url_references": 0,
+        "url_values_in_event_reference_fields": 0,
     }
     for filename, contract in sorted(public_register_contracts().items()):
         totals["registers_expected"] += 1
