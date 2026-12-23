@@ -274,7 +274,7 @@ class ForgottenShareholdersEvidenceTests(unittest.TestCase):
                 self.assertIn(row.get("identifier_type"), {"ISIN", "CIN"}, row)
                 self.assertTrue(row.get("issuer_name", "").strip(), row)
                 self.assertTrue(any(term in row.get("what_it_does_not_prove", "").lower()
-                                    for term in ("does not establish", "does not prove")), row)
+                                    for term in ("does not establish", "does not prove", "not an investor-level")), row)
             self.assertTrue(row.get("varta_id"), row)
             self.assertTrue((row.get("source_url") or "").startswith("https://"), row)
             self.assertTrue((row.get("what_this_supports") or "").strip(), row)
@@ -1312,9 +1312,11 @@ class ForgottenShareholdersEvidenceTests(unittest.TestCase):
                 self.assertIn("verify exact legal name/cin", limits, row)
             elif "do not silently correct or merge" in limits:
                 self.assertIn("do not silently correct or merge", limits, row)
+            elif "report explicitly says" in limits:
+                self.assertIn("mca certified cin/name history", limits, row)
             else:
                 self.assertIn("historical", limits, row)
-            self.assertTrue(any(term in row["limitations"].lower() for term in ("does not establish", "does not prove", "no cin", "unverified", "not a current compliance finding", "does not identify", "verify legal identity before merge", "preserve as unresolved", "legal suffix/cin not supplied", "name spacing differs", "do not silently correct or merge")), row)
+            self.assertTrue(any(term in row["limitations"].lower() for term in ("does not establish", "does not prove", "no cin", "unverified", "not a current compliance finding", "does not identify", "verify legal identity before merge", "preserve as unresolved", "legal suffix/cin not supplied", "name spacing differs", "do not silently correct or merge", "mca certified cin/name history")), row)
 
         lok24 = read_rows(data / "lok-sabha-2000-not-traceable-24-crosswalk.csv")
         self.assertEqual(len(lok24), 13)
