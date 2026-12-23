@@ -10,6 +10,7 @@ import hashlib
 from pathlib import Path
 import re
 from typing import Any
+from urllib.parse import urlparse
 
 _SHA256 = re.compile(r"^[0-9a-f]{64}$")
 _ALLOWED_STATUS = {"verified", "partial", "unresolved", "restricted/inaccessible", "not checked"}
@@ -24,23 +25,38 @@ def sha256_file(path: str | Path) -> str:
     return digest.hexdigest()
 
 
-def validate_source_manifest(manifest: dict[str, Any]) -> list[str]:
-    """Return deterministic validation errors without inferring missing provenance."""
+def validate_source_manifest(
+    manifest: dict[str, Any],
+    *,
+    source_path: str | Path | None = None,
+) -> list[str]:
+    """Return deterministic errors; optionally bind metadata to exact source bytes."""
     errors: list[str] = []
     required = ("source_id", "publisher", "source_url", "retrieved_at", "sha256",
                 "record_count", "data_vintage", "verification_status", "review_note")
     for key in required:
-        if key not in manifest or manifest[key] in (None, ""):
+        value = manifest.get(key)
+        if value is None or (isinstance(value, str) and not value.strip()):
             errors.append(f"missing required field: {key}")
 
+    for key in ("source_id", "publisher", "review_note"):
+        value = manifest.get(key)
+        if value is not None and isinstance(value, str) and value != value.strip():
+            errors.append(f"{key} must not contain surrounding whitespace")
+
     url = manifest.get("source_url")
-    if url and (not isinstance(url, str) or not url.startswith("https://")):
-        errors.append("source_url must be an HTTPS URL")
+    if url:
+        parsed = urlparse(url) if isinstance(url, str) else None
+        if (parsed is None or parsed.scheme != "https" or not parsed.hostname
+                or parsed.username is not None or parsed.password is not None):
+            errors.append("source_url must be a valid HTTPS URL without embedded credentials")
 
     retrieved = manifest.get("retrieved_at")
     if retrieved:
         try:
-            datetime.fromisoformat(str(retrieved).replace("Z", "+00:00"))
+            parsed_retrieved = datetime.fromisoformat(str(retrieved).replace("Z", "+00:00"))
+            if parsed_retrieved.tzinfo is None or parsed_retrieved.utcoffset() is None:
+                errors.append("retrieved_at must include an explicit timezone")
         except ValueError:
             errors.append("retrieved_at must be an ISO-8601 datetime")
 
@@ -62,5 +78,12 @@ def validate_source_manifest(manifest: dict[str, Any]) -> list[str]:
     status = manifest.get("verification_status")
     if status and status not in _ALLOWED_STATUS:
         errors.append("verification_status is not an allowed evidence status")
+
+    if source_path is not None and isinstance(digest, str) and _SHA256.fullmatch(digest):
+        if Path(source_path).is_file():
+            if sha256_file(source_path) != digest:
+                errors.append("sha256 does not match source file bytes")
+        else:
+            errors.append("source file is missing; byte hash cannot be verified")
 
     return errors
