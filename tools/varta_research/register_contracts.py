@@ -162,7 +162,11 @@ def normalise_csv_records(
     import unicodedata
 
     audit = audit_csv_text(content, contract)
-    if audit["status"] != "schema_valid":
+    blocking_errors = [
+        error for error in audit["errors"]
+        if error != "duplicate business keys detected"
+    ]
+    if blocking_errors:
         return {
             "status": "review_required",
             "records": [],
