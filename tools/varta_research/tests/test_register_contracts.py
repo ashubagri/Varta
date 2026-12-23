@@ -32,7 +32,7 @@ class RegisterContractTests(unittest.TestCase):
     def test_catalogue_contracts_reject_header_drift(self):
         catalogue = public_register_contracts()
         contract = catalogue["issuer-dividend-disclosures.csv"]
-        wrong_header = ",".join(contract["columns"][:-1] + ["unexpected_field"]) + "\n"
+        wrong_header = ",".join(contract["columns"][:1] + ["unexpected_field"] + contract["columns"][2:]) + "\n"
         result = audit_csv_text(wrong_header, contract)
         self.assertEqual(result["status"], "review_required")
         self.assertIn("required columns are missing", result["errors"])
