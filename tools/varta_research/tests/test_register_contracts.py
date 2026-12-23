@@ -1,6 +1,7 @@
 import unittest
 
 from tools.varta_research.register_contracts import audit_csv_text, normalise_csv_records
+from tools.varta_research.register_catalogue import public_register_contracts, SOURCE_REVISION
 
 
 CONTRACT = {
@@ -14,6 +15,35 @@ CONTRACT = {
 
 
 class RegisterContractTests(unittest.TestCase):
+
+    def test_catalogue_contracts_match_captured_main_register_headers(self):
+        catalogue = public_register_contracts()
+        self.assertEqual(len(catalogue), 14)
+        self.assertEqual(SOURCE_REVISION, "28dd4cfd42024044f71437b6bbca292653bd181e")
+        for filename, contract in catalogue.items():
+            with self.subTest(filename=filename):
+                header = ",".join(contract["columns"]) + "\n"
+                result = audit_csv_text(header, contract)
+                self.assertEqual(result["status"], "schema_valid", result["errors"])
+                self.assertEqual(result["schema_id"], contract["schema_id"])
+                self.assertEqual(result["row_count"], 0)
+                self.assertEqual(result["header"], contract["columns"])
+
+    def test_catalogue_contracts_reject_header_drift(self):
+        catalogue = public_register_contracts()
+        contract = catalogue["issuer-dividend-disclosures.csv"]
+        wrong_header = ",".join(contract["columns"][:-1] + ["unexpected_field"]) + "\n"
+        result = audit_csv_text(wrong_header, contract)
+        self.assertEqual(result["status"], "review_required")
+        self.assertIn("required columns are missing", result["errors"])
+        self.assertIn("unexpected columns are present", result["errors"])
+
+    def test_catalogue_returns_defensive_copies(self):
+        first = public_register_contracts()
+        first["issuer-dividend-disclosures.csv"]["required_columns"].append("tampered")
+        second = public_register_contracts()
+        self.assertNotIn("tampered", second["issuer-dividend-disclosures.csv"]["required_columns"])
+
     def test_valid_rows_are_normalised_and_hashed(self):
         result = audit_csv_text(
             "Issuer Name, ISIN,Record Date,Exchange\nAcme Ltd,INE123A01016,2026-01-01,NSE\n",
