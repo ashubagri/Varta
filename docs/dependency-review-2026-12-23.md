@@ -145,3 +145,25 @@ Still open:
 - Dependency-backed CI: **passed in the isolated, hash-enforced job on the exact target; 20 tests; not a production approval**.
 - pypdf hostile-input resource limits and isolated execution: **open**.
 - No packages were installed locally. The first controlled CI installation and dependency-backed tests passed; the job remains locked to the single recorded platform.
+
+
+## 8. Automated OSV advisory scanning
+
+A separate workflow, `.github/workflows/osv-dependency-scan.yml`, now scans only the five-package exact-platform lock on research-branch pushes, lock changes, pull requests, manual dispatch and a weekly schedule.
+
+- Scanner: Google OSV-Scanner v2.8.0, Apache-2.0.
+- Upstream release commit: `5c1b03db0f3b2748c69987dccbe5b360ed0135f7`; the release is signed by GitHub's verified release key.
+- Container: `ghcr.io/google/osv-scanner@sha256:ac5adadd5ad1bedcb2b09b68f7955084237754dbcc2cb77220fdb05d3d71cb7e`, pinned by immutable digest, not a mutable tag.
+- The scanner's Dockerfile defines `/osv-scanner` as the CLI entrypoint. The image is read-only, drops Linux capabilities, sets no-new-privileges, limits PIDs/memory/CPU, mounts the repository read-only and uses a temporary filesystem.
+- The scanner must reach OSV's vulnerability database/API; this job uses Docker bridge networking and therefore has outbound network access. It receives no secrets and the only mounted repository content is read-only. This is a narrowly scoped advisory job, not a general data-ingestion workflow.
+- It scans only `requirements-ci-py314-linux-x86_64.lock` via the explicit requirements.txt parser override. It does not scan installed runner-global packages or infer that the lock applies to other platforms.
+- Findings fail the job; a scanner execution failure also fails the job.
+
+Upstream references:
+- https://github.com/google/osv-scanner
+- https://github.com/google/osv-scanner/releases/tag/v2.8.0
+- https://github.com/google/osv-scanner/blob/5c1b03db0f3b2748c69987dccbe5b360ed0135f7/goreleaser.dockerfile
+- https://github.com/google/osv-scanner/blob/5c1b03db0f3b2748c69987dccbe5b360ed0135f7/.goreleaser.yml
+- https://google.github.io/osv-scanner/supported-languages-and-lockfiles/
+
+The first automated exact-lock scan is pending. A passing scan is a time-stamped database observation, not a guarantee against undisclosed vulnerabilities. The lock must be re-scanned on schedule and on every update.
