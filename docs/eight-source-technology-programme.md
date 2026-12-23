@@ -275,3 +275,7 @@ No new integration is approved. No dependency/model/API/hosted service was insta
 - **Telemetry:** disable or strictly minimise trace payloads before any agent runtime; test trace sinks for secret/PII leakage. Do not assume that disabling application logs disables provider-side retention.
 - **Availability/rollback/recovery:** enforce CPU, memory, file, page, archive expansion and timeout limits; preserve immutable source files and versioned outputs; rehearse rollback/restore before release. Branch protection and backups remain unverified.
 
+
+
+### Precision correction — GitHub permission metadata
+The repository metadata's `permissions` object describes the authenticated GitHub principal's repository permissions (admin/maintain/push/pull/triage); it does **not**, by itself, prove the connector token/app's effective OAuth/App scopes or every endpoint permission. Treat connector-scope and branch-protection verification as unresolved until independently evidenced. The branch-scoped update in this run used the existing GitHub connector action; no merge, deployment, settings change or secret operation was performed.
