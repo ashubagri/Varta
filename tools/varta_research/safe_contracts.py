@@ -179,7 +179,7 @@ def validate_answer_citations(answer: str, cited_pages: list[tuple[str, int]],
 _PII_PATTERNS = (
     ("PAN", re.compile(
         r"\bPAN(?:\s*(?:NO\.?|NUMBER))?\s*[:#-]?\s*"
-        r"[A-Z](?:[ -]?[A-Z]){4}\s*[0-9](?:[ -]?[0-9]){3}[0-9]\s*[A-Z]\b",
+        r"[A-Z](?:[ -]?[A-Z]){4}\s*[0-9](?:[ -]?[0-9]){3}\s*[A-Z]\b",
         re.I,
     )),
     ("EMAIL", re.compile(r"\b[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}\b", re.I)),
