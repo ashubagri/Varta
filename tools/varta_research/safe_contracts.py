@@ -84,9 +84,12 @@ def evaluate_candidate_classifier(cases: list[dict[str, str]]) -> dict[str, Any]
 def validate_page_evidence(record: dict[str, Any]) -> list[str]:
     """Validate provenance/citation fields without asserting source authority or truth."""
     errors: list[str] = []
+    if not isinstance(record, dict):
+        return ["page evidence must be an object"]
     for field in ("source_id", "publisher", "source_url", "retrieved_at",
                   "source_sha256", "page_number", "content_kind", "review_status"):
-        if field not in record or record[field] in (None, ""):
+        value = record.get(field)
+        if value is None or value == "" or (isinstance(value, str) and not value.strip()):
             errors.append(f"missing required field: {field}")
     digest = record.get("source_sha256")
     if digest is not None and (not isinstance(digest, str) or not _SHA256.fullmatch(digest)):
@@ -122,11 +125,27 @@ def validate_page_evidence(record: dict[str, Any]) -> list[str]:
 def validate_tool_request(tool_name: str, arguments: dict[str, Any],
                           contracts: dict[str, dict[str, tuple[str, ...]]]) -> list[str]:
     """Enforce an explicit tool allowlist and exact required/allowed argument names."""
-    if tool_name not in contracts:
+    if not isinstance(contracts, dict):
+        return ["tool contracts must be an object"]
+    if not isinstance(tool_name, str) or tool_name not in contracts:
         return ["tool is not allowlisted"]
+    if not isinstance(arguments, dict):
+        return ["tool arguments must be an object"]
     contract = contracts[tool_name]
-    required = set(contract.get("required", ()))
-    allowed = set(contract.get("allowed", ()))
+    if not isinstance(contract, dict):
+        return ["tool contract must be an object"]
+    required_raw = contract.get("required", ())
+    allowed_raw = contract.get("allowed", ())
+    sequence_types = (tuple, list, set, frozenset)
+    if (not isinstance(required_raw, sequence_types)
+            or not isinstance(allowed_raw, sequence_types)
+            or any(not isinstance(name, str) or not name for name in required_raw)
+            or any(not isinstance(name, str) or not name for name in allowed_raw)):
+        return ["tool contract argument names must be non-empty strings"]
+    required = set(required_raw)
+    allowed = set(allowed_raw)
+    if not required.issubset(allowed):
+        return ["required tool arguments must also be allowlisted"]
     supplied = set(arguments)
     errors = []
     if not required.issubset(supplied):
@@ -143,11 +162,16 @@ def validate_answer_citations(answer: str, cited_pages: list[tuple[str, int]],
         return []
     if not isinstance(answer, str) or not answer.strip():
         return ["answer is empty"]
+    if not isinstance(cited_pages, list):
+        return ["citations must be a list"]
     if not cited_pages:
         return ["non-abstaining answer requires at least one page citation"]
-    if any(not source_id or isinstance(page, bool) or not isinstance(page, int) or page < 1
-           for source_id, page in cited_pages):
-        return ["citation must contain a source id and positive page number"]
+    for citation in cited_pages:
+        if (not isinstance(citation, (tuple, list)) or len(citation) != 2
+                or not isinstance(citation[0], str) or not citation[0].strip()
+                or isinstance(citation[1], bool) or not isinstance(citation[1], int)
+                or citation[1] < 1):
+            return ["citation must contain a source id and positive page number"]
     return []
 
 
