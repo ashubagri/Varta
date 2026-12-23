@@ -23,6 +23,7 @@ def audit_row_url_metadata(header: list[str], rows: list[tuple[str, ...]]) -> di
         "rows_missing_url_metadata": 0,
         "url_references": 0,
         "url_cells_without_references": 0,
+        "url_cells_without_references": 0,
         "invalid_url_references": 0,
         "non_https_url_references": 0,
     }
