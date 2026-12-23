@@ -19,10 +19,10 @@
 
 | Measure | Result |
 |---|---:|
-| URL references parsed | 2,604 |
+| URL references parsed after verified CSE source repairs | 2,619 |
 | Malformed URL authorities / embedded credentials | 0 |
 | Non-HTTPS URL references | 0 |
-| Non-empty URL-field cells containing no URL token | 11 |
+| Non-empty URL-field cells containing no URL token | 3 |
 | Rows in registers with URL columns but no URL value | 404 |
 
 The 404 missing-URL rows are concentrated in:
@@ -31,25 +31,30 @@ The 404 missing-URL rows are concentrated in:
 
 These are coverage indicators, not proof that every row is expected to have a URL. They require review against the intended row grain and source policy.
 
-## 3. Eleven cells containing citation text rather than a URL
+## 3. Eight historical-listing URL cells repaired; three issuer-verification cells remain
 
-The following source records have a populated URL-designated field, but its content contains citation prose or a non-URL token. This is a field-level provenance defect, not necessarily proof that no source URL exists elsewhere in the row:
+The eight historical-listing records listed below were updated on the isolated research branch with exact official CSE links after checking the exchange pages and the 23 March 2023 delisting notice. The main branch was not changed. The records remain historical-listing evidence only; links do not prove legal identity, security continuity, shareholder ownership or entitlement.
+
+| Record | Verified CSE evidence added | What it establishes / caveat |
+|---|---|---|
+| HLE-0007 — ABNER PHARMACEUTICALS LTD | CSE Rule 21(2)(b) notice, page 1, serial 3 / scrip 11160 | Notice lists the company for delisting; original admission/security-class and ISIN/RTA bridge remain open. |
+| HLE-0022 — B C L TRANSPORT FINANCE LTD | CSE database page 220, scrip 029460 | CSE database shows Suspended, not delisted; this record must not be described as delisted. |
+| HLE-0031 — BHARATPUR NUTRITIONAL PRODUCTS LTD | CSE database page 290, scrip 14025; CSE delisting notice page 1, serial 23 | Both CSE records show the issuer as de-listed. The MCA PDF URL remains unverified in this review. |
+| HLE-0032 — BHUTTA PRINTING AND ALLIED INDUSTRIES LTD | CSE delisting notice page 1, serial 24 / scrip 12081 | Notice lists the company for delisting; direct company database/identity evidence remains open. |
+| HLE-0041 — CHAIN IMPEX LTD | CSE database page 410; CSE profile page 400; notice page 2, serial 33 / scrip 13059 | CSE database and notice say De-listed, while the profile page reports Trading Suspended. Preserve the conflict; do not collapse status. |
+| HLE-0042 — CHINAR EXPORTS LTD | CSE database page 420; CSE profile page 420; notice page 2, serial 34 / scrip 13179 | CSE database and notice say De-listed, while the profile page reports Trading Suspended. Preserve the conflict; do not collapse status. |
+| HLE-0049 — DHAR INDUSTRIES LTD | CSE database page 520, scrip 14129; notice page 2, serial 41 | CSE database and notice both list the issuer as De-listed. |
+| HLE-0050 — DIARUZA EXPORTS LTD | CSE database page 510, scrip 14036; notice page 2, serial 42 | CSE database and notice both list the issuer as De-listed. |
+
+Three populated URL-designated cells remain without URL tokens in the issuer-verification register:
 
 | Register | Record ID | Field |
 |---|---|---|
-| historical-listing-evidence.csv | HLE-0007 | source_url |
-| historical-listing-evidence.csv | HLE-0022 | source_url |
-| historical-listing-evidence.csv | HLE-0031 | source_url |
-| historical-listing-evidence.csv | HLE-0032 | source_url |
-| historical-listing-evidence.csv | HLE-0041 | source_url |
-| historical-listing-evidence.csv | HLE-0042 | source_url |
-| historical-listing-evidence.csv | HLE-0049 | source_url |
-| historical-listing-evidence.csv | HLE-0050 | source_url |
 | issuer-verification-register.csv | VFS-0012 | primary_source_urls (value is `2`, not a URL) |
 | issuer-verification-register.csv | VFS-0045 | other_source_urls |
 | issuer-verification-register.csv | VFS-0116 | other_source_urls |
 
-Row inspection found three distinct patterns: HLE-0031, HLE-0041 and HLE-0042 have URL strings in `source_title` while `source_url` contains citation prose, suggesting a field-mapping error; VFS-0012 has the literal value `2` in `primary_source_urls` while four source URLs appear in `other_source_urls`; the remaining cells contain source descriptions without a direct URL. Do not automatically swap or move values. Preserve the original row and have a reviewer verify each mapping before any correction. No URLs have been guessed or substituted.
+Row inspection found three remaining patterns: VFS-0012 has the literal value `2` in `primary_source_urls` while four official URLs appear in `other_source_urls`; VFS-0045 and VFS-0116 have explanatory prose in `other_source_urls`. These cells need manual field mapping review. The eight HLE repairs above were made only after official CSE pages/notice were checked; no inferred URLs were added.
 
 ## 4. Interpretation and next steps
 
@@ -62,12 +67,26 @@ Row inspection found three distinct patterns: HLE-0031, HLE-0041 and HLE-0042 ha
 **Boundary:** URL syntax is not publisher authority, reachability, freshness, document authenticity, completeness, issuer identity, ownership or entitlement. No investor-level data is involved.
 
 
-## 5. Field-mapping observations requiring manual correction review
+## 5. Remaining field-mapping observations
 
 | Record | Observed issue | Safe next action |
 |---|---|---|
-| HLE-0031 | `source_title` contains URL strings; `source_url` contains CSE/MCA citation text | Verify each linked document and move titles/URLs only after manual source mapping review. |
-| HLE-0041 | `source_title` contains CSE profile/database and notice URLs; `source_url` contains citation description | Verify official CSE pages and notice, then correct the field mapping with a documented source diff. |
-| HLE-0042 | `source_title` contains CSE profile/database and notice URLs; `source_url` contains status/date summary | Verify the official records and correct fields only after review. |
-| VFS-0012 | `primary_source_urls` contains the literal `2`; four URLs are present in `other_source_urls` | Determine whether `2` was intended as a count, then replace only with verified primary URLs or a blank plus explicit gap status. |
+| VFS-0012 | `primary_source_urls` contains the literal `2`; four official URLs are present in `other_source_urls` | Determine whether `2` was intended as a count; do not promote the other URLs to primary without a field-by-field source assessment. |
+| VFS-0045 | `other_source_urls` contains explanatory prose; `primary_source_urls` already contains the OGD company-master catalogue URL | Preserve the note in the appropriate assessment field after reviewer approval; keep URL field URL-only. |
+| VFS-0116 | `other_source_urls` contains explanatory prose; `primary_source_urls` contains SEBI records and a secondary profile URL | Keep official SEBI records distinct from secondary directory leads; move prose to a note field only after reviewer approval. |
 
+
+
+## 6. Verified official CSE source links used for the eight repairs
+
+- CSE delisting notice dated 23 March 2023, Ref. CSE/LD/15801/2023: https://www.cse-india.com/upload/cse_notice/NOTICE_FOR_217_DELISTED_COMPANIES.pdf
+- CSE company database page 220 (B C L Transport Finance): https://www.cse-india.com/listi/database/220
+- CSE company database page 290 (Bharatpur Nutritional Products): https://www.cse-india.com/listi/database/290
+- CSE company database page 410 (Chain Impex): https://www.cse-india.com/listi/database/410
+- CSE company profile page 400 (Chain Impex): https://www.cse-india.com/listi/company/400
+- CSE company database page 420 (Chinar Exports): https://www.cse-india.com/listi/database/420
+- CSE company profile page 420 (Chinar Exports): https://www.cse-india.com/listi/company/420
+- CSE company database page 520 (Dhar Industries): https://www.cse-india.com/listi/database/520
+- CSE company database page 510 (Diaruza Exports): https://www.cse-india.com/listi/database/510
+
+The MCA 1980 registration-list URL previously present in HLE-0031's source-title field could not be retrieved in this review; it remains explicitly unverified and was not added as a verified URL.
