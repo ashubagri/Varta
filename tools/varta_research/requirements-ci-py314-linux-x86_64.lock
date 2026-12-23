@@ -1,0 +1,13 @@
+# VARTA dependency lock: CPython 3.14.4, Linux glibc x86_64 only.
+# Install with --require-hashes --no-deps --only-binary=:all:.
+# Refresh this lock whenever the interpreter, runner image, platform or dependency changes.
+numpy==2.5.5 \
+    --hash=sha256:c48960d420e90cf305cb1fde0d4e6082cc90512cda87a9acf0b6e04e91cf4abe
+pandas==3.1.2 \
+    --hash=sha256:e197a15ffe7a712afedbbf28cd3d4149bbf1f08a2bfad48c86141fcf22ec5d01
+pypdf==7.4.2 \
+    --hash=sha256:50c057d2928b337757944aff50d9da4f72666381f9f94f3684f490f1380bd3f7
+python-dateutil==4.0.0 \
+    --hash=sha256:a5e246f79eb80475e691bf93862cead98decd8a498cf53ba0516fcdc0f50dc1c
+tzdata==2026.6 \
+    --hash=sha256:0a10eec6e13ef16b627fabed9a5f2ba61a62b1c67f327305f4e7e412a70b4aec
