@@ -93,3 +93,15 @@ After this handoff was committed, the current main provenance and structural CSV
 - Implementation commit: `e8a6f8f40b758e95258658871c0013377eaf2bb4`. At handoff check, GitHub had not yet returned push workflow runs for this SHA; no pass is claimed.
 - Remaining hard gates: ten structural entries still marked source-level OPEN; Suven/Cohance, ACC and selected ISIN/security lineage conflicts remain; independent human review issue #128 is open with no signed report; final user acceptance is absent.
 - Next: verify site checks, Pages and live Finder acceptance for the exact latest main SHA. Diagnose only demonstrated failures. Then continue one open register source audit; keep external reviewer gate open.
+
+
+## 23-Dec-2026 15:43 IST — third exact-main site-check repair result
+
+- Current parent main before this repair: `c1f12ee590db10496c32ee414b9381ed410e0aa5`.
+- Exact-SHA site-check run [51298777825](https://github.com/ashubagri/Varta/actions/runs/51298777825) failed in the 177-test suite with two stale evidence assertions. The other parent-SHA checks passed: Finder live acceptance [51298777823](https://github.com/ashubagri/Varta/actions/runs/51298777823), GitLab mirror [51298777885](https://github.com/ashubagri/Varta/actions/runs/51298777885), and CodeQL [51298778300](https://github.com/ashubagri/Varta/actions/runs/51298778300).
+- Failure 1: Entegra's NSE public notice explicitly says the individual committee order was not yet retrieved; the test accepted only two older formulations. Failure 2: the parliamentary crosswalk explicitly says to verify legal identity before merge; the test's accepted limitation vocabulary omitted that exact safeguard.
+- Re-fetched current main and `tools/test_forgotten_shareholders_evidence.py` before editing. Changed only the test assertions to accept those exact evidence limitations; no application code, issuer data or public product claims changed.
+- Test repair commit: `9c11b59b018acbb06fb7afb25b5d53a6f2e866f0`.
+- Exact-SHA runs queued for the repaired SHA at handoff time: site checks [51306903255](https://github.com/ashubagri/Varta/actions/runs/51306903255), Finder live acceptance [51306903035](https://github.com/ashubagri/Varta/actions/runs/51306903035), GitLab mirror [51306903086](https://github.com/ashubagri/Varta/actions/runs/51306903086), Pages deployment [51306900046](https://github.com/ashubagri/Varta/actions/runs/51306900046). No pass is claimed until these finish.
+- Remaining release gates: register provenance and primary-source lineage gaps; full final synthetic/privacy/accessibility evidence; independent external reviewer issue #128 (reviewer not yet nominated); and explicit user acceptance.
+- Next: inspect the queued exact-SHA runs and repair only demonstrated failures. Continue the next individual register audit after test suite is green; keep the independent-review gate open until a real reviewer publishes signed findings.
