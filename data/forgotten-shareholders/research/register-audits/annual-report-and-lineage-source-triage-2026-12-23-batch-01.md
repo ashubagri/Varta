@@ -2,7 +2,7 @@
 
 **Repository:** `ashubagri/Varta`  
 **Review date:** 2026-12-23  
-**Scope:** Eight issuer leads (VFS-0004, VFS-0006, VFS-0008, VFS-0009, VFS-0010, VFS-0011, VFS-0023), covering 40 issuer-year workqueue rows.  
+**Scope:** Seven issuer leads (VFS-0004, VFS-0006, VFS-0008, VFS-0009, VFS-0010, VFS-0011, VFS-0023), covering 35 issuer-year workqueue rows.  
 **Purpose:** Capture additional primary government/regulator/exchange evidence, resolve only what the documents support, and make the annual-report workqueue more actionable. This is not a substitute for reading annual reports or MCA AOC-4 attachments.
 
 ## Batch findings
@@ -92,7 +92,7 @@ Sources:
 
 ## Annual-report and IEPF workqueue treatment
 
-- This batch covers 40 issuer-year rows across eight VFS IDs. It adds identity/security-source observations; it does not review annual reports.
+- This batch covers 35 issuer-year rows across seven VFS IDs. It adds identity/security-source observations; it does not review annual reports.
 - Therefore, the annual-report statuses remain unchanged. No row is changed to “No record located” or “Not applicable”.
 - The MCA annual filing/public-document route and issuer/exchange report archives still need issuer-by-issuer, FY-by-FY searches. Portal access restrictions must be recorded as access blockers, not negative filing findings.
 - No original issuer-specific IEPF-2 or IEPF-4 receipt was obtained in this batch. Issuer annual-report statements, SEBI ISIN status, old public notices and MCA company registers do not substitute for original MCA filing receipts.
