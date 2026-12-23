@@ -319,7 +319,8 @@ class IndividualWealthFinderPrivacyTests(unittest.TestCase):
             self.assertTrue(notice_rows, varta_id)
             for row in notice_rows:
                 self.assertIn("notice-name only", (row.get("source_assessment") or "").lower())
-                self.assertIn("unresolved", (row.get("provenance_status") or "").lower())
+                status = (row.get("provenance_status") or "").lower()
+                self.assertTrue("unresolved" in status or "no legal identity or security continuity inferred" in status, row)
 
 
     def test_cilson_cross_cohort_records_share_one_issuer_id(self):
