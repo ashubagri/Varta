@@ -64,6 +64,18 @@ class PublicRegisterSnapshotAuditTests(unittest.TestCase):
         self.assertEqual(metrics["url_cells_without_references"], 1)
         self.assertEqual(metrics["invalid_url_references"], 1)
 
+
+    def test_event_reference_fields_flag_urls_for_semantic_review(self):
+        metrics = audit_row_url_metadata(
+            ["record_id", "source_url", "linked_verified_history_events"],
+            [
+                ("SYNTH-1", "https://example.org/source.pdf", "https://example.org/history.pdf"),
+                ("SYNTH-2", "https://example.org/other.pdf", "EVT-0002"),
+            ],
+        )
+        self.assertEqual(metrics["url_references"], 2)
+        self.assertEqual(metrics["url_values_in_event_reference_fields"], 1)
+
     def test_url_metadata_without_url_columns_is_not_applicable(self):
         metrics = audit_row_url_metadata(
             ["record_id", "issuer_name"],
