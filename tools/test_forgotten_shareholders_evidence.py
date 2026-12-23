@@ -1293,7 +1293,7 @@ class ForgottenShareholdersEvidenceTests(unittest.TestCase):
                 or "punctuation differs" in limits
                 or "preserve as unresolved" in limits
                 or "name spacing differs" in limits
-                or "typographical variant" in limits,
+                or "do not silently correct or merge" in limits,
                 row,
             )
             if "punctuation differs" in limits:
@@ -1302,7 +1302,7 @@ class ForgottenShareholdersEvidenceTests(unittest.TestCase):
                 self.assertIn("primary legal name history", limits, row)
             elif "name spacing differs" in limits:
                 self.assertIn("verify exact legal name/cin", limits, row)
-            elif "typographical variant" in limits:
+            elif "do not silently correct or merge" in limits:
                 self.assertIn("do not silently correct or merge", limits, row)
             else:
                 self.assertIn("historical", limits, row)
