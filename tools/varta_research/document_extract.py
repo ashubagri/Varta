@@ -16,6 +16,7 @@ from typing import Any
 from urllib.parse import urlparse
 
 from tools.varta_research.evidence_records import validate_page_evidence_record
+from tools.varta_research.manifest_chain import build_evidence_chain, verify_evidence_chain
 
 DEFAULT_MAX_FILE_BYTES = 20 * 1024 * 1024
 DEFAULT_MAX_PAGES = 500
@@ -240,3 +241,38 @@ def extract_pdf_pages_isolated(
         if not rows:
             raise ValueError("isolated PDF worker returned no page records")
         return rows
+
+
+
+def extract_pdf_evidence_bundle_isolated(
+    path: str | Path,
+    *,
+    source_id: str,
+    publisher: str,
+    source_url: str,
+    retrieved_at: str,
+    **limits: Any,
+) -> dict[str, Any]:
+    """Return extracted page records plus a verified chain and separately pin-able head."""
+    pages = extract_pdf_pages_isolated(
+        path,
+        source_id=source_id,
+        publisher=publisher,
+        source_url=source_url,
+        retrieved_at=retrieved_at,
+        **limits,
+    )
+    chain = build_evidence_chain(pages)
+    errors = verify_evidence_chain(chain)
+    if errors:
+        raise ValueError("generated evidence chain failed verification: " + "; ".join(errors))
+    return {
+        "pages": pages,
+        "manifest_chain": chain,
+        "chain_head": chain[-1]["chain_hash"],
+        "chain_status": "verified_in_memory",
+        "warning": (
+            "Store the chain head separately in immutable or signed storage. "
+            "An unsigned hash chain is tamper-evident only while its expected head is trusted."
+        ),
+    }
