@@ -143,19 +143,16 @@ class EvidenceAndAgentContractTests(unittest.TestCase):
         self.assertEqual(
             validate_tool_request("lookup_public_issuer", valid, contracts), []
         )
-        for arguments in (
-            {**valid, "limit": True},
-            {**valid, "include_history": 0},
-            {**valid, "register_id": " "},
-            {**valid, "register_id": "X" * 1025},
-        ):
-            with self.subTest(arguments=arguments):
+        invalid_cases = (
+            ({**valid, "limit": True}, "limit"),
+            ({**valid, "include_history": 0}, "include_history"),
+            ({**valid, "register_id": " "}, "register_id"),
+            ({**valid, "register_id": "X" * 1025}, "register_id"),
+        )
+        for arguments, expected_name in invalid_cases:
+            with self.subTest(expected_name=expected_name):
                 self.assertIn(
-                    "tool argument has invalid type or value: " + (
-                        "limit" if isinstance(arguments.get("limit"), bool) else
-                        "include_history" if not isinstance(arguments.get("include_history"), bool) else
-                        "register_id"
-                    ),
+                    "tool argument has invalid type or value: " + expected_name,
                     validate_tool_request("lookup_public_issuer", arguments, contracts),
                 )
 
