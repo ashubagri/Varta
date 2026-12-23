@@ -274,3 +274,58 @@ def evaluate_redaction_cases(cases: list[dict[str, Any]]) -> dict[str, Any]:
         "categories": totals,
         "warning": "Synthetic category-level evaluation only; not a validated DLP system.",
     }
+
+
+
+def evaluate_redaction_spans(cases: list[dict[str, Any]]) -> dict[str, Any]:
+    """Measure exact category/start/end span precision and recall on synthetic text.
+
+    Expected spans are supplied by the fixture author. No source text or span
+    contents are returned. Exact-boundary mismatches count as one FP and one FN.
+    """
+    if not isinstance(cases, list):
+        raise TypeError("cases must be a list")
+    labels = {label for label, _ in _PII_PATTERNS}
+    totals = {
+        label: {"true_positive": 0, "false_positive": 0, "false_negative": 0}
+        for label in sorted(labels)
+    }
+    for index, case in enumerate(cases):
+        if not isinstance(case, dict) or not isinstance(case.get("text"), str):
+            raise ValueError(f"case {index} must contain text")
+        text = case["text"]
+        expected_raw = case.get("expected_spans")
+        if not isinstance(expected_raw, list):
+            raise ValueError(f"case {index} expected_spans must be a list")
+        expected: set[tuple[str, int, int]] = set()
+        for span in expected_raw:
+            if not isinstance(span, dict):
+                raise ValueError(f"case {index} contains a malformed expected span")
+            label, start, end = span.get("category"), span.get("start"), span.get("end")
+            if (label not in labels or isinstance(start, bool) or not isinstance(start, int)
+                    or isinstance(end, bool) or not isinstance(end, int)
+                    or start < 0 or end <= start or end > len(text)):
+                raise ValueError(f"case {index} contains an invalid expected span")
+            expected.add((label, start, end))
+        predicted: set[tuple[str, int, int]] = set()
+        for label, pattern in _PII_PATTERNS:
+            predicted.update(
+                (label, match.start(), match.end())
+                for match in pattern.finditer(text)
+            )
+        for label in labels:
+            actual_label = {span for span in expected if span[0] == label}
+            predicted_label = {span for span in predicted if span[0] == label}
+            totals[label]["true_positive"] += len(actual_label & predicted_label)
+            totals[label]["false_positive"] += len(predicted_label - actual_label)
+            totals[label]["false_negative"] += len(actual_label - predicted_label)
+    for values in totals.values():
+        tp, fp, fn = values["true_positive"], values["false_positive"], values["false_negative"]
+        values["precision"] = round(tp / (tp + fp), 4) if tp + fp else 0.0
+        values["recall"] = round(tp / (tp + fn), 4) if tp + fn else 0.0
+    return {
+        "case_count": len(cases),
+        "categories": totals,
+        "matching": "exact category and character offsets",
+        "warning": "Synthetic exact-span evaluation only; not a validated DLP system.",
+    }
