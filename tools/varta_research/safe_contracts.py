@@ -6,6 +6,7 @@ entitlement. No network, filesystem, model, or external service access occurs he
 from __future__ import annotations
 
 from datetime import datetime
+import math
 import re
 from typing import Any
 from urllib.parse import urlparse
@@ -152,6 +153,34 @@ def validate_tool_request(tool_name: str, arguments: dict[str, Any],
         errors.append("missing required tool arguments")
     if not supplied.issubset(allowed):
         errors.append("unexpected tool arguments")
+
+    type_contract = contract.get("types")
+    if type_contract is not None:
+        if not isinstance(type_contract, dict):
+            return errors + ["tool argument types must be an object"]
+        if set(type_contract) != allowed:
+            return errors + ["every allowlisted tool argument must have an explicit type"]
+        supported_types = {"str", "int", "bool", "number", "object", "array"}
+        if any(kind not in supported_types for kind in type_contract.values()):
+            return errors + ["tool argument type is not supported"]
+        for name, value in arguments.items():
+            expected_type = type_contract.get(name)
+            valid = True
+            if expected_type == "str":
+                valid = isinstance(value, str) and bool(value.strip()) and value == value.strip() and len(value) <= 1024
+            elif expected_type == "int":
+                valid = isinstance(value, int) and not isinstance(value, bool)
+            elif expected_type == "bool":
+                valid = isinstance(value, bool)
+            elif expected_type == "number":
+                valid = (isinstance(value, (int, float)) and not isinstance(value, bool)
+                         and math.isfinite(value))
+            elif expected_type == "object":
+                valid = isinstance(value, dict)
+            elif expected_type == "array":
+                valid = isinstance(value, list)
+            if not valid:
+                errors.append(f"tool argument has invalid type or value: {name}")
     return errors
 
 
