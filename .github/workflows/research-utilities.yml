@@ -58,6 +58,7 @@ jobs:
                       "exact_duplicate_full_rows": row["exact_duplicate_full_rows"],
                       "blank_candidate_key_rows": row["blank_candidate_key_rows"],
                       "duplicate_candidate_key_rows": row["duplicate_candidate_key_rows"],
+                      "url_metadata": row["url_metadata"],
                       "recoverable_trailing_optional_omissions": row["recoverable_trailing_optional_omissions"],
                       "issues": row["issues"],
                   }
