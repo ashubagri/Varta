@@ -131,3 +131,12 @@ ACC primary-source additions checked in this batch: BSE-hosted 2006 annual repor
 - Remaining identity exceptions include ten exact-name unresolved rows with no direct source URL, thirteen blank candidate names, and the VFS-0120 L/U CIN prefix conflict. All remain explicitly unresolved.
 
 - Added regression coverage: the local acceptance test now asserts the VFS-0096/VFS-0137 split across identity, security, listing and verification registers and updates the audited total to 2,841 rows. The post-deployment live browser test now searches each public CSE issuer name and asserts the other issuer's evidence does not leak into its results; it also checks the separate scrip codes and the Blue Diamond ISIN. These tests are awaiting the exact-main workflow run.
+
+## SEBI notice-only provenance completion — 23-Dec-2026
+
+- Cross-checked the 10 previously source-less rows in `issuer-identity-evidence.csv` and the 32 previously source-less rows in `issuer-verification-register.csv` against `sebi-vanishing-notice-1999.csv`. All VFS IDs and historical notice-name strings matched exactly.
+- Added the official SEBI 14-Sep-1999 public notice URL to those rows. The records remain unresolved at legal-entity level; the source proves only that the historical name appears in the notice, not CIN, exchange listing, ISIN, current status, ownership or entitlement. VFS-0030's “SPECURITIES” vs “Securities” spelling conflict is explicitly preserved.
+- Identity evidence remains 115 rows / 93 internal VFS IDs; all rows now have a source URL, but 13 candidate entity names remain blank and VFS-0120's L/U CIN conflict remains unresolved.
+- Issuer verification remains 137 rows / 137 unique VFS IDs / 0 duplicate rows or cross-name ID collisions. All rows now have at least one source URL; 32 are explicitly SEBI notice-name-only links. Seventy rows lack CIN, 69 lack exchange code, four candidate entity names are blank and one claim-tool linkage is blank.
+- Added a provenance ledger entry for the 137-row issuer-verification register and updated structural outcomes. The audit distinguishes source traceability from legal-identity verification.
+- Added a regression test ensuring notice-only URLs match the exact VFS ID/name in the SEBI cohort and do not upgrade unresolved identities.
