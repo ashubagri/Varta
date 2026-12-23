@@ -1292,7 +1292,8 @@ class ForgottenShareholdersEvidenceTests(unittest.TestCase):
                 "historical roc statement only" in limits
                 or "punctuation differs" in limits
                 or "preserve as unresolved" in limits
-                or "name spacing differs" in limits,
+                or "name spacing differs" in limits
+                or "typographical variant" in limits,
                 row,
             )
             if "punctuation differs" in limits:
@@ -1301,9 +1302,11 @@ class ForgottenShareholdersEvidenceTests(unittest.TestCase):
                 self.assertIn("primary legal name history", limits, row)
             elif "name spacing differs" in limits:
                 self.assertIn("verify exact legal name/cin", limits, row)
+            elif "typographical variant" in limits:
+                self.assertIn("do not silently correct or merge", limits, row)
             else:
                 self.assertIn("historical", limits, row)
-            self.assertTrue(any(term in row["limitations"].lower() for term in ("does not establish", "does not prove", "no cin", "unverified", "not a current compliance finding", "does not identify", "verify legal identity before merge", "preserve as unresolved", "legal suffix/cin not supplied", "name spacing differs")), row)
+            self.assertTrue(any(term in row["limitations"].lower() for term in ("does not establish", "does not prove", "no cin", "unverified", "not a current compliance finding", "does not identify", "verify legal identity before merge", "preserve as unresolved", "legal suffix/cin not supplied", "name spacing differs", "do not silently correct or merge")), row)
 
         lok24 = read_rows(data / "lok-sabha-2000-not-traceable-24-crosswalk.csv")
         self.assertEqual(len(lok24), 13)
