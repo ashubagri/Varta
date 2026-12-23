@@ -7,7 +7,11 @@ from __future__ import annotations
 
 import hashlib
 import json
+import os
 from pathlib import Path
+import subprocess
+import sys
+import tempfile
 from typing import Any
 from urllib.parse import urlparse
 
@@ -135,3 +139,104 @@ def write_jsonl(rows: list[dict[str, Any]], destination: str | Path) -> None:
     with target.open("w", encoding="utf-8") as handle:
         for row in rows:
             handle.write(json.dumps(row, ensure_ascii=False) + "\n")
+
+
+def extract_pdf_pages_isolated(
+    path: str | Path,
+    *,
+    source_id: str,
+    publisher: str,
+    source_url: str,
+    retrieved_at: str,
+    timeout_seconds: int = 20,
+    memory_bytes: int = 512 * 1024 * 1024,
+    output_bytes: int = 8 * 1024 * 1024,
+    open_files: int = 32,
+    max_file_bytes: int = 20 * 1024 * 1024,
+    max_pages: int = 100,
+    max_page_text_chars: int = 50_000,
+) -> list[dict[str, Any]]:
+    """Run extraction in a one-shot Linux child with CPU/address-space/file caps.
+
+    The parent enforces a wall-clock timeout and validates returned JSONL again.
+    This is process/resource isolation, not network isolation or a full syscall
+    sandbox. Do not expose it directly to anonymous uploads without an external
+    container/seccomp/network policy and operational monitoring.
+    """
+    if os.name != "posix" or not Path("/proc").exists():
+        raise RuntimeError("isolated PDF extraction currently requires Linux")
+    limits = {
+        "cpu_seconds": timeout_seconds,
+        "memory_bytes": memory_bytes,
+        "output_bytes": output_bytes,
+        "open_files": open_files,
+        "input_bytes": max_file_bytes,
+        "pages": max_pages,
+        "page_text_chars": max_page_text_chars,
+    }
+    for name, value in limits.items():
+        if isinstance(value, bool) or not isinstance(value, int) or value <= 0:
+            raise ValueError(f"{name} must be a positive integer")
+    source = Path(path).resolve(strict=True)
+    metadata = {
+        "source_id": source_id,
+        "publisher": publisher,
+        "source_url": source_url,
+        "retrieved_at": retrieved_at,
+    }
+    worker = Path(__file__).with_name("pdf_worker.py").resolve()
+    with tempfile.TemporaryDirectory(prefix="varta-pdf-") as temporary:
+        output_path = Path(temporary) / "pages.jsonl"
+        error_path = Path(temporary) / "error.json"
+        config = {
+            "source_path": str(source),
+            "output_path": str(output_path),
+            "error_path": str(error_path),
+            "source_metadata": metadata,
+            "limits": limits,
+        }
+        try:
+            completed = subprocess.run(
+                [sys.executable, "-I", str(worker), json.dumps(config)],
+                stdin=subprocess.DEVNULL,
+                stdout=subprocess.DEVNULL,
+                stderr=subprocess.DEVNULL,
+                timeout=timeout_seconds + 2,
+                check=False,
+                close_fds=True,
+                start_new_session=True,
+                cwd=str(source.parent),
+                env={"PATH": os.environ.get("PATH", "")},
+            )
+        except subprocess.TimeoutExpired as exc:
+            raise TimeoutError("isolated PDF extraction exceeded wall-clock limit") from exc
+        if completed.returncode != 0:
+            if error_path.is_file() and error_path.stat().st_size <= 16_384:
+                error = json.loads(error_path.read_text(encoding="utf-8"))
+                raise ValueError(
+                    f"isolated PDF extraction failed: {error.get('error_type', 'Error')}: "
+                    f"{error.get('message', 'no detail')}"
+                )
+            raise ValueError(
+                f"isolated PDF worker exited with status {completed.returncode}; "
+                "resource limit or worker failure"
+            )
+        if not output_path.is_file() or output_path.stat().st_size > output_bytes:
+            raise ValueError("isolated PDF output is missing or exceeds configured size")
+        rows: list[dict[str, Any]] = []
+        with output_path.open("r", encoding="utf-8") as handle:
+            for line in handle:
+                row = json.loads(line)
+                record_fields = {
+                    "source_id", "publisher", "source_url", "retrieved_at",
+                    "source_sha256", "page_number", "content_kind", "confidence",
+                    "citation_anchor", "review_status",
+                }
+                record = {key: row.get(key) for key in record_fields}
+                errors = validate_page_evidence_record(record)
+                if errors:
+                    raise ValueError("isolated worker returned invalid evidence: " + "; ".join(errors))
+                rows.append(row)
+        if not rows:
+            raise ValueError("isolated PDF worker returned no page records")
+        return rows
