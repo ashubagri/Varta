@@ -197,7 +197,7 @@ Prohibited descriptions:
 
 ## 10. 23-Dec-2026 follow-up — register audit closure and source corrections
 
-**Pre-report-update implementation/data baseline:** `c8cf7912bc824d2cf7677e453e0d21dde98fd3a6`. This SHA contains the new OGD candidate regression test; its exact-main GitHub workflows were queued at the time of this update. A report-only commit creates a new SHA and requires fresh exact-main checks.
+**Pre-report-update implementation/data baseline:** `0f0cf5aa7f94546069344b27a9a52fa213510d7a`. This SHA contains the new OGD candidate regression test; its exact-main GitHub workflows were queued at the time of this update. A report-only commit creates a new SHA and requires fresh exact-main checks.
 
 ### 10.1 All 39 structural audit entries now have recorded outcomes
 
@@ -220,9 +220,9 @@ Dated audit notes for the source-access and candidate datasets are stored under 
 ### 10.3 Exact-main workflows after the OGD regression test
 
 For pre-report-update SHA `c8cf7912bc824d2cf7677e453e0d21dde98fd3a6`:
-- Site checks run [51329056027](https://github.com/ashubagri/Varta/actions/runs/51329056027): **queued**.
-- Finder live acceptance run [51329055999](https://github.com/ashubagri/Varta/actions/runs/51329055999): **queued**.
-- GitLab mirror run [51329056238](https://github.com/ashubagri/Varta/actions/runs/51329056238): **pending**.
+- Site checks run [51329508466](https://github.com/ashubagri/Varta/actions/runs/51329508466): **queued**.
+- Finder live acceptance run [51329508434](https://github.com/ashubagri/Varta/actions/runs/51329508434): **queued**.
+- GitLab mirror run [51329508411](https://github.com/ashubagri/Varta/actions/runs/51329508411): **pending**.
 
 No green result is claimed for this SHA. The test suite includes new assertions for the CSE/OGD crosswalk, all 11 multiple-CIN groups, the SEBI cohort and the ACME CIN conflict. Fresh exact-main site checks, Pages deployment and live browser acceptance must pass on the final report commit before technical acceptance can be updated.
 
