@@ -23,7 +23,7 @@ concurrency:
 
 jobs:
   static-checks:
-    name: Static checks only (dependency installation blocked pending lock review)
+    name: Standard-library-only safety tests (no dependencies installed)
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
