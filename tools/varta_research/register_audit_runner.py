@@ -1,0 +1,142 @@
+"""Offline structural and row-quality audit of configured VARTA public CSVs."""
+from __future__ import annotations
+
+import csv
+import hashlib
+import io
+from pathlib import Path
+from typing import Any
+
+from tools.varta_research.register_catalogue import public_register_contracts, SOURCE_REVISION
+from tools.varta_research.register_contracts import audit_csv_text
+
+
+def audit_public_register_files(repository_root: str | Path) -> dict[str, Any]:
+    """Audit the 39 configured CSV files without network access or row mutation.
+
+    Business-key duplicates and blanks are review signals, not silent
+    deduplication. Exact file SHA-256 values bind each report row to the bytes
+    observed by this run. This does not validate source authority or freshness.
+    """
+    root = Path(repository_root).resolve()
+    results = []
+    totals = {
+        "registers_expected": 0,
+        "registers_found": 0,
+        "schema_errors": 0,
+        "data_quality_review": 0,
+        "structural_pass": 0,
+        "rows_total": 0,
+        "exact_duplicate_full_rows": 0,
+    }
+    for filename, contract in sorted(public_register_contracts().items()):
+        totals["registers_expected"] += 1
+        source = root / contract["source_path"]
+        if not source.is_file():
+            totals["schema_errors"] += 1
+            results.append({
+                "register_file": filename,
+                "status": "missing_file",
+                "row_count": 0,
+                "file_sha256": None,
+                "issues": ["configured source file is missing"],
+            })
+            continue
+
+        raw = source.read_bytes()
+        digest = hashlib.sha256(raw).hexdigest()
+        try:
+            text = raw.decode("utf-8-sig")
+        except UnicodeDecodeError:
+            totals["schema_errors"] += 1
+            results.append({
+                "register_file": filename,
+                "status": "encoding_error",
+                "row_count": 0,
+                "file_sha256": digest,
+                "issues": ["file is not valid UTF-8/UTF-8-BOM"],
+            })
+            continue
+
+        audit = audit_csv_text(text, contract)
+        reader = csv.reader(io.StringIO(text, newline=""))
+        header = next(reader, [])
+        normalised_header = audit["header"]
+        rows = []
+        malformed_rows = 0
+        for row in reader:
+            if not row or all(not cell.strip() for cell in row):
+                continue
+            if len(row) != len(header):
+                malformed_rows += 1
+                continue
+            rows.append(tuple(cell.strip() for cell in row))
+
+        exact_counts: dict[tuple[str, ...], int] = {}
+        for row in rows:
+            exact_counts[row] = exact_counts.get(row, 0) + 1
+        exact_duplicate_rows = sum(count - 1 for count in exact_counts.values() if count > 1)
+
+        key_indexes = [normalised_header.index(key) for key in contract["key_columns"]
+                       if key in normalised_header]
+        key_counts: dict[tuple[str, ...], int] = {}
+        blank_key_rows = 0
+        for row in rows:
+            key = tuple(row[index].strip() for index in key_indexes)
+            if not key_indexes or any(not value for value in key):
+                blank_key_rows += int(bool(key_indexes))
+                continue
+            key_counts[key] = key_counts.get(key, 0) + 1
+        duplicate_key_rows = sum(count - 1 for count in key_counts.values() if count > 1)
+
+        structural_errors = [
+            error for error in audit["errors"]
+            if error not in {"duplicate business keys detected", "one or more rows have blank business-key fields"}
+        ]
+        if malformed_rows and "one or more rows have a field-count mismatch" not in structural_errors:
+            structural_errors.append("one or more rows have a field-count mismatch")
+
+        if structural_errors:
+            status = "schema_error"
+            totals["schema_errors"] += 1
+        elif duplicate_key_rows or blank_key_rows or exact_duplicate_rows:
+            status = "data_quality_review"
+            totals["data_quality_review"] += 1
+        else:
+            status = "structural_pass"
+            totals["structural_pass"] += 1
+
+        totals["registers_found"] += 1
+        totals["rows_total"] += len(rows)
+        totals["exact_duplicate_full_rows"] += exact_duplicate_rows
+        results.append({
+            "register_file": filename,
+            "schema_id": contract["schema_id"],
+            "schema_version": contract["schema_version"],
+            "source_path": contract["source_path"],
+            "source_revision": SOURCE_REVISION,
+            "status": status,
+            "row_count": len(rows),
+            "file_sha256": digest,
+            "header": normalised_header,
+            "malformed_rows": malformed_rows,
+            "exact_duplicate_full_rows": exact_duplicate_rows,
+            "candidate_key_columns": list(contract["key_columns"]),
+            "blank_candidate_key_rows": blank_key_rows,
+            "duplicate_candidate_key_rows": duplicate_key_rows,
+            "issues": structural_errors,
+            "warning": (
+                "Structural/row-quality snapshot only. Does not prove source authority, "
+                "freshness, unique issuer count, legal identity, ownership or entitlement."
+            ),
+        })
+
+    return {
+        "source_revision": SOURCE_REVISION,
+        "totals": totals,
+        "registers": results,
+        "warning": (
+            "Offline snapshot only. Source-vintage, publisher authenticity, retrieval "
+            "freshness and row-level evidence remain separate review tasks."
+        ),
+    }
