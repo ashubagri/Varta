@@ -33,6 +33,26 @@
 .fs-cta{background:#0f172a;color:#fff;padding:24px;border-radius:16px;margin:28px 0}
 .fs-cta a{color:#fbbf24}
 @media(max-width:700px){.fs-grid{grid-template-columns:1fr}.fs-hero{padding:38px 0 26px}}
+
+/* VARTA recovery triage — scoped to the Forgotten Shareholders landing page */
+.fs-triage{padding:30px 0 12px}
+.fs-triage h2{margin:0 0 8px;color:#172033}
+.fs-triage-intro{max-width:850px;color:#475569;line-height:1.7}
+.fs-triage-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:18px 0}
+.fs-triage-card{display:flex;flex-direction:column;min-width:0;padding:19px;border:1px solid #dbe3ec;border-radius:14px;background:#fff}
+.fs-triage-card .route-no{font-size:.76rem;font-weight:800;letter-spacing:.12em;color:#64748b}
+.fs-triage-card h3{margin:7px 0;color:#172033;font-size:1.08rem}
+.fs-triage-card p,.fs-triage-card li{color:#475569;line-height:1.6;font-size:.91rem}
+.fs-triage-card ul{padding-left:19px;margin:0 0 14px}
+.fs-triage-card a{color:#174b8c;font-weight:700;text-decoration:underline;text-underline-offset:3px;margin-top:auto}
+.fs-triage-card a:focus-visible,.fs-triage a:focus-visible{outline:3px solid #2563eb;outline-offset:4px;border-radius:3px}
+.fs-triage-callout{padding:12px 14px;border-left:4px solid #64748b;border-radius:0 8px 8px 0;background:#f1f5f9;color:#334155;line-height:1.65;font-size:.9rem}
+.fs-triage-cohort{margin:18px 0 8px;padding:17px 19px;border:1px solid #d6b77a;border-left:5px solid #a16207;border-radius:9px;background:#fffbeb}
+.fs-triage-cohort h3{margin:0 0 7px;color:#713f12}
+.fs-triage-cohort p{margin:7px 0;color:#44403c;line-height:1.65;font-size:.91rem}
+.fs-triage-cohort a{color:#075985;font-weight:700}
+.fs-triage-small{font-size:.83rem!important;color:#64748b!important}
+@media(max-width:760px){.fs-triage-grid{grid-template-columns:1fr}.fs-triage-card{padding:16px}.fs-triage{padding-top:22px}}
 </style>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"WebPage","name":"India's Forgotten Shareholders","url":"https://ashubagri.github.io/Varta/forgotten-shareholders.html","description":"A free public-interest research and investor-awareness resource by VARTA Awakening.","isPartOf":{"@type":"WebSite","name":"VARTA Awakening","url":"https://ashubagri.github.io/Varta/"},"inLanguage":"en-IN"}
@@ -50,6 +70,66 @@
 <p>Old share certificates, unpaid dividends and company name changes can leave families unsure where to begin. VARTA is building a free, source-led archive to help people research historic Indian companies and understand the official routes for checking shares and dividends.</p>
 <p><strong>Our promise:</strong> explain the process, show the evidence and link to official authorities. We do not take custody of certificates, file claims for a fee or promise that shares can be recovered.</p>
 </div></section>
+
+<section class="fs-triage" id="varta-recovery-triage" aria-labelledby="fs-triage-title">
+  <div class="container fs-wrap">
+    <span class="eyebrow">Start here · Three official routes</span>
+    <h2 id="fs-triage-title">Choose the right shareholder recovery pathway</h2>
+    <p class="fs-triage-intro">First identify where the shares or unpaid dividends are held today. An IEPF claim, an ordinary issuer/RTA request and a historical delisting investigation are different processes. VARTA helps organise public evidence and questions; the relevant official institution decides entitlement and processes the request.</p>
+
+    <div class="fs-triage-grid">
+      <article class="fs-triage-card">
+        <span class="route-no">ROUTE 01</span>
+        <h3>IEPF-5 claim</h3>
+        <p>For shares or unpaid dividends already transferred by an issuer to the Investor Education and Protection Fund.</p>
+        <ul>
+          <li>Search the official IEPF records using the permitted personal/company fields.</li>
+          <li>Confirm the issuer, folio/security and transfer evidence.</li>
+          <li>Follow the current MCA V3 IEPF-5 filing and document-dispatch instructions.</li>
+        </ul>
+        <a href="https://www.mca.gov.in/content/mca/global/en/help-faq/faqs/iepf-website/iepf-5-Claimant.html" target="_blank" rel="noopener noreferrer">Read the official MCA IEPF-5 guide →</a>
+      </article>
+
+      <article class="fs-triage-card">
+        <span class="route-no">ROUTE 02</span>
+        <h3>Issuer/RTA transmission &amp; demat</h3>
+        <p>For shares still with the company/RTA, deceased-holder transmission, physical certificates, duplicate certificates, KYC or signature discrepancies.</p>
+        <ul>
+          <li>Establish the original holding and current issuer/RTA.</li>
+          <li>Ask for the procedure that matches the holder's circumstances.</li>
+          <li>Keep acknowledgements and copies of every submission.</li>
+        </ul>
+        <p class="fs-triage-callout"><strong>SEBI special window:</strong> 5 February 2026 to 4 February 2027 for specified transfer-and-demat cases involving physical securities sold/purchased before 1 April 2019. Eligibility requires the original certificate and a transfer deed executed before that date, plus prescribed supporting documents. Earlier rejected/returned requests may qualify if the conditions are met. IEPF-transferred securities and transferor/transferee disputes are excluded. Securities transferred under this window are credited only in demat form and locked in for one year.</p>
+        <a href="recovery-pathway.html">Build a route-specific checklist →</a>
+        <p class="fs-triage-small"><a href="https://www.sebi.gov.in/legal/circulars/jan-2026/ease-of-doing-investment-special-window-for-transfer-and-dematerialisation-of-physical-securities_99411.html" target="_blank" rel="noopener noreferrer">Read SEBI Circular dated 30 January 2026 →</a></p>
+      </article>
+
+      <article class="fs-triage-card">
+        <span class="route-no">ROUTE 03</span>
+        <h3>Delisted &amp; historical company leads</h3>
+        <p>For old company names, historical exchange notices, suspended/delisted securities, mergers and possible successor-company relationships.</p>
+        <ul>
+          <li>Separate legal identity from exchange and security status.</li>
+          <li>Record unresolved CIN, ISIN and name-variant conflicts.</li>
+          <li>Trace notices and corporate actions to primary evidence.</li>
+        </ul>
+        <a href="exchange-event-search.html">Search exchange events →</a>
+        <p class="fs-triage-small"><a href="company-history-tracker.html">Open the company history tracker →</a></p>
+      </article>
+    </div>
+
+    <aside class="fs-triage-cohort" aria-labelledby="fs-cohort-title">
+      <h3 id="fs-cohort-title">1999 SEBI historical starter cohort — 70 company names</h3>
+      <p><strong>Source:</strong> SEBI's Public Notice on Vanishing Companies dated 14 September 1999. The notice describes listing-agreement non-compliance and concerns reported after stock-exchange verification of registered-office addresses. Inclusion is a historical regulatory lead; it is not, by itself, proof of fraud, a final adjudication, current listing status, legal dissolution or any individual's share entitlement.</p>
+      <p><strong>VARTA's treatment:</strong> each name must be reconciled independently against MCA legal-entity records, exchange/security history, depository and issuer/RTA evidence. Similar names are not automatically merged. Unresolved conflicts remain visible. A zero count in a limited VARTA contact, dividend or IEPF register means no matching record is currently linked in that register—not that no claim or entitlement exists.</p>
+      <p><a href="https://www.sebi.gov.in/media/public-notices/sep-1999/vanishing-companies-public-notice_18732.html" target="_blank" rel="noopener noreferrer">Read the original SEBI public notice →</a> · <a href="#company-search">Search the 70-name starter cohort →</a></p>
+      <p class="fs-triage-small">This cohort is not a nationwide personal-investor search and does not establish that all Indian issuers or historical securities are covered.</p>
+    </aside>
+
+    <p class="fs-triage-callout"><strong>Privacy and safety:</strong> Do not enter PAN, folio numbers, bank details, OTPs or upload personal certificates into public research fields. Use personal search facilities only on the relevant official MCA/IEPFA, issuer/RTA or depository service. VARTA is an independent research archive, not a government portal, RTA, depository, claim agent or recovery service. It cannot confirm personal holdings or guarantee recovery.</p>
+  </div>
+</section>
+
 <section class="section"><div class="container fs-wrap">
 <div class="fs-card"><span class="eyebrow">For CA/CS firms, lawyers and research teams</span><h2>Need a deeper historical issuer investigation?</h2>
 <p>VARTA can scope independent public-record research into historical company names, CIN continuity, exchange and security history, corporate actions and issuer-level disclosures. This is a professional research service—not a paid claim-filing or share-recovery service.</p>
