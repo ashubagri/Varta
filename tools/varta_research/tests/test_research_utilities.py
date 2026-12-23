@@ -8,7 +8,7 @@ from pathlib import Path
 import pandas as pd
 from pypdf import PdfWriter
 
-from tools.varta_research.document_extract import extract_pdf_pages, write_jsonl
+from tools.varta_research.document_extract import extract_pdf_pages, extract_pdf_pages_isolated, write_jsonl
 from tools.varta_research.financial_indicators import daily_wap_moving_averages
 from tools.varta_research.register_audit import audit_registers, normalise_column_names
 
@@ -189,6 +189,41 @@ class PdfExtractionTests(unittest.TestCase):
             for name in ("max_file_bytes", "max_pages", "max_page_text_chars"):
                 with self.subTest(name=name), self.assertRaises(ValueError):
                     extract_pdf_pages(source, **self.source_metadata(), **{name: True})
+
+
+    def test_isolated_worker_returns_validated_page_records(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            source = Path(tmp) / "source.pdf"
+            writer = PdfWriter()
+            writer.add_blank_page(width=300, height=300)
+            with source.open("wb") as handle:
+                writer.write(handle)
+            rows = extract_pdf_pages_isolated(source, **self.source_metadata())
+            self.assertEqual(len(rows), 1)
+            self.assertEqual(rows[0]["source_id"], "SYNTH-PDF-001")
+            self.assertEqual(rows[0]["review_status"], "needs_review")
+
+    def test_isolated_worker_enforces_page_limit(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            source = Path(tmp) / "two-pages.pdf"
+            writer = PdfWriter()
+            writer.add_blank_page(width=300, height=300)
+            writer.add_blank_page(width=300, height=300)
+            with source.open("wb") as handle:
+                writer.write(handle)
+            with self.assertRaisesRegex(ValueError, "maximum page count"):
+                extract_pdf_pages_isolated(source, **self.source_metadata(), max_pages=1)
+
+    def test_isolated_worker_rejects_invalid_timeout_and_memory_limits(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            source = Path(tmp) / "source.pdf"
+            writer = PdfWriter()
+            writer.add_blank_page(width=300, height=300)
+            with source.open("wb") as handle:
+                writer.write(handle)
+            for options in ({"timeout_seconds": True}, {"memory_bytes": -1}):
+                with self.subTest(options=options), self.assertRaises(ValueError):
+                    extract_pdf_pages_isolated(source, **self.source_metadata(), **options)
 
     def test_jsonl_writer_round_trips_unicode(self):
         rows = [{"page_number": 1, "text": "IEPF दावा — परीक्षण"}]
