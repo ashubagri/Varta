@@ -8,7 +8,8 @@ from pathlib import Path
 import pandas as pd
 from pypdf import PdfWriter
 
-from tools.varta_research.document_extract import extract_pdf_pages, extract_pdf_pages_isolated, write_jsonl
+from tools.varta_research.document_extract import extract_pdf_pages, extract_pdf_pages_isolated, extract_pdf_evidence_bundle_isolated, write_jsonl
+from tools.varta_research.manifest_chain import verify_evidence_chain
 from tools.varta_research.financial_indicators import daily_wap_moving_averages, render_wap_chart_svg
 from tools.varta_research.register_audit import audit_registers, normalise_column_names
 
@@ -265,6 +266,23 @@ class PdfExtractionTests(unittest.TestCase):
             for options in ({"timeout_seconds": True}, {"memory_bytes": -1}):
                 with self.subTest(options=options), self.assertRaises(ValueError):
                     extract_pdf_pages_isolated(source, **self.source_metadata(), **options)
+
+
+    def test_isolated_pdf_extraction_returns_integrated_verified_manifest_chain(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            source = Path(tmp) / "source.pdf"
+            writer = PdfWriter()
+            writer.add_blank_page(width=300, height=300)
+            with source.open("wb") as handle:
+                writer.write(handle)
+            bundle = extract_pdf_evidence_bundle_isolated(
+                source, **self.source_metadata()
+            )
+            self.assertEqual(bundle["chain_status"], "verified_in_memory")
+            self.assertEqual(len(bundle["pages"]), 1)
+            self.assertEqual(bundle["chain_head"], bundle["manifest_chain"][-1]["chain_hash"])
+            self.assertEqual(verify_evidence_chain(bundle["manifest_chain"]), [])
+            self.assertIn("Store the chain head separately", bundle["warning"])
 
     def test_jsonl_writer_round_trips_unicode(self):
         rows = [{"page_number": 1, "text": "IEPF दावा — परीक्षण"}]
