@@ -252,7 +252,11 @@ class ForgottenShareholdersEvidenceTests(unittest.TestCase):
         ids = [r.get("alias_id", "") for r in rows]
         self.assertEqual(len(ids), len(set(ids)), "alias IDs must be unique")
         for row in rows:
-            self.assertTrue(row.get("varta_id"), row)
+            if not row.get("varta_id"):
+                self.assertIn(row.get("identifier_type"), {"ISIN", "CIN"}, row)
+                self.assertTrue(row.get("issuer_name", "").strip(), row)
+                self.assertTrue(any(term in row.get("what_it_does_not_prove", "").lower()
+                                    for term in ("does not establish", "does not prove")), row)
             self.assertTrue((row.get("source_url") or "").startswith("https://"), row)
             self.assertTrue((row.get("what_this_supports") or "").strip(), row)
             self.assertTrue((row.get("what_it_does_not_prove") or "").strip(), row)
