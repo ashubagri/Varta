@@ -8,7 +8,7 @@
 
 ## Programme rules
 - Implement original VARTA-specific code; do not bulk-copy upstream repositories.
-- Record upstream URL, observed licence, maintenance/security observations, VARTA use, tests, limitations and next step before adoption.
+- Record upstream URL, licence, maintenance/security observations, VARTA use, tests, limitations and next step before adoption.
 - Recheck upstream licence and dependency/security state at implementation time. Model weights and datasets can have terms separate from source-code licences.
 - Use synthetic fixtures and public issuer-level evidence only. Keep private investor data out of code, tests, logs and public datasets.
 - Machine-generated candidates, OCR results and extracted text are never proof of issuer identity, ownership or entitlement.
@@ -18,7 +18,7 @@
 
 | # | Workstream / upstream starting points | VARTA use | Current evidence | Status | Remaining exit criteria |
 |---|---|---|---|---|---|
-| 1 | Python/Pandas: https://github.com/pandas-dev/pandas (BSD-3-Clause) | Ingestion, schema checks, normalisation, deduplication, provenance and register audits | `register_audit.py` structural audit plus `provenance.py` strict manifest validation, exact-byte SHA-256 binding and synthetic tests. PR #131. | **Partial** | Add per-register schema contracts, deterministic normalisation/deduplication, freshness evaluation and an auditable 39-register output. |
+| 1 | Python/Pandas: https://github.com/pandas-dev/pandas (BSD-3-Clause) | Ingestion, schema checks, normalisation, deduplication, provenance and register audits | `register_audit.py` normalises headers, flags collisions/missing required fields and counts duplicate business keys; `provenance.py` validates source metadata and binds SHA-256 to exact bytes. Synthetic tests in PR #131. | **Partial** | Add per-register schema contracts, deterministic record normalisation/deduplication, freshness evaluation and an auditable 39-register output. |
 | 2 | NumPy https://github.com/numpy/numpy (BSD-3-Clause); SciPy https://github.com/scipy/scipy (BSD-3-Clause); Matplotlib https://github.com/matplotlib/matplotlib (verify exact licence/dependency terms) | Financial Research Lab and Data Quality Observatory | Daily VAvg/WAP moving-average prototype; close-only and missing-WAP inputs rejected. No market-data fetcher. | **Partial** | Add tested corporate-action/dividend descriptive statistics and reproducible visualisation on synthetic or properly licensed data. |
 | 3 | scikit-learn https://github.com/scikit-learn/scikit-learn (BSD-3-Clause); evaluate models only after model-card/licence review | AI Document Research Lab; OCR triage and candidate entity ranking | No classifier/model deployed. | **Not started** | Build synthetic labelled corpus, baseline, precision/recall and calibration report; candidate-only output and human verification. |
 | 4 | pypdf https://github.com/py-pdf/pypdf (BSD-3-Clause) | Page-aware document extraction | Existing page-level PDF extractor stores SHA-256, page number and review status; scanned pages flagged for OCR. | **Partial** | Add source URL, retrieval timestamp, page-level confidence, extraction-vs-inference type, citation anchors and tamper-evident manifest; test scanned and malformed PDFs. |
@@ -49,12 +49,13 @@ This programme does not replace Finder acceptance. Finder acceptance remains wit
 
 ## First implementation slice
 - `financial_indicators.py`: daily rolling averages use `VAvg` only; no close fallback.
-- `register_audit.py`: structural CSV audit; does not claim legal identity, source freshness or ownership.
+- `register_audit.py`: deterministic snake_case header normalisation, duplicate-header collision detection, optional per-file required-column checks, exact duplicate-row counts and optional duplicate business-key counts.
 - `provenance.py`: required manifest fields, HTTPS URL validation, timezone-aware retrieval timestamp, ISO vintage, status/count/hash validation, and optional exact-file SHA-256 binding.
 - `document_extract.py`: page-level PDF text extraction with file SHA-256 and review status.
-- `tests/test_research_utilities.py`: synthetic provenance acceptance/rejection, exact-byte hash match/mismatch, malformed metadata and missing-source cases, in addition to WAP/register/PDF tests.
+- `tests/test_research_utilities.py`: synthetic schema normalisation/collision/missing-column/duplicate-key tests plus provenance hash, timestamp, URL and count validation; WAP/register/PDF tests retained.
 - `research-utilities.yml`: isolated Python 3.12 compile and unit-test workflow.
 
 ## Change log
 - **2026-12-23:** Initial eight-workstream matrix and upstream licence/security notes recorded.
-- **2026-12-23 22:xx IST:** Workstream 1 provenance validator hardened: reject malformed/credential-bearing URLs, timezone-naive timestamps, whitespace-only required metadata, boolean/negative record counts and source-byte hash mismatches. Added synthetic tests for valid manifests, missing fields, invalid dates, URL credentials, exact-byte match/mismatch and missing files. CI pending for the new PR head; no production files changed.
+- **2026-12-23 22:xx IST:** Workstream 1 provenance validation hardened and source manifest bound to exact file bytes; synthetic tests added for malformed metadata, credentials, timezone, mismatched hashes and missing files.
+- **2026-12-23 22:xx IST:** Workstream 1 register audit extended with deterministic column normalisation, collision detection, optional required-column contracts and duplicate business-key reporting. Four synthetic tests added. Code test workflow triggered for commit `0c0bdcc0402ee60adab3cbfcd5bcb65a2fe8467a`; result pending at handoff. No production files changed.
