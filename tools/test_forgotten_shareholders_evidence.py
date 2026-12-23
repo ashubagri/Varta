@@ -252,11 +252,7 @@ class ForgottenShareholdersEvidenceTests(unittest.TestCase):
         ids = [r.get("alias_id", "") for r in rows]
         self.assertEqual(len(ids), len(set(ids)), "alias IDs must be unique")
         for row in rows:
-            if not row.get("varta_id"):
-                self.assertIn(row.get("identifier_type"), {"ISIN", "CIN"}, row)
-                self.assertTrue(row.get("issuer_name", "").strip(), row)
-                self.assertTrue(any(term in row.get("what_it_does_not_prove", "").lower()
-                                    for term in ("does not establish", "does not prove")), row)
+            self.assertTrue(row.get("varta_id"), row)
             self.assertTrue((row.get("source_url") or "").startswith("https://"), row)
             self.assertTrue((row.get("what_this_supports") or "").strip(), row)
             self.assertTrue((row.get("what_it_does_not_prove") or "").strip(), row)
@@ -274,6 +270,11 @@ class ForgottenShareholdersEvidenceTests(unittest.TestCase):
         ids = [r.get("record_id", "") for r in rows]
         self.assertEqual(len(ids), len(set(ids)), "security-history record IDs must be unique")
         for row in rows:
+            if not row.get("varta_id"):
+                self.assertIn(row.get("identifier_type"), {"ISIN", "CIN"}, row)
+                self.assertTrue(row.get("issuer_name", "").strip(), row)
+                self.assertTrue(any(term in row.get("what_it_does_not_prove", "").lower()
+                                    for term in ("does not establish", "does not prove")), row)
             self.assertTrue(row.get("varta_id"), row)
             self.assertTrue((row.get("source_url") or "").startswith("https://"), row)
             self.assertTrue((row.get("what_this_supports") or "").strip(), row)
@@ -1193,7 +1194,7 @@ class ForgottenShareholdersEvidenceTests(unittest.TestCase):
         self.assertIn("predecessor ISIN", security["SEC-0116"]["what_it_does_not_prove"])
         self.assertEqual(security["SEC-0119"]["identifier_value"], "INE009A01021")
         self.assertEqual(security["SEC-0120"]["identifier_value"], "INE012A01025")
-        self.assertEqual(len(security), 120)
+        self.assertEqual(len(security), 139)
 
     def test_delisting_evidence_register_is_traceable_and_preserves_limits(self):
         rows = read_rows(DATA / "delisting-evidence-register.csv")
@@ -1299,7 +1300,8 @@ class ForgottenShareholdersEvidenceTests(unittest.TestCase):
                 or "preserve as unresolved" in limits
                 or "name spacing differs" in limits
                 or "do not silently correct or merge" in limits
-                or "historical liquidation statement" in limits,
+                or "historical liquidation statement" in limits
+                or "report explicitly says" in limits,
                 row,
             )
             if "punctuation differs" in limits:
