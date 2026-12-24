@@ -1437,6 +1437,24 @@ class ForgottenShareholdersEvidenceTests(unittest.TestCase):
         self.assertIn("Skyline Financial Services", route["rta_name"])
         self.assertIn("admin@skylinerta.com", route["rta_email"])
 
+    def test_realtime_finlease_identity_is_primary_but_security_and_rta_remain_open(self):
+        identity = read_rows(DATA / "issuer-identity-evidence.csv")
+        record = next(row for row in identity if row.get("varta_id") == "VFS-0049")
+        self.assertEqual(record["candidate_CIN"], "L65990MH1991PLC062703")
+        self.assertIn("29-Jul-1991", record["identity_assessment"])
+        self.assertIn("does not establish BSE admission", record["identity_assessment"])
+
+        routes = read_rows(DATA / "issuer-rta-contact-directory.csv")
+        route = next(row for row in routes if row.get("varta_id") == "VFS-0049")
+        self.assertTrue(route["verification_status"].startswith("Pending"))
+        self.assertEqual(route["rta_name"], "")
+        self.assertIn("no current issuer-specific RTA", route["scope_notes"])
+
+        years = read_rows(DATA / "issuer-year-coverage.csv")
+        work = [row for row in years if row.get("varta_id") == "VFS-0049"]
+        self.assertEqual(len(work), 5)
+        self.assertTrue(all(row["annual_report_status"] == "Not yet checked" for row in work))
+
 if __name__ == "__main__":
     unittest.main()
 
