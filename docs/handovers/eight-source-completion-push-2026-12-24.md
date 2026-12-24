@@ -1,62 +1,65 @@
-# VARTA Eight-Source Programme — completion-push handoff
+# VARTA Eight-Source Programme — verified completion-push handoff
 
 Date: 2026-12-24
-Purpose: preserve a verified checkpoint; this is not a completion or release approval.
+Purpose: exact-head evidence checkpoint; not a completion, merge or release approval.
 
-## Repository and branch state re-fetched
+## Re-fetched repository state
 
 - Repository: `ashubagri/Varta`; public; default branch `main`.
-- Production main SHA: `28dd4cfd42024044f71437b6bbca292653bd181e`.
-- PR #131: open, Draft, unmerged; base `main` at `28dd4cfd42024044f71437b6bbca292653bd181e`; branch `research/varta-open-source-foundations`; current API head `61e360392041d033c2458250ba690a323ede9d9e`.
-- PR #132: open, Draft, unmerged; separate Finder test baseline; no changes made.
-- PR #131 compare against main reports 226 commits ahead, 0 behind. The PR diff includes the eight-source research foundations, documentation, workflows and two register/test edits. Review the full diff before any merge.
-- The previously recorded 09:06 handoff listed PR #131 head `aa06be0be6776a926857c19a4176780dcd7fb6fb`; this is stale. The current PR API head is `61e360392041d033c2458250ba690a323ede9d9e`. Do not use the stale SHA for validation or edits.
+- Production baseline: `main` SHA `28dd4cfd42024044f71437b6bbca292653bd181e`.
+- PR #131: open, Draft, unmerged; base SHA `28dd4cfd42024044f71437b6bbca292653bd181e`; research branch `research/varta-open-source-foundations`.
+- PR #131 code head whose tests were verified: `c9069ed30ba14ff6191e0f1e7cbf9d89513d8bf1`.
+- Programme matrix update commit: `30b7b07546e432bde4017a46991725ccc175a755`; resulting matrix blob SHA `da71f42f0e3ef19375795dd25299209dd4f68881`.
+- After that documentation-only commit, PR #131 head is `30b7b07546e432bde4017a46991725ccc175a755`. No workflow runs were returned for this documentation-only head. The code tested at `c9069ed...` was not changed by the matrix update.
+- PR #132: open, Draft, unmerged; head `6d431efe95dfe0d6864aeed6a27df46587dec736`; separate Finder test-baseline repair.
+- PR #131 compares to main as 228 commits ahead, 0 behind, with 46 changed files. This is a substantial diff and must not be treated as merge-ready merely because selected CI checks pass.
 
-## Exact-head workflow recheck
-
-Queried GitHub Actions for current PR #131 head `61e360392041d033c2458250ba690a323ede9d9e`, event `pull_request`:
+## Exact-SHA checks on PR #131 code head c9069ed...
 
 | Workflow | Run ID | Result |
 |---|---:|---|
-| VARTA research dependency advisory scan | 51501913875 | success |
-| VARTA isolated PDF worker sandbox | 51501913874 | success |
-| VARTA research static checks | 51501913847 | success |
-| VARTA site checks | 51501913882 | success |
+| Site checks | 51509750483 | success |
+| Research static checks | 51509750546 | success |
+| Isolated PDF worker sandbox | 51509750604 | success |
+| Dependency advisory scan | 51509750471 | success |
 
-These are automated checks only. They do not establish independent security assurance, source authority/freshness, production upload isolation, or Finder acceptance.
+Detailed evidence:
+- Research static job ran package compilation, the standard-library safety test suite and the 39-register offline audit. Audit: 39/39 files found; 2,465 rows; zero schema errors; 38 structural passes; one data-quality review flag for a missing optional trailing `last_reviewed` value. URL audit: 2,619 HTTPS references; zero invalid or non-HTTPS references; 404 rows missing URL metadata in URL-bearing registers; one URL in an event-reference field requiring semantic review.
+- Dependency-backed test job installed only the five exact hash-locked wheels into an isolated CPython 3.14.4/Linux x86-64 environment; `pip check` was clean and dependency-backed tests passed.
+- PDF sandbox job passed all 12 PDF extraction/worker tests in a networkless, read-only, non-root, resource-limited container.
+- OSV scanner checked the five locked packages and reported no issues.
+- Site/browser job passed 87 responsive checks across 29 pages and 3 widths, nine recovery-journey smoke checks, and Finder privacy/failure-state browser checks.
 
-The PR description records prior code/data test evidence on earlier exact heads: 76 standard-library tests and 33 dependency-backed tests; 39 register files / 2,465 rows; zero schema errors; 38 structural passes and one optional-field data-quality flag. Because the current head differs from the code-test head cited in the PR description, re-run and attach the full test/audit evidence to the current exact head before treating those counts as current-head verified.
+These are exact-head automated checks, not proof of source authority, complete lineage, independent security assurance, production upload isolation or final Finder acceptance.
 
-## Eight workstreams — blockers remain
+## Known failing checks outside the current PR #131 code head
 
-1. **Python/Pandas ingestion:** reconcile the 2,604 versus 2,619 HTTPS-reference counts in historical documentation; resolve VFS-0116 semantic mapping; review HLE-0061 optional `last_reviewed`; review 404 rows with no URL values; verify publisher authority, retrieval dates and freshness. Missing URLs are not proof of non-filing.
-2. **Scientific/statistical research:** produce a reviewed report on audited, source-cleared or user-supplied/licensed data. Daily moving averages must use daily `VAvg`/WAP only; never substitute daily closing prices.
-3. **AI triage:** expand reviewed synthetic Hindi/Marwari and adversarial corpora; report false positives, false negatives and abstention. Any model remains deferred until model/data terms, security and dependencies are reviewed.
-4. **Document extraction:** CI container tests exist, but production upload isolation, adversarial/scanned-page corpus, signed or externally anchored evidence-chain head, and assurance review remain open. No anonymous uploads.
-5. **Agent/tool orchestration:** typed contracts exist; tool-side authorization/data-access tests and SDK transitive dependency, tracing, retention and egress review remain open. No SDK runtime, hosted API or credentials adopted.
-6. **OCR/model assessment:** no real OCR binary, traineddata or Gemma weights adopted. Pin and test exact Tesseract/traineddata releases, measure real CER/WER in an isolated environment, and verify whether lawful Marwari support exists. `mar` means Marathi, not Marwari. Gemma weight terms require version-specific review.
-7. **Conversion/privacy:** synthetic redaction tests exist; broaden OCR/multilingual evaluation and complete item-level MarkItDown/Presidio dependency/licence/advisory review plus isolated conversion tests. Current tests are not DLP.
-8. **Architecture/upstream governance:** threat model, upstream licence notes and provider-neutral ADR exist; current maintenance/advisory checks, independent threat-model validation, backup/restore and rollback exercise remain open. No third-party assets copied.
+1. Main site run `51345599845` on main SHA `28dd4c...` failed during the combined compile/unit-test step. Its log shows 179 tests and nine assertion failures. Examples include stale expected counts (12 versus 14 successor events; 120 versus 139 security-history rows; expected aggregate 2,838 versus observed 2,706), plus security-history/provenance assertions. Later site/browser stages were skipped. The current PR #131 exact-head site workflow passed; do not conflate these two SHAs.
+2. PR #132 site run `51381148435` failed one of 179 tests because the page did not contain the required explicit statement that the archive is not complete national coverage. Do not weaken or remove that limitation. PR #132 remains unmerged; PR #131's site/browser run passed with its page wording update.
 
-## Security and scope decisions
+## Operational and security gates
 
-- No new upstream technology, package, model, dataset or hosted service was installed, cloned, imported, executed, connected or granted permissions in this checkpoint.
-- No investor personal data, credentials or secrets were used.
-- No production files, main branch, repository settings or deployments were changed.
-- PR #131 and PR #132 remain Draft and unmerged. No production deployment is authorised.
-- Independent review remains deferred as previously instructed; this handoff does not claim independent assurance.
-- Do not start the Investor Recovery Workspace until all eight workstream exit criteria pass.
-- Finder acceptance remains separate and incomplete. A passing research-branch workflow is not exact-main deployment or live production acceptance.
+- Branch-protection endpoint returned 403 `Resource not accessible by integration`; branch protection is therefore unverified. The rulesets endpoint returned an empty list. Do not report branch protection as verified.
+- No merge, production deployment, main-branch change, new external runtime/model adoption, private investor data use or credentials/secrets use occurred.
+- PR #131 and PR #132 remain Draft and unmerged. Do not merge either without explicit user approval.
+- No Investor Recovery Workspace until all eight workstream exit criteria pass.
+- Independent human review remains deferred at the user's request; do not ask or arrange it.
 
-## Next bounded actions
+## Remaining exit criteria
 
-1. Re-run all register, URL-field and research tests against the current PR #131 head and publish machine-readable summaries without row-level personal data.
-2. Resolve count discrepancies from the exact CSV snapshot and test output; update documentation only after reconciliation.
-3. Complete missing URL and semantic-field review using primary, source-dated public evidence; preserve unresolved states rather than infer.
-4. Produce the licensed/user-supplied-data analytical report and expanded synthetic AI/OCR/privacy evaluations without adopting new dependencies.
-5. Complete security/operational evidence for sandboxing, tool authorization, telemetry/retention, rollback and backup restoration.
-6. Reassess each workstream exit criterion; only mark complete when its evidence is attached to a specific commit and independently reproducible.
+1. **Python/Pandas:** source-date and publisher verification; resolve VFS-0116 semantics and HLE-0061 optional field; review 404 missing URL metadata rows; approve register-specific freshness and normalization policies.
+2. **Scientific research:** complete a reviewed report using licensed/user-supplied data only; daily moving averages must use daily `VAvg`/WAP only, never closing prices.
+3. **AI evaluation:** expand reviewed synthetic Hindi/Marwari/adversarial cases and report false positives, false negatives and abstention. No model adoption before exact model/data licence and security review.
+4. **Document research:** production upload isolation, adversarial/scanned-page corpus, signed or externally anchored evidence-chain head and recovery tests.
+5. **Agent/evaluation:** tool-side authorization/data-access tests; SDK dependency, tracing, retention and egress review before runtime adoption.
+6. **OCR/models:** exact Tesseract/traineddata release and terms; real CER/WER evaluation in an isolated environment; lawful Marwari support assessment; separate Gemma weight terms. `mar` is Marathi, not Marwari.
+7. **Conversion/privacy:** expanded multilingual/OCR redaction evaluation, transitive dependency/licence/advisory review and sandboxed conversion tests. Current synthetic redaction is not DLP.
+8. **Architecture:** current maintenance/advisory checks, threat-model validation, backup restoration and rollback exercise.
 
-## Completion boundary
+## Next actions
 
-All eight workstreams remain **in progress**. Four current PR #131 automated workflows pass, but the programme is not complete. The 5–10 working-day planning estimate is conditional on primary-source review, current-head re-tests and security/operational evidence closing without new blockers; it is not a guarantee.
+- Use primary, source-dated public evidence to resolve missing source/provenance fields; preserve unknowns and never infer non-filing.
+- Complete the Workstream 2 report and expanded synthetic evaluation without introducing unreviewed dependencies.
+- Close operational security evidence for upload isolation, tool authorization, telemetry/retention, rollback and backup restore.
+- Re-fetch exact main/PR SHAs and workflows before every further edit. Attach evidence to exact commits and keep the programme matrix current.
+- Do not mark a workstream complete until its exit evidence is reproducible. All eight remain in progress; Finder acceptance remains a separate later phase.
