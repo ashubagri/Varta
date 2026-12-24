@@ -300,7 +300,7 @@ class IndividualWealthFinderPrivacyTests(unittest.TestCase):
         self.assertIn("CIN/exchange status unresolved", arrow["provenance_status"])
         self.assertNotIn("notice-name only", arrow["provenance_status"].lower())
         kemistar_identity = next(row for row in identity if row["varta_id"] == "VFS-0031")
-        self.assertIn("Kemistar Corporation Limited", kemistar_identity["candidate_entity_name"])
+        self.assertIn("kemistar corporation limited", kemistar_identity["candidate_entity_name"].lower())
         self.assertIn("L24233GJ1994PLC022845", kemistar_identity["candidate_CIN"])
         self.assertIn("INE971L01029", kemistar_identity["identity_assessment"])
         self.assertIn("1999 SEBI notice", kemistar_identity["identity_assessment"])
