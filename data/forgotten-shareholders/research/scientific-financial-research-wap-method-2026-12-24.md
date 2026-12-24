@@ -35,7 +35,7 @@ If using the Trend7-style daily export, the expected price fields are `DataTime`
 
 ## 4. Calculation specification
 
-Let (W_t) be the daily WAP (`VAvg`) for trading session (t).
+Let `W_t` be the daily WAP (`VAvg`) for trading session `t`.
 
 ### Simple moving average
 
@@ -49,15 +49,13 @@ SMA_n(t)=\frac{1}{n}\sum_{i=0}^{n-1}W_{t-i}
 \alpha=\frac{2}{n+1},\qquad EMA_n(t)=\alpha W_t+(1-\alpha)EMA_n(t-1)
 ]
 
-Seed the first EMA value with the arithmetic mean of the first (n) valid WAP observations. Thereafter apply the recurrence in chronological session order.
+Seed the first EMA value with the arithmetic mean of the first `n` valid WAP observations. Thereafter apply the recurrence in chronological session order.
 
 ### Example screen logic
 
 If the selected screen uses a 50/100-session trend filter, evaluate:
 
-[
-W_t > EMA_{50}^{WAP}(t) > EMA_{100}^{WAP}(t)
-]
+`W_t > EMA50_WAP(t) > EMA100_WAP(t)`
 
 Do not silently retain a legacy `Close > EMA50 > EMA100` condition when the EMA inputs are WAP-derived. The compared current price must also be WAP for this consistently WAP-based rule.
 
@@ -69,7 +67,7 @@ Any additional RSI, ADX, volume, delivery, or weekly condition must have its own
 2. Reject duplicate instrument/session keys; do not average duplicate rows automatically.
 3. Require chronological ordering and a declared exchange calendar. Do not synthesize missing sessions.
 4. If WAP is missing, mark the indicator unavailable for that session/window. **Never substitute daily Close, Open, High, Low, a previous WAP, or an external guessed price.**
-5. Do not calculate an (n)-session average until (n) valid WAP observations exist.
+5. Do not calculate an `n`-session average until (n) valid WAP observations exist.
 6. Keep adjusted and unadjusted series separate. A corporate-action adjustment must be sourced, dated and reproducible.
 7. Where same-basis OHLC is available, flag a WAP outside the day's Low–High range for review; do not auto-correct it.
 8. Preserve the raw source file and hash. All transformations must be reproducible from that immutable input.
