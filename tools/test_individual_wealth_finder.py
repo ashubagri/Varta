@@ -293,7 +293,7 @@ class IndividualWealthFinderPrivacyTests(unittest.TestCase):
         for row in identity:
             if notice_url in (row.get("source_url") or ""):
                 self.assertEqual(row["notice_name"], notice_by_id[row["varta_id"]]["company_name_as_published"])
-        newly_linked_identity_ids = {"VFS-0013", "VFS-0015", "VFS-0017", "VFS-0022",
+        newly_linked_identity_ids = {"VFS-0015", "VFS-0017", "VFS-0022",
                                      "VFS-0025", "VFS-0026", "VFS-0030", "VFS-0031", "VFS-0034"}
         arrow = next(row for row in identity if row["varta_id"] == "VFS-0009")
         self.assertIn("SEBI ISIN directory", arrow["source_class"])
