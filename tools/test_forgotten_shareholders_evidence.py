@@ -278,6 +278,7 @@ class ForgottenShareholdersEvidenceTests(unittest.TestCase):
                 limits = (row.get("what_it_does_not_prove") or "").lower()
                 self.assertTrue(any(term in limits for term in (
                     "not an investor-level", "does not establish any particular holder",
+                    "does not independently establish any individual",
                     "does not establish individual", "does not establish any individual's", "not an individual"
                 )), row)
             self.assertTrue((row.get("source_url") or "").startswith("https://"), row)
@@ -1317,6 +1318,8 @@ class ForgottenShareholdersEvidenceTests(unittest.TestCase):
                 self.assertIn("verify exact legal name/cin", limits, row)
             elif "do not silently correct or merge" in limits:
                 self.assertIn("do not silently correct or merge", limits, row)
+            elif "still obtain mca certified cin/name history" in limits:
+                self.assertIn("before asserting complete legal continuity", limits, row)
             else:
                 self.assertIn("historical", limits, row)
             self.assertTrue(any(term in row["limitations"].lower() for term in ("does not establish", "does not prove", "no cin", "unverified", "not a current compliance finding", "does not identify", "verify legal identity before merge", "preserve as unresolved", "legal suffix/cin not supplied", "name spacing differs", "do not silently correct or merge", "before asserting complete legal continuity")), row)
