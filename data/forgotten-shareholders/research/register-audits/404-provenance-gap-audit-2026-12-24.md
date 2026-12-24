@@ -28,7 +28,7 @@ The companion CSV `404-provenance-gap-register-2026-12-24.csv` lists every affec
 
 ## Additional exceptions retained
 
-- **HLE-0061:** `historical-listing-evidence.csv` has a blank optional `last_reviewed` field. The row has CSE primary source URLs and a 2026-12-15 review date in adjacent evidence context, but the dedicated field remains blank. Do not auto-fill it without recording the exact review event and reviewer.
+- **HLE-0061:** `historical-listing-evidence.csv` has a blank optional `last_reviewed` field. Source publication/effective dates are present, but they are not a substitute for a recorded review date. Preserve the blank until a dated review event and reviewer are actually recorded.
 - **VFS-0116 / SEC-0070:** the CSE scrip 15210 observation and the same-name SEBI ISIN directory entry `INE545401015` are separate source observations. No primary issuer/depository bridge currently proves they are the same security. Keep the ISIN-to-scrip relationship unresolved; do not join or promote it to verified lineage.
 
 ## Reproducibility
