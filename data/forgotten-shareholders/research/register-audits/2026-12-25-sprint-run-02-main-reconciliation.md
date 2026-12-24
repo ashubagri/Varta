@@ -41,3 +41,36 @@ The prior chat update's claim that the live main SHA was `b4d6d971c13e9400bd7996
 ## Next action
 
 Reconcile the 16/331/336 CSV counts against the newer research PR branches and audit notes. Keep all rows unresolved where source evidence is incomplete. Parse the canonical issuer/RTA contact register directly before publishing aggregate status counts. Run exact-head CI for any data-changing PR and preserve Draft state.
+
+
+## Run-02 exact follow-up — 25-Dec-2026 03:57 Asia/Kolkata
+
+The canonical RTA directory was directly parsed from current main:
+- File: `data/forgotten-shareholders/issuer-rta-contact-directory.csv`
+- Blob SHA: `8def81bc50a8053e4917d1d830a87a2a487d9555`
+- Rows: 71
+- Verified: 2
+- Pending: 68
+- Conflict: 1
+- Not applicable: 0
+
+This is the directory's exact `verification_status` tally. It does not count the separate historical RTA-evidence ledger as current appointments. No RTA status changed.
+
+The current-main issuer-year CSV was reparsed in full (not inferred from this note): 352 rows; status groups are 16 Reviewed, 331 Not yet checked, five Restricted / login or paid access required; raw blank `document_url` count 336 and populated count 16. The five restricted rows remain restricted, not marked not-filed. No row is marked Not applicable in this register. The previously cited VFS-0041 note figures (27/317/3/325) are not reproduced by this main snapshot and remain a branch/note reconciliation issue.
+
+## Exact-head Actions recheck
+
+- PR #142 head `473a9df1872ca394cf1ce1f73fb25b5f91132f3f`: site-check run 51672040178 **success**.
+- PR #148 head `484df068e1ae584d3165c6a29c39a8bf5bb9c41b`: no pull_request workflow run returned for that exact SHA; do not call CI passed.
+- PR #149 head `7fb7b7ea946fc3f28c10ab49e256b83cae106d0b`: site-check run 51670589296 **failure**.
+- PR #147 head `28b06f32cf6f31167d21bbf62c9fd3cdc1af5394`: site-check run 51669159517 **failure**.
+- PR #146 head `e65fbd1bcbdb99083523ab843e21feaafb0f634d`: site-check run 51664841059 **failure**.
+- PR #145 head `602df6f98f7ed8d4a50436cf831a1f0bbdfb0a28`: site-check run 51661416977 **failure**.
+- PR #144 head `3cb74f11368fdfcb9775e6fd44c346b50316ead1`: site-check run 51651795964 **failure**.
+- PR #150 head `14f9ce992fb5e34685684a89483263e092a84acb`: site-check run 51677743480 **failure**; CodeQL run 51677740616 **success**; mirror run 51677738797 **success**.
+
+The PR #150 site-check job ran 179 Python tests and failed nine assertions. Confirmed examples: security-history row count 139 versus stale expected 120; company-name successor rows 14 versus expected 12; structural aggregate 2,706 versus expected 2,838; VFS-0038 historical liquidation crosswalk assertion; SEC-0130 missing VARTA ID; and VFS-0009 provenance assertion. This is a pre-existing/current-main data-quality baseline, not a reason to weaken tests or delete evidence. HTML/browser validation was not reached after the Python test failure.
+
+## Run-02 decision
+
+No additional issuer-level evidence was safely promoted in this reconciliation-only pass. PR #150 remains Draft and unmerged; no main write, merge, deployment, issuer status change, or personal-data ingestion occurred. Next work should be a genuinely new, non-overlapping primary-source annual-report review with page-level findings, not another count-only batch.
