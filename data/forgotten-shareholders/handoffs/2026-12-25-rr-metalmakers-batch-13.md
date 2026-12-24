@@ -50,7 +50,10 @@ The one RTA conflict remains unresolved. No RTA status was forced to resolve tha
 
 ## Exact branch / workflow
 
-To be completed after commit and exact-head workflow lookup. Keep the PR Draft and do not merge or deploy.
+- Final branch head at this handoff update: `1135589f930685c5751fcb1977b9bafd3dc3477f` (the handoff update itself will advance this SHA).
+- Draft PR: https://github.com/ashubagri/Varta/pull/148.
+- Exact-head workflow lookup for `1135589f930685c5751fcb1977b9bafd3dc3477f` returned no runs yet; CI is pending, not passed.
+- No local tests were run. Keep the PR Draft; do not merge or deploy.
 
 ## Next steps
 
