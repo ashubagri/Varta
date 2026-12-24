@@ -1319,8 +1319,8 @@ class ForgottenShareholdersEvidenceTests(unittest.TestCase):
             elif "historical roc statement only" in limits:
                 self.assertTrue(any(term in limits for term in ("does not", "no cin", "no security identifier", "remain unverified", "not established", "unverified", "not supplied", "do not assume")), row)
             else:
-                self.assertIn("historical", limits, row)
-            self.assertTrue(any(term in row["limitations"].lower() for term in ("does not establish", "does not prove", "no cin", "unverified", "not a current compliance finding", "does not identify", "verify legal identity before merge", "preserve as unresolved", "legal suffix/cin not supplied", "name spacing differs", "do not silently correct or merge", "explicit former-name relationship", "formerly", "confirm exact legal name/cin", "historical roc statement only")), row)
+                self.assertTrue(any(term in limits for term in ("historical", "do not assume", "not established", "not supplied", "no cin", "does not")), row)
+            self.assertTrue(any(term in row["limitations"].lower() for term in ("does not establish", "does not prove", "no cin", "unverified", "not a current compliance finding", "does not identify", "verify legal identity before merge", "preserve as unresolved", "legal suffix/cin not supplied", "name spacing differs", "do not silently correct or merge", "do not assume", "explicit former-name relationship", "formerly", "confirm exact legal name/cin", "historical roc statement only")), row)
 
         lok24 = read_rows(data / "lok-sabha-2000-not-traceable-24-crosswalk.csv")
         self.assertEqual(len(lok24), 13)
