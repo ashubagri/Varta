@@ -33,3 +33,8 @@ python -m unittest discover -s tools/varta_research/tests -v
 ```
 
 All test fixtures are synthetic. Do not place PAN, Aadhaar, folio, DP/client IDs, signatures, bank details or private shareholder documents in this package or commit them to GitHub.
+
+
+### Candidate-classifier evaluation (synthetic only)
+
+`evaluate_candidate_classifier()` requires an explicit expected label (or `None`) for every case, rejects malformed/unknown labels, and reports per-class precision/recall together with abstention count/rate, candidate coverage and selective accuracy. This prevents an abstaining classifier from appearing effective merely because accepted candidates are measured without showing how many cases were declined. The output contains metrics only, not fixture text. It remains a rule-based synthetic baseline, not a trained or validated model.
