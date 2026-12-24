@@ -210,7 +210,7 @@ class IndividualWealthFinderPrivacyTests(unittest.TestCase):
             "issuer-year-coverage.csv": 352,
             "issuer-rta-contact-directory.csv": 71,
             "issuer-rta-contacts.csv": 5,
-            "issuer-rta-evidence.csv": 10,
+            "issuer-rta-evidence.csv": 11,
             "issuer-verification-register.csv": 136,
             "bse-2017-delisting-55.csv": 55,
             "bse-2023-compulsory-delisting-73.csv": 73,
@@ -245,7 +245,7 @@ class IndividualWealthFinderPrivacyTests(unittest.TestCase):
                 self.assertEqual(len(rows), len({tuple(sorted(row.items())) for row in rows}),
                                  "Exact duplicate full rows must be reviewed, not silently retained")
                 total_rows += len(rows)
-        self.assertEqual(total_rows, 2864)
+        self.assertEqual(total_rows, 2865)
 
 
     def test_bhuvan_and_blue_diamond_have_separate_issuer_ids(self):
