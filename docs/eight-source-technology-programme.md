@@ -279,3 +279,36 @@ No new integration is approved. No dependency/model/API/hosted service was insta
 
 ### Precision correction — GitHub permission metadata
 The repository metadata's `permissions` object describes the authenticated GitHub principal's repository permissions (admin/maintain/push/pull/triage); it does **not**, by itself, prove the connector token/app's effective OAuth/App scopes or every endpoint permission. Treat connector-scope and branch-protection verification as unresolved until independently evidenced. The branch-scoped update in this run used the existing GitHub connector action; no merge, deployment, settings change or secret operation was performed.
+
+## Scheduled verification handoff — 2026-12-24 06:09 IST
+
+### Exact repository and PR state
+- Re-fetched production main commit: 28dd4cfd42024044f71437b6bbca292653bd181e. Main README blob: a2ecb93982d89e885e6028c9d3b165da0bf86b1a; it continues to state that no open-source licence has been selected for VARTA.
+- PR #131 remains open and Draft. Latest verified research-branch commit inspected: 763f82cb76ea997093e792a8103b1669d5d2c218; programme file blob before this handoff: 7761f5bb5783e5efb180b9875e08f3a92d91d0da. No PR merge.
+- PR #132 remains open and Draft at 6d431efe95dfe0d6864aeed6a27df46587dec736; no PR merge.
+- Main does not contain docs/eight-source-technology-programme.md; the programme record remains isolated on PR #131.
+
+### Exact-SHA workflow recheck
+For PR #131 commit 763f82cb76ea997093e792a8103b1669d5d2c218:
+- Research static checks 51464993910: success.
+- OSV dependency advisory scan 51464993919: success.
+- Site checks 51464993818: success.
+- Isolated PDF worker sandbox 51464993790: cancelled.
+
+The cancelled PDF sandbox is not a pass. It leaves this run without fresh PDF-worker validation. The other three results are exact-SHA automated checks, not security sign-off. PR #132 exact-head site check 51381148435 remains failed; no retry or edit was made.
+
+### Current public name-collision check
+A fresh web search surfaced unrelated agricultural IoT VARTA, Vapra Shiksha's Vapra Varta security community, and the unrelated Indic-language Vārta news dataset/model. These are not VARTA issuer-evidence components. The dataset card's generic cc label is insufficient to determine exact reuse rights. Quarantine all such matches; no repository, dataset, model, code or content was downloaded or adopted.
+References: https://gramdisha.org/iot-agritech-smallholders/ ; https://www.vaprashiksha.com/ ; https://huggingface.co/datasets/rahular/varta
+
+### Safe-work decision
+No code or dependency was changed in this run. The available evidence supports a documentation-only handoff: the PDF sandbox check was cancelled, and unresolved Workstream 1 issues (404 rows without URL values, VFS-0116 semantic mapping, HLE-0061 optional-field omission, publisher authority and freshness) cannot be responsibly resolved by inventing metadata or changing source rows. A code slice without a verified local execution/test path would weaken the fail-closed gate. Existing synthetic/offline implementations remain in the research PR; no new integration is approved.
+
+### Next measurable actions
+1. Obtain a completed PDF sandbox result on the current exact PR head without broadening permissions or using production data.
+2. Continue Workstream 1 with row-level review of the 404 missing-URL cohort and VFS-0116; missing URL values are not evidence of non-filing.
+3. Verify publisher authority and retrieval freshness separately from structural schema validity.
+4. Obtain independent evidence for branch protection/rulesets and backup/restore; current connector evidence does not establish these controls.
+5. Keep OpenAI runtime, Gemma weights, Tesseract binaries/traineddata, MarkItDown and Presidio quarantined until each component's complete assessment and mitigations are verified.
+
+Programme state: all eight workstreams remain partial; none is complete. Finder acceptance remains open and preserved. Independent human review remains deferred at the user's request. No Investor Recovery Workspace, production deployment, production integration or merge is authorised.
