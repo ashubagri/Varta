@@ -210,7 +210,7 @@ class IndividualWealthFinderPrivacyTests(unittest.TestCase):
             "issuer-year-coverage.csv": 352,
             "issuer-rta-contact-directory.csv": 71,
             "issuer-rta-contacts.csv": 5,
-            "issuer-rta-evidence.csv": 7,
+            "issuer-rta-evidence.csv": 8,
             "issuer-verification-register.csv": 136,
             "bse-2017-delisting-55.csv": 55,
             "bse-2023-compulsory-delisting-73.csv": 73,
@@ -245,7 +245,7 @@ class IndividualWealthFinderPrivacyTests(unittest.TestCase):
                 self.assertEqual(len(rows), len({tuple(sorted(row.items())) for row in rows}),
                                  "Exact duplicate full rows must be reviewed, not silently retained")
                 total_rows += len(rows)
-        self.assertEqual(total_rows, 2860)
+        self.assertEqual(total_rows, 2861)
 
 
     def test_bhuvan_and_blue_diamond_have_separate_issuer_ids(self):
@@ -307,8 +307,14 @@ class IndividualWealthFinderPrivacyTests(unittest.TestCase):
             self.assertTrue(all("notice-name only" in (row.get("provenance_status") or "").lower()
                                 for row in notice_rows), varta_id)
 
+        chirau = next(row for row in verification if row["varta_id"] == "VFS-0013")
+        self.assertEqual(chirau["candidate_CIN"], "L92100DL1994PLC059093")
+        self.assertIn("Crystal Business System Limited", chirau["source_assessment"])
+        self.assertIn("security/ISIN continuity", chirau["source_assessment"])
+        self.assertNotIn("notice-name only", chirau["source_assessment"].lower())
+
         newly_linked_verification_ids = {
-            "VFS-0009", "VFS-0013", "VFS-0015", "VFS-0017", "VFS-0022", "VFS-0025",
+            "VFS-0009", "VFS-0015", "VFS-0017", "VFS-0022", "VFS-0025",
             "VFS-0026", "VFS-0030", "VFS-0031", "VFS-0034",
             *{f"VFS-{n:04d}" for n in range(49, 71)}
         }
