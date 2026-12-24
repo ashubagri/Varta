@@ -1324,10 +1324,11 @@ class ForgottenShareholdersEvidenceTests(unittest.TestCase):
             elif "abbreviated name variant" in (row.get("match_type") or "").lower():
                 self.assertIn("confirm exact legal name/cin", limits, row)
             elif "spelling variant" in (row.get("match_type") or "").lower():
-                self.assertIn("do not assume", limits, row)
+                self.assertTrue("do not assume" in limits or "preserve discrepancy" in limits, row)
+                self.assertTrue("verify" in limits or "primary identity evidence" in limits, row)
             else:
                 self.assertIn("historical", limits, row)
-            self.assertTrue(any(term in row["limitations"].lower() for term in ("does not establish", "does not prove", "no cin", "unverified", "not a current compliance finding", "does not identify", "verify legal identity before merge", "preserve as unresolved", "legal suffix/cin not supplied", "name spacing differs", "do not silently correct or merge", "before asserting complete legal continuity", "confirm exact legal name/cin", "does not alone prove", "do not assume")), row)
+            self.assertTrue(any(term in row["limitations"].lower() for term in ("does not establish", "does not prove", "no cin", "unverified", "not a current compliance finding", "does not identify", "verify legal identity before merge", "preserve as unresolved", "legal suffix/cin not supplied", "name spacing differs", "do not silently correct or merge", "before asserting complete legal continuity", "confirm exact legal name/cin", "does not alone prove", "do not assume", "preserve discrepancy")), row)
 
         lok24 = read_rows(data / "lok-sabha-2000-not-traceable-24-crosswalk.csv")
         self.assertEqual(len(lok24), 13)
