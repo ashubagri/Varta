@@ -5,7 +5,7 @@
 **Production baseline:** `28dd4cfd42024044f71437b6bbca292653bd181e`  
 **Status:** Isolated research/documentation branch; PR #134 is open as Draft; not merged; not deployed.
 **PR:** https://github.com/ashubagri/Varta/pull/134
-**Pre-handoff refresh head:** `2925274f5fccfea67d11fbdd571adfcb0403205e`.
+**Last fully content-validated head before this handoff refresh:** `1954801f74bd3cee84606c4c6458f66300fe5a8e`.
 
 ## Completed in this batch
 
@@ -39,6 +39,7 @@
 - `issuer-rta-contact-directory.csv`: blob `8def81bc50a8053e4917d1d830a87a2a487d9555`
 - `market-data-integration-contract.md`: blob `d7df344852f20e33afbe97e0c9da66ffa6b4d6da`
 - Base `main`: `28dd4cfd42024044f71437b6bbca292653bd181e`
+- Repository branch-protection endpoint reports `protected: false`; do not claim enforced review/check protection is active.
 
 ## Exact remediation commits
 
@@ -49,6 +50,7 @@
 - Audit count correction: `de14d2b3e3e0071609887cc894175ad9027063a5`
 - WAP formula rendering correction: `8687549c26c668b0b39cf48c114797203c705350`
 - HLE-0061 wording correction: `2925274f5fccfea67d11fbdd571adfcb0403205e`
+- Final formula-delimiter cleanup: `1954801f74bd3cee84606c4c6458f66300fe5a8e`
 
 ## Tests / validation
 
@@ -56,7 +58,7 @@
 - Reconciled gap count: 404 = 336 + 68.
 - Synthetic WAP formula arithmetic checked manually in the report.
 - No code execution test is claimed; no empirical financial calculation was possible without authorised input data.
-- Exact-head GitHub Actions run for pre-handoff head `2925274f5fccfea67d11fbdd571adfcb0403205e`: site checks queued; PR gate queued; GitLab mirror pending at last observation. These are not passes. Re-fetch after the handoff refresh commit.
+- Exact-head GitHub Actions runs for content head `1954801f74bd3cee84606c4c6458f66300fe5a8e`: [site checks 51545765992](https://github.com/ashubagri/Varta/actions/runs/51545765992) queued; [PR gate 51545759183](https://github.com/ashubagri/Varta/actions/runs/51545759183) queued; [GitLab mirror 51545759064](https://github.com/ashubagri/Varta/actions/runs/51545759064) pending. These are not passes. Re-fetch after this handoff refresh commit.
 
 ## Blockers / next steps
 
