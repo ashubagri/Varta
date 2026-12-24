@@ -238,3 +238,34 @@ A public search surfaced a separate multilingual news headline-generation datase
 3. Continue PR #131's component-by-component supply-chain, licence, provenance, container, network, secrets and privacy assessment. Its prior green checks are not adoption approval.
 4. Resolve the accidental programme-document write on main through a correction PR that passes the exact-head full suite.
 5. Keep PR #131/#132 unmerged absent explicit approval; keep Investor Recovery Workspace blocked and Finder acceptance gates unchanged.
+
+
+## 12. Run 6 checkpoint — 2026-12-24 19:01 IST
+
+### Fresh repository and PR verification
+- Re-fetched repository metadata: public `ashubagri/Varta`, default branch `main`; repository owner `ashubagri`; no top-level licence surfaced in repository metadata.
+- Main remains `69cff183e8f3f744c57cd1fd329d9d521db09d03`. Main programme-document blob remains `5d0cdd44500044c61bd850c8e0c9930ccc5cdb26`; the accidental write is still present and not corrected.
+- PR #143 remains open/Draft, base main SHA `69cff183e8f3f744c57cd1fd329d9d521db09d03`, head `1124fa25cb0c3d9d6aafc40462557785ebb5d23d`, branch `research/eight-source-handoff-2026-12-24-run3`; document blob at that head `75ab3ae27b7ff53a6946dbc309a2316011436ac9` before this checkpoint.
+- PR #131 remains open/Draft, head `2a2e40bcf1c8f7ab39dfaa8fb96d4b486596320b`; PR #132 remains open/Draft, head `6d431efe95dfe0d6864aeed6a27df46587dec736`. Neither is merged. Their exact-head site checks respectively passed (run `51537248130`) and failed (run `51381148435`). No merge approval is inferred.
+- PR #136 remains open/Draft at `e3020b7e47cc7c8a8822083a4549c1615ef76339`; PR #141 remains open/non-draft at `0eefe17bedc7ea0808863e211ade6f1627f5ca0a`. No PR was merged in this run.
+
+### Exact-SHA workflow evidence
+- PR #143 exact head `1124fa25cb0c3d9d6aafc40462557785ebb5d23d`: VARTA site checks run `51586751715`, job `159441945617`, failed. The compile step ran the 179-test Python suite; 9 failures remain: event count 14 vs 12; security-history count 139 vs 120; aggregate rows 2,706 vs 2,838; VFS-0038 crosswalk assertion; SEC-0130 missing VARTA ID; VFS-0009 notice-only provenance; and further source/register assertions. OGD preflight succeeded. Do not edit expected values without source reconciliation.
+- The same failure log confirms the site workflow checks out the PR merge ref `99bcb26fa3ec67af28d91d19c782f107569ab71f` (merge of PR head into main) and runs Python 3.12. The job's checkout uses `persist-credentials: true`; GITHUB_TOKEN permissions displayed in the log are Contents: read and Metadata: read. This is a workflow observation only, not a full workflow security approval.
+- Exact main SHA `69cff183e8f3f744c57cd1fd329d9d521db09d03` has a successful Individual Wealth Finder live-browser acceptance workflow run `51546818550`, job `159308914987`. Its log confirms Pages deployment for that exact SHA (deploy job in run `51546816060`) and a pass for Forgotten Shareholders → Finder click-through, 390px mobile and 1366px desktop layouts, official links, Hindi/Marwari, synthetic clue privacy, no URL/storage/cookie/network leakage, and clear/reset.
+- This successful live-browser job does **not** make the main site-check workflow green: main site checks remain failed at run `51546818473`. Treat the live-browser result as one acceptance component only; it does not close the 39-register source audits, all provenance/lineage gates or the complete 14-scenario matrix.
+- A separate Node.js 20 deprecation warning remains in the site workflow actions; it is a maintenance issue, not shown as the cause of the nine Python test failures.
+
+### Safe-work decision
+- Read-only GitHub verification and workflow-log review completed. No repository source code, workflow, dependency, model, dataset or service was installed, cloned, executed locally, imported or connected.
+- No production deployment was triggered. The Pages deployment referenced above predates this run and was only verified from the exact-SHA live acceptance log.
+- No investor data or credentials processed; no claims, emails or registrar contact; no main write; no merge.
+- No new implementation slice is certified: the exact-head programme PR suite remains failing. Documentation handoff only.
+- All eight workstreams remain open; Investor Recovery Workspace remains blocked. Finder acceptance remains incomplete despite the one successful live-browser run.
+
+### Next steps
+1. Reconcile each of the nine failing evidence assertions against the actual source records and provenance; preserve unresolved identities and conflicts.
+2. Review workflow token persistence and action pinning in a dedicated threat assessment before modifying workflows; do not change deployment behavior without authorization.
+3. Complete the component-by-component PR #131 security review across dependency graph, licence, container, network, secrets, parser, prompt injection and privacy/retention.
+4. Correct the accidental main documentation write only through a separately reviewed correction that passes exact-head site checks.
+5. Keep PR #131/#132 unmerged without explicit user approval, and retain the eight-workstream and Finder acceptance gates.
