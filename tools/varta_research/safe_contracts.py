@@ -60,15 +60,43 @@ def classify_document_candidate(text: str) -> dict[str, Any]:
             "status": "candidate_only", "matched_signals": hits}
 
 
-def evaluate_candidate_classifier(cases: list[dict[str, str]]) -> dict[str, Any]:
-    """Compute per-label precision/recall on labelled synthetic evaluation cases."""
-    labels = sorted({case["expected"] for case in cases if case.get("expected")})
+def evaluate_candidate_classifier(cases: list[dict[str, str | None]]) -> dict[str, Any]:
+    """Evaluate labelled synthetic cases, including abstention and selective accuracy.
+
+    Every case must explicitly provide text and an expected label. Use expected=None
+    for a negative/unclassified example. Metrics never include source text.
+    """
+    if not isinstance(cases, list) or not cases:
+        raise ValueError("at least one labelled synthetic evaluation case is required")
+    labels = sorted(_RULES)
+    validated: list[tuple[str, str | None]] = []
+    for index, case in enumerate(cases):
+        if not isinstance(case, dict):
+            raise TypeError(f"case {index} must be an object")
+        if "text" not in case or not isinstance(case["text"], str):
+            raise ValueError(f"case {index} requires text as a string")
+        if "expected" not in case:
+            raise ValueError(f"case {index} requires an explicit expected label or None")
+        expected = case["expected"]
+        if expected is not None and expected not in _RULES:
+            raise ValueError(f"case {index} has an unsupported expected label")
+        validated.append((case["text"], expected))
+
     metrics: dict[str, dict[str, int | float]] = {}
+    abstention_count = candidate_count = correct_candidate_count = 0
+    for text, actual in validated:
+        predicted = classify_document_candidate(text)
+        if predicted["status"] == "abstain":
+            abstention_count += 1
+            guess = None
+        else:
+            candidate_count += 1
+            guess = predicted["candidate_type"]
+            correct_candidate_count += int(guess == actual)
     for label in labels:
         tp = fp = fn = 0
-        for case in cases:
-            predicted = classify_document_candidate(case.get("text", ""))
-            actual = case.get("expected")
+        for text, actual in validated:
+            predicted = classify_document_candidate(text)
             guess = predicted["candidate_type"] if predicted["status"] == "candidate_only" else None
             tp += int(guess == label and actual == label)
             fp += int(guess == label and actual != label)
@@ -78,8 +106,22 @@ def evaluate_candidate_classifier(cases: list[dict[str, str]]) -> dict[str, Any]
         metrics[label] = {"true_positive": tp, "false_positive": fp,
                           "false_negative": fn, "precision": round(precision, 4),
                           "recall": round(recall, 4)}
-    return {"case_count": len(cases), "labels": metrics,
-            "warning": "Synthetic baseline only; not a validated production model."}
+    total = len(validated)
+    return {
+        "case_count": total,
+        "labels": metrics,
+        "abstention_count": abstention_count,
+        "abstention_rate": round(abstention_count / total, 4),
+        "candidate_count": candidate_count,
+        "candidate_coverage": round(candidate_count / total, 4),
+        "selective_accuracy": round(
+            correct_candidate_count / candidate_count, 4
+        ) if candidate_count else 0.0,
+        "warning": (
+            "Synthetic baseline only. Coverage and selective accuracy describe "
+            "this labelled fixture set, not real-world or production performance."
+        ),
+    }
 
 
 def validate_page_evidence(record: dict[str, Any]) -> list[str]:
