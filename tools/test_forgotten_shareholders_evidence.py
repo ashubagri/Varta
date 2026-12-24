@@ -278,7 +278,7 @@ class ForgottenShareholdersEvidenceTests(unittest.TestCase):
                 limits = (row.get("what_it_does_not_prove") or "").lower()
                 self.assertTrue(any(term in limits for term in (
                     "not an investor-level", "does not establish", "does not independently establish", "does not prove",
-                    "not evidence", "not proof", "no individual"
+                    "not evidence", "not proof", "no individual", "does not explain"
                 )), row)
             self.assertTrue((row.get("source_url") or "").startswith("https://"), row)
             self.assertTrue((row.get("what_this_supports") or "").strip(), row)
@@ -1307,7 +1307,8 @@ class ForgottenShareholdersEvidenceTests(unittest.TestCase):
                 or "historical liquidation statement" in limits
                 or "explicit former-name relationship in parliamentary source" in limits
                 or "still obtain mca certified cin/name history" in limits
-                or "abbreviated name variant" in (row.get("match_type") or "").lower(),
+                or "abbreviated name variant" in (row.get("match_type") or "").lower()
+                or "spelling variant" in (row.get("match_type") or "").lower(),
                 row,
             )
             if "punctuation differs" in limits:
@@ -1322,9 +1323,11 @@ class ForgottenShareholdersEvidenceTests(unittest.TestCase):
                 self.assertIn("before asserting complete legal continuity", limits, row)
             elif "abbreviated name variant" in (row.get("match_type") or "").lower():
                 self.assertIn("confirm exact legal name/cin", limits, row)
+            elif "spelling variant" in (row.get("match_type") or "").lower():
+                self.assertIn("do not assume", limits, row)
             else:
                 self.assertIn("historical", limits, row)
-            self.assertTrue(any(term in row["limitations"].lower() for term in ("does not establish", "does not prove", "no cin", "unverified", "not a current compliance finding", "does not identify", "verify legal identity before merge", "preserve as unresolved", "legal suffix/cin not supplied", "name spacing differs", "do not silently correct or merge", "before asserting complete legal continuity", "confirm exact legal name/cin", "does not alone prove")), row)
+            self.assertTrue(any(term in row["limitations"].lower() for term in ("does not establish", "does not prove", "no cin", "unverified", "not a current compliance finding", "does not identify", "verify legal identity before merge", "preserve as unresolved", "legal suffix/cin not supplied", "name spacing differs", "do not silently correct or merge", "before asserting complete legal continuity", "confirm exact legal name/cin", "does not alone prove", "do not assume")), row)
 
         lok24 = read_rows(data / "lok-sabha-2000-not-traceable-24-crosswalk.csv")
         self.assertEqual(len(lok24), 13)
