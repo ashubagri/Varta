@@ -15,7 +15,7 @@
 
 ## Current branch counts
 
-- Annual-report coverage: 352 rows; 315 Not yet checked; 3 not applicable after dissolution; 29 reviewed. Raw blank document URLs: 323; 320 actionable missing report URLs after excluding the 3 not-applicable periods.
+- Annual-report coverage: 352 rows; 313 Not yet checked; 3 not applicable after dissolution; 31 reviewed. Raw blank document URLs: 321; 318 actionable missing report URLs after excluding the 3 not-applicable periods.
 - RTA directory: 71 rows; 7 verified; 62 pending; 1 conflict; 1 not applicable.
 - Issuer/RTA evidence: 11 rows.
 - Issuer security history: 140 rows, 0 exact duplicate full rows.
