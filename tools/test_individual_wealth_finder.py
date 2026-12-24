@@ -197,12 +197,12 @@ class IndividualWealthFinderPrivacyTests(unittest.TestCase):
             "issuer-dividend-disclosures.csv": 46,
             "iepf-public-disclosures.csv": 23,
             "corporate-action-history.csv": 8,
-            "company-name-successor-events.csv": 12,
+            "company-name-successor-events.csv": 14,
             "company-history-events.csv": 33,
             "company-identity-aliases.csv": 84,
             "issuer-alias-evidence-register.csv": 14,
             "issuer-identity-evidence.csv": 115,
-            "issuer-security-history.csv": 120,
+            "issuer-security-history.csv": 139,
             "historical-listing-evidence.csv": 63,
             "delisting-evidence-register.csv": 155,
             "iepf-issuer-filing-index.csv": 164,
@@ -210,7 +210,7 @@ class IndividualWealthFinderPrivacyTests(unittest.TestCase):
             "issuer-year-coverage.csv": 352,
             "issuer-rta-contact-directory.csv": 71,
             "issuer-rta-contacts.csv": 5,
-            "issuer-rta-evidence.csv": 6,
+            "issuer-rta-evidence.csv": 7,
             "issuer-verification-register.csv": 136,
             "bse-2017-delisting-55.csv": 55,
             "bse-2023-compulsory-delisting-73.csv": 73,
@@ -245,7 +245,7 @@ class IndividualWealthFinderPrivacyTests(unittest.TestCase):
                 self.assertEqual(len(rows), len({tuple(sorted(row.items())) for row in rows}),
                                  "Exact duplicate full rows must be reviewed, not silently retained")
                 total_rows += len(rows)
-        self.assertEqual(total_rows, 2838)
+        self.assertEqual(total_rows, 2860)
 
 
     def test_bhuvan_and_blue_diamond_have_separate_issuer_ids(self):
@@ -293,8 +293,12 @@ class IndividualWealthFinderPrivacyTests(unittest.TestCase):
         for row in identity:
             if notice_url in (row.get("source_url") or ""):
                 self.assertEqual(row["notice_name"], notice_by_id[row["varta_id"]]["company_name_as_published"])
-        newly_linked_identity_ids = {"VFS-0009", "VFS-0013", "VFS-0015", "VFS-0017", "VFS-0022",
+        newly_linked_identity_ids = {"VFS-0013", "VFS-0015", "VFS-0017", "VFS-0022",
                                      "VFS-0025", "VFS-0026", "VFS-0030", "VFS-0031", "VFS-0034"}
+        arrow = next(row for row in identity if row["varta_id"] == "VFS-0009")
+        self.assertIn("SEBI ISIN directory", arrow["source_class"])
+        self.assertIn("CIN/exchange status unresolved", arrow["provenance_status"])
+        self.assertNotIn("notice-name only", arrow["provenance_status"].lower())
         for varta_id in newly_linked_identity_ids:
             matching = [row for row in identity if row["varta_id"] == varta_id]
             self.assertTrue(matching, varta_id)
