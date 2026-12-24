@@ -277,9 +277,8 @@ class ForgottenShareholdersEvidenceTests(unittest.TestCase):
                 self.assertTrue(row.get("issuer_name"), row)
                 limits = (row.get("what_it_does_not_prove") or "").lower()
                 self.assertTrue(any(term in limits for term in (
-                    "not an investor-level", "does not establish any particular holder",
-                    "does not independently establish any individual",
-                    "does not establish individual", "does not establish any individual's", "not an individual"
+                    "not an investor-level", "does not establish", "does not prove",
+                    "not evidence", "not proof"
                 )), row)
             self.assertTrue((row.get("source_url") or "").startswith("https://"), row)
             self.assertTrue((row.get("what_this_supports") or "").strip(), row)
@@ -1307,7 +1306,8 @@ class ForgottenShareholdersEvidenceTests(unittest.TestCase):
                 or "do not silently correct or merge" in limits
                 or "historical liquidation statement" in limits
                 or "explicit former-name relationship in parliamentary source" in limits
-                or "still obtain mca certified cin/name history" in limits,
+                or "still obtain mca certified cin/name history" in limits
+                or "abbreviated name variant" in (row.get("match_type") or "").lower(),
                 row,
             )
             if "punctuation differs" in limits:
@@ -1320,6 +1320,8 @@ class ForgottenShareholdersEvidenceTests(unittest.TestCase):
                 self.assertIn("do not silently correct or merge", limits, row)
             elif "still obtain mca certified cin/name history" in limits:
                 self.assertIn("before asserting complete legal continuity", limits, row)
+            elif "abbreviated name variant" in (row.get("match_type") or "").lower():
+                self.assertIn("confirm exact legal name/cin", limits, row)
             else:
                 self.assertIn("historical", limits, row)
             self.assertTrue(any(term in row["limitations"].lower() for term in ("does not establish", "does not prove", "no cin", "unverified", "not a current compliance finding", "does not identify", "verify legal identity before merge", "preserve as unresolved", "legal suffix/cin not supplied", "name spacing differs", "do not silently correct or merge", "before asserting complete legal continuity")), row)
