@@ -382,3 +382,49 @@ A public search surfaced a separate multilingual news headline-generation datase
 4. Complete PR #131's item-specific 15-part supply-chain/licence/security review and stale-base reconciliation; do not merge #131 or #132 without explicit user approval.
 5. Assess GitHub Actions runtime deprecation and action pinning as a separate workflow security change before editing.
 6. Continue dependency-free synthetic validation only when a reproducible passing test can be demonstrated.
+
+
+## 10. Run 10 checkpoint — 2026-12-24 23:01 IST
+
+### Fresh repository state
+- Re-fetched repository metadata: public repository `ashubagri/Varta`, default branch `main`, no repository-level licence declared, Pages enabled.
+- Current main SHA remains `69cff183e8f3f744c57cd1fd329d9d521db09d03`; latest commit is unsigned and has parent `28dd4cfd42024044f71437b6bbca292653bd181e`.
+- Main programme document blob remains `5d0cdd44500044c61bd850c8e0c9930ccc5cdb26`. The accidental main-branch document write remains present; no main write was made in this run.
+- PR #143 current head re-fetched as `4344565ee3a49e630bfda02531b411d8845caacd`, base main `69cff183e8f3f744c57cd1fd329d9d521db09d03`, open/Draft/not merged. Current branch document blob before this update: `a6feda2384ed78475c96e5980ce0f7f7154266de`.
+- PR #131: head `2a2e40bcf1c8f7ab39dfaa8fb96d4b486596320b`, base `28dd4cfd42024044f71437b6bbca292653bd181e`, open/Draft/not merged; four exact-head workflows passed. Its stale base and outstanding 15-part security/licence assessment prevent approval.
+- PR #132: head `6d431efe95dfe0d6864aeed6a27df46587dec736`, base `28dd4cfd42024044f71437b6bbca292653bd181e`, open/Draft/not merged; exact-head site check failed.
+- PR #136: head `e3020b7e47cc7c8a8822083a4549c1615ef76339`, open/Draft/not merged; exact-head site check failed.
+- PR #141: head `0eefe17bedc7ea0808863e211ade6f1627f5ca0a`, open/non-Draft/not merged; exact-head site checks passed. Its diff changes two test files and adds a handoff; it is test-baseline repair only, not production data or Finder acceptance.
+- PR #142: head `51b1eb3c510deb79bf0c1a1dcfcee70943951f81`, open/Draft/not merged; exact-head site check failed.
+- PR #143: no merge; branch remains isolated. All PRs #131, #132, #136, #141, #142 and #143 are unmerged.
+
+### Exact-SHA workflow refresh
+- Main SHA `69cff183e8f3f744c57cd1fd329d9d521db09d03`: latest push-triggered site-check run `51546818473` failed; Pages build/deployment run `51546816060` succeeded; live Finder acceptance run `51546818550` succeeded. These are separate workflows; the green live-browser run does not override failing site CI or constitute final Finder acceptance.
+- PR #131 exact head: runs `51537247975`, `51537248009`, `51537248173`, `51537248130` all succeeded.
+- PR #132 exact head: run `51381148435` failed.
+- PR #136 exact head: run `51547000438` failed.
+- PR #141 exact head: run `51553232689` succeeded.
+- PR #142 exact head: run `51552160314` failed.
+- PR #143 exact head `4344565ee3a49e630bfda02531b411d8845caacd`: latest returned run `51626546127` failed. Job `159575117096`, “Validate HTML, links and mobile rendering”; step “Compile Python maintenance tools” failed, and downstream HTML/link/browser steps were skipped. Do not claim the current PR head is green. No logs URL was exposed by the jobs endpoint in this lookup; exact underlying traceback is not available from the returned job summary.
+- Workflow directory on main was re-fetched. Existing workflow files include `.github/workflows/individual-wealth-finder-live.yml` (blob `8f801b2c5cb1cf4327ebb9bd2256f4aeb747087c`), `mca-cse-ogd-issuer-research.yml` (blob `8f3d223f51269a75f9d72b73434c053dc23e7fba`), and others. No workflow was edited or triggered manually.
+- The latest main push results remain mixed: Pages and live-browser acceptance passed, while site checks failed. No new deployment was initiated.
+
+### Current public-source check — same-name candidates remain quarantined
+- Fresh search on 2026-12-24 reconfirmed Gram Disha Trust's separate agricultural VARTA project. Its public account describes IoT sensors, MQTT/Firebase data flow, an AI component and field deployment: https://gramdisha.org/iot-agritech-smallholders/. This reveals potential attack-surface categories (device identity, location/farm context, cloud transfer and AI inputs) only; it does not establish controls, security certification, exact component licences or suitability for shareholder records.
+- Fresh search reconfirmed the unrelated `rahular/varta` multilingual headline-generation corpus. Its Hugging Face dataset card declares CC-BY 4.0 in its “Misc” section and identifies Dailyhunt as the original source; the card metadata itself uses the shorthand `cc`. The separate Varta-T5 model card lists Apache-2.0. These declarations do not independently resolve all publisher rights, article-level restrictions, training-data provenance, maintenance, weight integrity, downstream terms or privacy obligations. Links: https://huggingface.co/datasets/rahular/varta ; https://huggingface.co/rahular/varta-t5 ; https://github.com/rahular/varta.
+- Disposition unchanged: these unrelated projects/data/models are quarantined. No clone, download, install, import, execution, inference, connection, permission grant or integration occurred.
+
+### Run 10 security and implementation decision
+- The only write in this run is a documentation-only update to the existing isolated PR #143 branch, using the fetched current blob SHA as an optimistic concurrency guard. No external dependency, model, dataset, API or hosted service was adopted.
+- Threat surface for this write is limited to repository Markdown content and the GitHub Contents API. The repository and branch identity were re-fetched; exact path and blob SHA were checked; no code is executed by this documentation change; no secrets or investor data are included; no workflow permissions or deployment settings are changed. The connected GitHub integration has broad repository access, so the write is restricted to the named PR branch and exact file SHA. GitHub telemetry and availability remain external dependencies; branch rollback is available through the PR history.
+- Residual risk: the connected app's broader permissions cannot be narrowed by this action, and the PR branch's failing workflow remains a blocker. Documentation change only; do not treat this as a tested software implementation.
+- No safe code slice was certified this run because the latest exact-head PR #143 workflow fails at Python compilation and its traceback was not exposed by the jobs summary. Do not invent a cause or bypass tests. Obtain the exact job log/traceback before modifying code.
+- No investor data, secrets, PAN/Aadhaar, OTP, bank, signature, folio/DP/client identifiers or private clues were processed or exposed. No claims, emails, registrar contact, CAPTCHA/login bypass, undocumented scraping or unlicensed market data activity occurred.
+- PR #131 and #132 remain unmerged without explicit user approval. No production deployment.
+
+### Next steps
+1. Obtain the full traceback for PR #143 run `51626546127` / job `159575117096`; fix only the demonstrated Python compilation/test issue in the isolated branch.
+2. Compare PR #141's two test-file changes against the failing #143/main baseline and source evidence; do not merge #141 or transplant changes without a reviewed diff and exact-SHA tests.
+3. Resolve PR #136 only after the correction passes the complete exact-head suite; keep main unchanged.
+4. Complete PR #131's item-specific 15-part assessment and stale-base review; keep #131/#132 protected.
+5. Do not start Investor Recovery Workspace. Keep all eight exit criteria and all Finder acceptance gates unchanged.
