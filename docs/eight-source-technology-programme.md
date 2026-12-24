@@ -351,3 +351,23 @@ A fresh public search again surfaced unrelated agricultural VARTA IoT and the In
 5. Preserve PR #131 and #132 as Draft and unmerged; main remains the only production source.
 
 Programme state: all eight workstreams remain incomplete. Finder acceptance remains preserved and open; independent human review remains deferred at the user's request. No Investor Recovery Workspace, merge, production integration, or deployment.
+
+
+## 24-Dec-2026 08:06 IST — scheduled run 11 handoff
+
+### Re-fetched repository state
+- Production `main`: `28dd4cfd42024044f71437b6bbca292653bd181e` (unchanged; latest commit dated 2026-12-23 13:36:39 UTC; GitHub reports unsigned commit).
+- PR #131: open, Draft, unmerged; base `main` at the production SHA above; head `research/varta-open-source-foundations` at `331792f9da0ae9fd919860582529b84187b00bb2`.
+- PR #132: open, Draft, unmerged; base `main` at the production SHA above; head `fix/finder-evidence-test-baseline` at `6d431efe95dfe0d6864aeed6a27df46587dec736`.
+- Main README blob fetched: `a2ecb93982d89e885e6028c9d3b165da0bf86b1a`; it explicitly states that VARTA has not selected an open-source licence. Do not imply VARTA source is open-source.
+
+### Exact-head workflow evidence (re-fetched this run)
+- PR #131 head `331792f9da0ae9fd919860582529b84187b00bb2`: site checks run `51484276979` success; research static checks `51484277010` success; dependency advisory scan `51484276910` success; isolated PDF worker sandbox `51484276962` success.
+- PR #132 head `6d431efe95dfe0d6864aeed6a27df46587dec736`: site checks run `51381148435` failure. Keep this repair separate; no merge.
+- These are observed PR-head results, not production-main acceptance. No workflow was triggered by this handoff update, and no test result is claimed for the new documentation commit.
+
+### Current blocker and safe next step
+The prior source-audit evidence remains the baseline: 39 CSV contracts, 2,465 rows, zero schema errors, 38 structural passes and one optional-field review flag; 404 rows in URL-bearing registers have no URL value. These are metadata gaps, not proof of missing filings. Next: resolve the optional-field issue, VFS-0116 semantic mapping and missing URL cohort only against primary, source-dated evidence; do not infer or fabricate URLs. Verify backup/restore and branch-protection controls through an authorised read-only route. Preserve all external OCR/model/conversion/agent integrations as deferred until complete security assessments and mitigations are verified.
+
+### Security boundary
+No dependency, model, dataset, agent runtime, hosted service or production component was installed, imported, executed or connected in this run. No investor data or credentials were used. No PR was merged and no deployment was initiated. All eight workstreams remain incomplete; Finder acceptance gates remain open; Investor Recovery Workspace remains blocked until all eight exit criteria pass.
