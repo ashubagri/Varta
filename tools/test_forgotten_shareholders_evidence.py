@@ -1298,6 +1298,7 @@ class ForgottenShareholdersEvidenceTests(unittest.TestCase):
                 or "name spacing differs" in limits
                 or "do not silently correct or merge" in limits
                 or "historical liquidation statement" in limits
+                or "do not assume" in limits
                 or "formerly" in limits
                 or "abbreviates" in limits
                 or "historical roc statement only" in limits,
@@ -1448,7 +1449,7 @@ class ForgottenShareholdersEvidenceTests(unittest.TestCase):
         route = next(row for row in routes if row.get("varta_id") == "VFS-0049")
         self.assertTrue(route["verification_status"].startswith("Pending"))
         self.assertEqual(route["rta_name"], "")
-        self.assertIn("no current issuer-specific RTA", route["scope_notes"].lower())
+        self.assertIn("no current issuer-specific rta", route["scope_notes"].lower())
 
         years = read_rows(DATA / "issuer-year-coverage.csv")
         work = [row for row in years if row.get("varta_id") == "VFS-0049"]
