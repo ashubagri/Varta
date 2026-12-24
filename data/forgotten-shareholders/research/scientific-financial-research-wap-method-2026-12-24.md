@@ -39,17 +39,13 @@ Let `W_t` be the daily WAP (`VAvg`) for trading session `t`.
 
 ### Simple moving average
 
-[
 `SMA_n(t) = (W_t + W_(t-1) + ... + W_(t-n+1)) / n`
-]
 
 ### Exponential moving average
 
-[
 `alpha = 2 / (n + 1)`
 
 `EMA_n(t) = alpha * W_t + (1 - alpha) * EMA_n(t-1)`
-]
 
 Seed the first EMA value with the arithmetic mean of the first `n` valid WAP observations. Thereafter apply the recurrence in chronological session order.
 
