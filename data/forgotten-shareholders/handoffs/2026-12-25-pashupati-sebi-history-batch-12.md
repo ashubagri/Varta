@@ -4,7 +4,7 @@
 **Repository:** `ashubagri/Varta`  
 **Base main SHA:** `69cff183e8f3f744c57cd1fd329d9d521db09d03`  
 **Branch:** `research/pashupati-sebi-history-triage-2026-12-25`  
-**PR:** To be opened as Draft after this commit.
+**PR:** [#146 — Draft, open, unmerged](https://github.com/ashubagri/Varta/pull/146).
 
 ## Fresh baseline recount
 
@@ -50,7 +50,8 @@ MCA 1994 registration list: https://www.mca.gov.in/Ministry/pdf/llpreg_1994.pdf
 - CSV update commit: `4c7545e5746f22a72f14db83a397d34a03d49b58`
 - Updated CSV blob: `c85c162652d6de074528ba036e49f01f86d77603`
 - Branch base: exact main SHA above.
-- Exact-head CI: pending PR creation; do not claim tests passed until workflow result is retrieved.
+- Exact PR head before this handoff refresh: `d69251b620c05bc2fa48e90ef878d43b515839d5`.
+- Exact-head workflow lookup after PR creation returned no workflow runs yet; CI is pending, not passed.
 - No local dependency installation or untrusted code execution.
 
 ## Blockers
@@ -64,7 +65,7 @@ MCA 1994 registration list: https://www.mca.gov.in/Ministry/pdf/llpreg_1994.pdf
 
 ## Next steps
 
-1. Run exact-head CI for this Draft research PR and inspect the Python compilation failure separately.
+1. Re-fetch PR #146's updated exact head and obtain its exact-SHA CI result; investigate any Python compilation failure rather than weakening assertions.
 2. Continue annual-report retrieval for the highest-value unchecked issuers using official issuer/exchange sources.
 3. Investigate the one RTA conflict without forcing a resolution.
 4. Keep the 39-register and Finder acceptance gates separate; no nationwide completeness claim.
