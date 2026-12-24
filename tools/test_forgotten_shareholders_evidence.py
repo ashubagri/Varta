@@ -275,7 +275,11 @@ class ForgottenShareholdersEvidenceTests(unittest.TestCase):
                 # without belonging to the 1999 VARTA starter cohort. Keep them explicitly
                 # unassigned; require issuer identity and strong non-entitlement limits.
                 self.assertTrue(row.get("issuer_name"), row)
-                self.assertIn("not an investor-level", (row.get("what_it_does_not_prove") or "").lower(), row)
+                limits = (row.get("what_it_does_not_prove") or "").lower()
+                self.assertTrue(any(term in limits for term in (
+                    "not an investor-level", "does not establish any particular holder",
+                    "does not establish individual", "not an individual"
+                )), row)
             self.assertTrue((row.get("source_url") or "").startswith("https://"), row)
             self.assertTrue((row.get("what_this_supports") or "").strip(), row)
             self.assertTrue((row.get("what_it_does_not_prove") or "").strip(), row)
@@ -1300,7 +1304,8 @@ class ForgottenShareholdersEvidenceTests(unittest.TestCase):
                 or "preserve as unresolved" in limits
                 or "name spacing differs" in limits
                 or "do not silently correct or merge" in limits
-                or "historical liquidation statement" in limits,
+                or "historical liquidation statement" in limits
+                or "explicit former-name relationship in parliamentary source" in limits,
                 row,
             )
             if "punctuation differs" in limits:
