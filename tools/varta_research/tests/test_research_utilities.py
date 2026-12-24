@@ -72,6 +72,15 @@ class WapMovingAverageTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "not a substitute for WAP"):
             daily_wap_moving_averages(pd.DataFrame({"Date": ["2026-01-01"], "Close": [10]}))
 
+    def test_duplicate_daily_dates_are_rejected(self):
+        frame = pd.DataFrame({
+            "Date": ["2026-01-01", "2026-01-01"],
+            "VAvg": [10, 20],
+            "Close": [100, 200],
+        })
+        with self.assertRaisesRegex(ValueError, "one observation per date"):
+            daily_wap_moving_averages(frame, windows=(2,))
+
     def test_missing_or_non_numeric_wap_is_rejected(self):
         for value in (None, "not-a-price"):
             frame = pd.DataFrame({"Date": ["2026-01-01"], "VAvg": [value], "Close": [10]})
