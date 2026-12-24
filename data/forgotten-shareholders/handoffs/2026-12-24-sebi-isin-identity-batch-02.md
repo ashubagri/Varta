@@ -1,41 +1,72 @@
-# Laptop handoff — SEBI ISIN identity batch 02
+# Laptop handoff — SEBI identity and annual-report retrieval batches 02–03
 
 Date: 2026-12-24  
 Repository: https://github.com/ashubagri/Varta  
 Base branch: `main`  
 Base SHA: `28dd4cfd42024044f71437b6bbca292653bd181e`  
-Working branch: `research/sebi-isin-identity-batch-2026-12-24`
+Working branch: `research/sebi-isin-identity-batch-2026-12-24`  
+Draft PR: https://github.com/ashubagri/Varta/pull/135
 
 ## Exact commits
 
-- `ab4800b669151a31fec1d30a0f45ee924b304a78` — updated four rows in `data/forgotten-shareholders/issuer-rta-contact-directory.csv`.
-- `7da69c1d53f56f2c5da3082e4b5c4f9bb88a971b` — added `data/forgotten-shareholders/research/register-audits/sebi-isin-identity-crosscheck-2026-12-24-batch-02.md`.
-- This handoff is a separate final commit; re-fetch branch head before relying on CI results.
+- `ab4800b669151a31fec1d30a0f45ee924b304a78` — four SEBI ISIN directory observations in the RTA directory.
+- `7da69c1d53f56f2c5da3082e4b5c4f9bb88a971b` — batch-02 SEBI ISIN audit note.
+- `68ff7178a71962d57d7873c8c6fedf93d2f65fdf` — original handoff.
+- `5f3a8daeb9edb69965984ac9157bca1504770aeb` — verified VFS-0018 current issuer/RTA details.
+- `cdf3fe4f4993701c0cc359f942d4539cb05fabed` — two VFS-0018 annual-report rows updated.
+- `c202af50154ff3ad40680b363ce2a695502d60df` — batch-03 lineage and annual-report retrieval note.
+- This handoff update is the final commit; re-fetch the branch head and workflow status before describing CI.
 
 ## Work completed
 
-- Four records (VFS-0006 AMIGO EXPORTS, VFS-0007 ANKUSH FINSTOCK, VFS-0009 ARROW SECURITIES, VFS-0010 AVR SECURITIES) now cite SEBI's alphabetical ISIN directory.
-- Captured the exact issuer labels, ISINs and ACTIVE directory status displayed by SEBI.
-- Kept current issuer/CIN/RTA/contact fields blank and verification status Pending. ISIN directory status does not prove current listing/trading, continuity from the historical notice, or RTA appointment.
-- No annual-report status or URL was changed. No IEPF receipt was retrieved.
-- No external package, model, API credential, production code, personal investor data, merge or deployment was involved.
+### Four SEBI ISIN observations
 
-## Validation
+- VFS-0006 AMIGO EXPORTS — INE531101017, SEBI directory ACTIVE.
+- VFS-0007 ANKUSH FINSTOCK — INE403101012, ACTIVE.
+- VFS-0009 ARROW SECURITIES — INE409601015, ACTIVE.
+- VFS-0010 AVR SECURITIES — INE430701016, ACTIVE.
+- These are current SEBI ISIN-directory observations only. They do not establish CIN, current exchange listing/trading, uninterrupted historic security continuity, or RTA appointment. All four remain Pending for current RTA recipient.
 
-- The source CSV was re-fetched from the isolated branch before modification.
-- Exactly four intended VARTA IDs were modified; no other rows were intentionally changed.
-- CSV was serialized with RFC-style double-quote escaping.
-- The audit note records primary-source URLs and limitations.
-- CI has not yet been checked for the final branch head; do not describe checks as passed until exact-head results are fetched.
+### One issuer identity/RTA chain and two annual reports
 
-## Remaining work
+- VFS-0018 historic Dhruv Makhan (India) Limited → Vaghani Techno-Build Limited → Emrock Corporation Limited.
+- Current CIN: `L41001GJ1994PLC168513`; BSE scrip 531676.
+- Current RTA named in issuer FY2025-26 annual report: Accurate Securities & Registry Private Limited, Ahmedabad address.
+- FY2024-25 and FY2025-26 annual reports retrieved from issuer-hosted URLs; detailed review pending.
+- RTA email/phone are sourced from FY2024-25 report and carry a re-confirm-before-dispatch caveat.
+- FY2021-22 to FY2023-24 annual reports remain open. IEPF-2/IEPF-4 original filing receipts remain unverified.
 
-1. Search primary MCA master-data/name-history evidence for the four and remaining 64 pending historical records.
-2. Independently establish current BSE/NSE listing or delisting/security history.
-3. Verify current issuer-appointed RTA from issuer-originated sources.
-4. Continue FY-specific annual-report retrieval for the 331 outstanding rows. SEBI's 1999 vanishing-company notice is historical context, not proof of no later filing.
-5. Preserve fail-closed handling: no invented identity bridge, no generic RTA, no access-control bypass.
+## Current workqueue impact
+
+- Two of the 331 previously unlocated annual-report workqueue rows now have report URLs; detailed review is still pending. Recount the CSV on the exact final head before publishing the remaining denominator.
+- Four additional pending RTA rows have a primary SEBI ISIN source URL but no current RTA contact verified.
+- One further historical RTA row (VFS-0018) now has issuer-originated current identity/RTA evidence. Confirm current contact details before dispatch.
+
+## Files changed in this PR
+
+- `data/forgotten-shareholders/issuer-rta-contact-directory.csv`
+- `data/forgotten-shareholders/issuer-year-coverage.csv`
+- `data/forgotten-shareholders/research/register-audits/sebi-isin-identity-crosscheck-2026-12-24-batch-02.md`
+- `data/forgotten-shareholders/research/register-audits/issuer-lineage-and-annual-report-retrieval-2026-12-24-batch-03.md`
+- `data/forgotten-shareholders/handoffs/2026-12-24-sebi-isin-identity-batch-02.md`
+
+## Validation and safety
+
+- Both CSVs were re-fetched from the isolated branch before editing and rewritten with proper CSV quote escaping.
+- Only the four named SEBI ISIN records and VFS-0018 in the RTA directory were intentionally modified.
+- Only VFS-0018 FY2024-25 and FY2025-26 rows were intentionally modified in the annual-report coverage register.
+- No IEPF receipt or investor-specific record was retrieved.
+- No personal investor data, credentials, external package, model, or API integration was used.
+- No main-branch write, merge, production code change, or deployment.
+
+## Next steps
+
+1. Review the two retrieved annual reports substantively, especially IEPF/unclaimed dividend/suspense disclosures.
+2. Obtain original issuer-specific IEPF-2/IEPF-4 receipts via authorised public/issuer routes.
+3. Continue FY-specific report retrieval for remaining workqueue rows, using exchange/issuer primary sources and preserving no-record/access-blocker distinctions.
+4. Continue current identity/RTA verification for remaining historical names, using MCA name-history plus issuer-originated current RTA mandates.
+5. Fetch exact final head, CSV counts and CI results. Do not claim checks passed unless the exact final SHA has completed successfully.
 
 ## Release state
 
-Draft PR only; no merge or deployment. Do not change `main` without explicit approval.
+PR #135 is Draft and unmerged. No merge or deployment. Keep `main` unchanged without explicit approval.
