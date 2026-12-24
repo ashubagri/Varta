@@ -339,3 +339,46 @@ A public search surfaced a separate multilingual news headline-generation datase
 3. Rebase/reconcile PR #131 and #132 only through isolated review; never merge either without explicit user approval.
 4. Complete the full item-specific security, licence and provenance assessment before any adoption; keep candidate same-name projects quarantined.
 5. Only then create a small dependency-free synthetic implementation slice with reproducible tests, and record its exact base/head/blob/workflow identifiers.
+
+
+## 13. Run 9 checkpoint — 2026-12-24 22:07 IST
+
+### Fresh GitHub state
+- Repository metadata re-fetched: public `ashubagri/Varta`, default branch `main`; connected GitHub access is administrative, so no repository settings were changed.
+- Main re-fetched: `69cff183e8f3f744c57cd1fd329d9d521db09d03`. The latest commit search still returns this SHA (2026-12-24 08:35:11Z). Combined commit status returned no status entries; push-triggered runs include a successful repository mirror and the earlier successful live Finder acceptance run, but the latest recorded main site-check run `51546818473` failed. No new main write was made.
+- Programme file on main remains blob `5d0cdd44500044c61bd850c8e0c9930ccc5cdb26`.
+- PR #143 branch `research/eight-source-handoff-2026-12-24-run3` re-fetched; document blob before this checkpoint: `906ff7a5e5b41bc281870eb7da6b518cae31d9e5`.
+- PR #143 head `34a8bb525b2ff40febd6cf2ad9c9c7eed5b25e57`, base main `69cff183e8f3f744c57cd1fd329d9d521db09d03`, open/Draft/not merged.
+- PR #131 head `2a2e40bcf1c8f7ab39dfaa8fb96d4b486596320b`, base `28dd4cfd42024044f71437b6bbca292653bd181e`, open/Draft; four exact-head workflows passed, but its base is stale and complete security/licence approval remains outstanding.
+- PR #132 head `6d431efe95dfe0d6864aeed6a27df46587dec736`, base `28dd4cfd42024044f71437b6bbca292653bd181e`, open/Draft; exact-head site checks failed.
+- PR #136 head `e3020b7e47cc7c8a8822083a4549c1615ef76339`, exact-head site check failed; accidental programme-file write remains on main.
+- PR #141 head `0eefe17bedc7ea0808863e211ade6f1627f5ca0a`, base current main, open/non-Draft; exact-head site checks passed (run `51553232689`). This validates that branch's test repair, not Finder acceptance or merge permission.
+- PR #142 head `51b1eb3c510deb79bf0c1a1dcfcee70943951f81`, base current main, open/Draft; exact-head site check failed (run `51552160314`).
+- PR #135 head `2f33e25717e5e0cedfa6ecca9eb69ea2d754b248`; no exact-head PR workflow run returned.
+- All seven PRs remain unmerged. PR #131/#132 merge prohibition remains in force.
+
+### Exact-head workflow and failure evidence
+- PR #143 exact head `34a8bb525b2ff40febd6cf2ad9c9c7eed5b25e57`: site-check run `51615506661`, job `159538083888`, failed at “Compile Python maintenance tools”; 179 tests ran, 9 failed. Logs independently reproduce stale assertions: 14 successor events vs expected 12; 139 security-history records vs 120; aggregate 2,706 vs 2,838; VFS-0038 historical-liquidation wording; SEC-0130 external corporate-action identity unassigned; VFS-0009 has additional SEBI ISIN evidence and no longer fits the notice-only test. The log also records Node.js 20 deprecation warnings for checkout@v4 and setup-python@v5. These warnings are maintenance findings, not the cause of the Python assertions.
+- PR #136 exact-head run `51547000438`, job `159309500271`: same stale test baseline and provenance assertions.
+- PR #142 exact-head run `51552160314`, job `159326593792`: same stale baseline plus VFS-0013 source classification mismatch. No assertion was weakened in this run.
+- PR #141's green result is a separate branch result; it must not be represented as green CI for main or PR #143.
+
+### Current public-source check and quarantine
+- Fresh public search found Gram Disha Trust's separate agricultural project explicitly named “Vital Agroecological Resource Tracking Analytics (VARTA)”, with public documentation describing sensor/IoT, MQTT/Firebase and an AI component: https://gramdisha.org/iot-agritech-smallholders/ and https://gramdisha.org/slm-iot-integration-for-natural-farming/.
+- Its public architecture descriptions imply sensor identifiers, location/farm context and cloud/AI data flows; these are threat-model considerations only, not verified security properties. The project's public description does not establish VARTA shareholder-platform suitability, component licences, exact dependencies, data-processing terms, retention, access controls, incident response or operational security.
+- The unrelated rahular/varta project describes a DailyHunt-derived multilingual headline-generation corpus and links code/model resources: https://github.com/rahular/varta ; https://huggingface.co/datasets/rahular/varta ; https://huggingface.co/rahular/varta-t5. Dataset card metadata says “cc”; this is insufficient to establish a complete publisher-rights chain. No adoption.
+- Disposition: all unrelated same-name VARTA projects and datasets remain quarantined. No clone, download, install, execution, import, inference, API connection, permission grant or integration occurred.
+
+### Run 9 outcome and decision
+- Read-only GitHub refresh and workflow-log inspection completed; one documentation-only checkpoint is being added to isolated PR #143.
+- No package/model/dataset/service adopted; no investor data or secrets processed; no main write, merge, claim, registrar contact or production deployment.
+- No safe tested code slice was certified: the current branch test suite fails before later validation. Do not claim an implementation test passed.
+- Eight workstreams remain incomplete. Investor Recovery Workspace remains blocked. Finder acceptance remains separate and incomplete; preserve 39-register source audits, provenance/freshness, primary lineage, 14-scenario actual-UI synthetic matrix, privacy/security/accessibility/false-positive review, exact-main green CI, Pages/live desktop/mobile tests and explicit user acceptance. No nationwide completeness claim.
+
+### Next steps
+1. Reconcile each failing assertion against the actual register rows and primary sources; do not blindly replace expected counts.
+2. Inspect the PR #141 passing diff and compare it with #143/main; integrate only through a separate reviewed, tested branch, without merging protected PRs.
+3. Resolve PR #136 correction only after its exact-head full suite passes.
+4. Complete PR #131's item-specific 15-part supply-chain/licence/security review and stale-base reconciliation; do not merge #131 or #132 without explicit user approval.
+5. Assess GitHub Actions runtime deprecation and action pinning as a separate workflow security change before editing.
+6. Continue dependency-free synthetic validation only when a reproducible passing test can be demonstrated.
