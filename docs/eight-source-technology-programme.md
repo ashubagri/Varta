@@ -312,3 +312,42 @@ No code or dependency was changed in this run. The available evidence supports a
 5. Keep OpenAI runtime, Gemma weights, Tesseract binaries/traineddata, MarkItDown and Presidio quarantined until each component's complete assessment and mitigations are verified.
 
 Programme state: all eight workstreams remain partial; none is complete. Finder acceptance remains open and preserved. Independent human review remains deferred at the user's request. No Investor Recovery Workspace, production deployment, production integration or merge is authorised.
+
+
+## Scheduled exact-head verification handoff — 2026-12-24 07:08 IST
+
+### Repository state re-fetched before this update
+- Repository metadata confirms public `ashubagri/Varta`, default branch `main`, owner `ashubagri`; repository permission metadata is not treated as proof of token scopes or branch rules.
+- Production main ref re-fetched: `28dd4cfd42024044f71437b6bbca292653bd181e` (unchanged).
+- PR #131 re-fetched: open, Draft, unmerged; base SHA `28dd4cfd42024044f71437b6bbca292653bd181e`; head `research/varta-open-source-foundations` at `d73947c5fb2434fb8ba25ef0c85c12dd20d4c67b`.
+- PR #132 re-fetched: open, Draft, unmerged; separate head `6d431efe95dfe0d6864aeed6a27df46587dec736`.
+- Main README re-fetched at blob `a2ecb93982d89e885e6028c9d3b165da0bf86b1a`; it still states that no open-source licence has been selected for VARTA. Do not imply third-party reuse rights.
+- Programme file was re-fetched immediately before update at blob `68c201afc15baed805c66089e062c7f78c4dcf61`; update uses that exact blob SHA.
+
+### New exact-head workflow evidence
+GitHub Actions returned four completed successful workflows for PR #131's exact current head `d73947c5fb2434fb8ba25ef0c85c12dd20d4c67b`:
+- OSV dependency advisory scan: run `51475193857`, success.
+- Research static checks: run `51475193920`, success.
+- Isolated PDF worker sandbox: run `51475193949`, success.
+- Site checks: run `51475193861`, success.
+
+This closes the immediately previous cancelled-PDF-run gap for this exact research head. It does not prove production upload isolation, independent sandbox security, complete dependency coverage, branch protection, backup recoverability, or Finder acceptance. OSV coverage is limited to the declared lockfile and scanner scope; the PDF sandbox is CI-only; site checks are automated PR-branch tests. No result is transferred to a different SHA.
+
+### Fresh public-source collision check
+A fresh public search again surfaced unrelated agricultural VARTA IoT and the Indic-language Vārta dataset/model. These are unrelated to VARTA's issuer-evidence archive. The dataset card includes a specific CC-BY 4.0 statement in its descriptive text but also exposes a generic `cc` metadata label; source rights and underlying article rights require separate legal review. Decision remains quarantine: no download, clone, import, training, or reuse. Sources: https://gramdisha.org/iot-agritech-smallholders/ ; https://huggingface.co/datasets/rahular/varta ; https://huggingface.co/rahular/varta-t5
+
+### Safe progress and remaining blockers
+- Workstream 4's existing restricted PDF-worker slice now has a successful exact-head CI run (12 worker/extraction tests per the workflow's recorded test scope in the programme history); this is measurable test evidence, not production approval.
+- Workstream 1 remains blocked on evidence review rather than code: HLE-0061 optional-field omission, VFS-0116 semantic mapping, 404 rows without URL values, publisher authority and source freshness. Do not fabricate URL metadata or infer non-filing.
+- No dependency, model, dataset, API, hosted agent, or deployment component was installed, downloaded, imported, connected or granted permissions. No production data or credentials used.
+- Branch-protection/ruleset and backup/restore evidence remain unverified. GitHub connector visibility is insufficient for an admin-level assurance claim.
+- No source code or register data changed in this run; the tangible progress is exact-head re-verification of all four required PR #131 workflows, including the previously cancelled PDF sandbox, plus this versioned evidence handoff. No code change was made because unresolved Workstream 1 fields require source evidence/human review, and the existing implementation already passed the available exact-head checks.
+
+### Next actions
+1. Obtain authorised independent evidence for main branch rulesets/protection and backup/restore tests.
+2. Continue Workstream 1 row-level provenance review using primary issuer/publisher sources; preserve missing values until verified.
+3. Expand Workstream 4 adversarial/scanned-PDF tests and independently assess host-level isolation before any upload feature.
+4. Keep model/OCR/conversion/agent runtimes quarantined until complete component-specific assessments and verified mitigations.
+5. Preserve PR #131 and #132 as Draft and unmerged; main remains the only production source.
+
+Programme state: all eight workstreams remain incomplete. Finder acceptance remains preserved and open; independent human review remains deferred at the user's request. No Investor Recovery Workspace, merge, production integration, or deployment.
