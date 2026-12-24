@@ -383,3 +383,40 @@ No dependency, model, dataset, agent runtime, hosted service or production compo
 - The 39-register structural snapshot and URL metadata counts remain as last recorded above (2,465 rows; 2,619 HTTPS references; 404 rows without URL metadata; one optional-field review flag; VFS-0116 semantic review). These figures are not re-computed by this documentation-only checkpoint and must be re-run on the exact branch head before being represented as freshly verified.
 - No technology was newly adopted, installed, cloned, imported or connected in this checkpoint. No investor data or credentials used. No merge or production deployment.
 - All eight workstreams remain incomplete. Independent human review remains deferred at the user's request. Do not begin Investor Recovery Workspace until every eight-source exit criterion is evidenced.
+
+
+## 2026-12-24 exact-head revalidation
+
+**Production baseline:** `main` SHA `28dd4cfd42024044f71437b6bbca292653bd181e` (unchanged).  
+**PR #131 code/documentation head checked:** `c9069ed30ba14ff6191e0f1e7cbf9d89513d8bf1`.  
+**PR #132:** `6d431efe95dfe0d6864aeed6a27df46587dec736`, separate Draft PR.
+
+### Current PR #131 exact-head workflows
+
+| Workflow | Run ID | Result / evidence |
+|---|---:|---|
+| Site checks | 51509750483 | Passed; 87 responsive page/viewport checks across 29 pages and 3 widths; nine recovery-journey smoke checks; Finder privacy/failure-state browser checks passed. |
+| Research static checks | 51509750546 | Passed; package compilation, standard-library safety tests and 39-register offline audit completed. |
+| Isolated PDF worker sandbox | 51509750604 | Passed; all 12 PDF extraction/worker tests passed in the networkless restricted container. |
+| Dependency advisory scan | 51509750471 | Passed; five packages in the exact platform lock scanned; no issues found. |
+
+The exact-head register audit reported 39/39 files found, 2,465 rows, zero schema errors, 38 structural passes and one data-quality review flag for the optional trailing `last_reviewed` field. It counted 2,619 HTTPS references, zero invalid or non-HTTPS references, 404 rows without URL metadata in URL-bearing registers, and one URL-bearing event-reference field requiring semantic review. These are structural/metadata results, not proof of publisher authority, completeness, legal identity, ownership or entitlement.
+
+### Failures and their current interpretation
+
+- Main site workflow run 51345599845 on main SHA `28dd4cfd42024044f71437b6bbca292653bd181e` failed during the compile-and-unit-test step. The log shows 179 tests and nine assertion failures, including stale expected register counts (12 versus 14 successor events; 120 versus 139 security-history records; aggregate expected 2,838 versus observed 2,706) and evidence/provenance assertions. Later stages were skipped. This failure is not evidence that the current PR #131 head failed: its exact-head site workflow above passed.
+- PR #132 site workflow run 51381148435 failed one of 179 tests: the main forgotten-shareholders page lacked the required explicit wording that the archive is not complete national coverage. Do not weaken or remove that limitation. PR #131's exact-head site/browser run passed with its page wording update. PR #132 remains separate and unmerged.
+
+### Operational/security limits
+
+- Branch-protection endpoint returned 403 `Resource not accessible by integration`; therefore branch protection could not be verified. The rulesets endpoint returned an empty list. Treat required branch protection and restore readiness as unverified, not as passed.
+- No production/main changes, merge, deployment, external runtime/model adoption, private investor data, credentials or secrets were used.
+- PR #131 and PR #132 remain Draft and unmerged. Exact-head CI green is not programme completion or production acceptance.
+
+### Immediate next actions
+
+1. Reconcile the 404 missing-URL rows and VFS-0116/HLE-0061 with source-dated primary evidence; do not infer missing filings.
+2. Produce the Workstream 2 reviewed analytical report on licensed/user-supplied data, with daily moving averages based only on daily `VAvg`/WAP.
+3. Expand reviewed synthetic Hindi/Marwari AI/OCR/redaction evaluation and report false positives, false negatives and abstention.
+4. Close production upload isolation, tool-side authorization, model/data terms, package transitive review, telemetry/retention, backup restoration and rollback evidence.
+5. Reassess all eight exit criteria. Keep all workstreams partial until their evidence is reproducible and attached to exact commits.
