@@ -297,3 +297,45 @@ A public search surfaced a separate multilingual news headline-generation datase
 3. Assess and harden the current main workflow's floating action references and runtime dependency installation only in an isolated reviewed change; do not alter deployment or production settings in this run.
 4. Resolve the accidental main documentation write through a correction PR that passes exact-head full CI.
 5. Keep PR #131/#132 unmerged without explicit user approval and preserve all eight-workstream/Finder gates.
+
+
+## Run 8 — 2026-12-24 21:01 IST: refreshed GitHub and public-source checkpoint
+
+### Exact repository state
+- Repository: `ashubagri/Varta`; default branch `main`; public repository.
+- Main ref re-fetched from Git data: `69cff183e8f3f744c57cd1fd329d9d521db09d03`.
+- Main programme-document blob: `5d0cdd44500044c61bd850c8e0c9930ccc5cdb26`.
+- PR #143 head re-fetched: `10518a9536c02f3b983528611833cb696ccf637e`; its programme-document blob is `30ccebd1aabf4a06e912db24b943cbfda5f6c8f2`.
+- The accidental document write remains on main; correction PR #136 is open and unmerged at `e3020b7e47cc7c8a8822083a4549c1615ef76339`.
+- No main write, merge, permission change, package installation, model execution, service connection or deployment was made in this run.
+
+### Current exact-head PR/workflow evidence
+- PR #143: `10518a9536c02f3b983528611833cb696ccf637e`; site-check run `51605317392` failed. Job `159503866577` reports nine test failures. Explicit failures in the retrieved log include the stale expectations for company-name-successor-events.csv (14 actual vs 12 expected), issuer-security-history.csv (139 vs 120), aggregate rows (2,706 vs 2,838), and the VFS-0009 notice-only provenance assertion. The job reports 179 tests run. Node.js 20 deprecation warnings remain for checkout@v4 and setup-python@v5.
+- PR #136: exact head `e3020b7e47cc7c8a8822083a4549c1615ef76339`; site-check run `51547000438` failed.
+- PR #141: exact head `0eefe17bedc7ea0808863e211ade6f1627f5ca0a`; site-check run `51553232689` succeeded. This is an isolated PR result, not a merge or overall Finder acceptance.
+- PR #142: exact head `51b1eb3c510deb79bf0c1a1dcfcee70943951f81`; site-check run `51552160314` failed.
+- PR #131: exact head `2a2e40bcf1c8f7ab39dfaa8fb96d4b486596320b`; its four recorded runs succeeded: advisory scan `51537247975`, static checks `51537248009`, PDF worker `51537248173`, site checks `51537248130`. Its base SHA is stale (`28dd4cfd42024044f71437b6bbca292653bd181e`), and the PR remains draft/unmerged. Passing checks do not close its remaining licence, provenance, external sandbox, model, privacy, telemetry and rollback assessments.
+- PR #132: exact head `6d431efe95dfe0d6864aeed6a27df46587dec736`; site-check run `51381148435` failed. Its base SHA is also stale (`28dd4cfd42024044f71437b6bbca292653bd181e`).
+- Main push workflow history was re-fetched. The latest mirror run `51567546105` succeeded. The main site-check run `51546818473` failed; the separate Individual Wealth Finder live-acceptance run `51546818550` succeeded. A single successful browser run does not satisfy the complete acceptance matrix.
+
+### Public lookup — name collision, not adoption
+- Search performed on 2026-12-24 for VARTA GitHub/repository identity.
+- Gram Disha's VARTA is an agricultural IoT/AI programme (Vital Agroecological Resource Tracking Analytics), unrelated to this shareholder-research repository: https://gramdisha.org/iot-agritech-smallholders/ and https://gramdisha.org/slm-iot-integration-for-natural-farming/.
+- The separate `rahular/varta` project is the Vārta Indic-language headline-generation dataset/research repository; its upstream repository states Apache-2.0 for the code, while its Hugging Face dataset card states `cc` and describes 41.8 million DailyHunt-derived news articles. These statements do not establish publisher permissions or a complete rights chain for all content: https://github.com/rahular/varta and https://huggingface.co/datasets/rahular/varta.
+- The separate Varta-T5 model page describes a model trained on that corpus: https://huggingface.co/rahular/varta-t5.
+- The unrelated Android offline voice-mesh project is https://github.com/s4sahiko/Varta.
+- Disposition: all unrelated same-name projects/datasets/models remain quarantined and not adopted. No cloning, downloading, importing, inference, API connection, permission grant or integration occurred.
+
+### Security and implementation decision
+- No dependency/model/service passed the full 15-part assessment in this run. No new technology was adopted.
+- No code implementation slice was certified safe: the current PR #143 site suite is failing and the test baseline/source assertions require reconciliation before a new code change can be reliably validated. This run therefore made a documentation-only evidence checkpoint; it does not claim that the eight workstreams are complete or that a code implementation was tested.
+- The PR #131 code/lock/container work remains isolated. Its green workflows are bounded test evidence only; the PR's stale base and unresolved adoption gates prevent approval.
+- PR #131 and #132 remain unmerged without explicit user approval. No production deployment.
+- Investor Recovery Workspace remains blocked. Finder acceptance remains incomplete; retain all 39-register source audits, provenance/freshness, primary lineage, 14-scenario actual-UI synthetic matrix, privacy/security/accessibility/false-positive review, exact-main green CI, Pages/live desktop/mobile testing and explicit user acceptance gates. No nationwide completeness claim.
+
+### Next steps
+1. Reconcile the PR #143 test assertions with source-backed register rows; do not alter expected counts without row-level primary evidence.
+2. Reconcile PR #136's correction and obtain exact-head green CI before any merge consideration.
+3. Rebase/reconcile PR #131 and #132 only through isolated review; never merge either without explicit user approval.
+4. Complete the full item-specific security, licence and provenance assessment before any adoption; keep candidate same-name projects quarantined.
+5. Only then create a small dependency-free synthetic implementation slice with reproducible tests, and record its exact base/head/blob/workflow identifiers.
