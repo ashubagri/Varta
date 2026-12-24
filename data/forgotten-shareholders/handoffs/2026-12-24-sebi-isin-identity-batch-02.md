@@ -74,3 +74,14 @@ Draft PR: https://github.com/ashubagri/Varta/pull/135
 ## Release state
 
 PR #135 is Draft and unmerged. No merge or deployment. Keep `main` unchanged without explicit approval.
+
+
+## Eight-source programme update — 2026-12-24
+
+- Added `docs/eight-source-technology-programme.md` (blob SHA `caffec76085939706cedc128bbbd0f218f5a8caf`) with the mandatory 15-part security gate, eight candidate workstreams, intended outcomes, exit criteria and Finder acceptance constraints.
+- This is a documentation-only programme baseline. No new package, model, API, dataset, agent, workflow or service was installed, executed, imported, connected or integrated.
+- PR #131 exact-head checks at `2a2e40bcf1c8f7ab39dfaa8fb96d4b486596320b` succeeded, but do not amount to a full item-specific security approval.
+- PR #132, #133, #134 and #135 site-check workflows have failed on their recorded heads. PR #135 latest exact head is `ef4f3f0c30328ca6c2ba1da62525ca19dffe0e5e`; no workflow run was returned for that exact SHA at the final check. Earlier failure run 51546778069 was on head `38110a9c1070de74e134ca278f67f01e8fe4944a`.
+- PR #135 remains Draft, unmerged; latest mergeable flag is false. Main remains `28dd4cfd42024044f71437b6bbca292653bd181e`.
+- Programme blockers: complete item-specific security assessments for each candidate; inspect PR #131 code/lockfile/container details; resolve site-check failures; no new adoption until mitigation evidence and residual-risk acceptance are recorded.
+- Investor Recovery Workspace remains blocked. Finder acceptance remains incomplete; independent human review remains deferred at the user's request.
