@@ -433,3 +433,10 @@ The exact-head register audit reported 39/39 files found, 2,465 rows, zero schem
 - No code or register data changed in this revalidation; only the evidence record is being refreshed. No new package, model, dataset, API, hosted service or runtime was adopted. No investor data or secrets were used.
 - Remaining gaps are unchanged: HLE-0061 optional `last_reviewed` field, VFS-0116 semantic mapping, 404 missing URL metadata rows, publisher authority/freshness, and the wider security/operational exit criteria. Do not fabricate metadata or infer non-filing. All eight workstreams remain partial.
 - No PR merged, no production deployment, no branch-protection assurance, and no Finder acceptance claim. Independent human review remains deferred at the user's request.
+
+
+## 2026-12-24 classifier evaluation hardening
+
+- Workstream 3 now reports candidate coverage, abstention count/rate and selective accuracy alongside per-label precision/recall for synthetic labelled fixtures. Every case must explicitly provide text and an expected label or `None`; malformed cases and unknown labels fail closed. Evaluation output contains metrics only and does not echo document text.
+- Added regression cases for accepted-but-wrong candidates, abstentions, negative examples, empty text, malformed cases and unknown labels. No model or external dependency was adopted; the classifier remains a conservative rule baseline and not a validated AI system.
+- Exact commit sequence: classifier implementation `c19f8e1a75eafbe0499751dbf648b7b2e5adcb5a`; tests `14c12d6671ca3600b73884d0ee0cd6c811d5481f`. CI status for this new head is pending at the time of this note; do not claim it passed until exact-head workflow results are fetched.
