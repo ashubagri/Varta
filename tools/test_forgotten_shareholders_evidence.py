@@ -1298,7 +1298,7 @@ class ForgottenShareholdersEvidenceTests(unittest.TestCase):
                 or "name spacing differs" in limits
                 or "do not silently correct or merge" in limits
                 or "historical liquidation statement" in limits
-                or "explicit former-name relationship" in limits,
+                or "formerly" in limits,
                 row,
             )
             if "punctuation differs" in limits:
@@ -1309,7 +1309,7 @@ class ForgottenShareholdersEvidenceTests(unittest.TestCase):
                 self.assertIn("verify exact legal name/cin", limits, row)
             elif "do not silently correct or merge" in limits:
                 self.assertIn("do not silently correct or merge", limits, row)
-            elif "explicit former-name relationship" in limits:
+            elif "formerly" in limits:
                 self.assertIn("mca certified cin/name history", limits, row)
             else:
                 self.assertIn("historical", limits, row)
