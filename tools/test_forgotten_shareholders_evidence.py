@@ -1419,6 +1419,24 @@ class ForgottenShareholdersEvidenceTests(unittest.TestCase):
         self.assertIn("Dissolved by NCLT order 05-Jul-2023", record["current_status"])
         self.assertIn("23-Nov-2023", record["identifier_or_status_conflict"])
 
+    def test_gujarat_winding_fy2025_26_report_and_current_rta_are_source_backed(self):
+        years = read_rows(DATA / "issuer-year-coverage.csv")
+        report = next(
+            row for row in years
+            if row.get("varta_id") == "VFS-0027"
+            and row.get("financial_year") == "FY2025-26"
+        )
+        self.assertTrue(report["annual_report_status"].startswith("Reviewed"))
+        self.assertIn("financialreports.eu", report["document_url"])
+        self.assertIn("Skyline Financial Services", report["rta_status"])
+        self.assertIn("original BSE attachment", report["provenance_status"])
+
+        routes = read_rows(DATA / "issuer-rta-contact-directory.csv")
+        route = next(row for row in routes if row.get("varta_id") == "VFS-0027")
+        self.assertTrue(route["verification_status"].startswith("Verified"))
+        self.assertIn("Skyline Financial Services", route["rta_name"])
+        self.assertIn("admin@skylinerta.com", route["rta_email"])
+
 if __name__ == "__main__":
     unittest.main()
 
