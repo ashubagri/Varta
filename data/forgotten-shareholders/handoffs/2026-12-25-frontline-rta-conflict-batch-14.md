@@ -12,3 +12,12 @@ Only the existing VFS-0021 row provenance was expanded. Verification status rema
 Sources: https://frontlinefsl.com/contactus/ ; https://bsmedia.business-standard.com/_media/bs/data/announcements/bse/25012025/4cb2380c-5b01-485a-8114-5b577f7589ce.pdf#page=1 ; https://frontlinefsl.com/ ; https://files.tijorifinance.com/insight/india/3927/Annual%20Report/AR-26.pdf#page=1 ; https://frontlinefsl.com/investors-corner/
 
 Exact branch SHA and CI to be added after commit; keep PR Draft.
+
+## Exact-SHA checkpoint
+
+- Current main SHA: `ecf93a3dcf4dc1733fd12355a6365f7a4d3dd25d`.
+- Branch head before this handoff checkpoint: `3e012f3a9bdd76dfcb1231eaf74e02ecb3748b53`.
+- Draft PR: https://github.com/ashubagri/Varta/pull/149.
+- Exact-head workflow lookup for `3e012f3a9bdd76dfcb1231eaf74e02ecb3748b53` returned no runs yet; CI is pending, not passed.
+- Main site-check run `51669897040` failed in the Python maintenance/test step (179 tests, 9 failures); the failures are documented in the RR MetalMakers batch 13 handoff. Main Individual Wealth Finder live acceptance run `51669897005` succeeded.
+- No local tests were run. Keep PR Draft; do not merge or deploy.
