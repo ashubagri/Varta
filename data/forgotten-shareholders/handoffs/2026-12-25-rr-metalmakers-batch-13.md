@@ -61,3 +61,16 @@ The one RTA conflict remains unresolved. No RTA status was forced to resolve tha
 2. Check official issuer/exchange reports for the remaining VFS-0053 FY2021-22 through FY2024-25 rows without duplicating the existing report reviews.
 3. Continue the next non-overlapping annual-report batch.
 4. Keep the VFS-0021 RTA conflict unresolved until exact issuer/security identity and conflicting contact evidence are reconciled.
+
+
+## Exact-SHA workflow evidence (25-Dec-2026)
+
+- Current main: `ecf93a3dcf4dc1733fd12355a6365f7a4d3dd25d`.
+- Main VARTA site-check run: https://github.com/ashubagri/Varta/actions/runs/51669897040 — **failed**. Job `159719383333` failed at “Compile Python maintenance tools”; HTML/link, sitemap and browser/Finder steps were skipped. Its test log reports 179 tests and 9 failures, including stale register-count expectations (company-name-successor-events 14 vs 12; issuer-security-history 139 vs 120; aggregate 2,706 vs 2,838), and identity/provenance assertions (VFS-0013 notice-only row, VFS-0038 parliamentary crosswalk, SEC-0130 missing VFS mapping). These are baseline repository issues, not caused by this batch's two row updates.
+- Main Individual Wealth Finder live acceptance run: https://github.com/ashubagri/Varta/actions/runs/51669897005 — **success**. This does not replace the separate site-check/browser validation gate.
+- PR #146 exact head `e65fbd1bcbdb99083523ab843e21feaafb0f634d`: site-check workflow failed at Python maintenance-tool compilation; downstream HTML/sitemap/browser checks skipped.
+- PR #147 exact head `28b06f32cf6f31167d21bbf62c9fd3cdc1af5394`: workflow run `51669159517` failed with the same 9-test baseline failure set recorded in PR #147's exact-head checkpoint.
+- PR #148 exact head at this checkpoint: `ac6763fe3973301bd4646dfbd37858275356bd23`; exact-head pull-request workflow lookup returned no runs. This is **pending**, not passed.
+- PRs #146 and #147 target older main SHAs and are stale against current main. They remain Draft and unmerged; no rebase, merge or main write was performed.
+
+No test assertion was weakened and no unrelated register was edited to hide the baseline failures.
