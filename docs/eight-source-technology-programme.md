@@ -1,8 +1,8 @@
 # VARTA Eight-Source Technology Programme
 
 **Programme status:** security-first assessment and evidence inventory; no new technology adoption authorised.  
-**Production baseline:** `main` — `undefined` (re-fetched 2026-12-24).  
-**Research branch:** `undefined` — `undefined` at programme-document creation.  
+**Production baseline:** `main` — `69cff183e8f3f744c57cd1fd329d9d521db09d03` (re-fetched 2026-12-24 16:08 IST).  
+**Research branch:** run-3 handoff branch `research/eight-source-handoff-2026-12-24-run3`, created from the exact main SHA above.  
 **Production rule:** main is the sole production source. No merge or deployment is authorised by this programme. PRs #131 and #132 remain Draft and must not be merged without explicit user approval.
 
 ## 1. Security decision gate
@@ -31,7 +31,7 @@ Required assessment fields:
 
 ## 2. Current security baseline and known evidence
 
-- Main SHA checked: `undefined`; branch/PR inventory was refreshed before this update.
+- Main SHA checked: `69cff183e8f3f744c57cd1fd329d9d521db09d03`; latest commit remains the programme-document write from 2026-12-24 08:35:11Z. The programme file is still present on main; PR #136 proposes its removal but has a failed exact-head site check.
 - PR #131 head `2a2e40bcf1c8f7ab39dfaa8fb96d4b486596320b`: four exact-head PR workflows succeeded (research dependency advisory scan, research static checks, isolated PDF worker sandbox, site checks). These results apply only to that SHA and do not constitute acceptance of a third-party component.
 - PR #132 head `6d431efe95dfe0d6864aeed6a27df46587dec736`: site checks failed.
 - PR #133 head `af56e8bafa042198a10e0b190d6c573e66386a2f`: site checks failed.
@@ -129,3 +129,38 @@ After the eight workstreams truly pass, resume Finder acceptance only: 39 regist
 5. Record exact main/PR SHAs, changed paths/blob SHAs, workflow IDs/conclusions, tests, blockers and next steps in every batch handoff.
 
 **Current decision:** continue documentation and dependency-free synthetic validation only. No new external technology is approved for adoption.
+
+
+## 9. Run 3 checkpoint — 2026-12-24 16:08 IST
+
+### Exact repository and PR state
+
+- Main: `69cff183e8f3f744c57cd1fd329d9d521db09d03`; the programme document blob on main is `5d0cdd44500044c61bd850c8e0c9930ccc5cdb26`.
+- PR #131: head `2a2e40bcf1c8f7ab39dfaa8fb96d4b486596320b`, base `28dd4cfd42024044f71437b6bbca292653bd181e`, Draft/open. Four exact-head workflows (advisory, static, PDF worker, site checks) succeeded. This does not close its documented security, provenance, privacy or independent-review gaps. No merge.
+- PR #132: head `6d431efe95dfe0d6864aeed6a27df46587dec736`, Draft/open; exact-head site check failed. No merge.
+- PR #136: head `e3020b7e47cc7c8a8822083a4549c1615ef76339`, Draft/open; exact-head site check failed. The accidental main write is not yet corrected.
+- PR #141: head `0eefe17bedc7ea0808863e211ade6f1627f5ca0a`, open and non-draft; exact-head site check run `51553232689` succeeded. This validates its test-baseline repair only; it is not a Finder acceptance or approval to merge.
+- PR #142: head `51b1eb3c510deb79bf0c1a1dcfcee70943951f81`, Draft/open; exact-head site check run `51552160314` failed.
+- PR #135 head `2f33e25717e5e0cedfa6ecca9eb69ea2d754b248`; no exact-head PR workflow run was returned in this lookup.
+- All listed PRs are based on older main where indicated; do not assume branch freshness. PR #131 and #132 remain explicitly protected from merge without user approval.
+
+### Run 3 security and public-source observations
+
+A public search surfaced a separate multilingual news headline-generation dataset also named “Varta”, associated with the rahular/varta project and a Varta-T5 model. It is unrelated by name to this shareholder-research repository. The dataset card describes 41.8 million articles in 14 Indic languages plus English and states CC-BY 4.0; the model card separately states Apache-2.0 for Varta-BERT. These are metadata claims, not a complete data-rights or model-safety assessment. Publisher/source permissions, dataset provenance, redistribution scope, model-weight terms, training-data rights, maintenance/advisories, PII exposure, bias, supply chain, inference retention and operational controls are not fully verified. **Decision: quarantine/defer; no download, clone, import, inference, training or integration.** The similarly named project must not be confused with VARTA.
+
+### Measurable run outcome
+
+- Exact-head PR #141 site checks are now green, resolving the earlier test-baseline blocker on that branch.
+- Main site checks remain failed at the previously recorded run `51546818473`; no new successful main site-check run was returned for the exact main SHA in this lookup.
+- PR #136 correction and PR #142 issuer-year reconciliation remain blocked by failed site checks.
+- No dependency, model, API, dataset, service or deployment component was adopted or installed.
+- No production write, merge, deployment, investor-data processing or external registrar contact occurred.
+- No workstream exit criterion is certified complete. Investor Recovery Workspace remains blocked; Finder acceptance remains separate.
+
+### Next steps
+
+1. Inspect the exact failing job logs for PR #136 and #142 and the main site-check baseline before changing any assertions or evidence.
+2. Reconcile PR #141's green exact-head checks with current main only through an isolated, reviewed PR; do not merge automatically.
+3. Complete PR #131's item-specific supply-chain, licence, provenance, container and privacy assessment; keep it unmerged.
+4. Resolve the accidental programme-document main write through a correction that itself passes exact-head CI.
+5. Continue only dependency-free synthetic tests and documentation until each candidate's complete security assessment and mitigation verification pass.
