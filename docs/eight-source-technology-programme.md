@@ -420,3 +420,16 @@ The exact-head register audit reported 39/39 files found, 2,465 rows, zero schem
 3. Expand reviewed synthetic Hindi/Marwari AI/OCR/redaction evaluation and report false positives, false negatives and abstention.
 4. Close production upload isolation, tool-side authorization, model/data terms, package transitive review, telemetry/retention, backup restoration and rollback evidence.
 5. Reassess all eight exit criteria. Keep all workstreams partial until their evidence is reproducible and attached to exact commits.
+
+
+## 2026-12-24 latest PR #131 workflow revalidation
+
+- Production `main` remains `28dd4cfd42024044f71437b6bbca292653bd181e`; PR #131 remains Draft, open and unmerged at head `9c276fa655876b0c3697926bf13f75650f5b46f5`. PR #132 remains separate, Draft and unmerged at `6d431efe95dfe0d6864aeed6a27df46587dec736`.
+- Fresh workflow lookup keyed to PR #131 head returned four completed successes: site checks `51512513582`, research static checks `51512513573`, PDF worker sandbox `51512513539`, and OSV dependency scan `51512513616`.
+- Job logs show GitHub Actions checked out synthetic PR merge ref `a6360fdeaf64226814672a8d672d07a503866e45` (PR head merged with the unchanged main base) for these runs. This is PR validation, not a direct push workflow on main and not production acceptance.
+- Research static checks: 76 standard-library tests and 33 dependency-backed tests passed; the 39-register audit found 39/39 files, 2,465 rows, zero schema errors, 38 structural passes, one optional-field review flag, 2,619 HTTPS references, 404 rows without URL metadata, zero malformed/non-HTTPS URLs and one URL in an event-reference field requiring semantic review. The audit's source revision is main SHA `28dd4c...`.
+- Site checks: 179 unit tests passed (the live OGD check logged two bounded network retries/timeouts); 87 responsive page/viewport checks across 29 pages and three widths passed; nine recovery journeys passed; Finder privacy/failure-state checks passed across five widths, including duplicate-name separation, unsafe-link rejection, partial-source errors, no-result, clear, keyboard and contrast checks.
+- PDF worker: all 12 tests passed inside the restricted networkless container. OSV scan of the five exact hash-locked packages reported “No issues found.”
+- No code or register data changed in this revalidation; only the evidence record is being refreshed. No new package, model, dataset, API, hosted service or runtime was adopted. No investor data or secrets were used.
+- Remaining gaps are unchanged: HLE-0061 optional `last_reviewed` field, VFS-0116 semantic mapping, 404 missing URL metadata rows, publisher authority/freshness, and the wider security/operational exit criteria. Do not fabricate metadata or infer non-filing. All eight workstreams remain partial.
+- No PR merged, no production deployment, no branch-protection assurance, and no Finder acceptance claim. Independent human review remains deferred at the user's request.
