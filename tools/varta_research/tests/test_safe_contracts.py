@@ -75,6 +75,37 @@ class CandidateClassificationTests(unittest.TestCase):
         self.assertEqual(metrics["recall"], 0.5)
         self.assertIn("Synthetic", result["warning"])
 
+    def test_evaluator_reports_abstention_coverage_and_selective_accuracy(self):
+        cases = [
+            {"text": "Annual report and directors' report", "expected": "annual_report"},
+            {"text": "Annual report and directors' report", "expected": None},
+            {"text": "Annual report only", "expected": "iepf_transfer"},
+            {"text": "", "expected": None},
+        ]
+        result = evaluate_candidate_classifier(cases)
+        self.assertEqual(result["case_count"], 4)
+        self.assertEqual(result["candidate_count"], 2)
+        self.assertEqual(result["abstention_count"], 2)
+        self.assertEqual(result["candidate_coverage"], 0.5)
+        self.assertEqual(result["abstention_rate"], 0.5)
+        self.assertEqual(result["selective_accuracy"], 0.5)
+        self.assertEqual(result["labels"]["annual_report"]["false_positive"], 1)
+        self.assertEqual(result["labels"]["iepf_transfer"]["false_negative"], 1)
+        self.assertNotIn("Annual report", str(result))
+
+    def test_evaluator_rejects_malformed_or_unlabelled_cases(self):
+        invalid_sets = (
+            [],
+            [None],
+            [{"expected": "annual_report"}],
+            [{"text": "Synthetic text"}],
+            [{"text": "Synthetic text", "expected": "unknown_label"}],
+            [{"text": 123, "expected": None}],
+        )
+        for cases in invalid_sets:
+            with self.subTest(cases=cases), self.assertRaises((TypeError, ValueError)):
+                evaluate_candidate_classifier(cases)
+
 
 class EvidenceAndAgentContractTests(unittest.TestCase):
     def valid_record(self):
