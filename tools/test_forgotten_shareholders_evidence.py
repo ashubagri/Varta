@@ -1455,6 +1455,45 @@ class ForgottenShareholdersEvidenceTests(unittest.TestCase):
         self.assertEqual(len(work), 5)
         self.assertTrue(all(row["annual_report_status"] == "Not yet checked" for row in work))
 
+    def test_rr_metalmakers_iepf_deadline_and_security_provenance_are_separate(self):
+        years = read_rows(DATA / "issuer-year-coverage.csv")
+        fy23 = next(
+            row for row in years
+            if row.get("varta_id") == "VFS-0053"
+            and row.get("financial_year") == "FY2023-24"
+        )
+        fy24 = next(
+            row for row in years
+            if row.get("varta_id") == "VFS-0053"
+            and row.get("financial_year") == "FY2024-25"
+        )
+        fy25 = next(
+            row for row in years
+            if row.get("varta_id") == "VFS-0053"
+            and row.get("financial_year") == "FY2025-26"
+        )
+        self.assertTrue(fy23["annual_report_status"].startswith("Reviewed"))
+        self.assertTrue(fy24["annual_report_status"].startswith("Reviewed"))
+        self.assertIn("02-Jul-2025", fy23["research_note"])
+        self.assertIn("actual transfer", fy24["research_note"])
+        self.assertEqual(fy25["annual_report_status"], "Not yet checked")
+
+        identity = read_rows(DATA / "issuer-identity-evidence.csv")
+        record = next(row for row in identity if row.get("varta_id") == "VFS-0053")
+        self.assertEqual(record["candidate_CIN"], "L51901MH1995PLC331822")
+        self.assertIn("Shree Surgovind Tradelink", record["identity_assessment"])
+
+        security = read_rows(DATA / "issuer-security-history.csv")
+        record = next(row for row in security if row.get("record_id") == "SEC-0143")
+        self.assertEqual(record["identifier_value"], "INE117K01013")
+        self.assertIn("does not establish", record["what_this_does_not_prove"])
+
+        routes = read_rows(DATA / "issuer-rta-contact-directory.csv")
+        route = next(row for row in routes if row.get("varta_id") == "VFS-0053")
+        self.assertTrue(route["verification_status"].startswith("Pending"))
+        self.assertIn("022-28594060", route["rta_phone"])
+        self.assertIn("022-4227 0400", route["rta_phone"])
+
 if __name__ == "__main__":
     unittest.main()
 
