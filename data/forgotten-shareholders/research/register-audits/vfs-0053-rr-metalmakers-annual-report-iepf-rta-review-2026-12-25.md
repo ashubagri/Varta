@@ -50,3 +50,14 @@ Verify directly before dispatch. No appointment effective date or end date was f
 ## Privacy and claim limits
 
 The issuer's public unclaimed-dividend list may contain shareholder names, folios and other personal data. No such data was copied, stored or ingested. The public disclosure is a lead only. The 02-Jul-2025 IEPF transfer date is a due date, not proof of completed transfer. No holder ownership, entitlement or claim status is inferred.
+
+
+### FY2025-26 — official report URL located; contents not yet reviewed
+
+- The issuer's official annual-report index lists the 31st Annual Report for FY2025-26: https://www.rrmetalmakers.com/annual-report.asp
+- The issuer-hosted report URL identified in the company's 15-Jul-2026 BSE submission letter is https://www.rrmetalmakers.com/Reports/RRMetals_Annual_Report_2025-26.pdf. The letter identifies BSE scrip 531667 and says the annual report was submitted under Regulation 34. A publicly accessible filing copy reproducing the dated issuer submission letter and exact URL was found at https://files.tijorifinance.com/insight/india/3911/Annual%20Report/AR-26.pdf#page=1; this mirror is used only to corroborate the URL/date, not as a substitute for reviewing the issuer report.
+- The report PDF could not be retrieved through the available public document reader in this run. Its contents were not reviewed. The FY2025-26 issuer-year row therefore remains **Not yet checked**; only the document URL and letter date (15-Jul-2026) were recorded. Do not infer dividend, IEPF, suspense or RTA facts from the index or submission letter.
+
+### Current RTA route — issuer website checked 25-Dec-2026
+
+The current issuer Investor Contact page https://www.rrmetalmakers.com/Investor-Contact.asp identifies RR MetalMakers India Limited (CIN L51901MH1995PLC331822) and names Adroit Corporate Services Pvt. Ltd. as its Registrar & Share Transfer Agent, with phone 022-4227 0400 and the 18/20 Jaferbhoy Industrial Estate, 1st Floor, Makwana Road, Marol Naka, Mumbai 400059 address. The RTA directory row was updated to Verified on this current issuer disclosure. The page does not establish the appointment's effective date or prove historical continuity to the 1999 SEBI notice. The RTA email field was left blank because no verifiable email was exposed in the current issuer page extraction.
