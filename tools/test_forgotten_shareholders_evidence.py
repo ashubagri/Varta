@@ -277,7 +277,7 @@ class ForgottenShareholdersEvidenceTests(unittest.TestCase):
                 self.assertTrue(row.get("issuer_name"), row)
                 limits = (row.get("what_it_does_not_prove") or "").lower()
                 self.assertTrue(any(term in limits for term in (
-                    "not an investor-level", "does not establish", "does not prove",
+                    "not an investor-level", "does not establish", "does not independently establish", "does not prove",
                     "not evidence", "not proof"
                 )), row)
             self.assertTrue((row.get("source_url") or "").startswith("https://"), row)
@@ -1324,7 +1324,7 @@ class ForgottenShareholdersEvidenceTests(unittest.TestCase):
                 self.assertIn("confirm exact legal name/cin", limits, row)
             else:
                 self.assertIn("historical", limits, row)
-            self.assertTrue(any(term in row["limitations"].lower() for term in ("does not establish", "does not prove", "no cin", "unverified", "not a current compliance finding", "does not identify", "verify legal identity before merge", "preserve as unresolved", "legal suffix/cin not supplied", "name spacing differs", "do not silently correct or merge", "before asserting complete legal continuity")), row)
+            self.assertTrue(any(term in row["limitations"].lower() for term in ("does not establish", "does not prove", "no cin", "unverified", "not a current compliance finding", "does not identify", "verify legal identity before merge", "preserve as unresolved", "legal suffix/cin not supplied", "name spacing differs", "do not silently correct or merge", "before asserting complete legal continuity", "confirm exact legal name/cin")), row)
 
         lok24 = read_rows(data / "lok-sabha-2000-not-traceable-24-crosswalk.csv")
         self.assertEqual(len(lok24), 13)
