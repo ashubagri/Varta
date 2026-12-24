@@ -1,0 +1,56 @@
+name: VARTA research dependency advisory scan
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - "tools/varta_research/requirements*.txt"
+      - "tools/varta_research/requirements*.lock"
+      - ".github/workflows/osv-dependency-scan.yml"
+  push:
+    branches:
+      - "research/**"
+    paths:
+      - "tools/varta_research/requirements*.txt"
+      - "tools/varta_research/requirements*.lock"
+      - ".github/workflows/osv-dependency-scan.yml"
+  schedule:
+    - cron: "30 3 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: varta-osv-research-\${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  scan-locked-research-dependencies:
+    name: OSV scan of exact research dependency lock
+    runs-on: ubuntu-26.04
+    timeout-minutes: 10
+    steps:
+      - name: Check out repository without persisted credentials
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+          fetch-depth: 1
+      - name: Scan only the hash-locked CPython 3.14 Linux x86-64 package set
+        run: |
+          docker run --rm \
+            --platform linux/amd64 \
+            --network bridge \
+            --read-only \
+            --cap-drop ALL \
+            --security-opt no-new-privileges \
+            --pids-limit 64 \
+            --memory 512m \
+            --cpus 1 \
+            --tmpfs /tmp:rw,nosuid,nodev,noexec,size=64m \
+            --mount "type=bind,src=$PWD,dst=/workspace,readonly" \
+            --workdir /workspace \
+            --env HOME=/tmp/osv-home \
+            ghcr.io/google/osv-scanner@sha256:ac5adadd5ad1bedcb2b09b68f7955084237754dbcc2cb77220fdb05d3d71cb7e \
+            scan source \
+            --lockfile=requirements.txt:tools/varta_research/requirements-ci-py314-linux-x86_64.lock

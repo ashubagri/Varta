@@ -1,0 +1,110 @@
+name: VARTA isolated PDF worker sandbox
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - "tools/varta_research/document_extract.py"
+      - "tools/varta_research/pdf_worker.py"
+      - "tools/varta_research/manifest_chain.py"
+      - "tools/varta_research/tests/test_research_utilities.py"
+      - "tools/varta_research/requirements-ci-py314-linux-x86_64.lock"
+      - ".github/workflows/pdf-worker-container-sandbox.yml"
+  push:
+    branches:
+      - "research/**"
+    paths:
+      - "tools/varta_research/document_extract.py"
+      - "tools/varta_research/pdf_worker.py"
+      - "tools/varta_research/manifest_chain.py"
+      - "tools/varta_research/tests/test_research_utilities.py"
+      - "tools/varta_research/requirements-ci-py314-linux-x86_64.lock"
+      - ".github/workflows/pdf-worker-container-sandbox.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: varta-pdf-container-sandbox-\${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  isolated-pdf-worker:
+    name: PDF parser tests inside networkless restricted container
+    runs-on: ubuntu-26.04
+    timeout-minutes: 15
+    steps:
+      - name: Check out repository without persisted credentials
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+          fetch-depth: 1
+
+      - name: Verify locked wheel download host
+        run: |
+          python3 - <<'PY'
+          import platform
+          import sys
+
+          assert sys.version_info[:3] == (3, 14, 4), sys.version
+          assert platform.system() == "Linux"
+          assert platform.machine() == "x86_64"
+          print(f"Wheel download host: Python {platform.python_version()} / {platform.machine()}")
+          PY
+
+      - name: Download only hash-locked binary wheels
+        run: |
+          mkdir -p "$RUNNER_TEMP/varta-pdf-wheelhouse" "$RUNNER_TEMP/varta-pdf-venv"
+          python3 -m pip download \
+            --disable-pip-version-check \
+            --no-input \
+            --no-cache-dir \
+            --require-hashes \
+            --no-deps \
+            --only-binary=:all: \
+            --index-url https://pypi.org/simple \
+            --dest "$RUNNER_TEMP/varta-pdf-wheelhouse" \
+            -r tools/varta_research/requirements-ci-py314-linux-x86_64.lock
+
+      - name: Pull immutable official Python image
+        run: |
+          docker pull --platform linux/amd64 \
+            docker.io/library/python@sha256:8548aabd3961a19911cca28aabb3791b9301a018a99af27e5105b49db1b15b12
+          docker image inspect \
+            docker.io/library/python@sha256:8548aabd3961a19911cca28aabb3791b9301a018a99af27e5105b49db1b15b12 \
+            --format '{{.Id}} {{.Os}}/{{.Architecture}}'
+
+      - name: Install wheels offline and run PDF worker tests in restricted container
+        run: |
+          docker run --rm \
+            --pull never \
+            --platform linux/amd64 \
+            --network none \
+            --read-only \
+            --cap-drop ALL \
+            --security-opt no-new-privileges \
+            --pids-limit 64 \
+            --memory 1g \
+            --cpus 1 \
+            --ulimit nofile=128:128 \
+            --tmpfs "/tmp:rw,nosuid,nodev,noexec,size=128m,uid=$(id -u),gid=$(id -g)" \
+            --mount "type=bind,src=$PWD,dst=/workspace,readonly" \
+            --mount "type=bind,src=$RUNNER_TEMP/varta-pdf-wheelhouse,dst=/wheelhouse,readonly" \
+            --mount "type=bind,src=$RUNNER_TEMP/varta-pdf-venv,dst=/opt/venv" \
+            --workdir /workspace \
+            --user "$(id -u):$(id -g)" \
+            --env HOME=/tmp/home \
+            --env PIP_NO_CACHE_DIR=1 \
+            --env PYTHONDONTWRITEBYTECODE=1 \
+            docker.io/library/python@sha256:8548aabd3961a19911cca28aabb3791b9301a018a99af27e5105b49db1b15b12 \
+            /bin/sh -eu -c '
+              mkdir -p "$HOME"
+              python -m venv /opt/venv
+              /opt/venv/bin/pip install --no-index --find-links=/wheelhouse \
+                --require-hashes --no-deps \
+                -r tools/varta_research/requirements-ci-py314-linux-x86_64.lock
+              /opt/venv/bin/pip check
+              /opt/venv/bin/python -m unittest \
+                tools.varta_research.tests.test_research_utilities.PdfExtractionTests -v
+            '

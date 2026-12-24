@@ -1,0 +1,127 @@
+name: VARTA research static checks
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - "tools/varta_research/**"
+      - "data/forgotten-shareholders/*.csv"
+      - "data/forgotten-shareholders/**/*.csv"
+      - ".github/workflows/research-utilities.yml"
+  push:
+    branches:
+      - "research/**"
+    paths:
+      - "tools/varta_research/**"
+      - ".github/workflows/research-utilities.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: varta-research-static-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  static-checks:
+    name: Standard-library-only safety tests (no dependencies installed)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out repository (read-only token not persisted)
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+          fetch-depth: 1
+      - name: Check Python availability
+        run: python3 --version
+      - name: Compile research package without installing dependencies
+        run: python3 -m compileall -q tools/varta_research
+      - name: Run standard-library-only safety contract tests
+        run: python3 -m unittest tools.varta_research.tests.test_safe_contracts tools.varta_research.tests.test_dividend_statistics tools.varta_research.tests.test_freshness tools.varta_research.tests.test_register_contracts tools.varta_research.tests.test_evidence_records tools.varta_research.tests.test_ocr_evaluation tools.varta_research.tests.test_manifest_chain tools.varta_research.tests.test_tesseract_adapter tools.varta_research.tests.test_public_register_audit -v
+      - name: Emit 39-register structural audit summary (no row content)
+        run: |
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          from tools.varta_research.register_audit_runner import audit_public_register_files
+
+          report = audit_public_register_files(Path.cwd())
+          summary = {
+              "source_revision": report["source_revision"],
+              "totals": report["totals"],
+              "registers": [
+                  {
+                      "register_file": row["register_file"],
+                      "status": row["status"],
+                      "row_count": row["row_count"],
+                      "file_sha256": row["file_sha256"],
+                      "exact_duplicate_full_rows": row["exact_duplicate_full_rows"],
+                      "blank_candidate_key_rows": row["blank_candidate_key_rows"],
+                      "duplicate_candidate_key_rows": row["duplicate_candidate_key_rows"],
+                      "url_metadata": row["url_metadata"],
+                      "recoverable_trailing_optional_omissions": row["recoverable_trailing_optional_omissions"],
+                      "issues": row["issues"],
+                  }
+                  for row in report["registers"]
+              ],
+          }
+          print(json.dumps(summary, ensure_ascii=False, sort_keys=True))
+          PY
+
+  dependency-backed-tests:
+    name: Hash-locked dependency-backed research tests (CPython 3.14.4 / Ubuntu 26.04 x86-64)
+    runs-on: ubuntu-26.04
+    timeout-minutes: 15
+    steps:
+      - name: Check out repository (read-only token not persisted)
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+          fetch-depth: 1
+      - name: Fail closed if the locked platform changed
+        run: |
+          python3 - <<'PY'
+          import platform
+          import sys
+
+          assert sys.version_info[:3] == (3, 14, 4), sys.version
+          assert platform.system() == "Linux", platform.system()
+          assert platform.machine() == "x86_64", platform.machine()
+          libc, version = platform.libc_ver()
+          parts = tuple(int(part) for part in version.split(".")[:2])
+          assert libc == "glibc" and parts >= (2, 27), (libc, version)
+          print(f"Locked target verified: Python {platform.python_version()}, {libc} {version}, {platform.machine()}")
+          PY
+      - name: Create an isolated virtual environment
+        run: python3 -m venv "$RUNNER_TEMP/varta-research-venv"
+      - name: Install only hash-locked binary wheels in the isolated environment
+        run: |
+          "$RUNNER_TEMP/varta-research-venv/bin/python" -m pip install --disable-pip-version-check --no-input --no-cache-dir \
+            --require-hashes --no-deps --only-binary=:all: \
+            --index-url https://pypi.org/simple \
+            -r tools/varta_research/requirements-ci-py314-linux-x86_64.lock
+      - name: Verify isolated dependency metadata
+        run: |
+          "$RUNNER_TEMP/varta-research-venv/bin/python" -m pip check
+          "$RUNNER_TEMP/varta-research-venv/bin/python" - <<'PY'
+          from importlib.metadata import version
+          import sys
+
+          assert sys.prefix != sys.base_prefix, "dependency environment is not isolated"
+          expected = {
+              "numpy": "2.5.5",
+              "pandas": "3.1.2",
+              "pypdf": "7.4.2",
+              "python-dateutil": "4.0.0",
+              "tzdata": "2026.6",
+          }
+          for package, pinned in expected.items():
+              actual = version(package)
+              assert actual == pinned, f"{package}: expected {pinned}, got {actual}"
+              print(f"{package}=={actual}")
+          PY
+      - name: Run dependency-backed research tests
+        run: |
+          "$RUNNER_TEMP/varta-research-venv/bin/python" -m unittest tools.varta_research.tests.test_research_utilities -v

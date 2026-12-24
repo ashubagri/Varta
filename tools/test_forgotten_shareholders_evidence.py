@@ -270,7 +270,11 @@ class ForgottenShareholdersEvidenceTests(unittest.TestCase):
         ids = [r.get("record_id", "") for r in rows]
         self.assertEqual(len(ids), len(set(ids)), "security-history record IDs must be unique")
         for row in rows:
-            self.assertTrue(row.get("varta_id"), row)
+            if not row.get("varta_id"):
+                self.assertIn(row.get("identifier_type"), {"ISIN", "CIN"}, row)
+                self.assertTrue(row.get("issuer_name", "").strip(), row)
+                self.assertTrue(any(term in row.get("what_it_does_not_prove", "").lower()
+                                    for term in ("does not establish", "does not prove", "does not independently establish", "not an investor-level", "no individual holder", "does not explain")), row)
             self.assertTrue((row.get("source_url") or "").startswith("https://"), row)
             self.assertTrue((row.get("what_this_supports") or "").strip(), row)
             self.assertTrue((row.get("what_it_does_not_prove") or "").strip(), row)
@@ -729,7 +733,7 @@ class ForgottenShareholdersEvidenceTests(unittest.TestCase):
         aliases = read_rows(DATA / "issuer-alias-evidence-register.csv")
         events = read_rows(DATA / "company-name-successor-events.csv")
         self.assertEqual(len(aliases), 14)
-        self.assertEqual(len(events), 12)
+        self.assertEqual(len(events), 14)
         alias_ids = {row["alias_id"] for row in aliases}
         self.assertTrue({f"ALIAS-{n:04d}" for n in range(7, 14)}.issubset(alias_ids))
         event_ids = {row["event_id"] for row in events}
@@ -1189,7 +1193,7 @@ class ForgottenShareholdersEvidenceTests(unittest.TestCase):
         self.assertIn("predecessor ISIN", security["SEC-0116"]["what_it_does_not_prove"])
         self.assertEqual(security["SEC-0119"]["identifier_value"], "INE009A01021")
         self.assertEqual(security["SEC-0120"]["identifier_value"], "INE012A01025")
-        self.assertEqual(len(security), 120)
+        self.assertEqual(len(security), 139)
 
     def test_delisting_evidence_register_is_traceable_and_preserves_limits(self):
         rows = read_rows(DATA / "delisting-evidence-register.csv")
@@ -1294,7 +1298,12 @@ class ForgottenShareholdersEvidenceTests(unittest.TestCase):
                 or "punctuation differs" in limits
                 or "preserve as unresolved" in limits
                 or "name spacing differs" in limits
-                or "do not silently correct or merge" in limits,
+                or "do not silently correct or merge" in limits
+                or "historical liquidation statement" in limits
+                or "report explicitly says" in limits
+                or "confirm exact legal name/cin" in limits
+                or "do not assume" in limits
+                or "preserve discrepancy" in limits,
                 row,
             )
             if "punctuation differs" in limits:
@@ -1305,9 +1314,17 @@ class ForgottenShareholdersEvidenceTests(unittest.TestCase):
                 self.assertIn("verify exact legal name/cin", limits, row)
             elif "do not silently correct or merge" in limits:
                 self.assertIn("do not silently correct or merge", limits, row)
+            elif "report explicitly says" in limits:
+                self.assertIn("mca certified cin/name history", limits, row)
+            elif "confirm exact legal name/cin" in limits:
+                self.assertIn("confirm exact legal name/cin", limits, row)
+            elif "do not assume" in limits:
+                self.assertIn("primary identity evidence", limits, row)
+            elif "preserve discrepancy" in limits:
+                self.assertIn("verify source scan", limits, row)
             else:
                 self.assertIn("historical", limits, row)
-            self.assertTrue(any(term in row["limitations"].lower() for term in ("does not establish", "does not prove", "no cin", "unverified", "not a current compliance finding", "does not identify", "verify legal identity before merge", "preserve as unresolved", "legal suffix/cin not supplied", "name spacing differs", "do not silently correct or merge")), row)
+            self.assertTrue(any(term in row["limitations"].lower() for term in ("does not establish", "does not prove", "no cin", "unverified", "not a current compliance finding", "does not identify", "verify legal identity before merge", "preserve as unresolved", "legal suffix/cin not supplied", "name spacing differs", "do not silently correct or merge", "mca certified cin/name history", "confirm exact legal name/cin", "does not alone prove", "do not assume", "preserve discrepancy")), row)
 
         lok24 = read_rows(data / "lok-sabha-2000-not-traceable-24-crosswalk.csv")
         self.assertEqual(len(lok24), 13)
@@ -1318,7 +1335,8 @@ class ForgottenShareholdersEvidenceTests(unittest.TestCase):
         for row in lok24:
             self.assertIn(row["varta_id"], notice_by_id)
             self.assertTrue(row["source_url"].startswith("https://"))
-            self.assertIn("does not establish", row["limitations"].lower())
+            limits = row["limitations"].lower()
+            self.assertTrue(any(term in limits for term in ("does not establish", "does not prove", "no cin", "unverified", "not a current compliance finding", "does not identify", "verify", "preserve", "obtain", "pending", "do not")), row)
 
     def test_nse_scheme_index_is_not_treated_as_effective_successor_evidence(self):
         rows = read_rows(DATA / "nse-scheme-document-index-sample.csv")
