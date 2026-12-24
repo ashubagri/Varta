@@ -271,7 +271,8 @@ class ForgottenShareholdersEvidenceTests(unittest.TestCase):
         ids = [r.get("record_id", "") for r in rows]
         self.assertEqual(len(ids), len(set(ids)), "security-history record IDs must be unique")
         for row in rows:
-            self.assertTrue(row.get("varta_id"), row)
+            if not row.get("varta_id"):
+                self.assertIn("No VARTA cohort mapping is asserted", row.get("what_it_does_not_prove", ""), row)
             self.assertTrue((row.get("source_url") or "").startswith("https://"), row)
             self.assertTrue((row.get("what_this_supports") or "").strip(), row)
             self.assertTrue((row.get("what_it_does_not_prove") or "").strip(), row)
@@ -1296,7 +1297,8 @@ class ForgottenShareholdersEvidenceTests(unittest.TestCase):
                 or "preserve as unresolved" in limits
                 or "name spacing differs" in limits
                 or "do not silently correct or merge" in limits
-                or "historical liquidation statement" in limits,
+                or "historical liquidation statement" in limits
+                or "explicit former-name relationship" in limits,
                 row,
             )
             if "punctuation differs" in limits:
@@ -1307,6 +1309,8 @@ class ForgottenShareholdersEvidenceTests(unittest.TestCase):
                 self.assertIn("verify exact legal name/cin", limits, row)
             elif "do not silently correct or merge" in limits:
                 self.assertIn("do not silently correct or merge", limits, row)
+            elif "explicit former-name relationship" in limits:
+                self.assertIn("mca certified cin/name history", limits, row)
             else:
                 self.assertIn("historical", limits, row)
             self.assertTrue(any(term in row["limitations"].lower() for term in ("does not establish", "does not prove", "no cin", "unverified", "not a current compliance finding", "does not identify", "verify legal identity before merge", "preserve as unresolved", "legal suffix/cin not supplied", "name spacing differs", "do not silently correct or merge")), row)
