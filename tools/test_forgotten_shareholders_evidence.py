@@ -1397,6 +1397,28 @@ class ForgottenShareholdersEvidenceTests(unittest.TestCase):
         self.assertEqual(sum("alias-variant candidate" in r["match_status"].lower() for r in ogd), 34)
         self.assertEqual(sum("exact-name candidate" in r["match_status"].lower() for r in ogd), 1)
 
+    def test_naisargik_post_dissolution_periods_and_current_rta_are_not_applicable(self):
+        years = read_rows(DATA / "issuer-year-coverage.csv")
+        post_dissolution = [
+            row for row in years
+            if row.get("varta_id") == "VFS-0041"
+            and row.get("financial_year") in {"FY2023-24", "FY2024-25", "FY2025-26"}
+        ]
+        self.assertEqual(len(post_dissolution), 3)
+        for row in post_dissolution:
+            self.assertIn("Not applicable", row["annual_report_status"])
+            self.assertIn("05-Jul-2023", row["research_note"])
+
+        routes = read_rows(DATA / "issuer-rta-contact-directory.csv")
+        route = next(row for row in routes if row.get("varta_id") == "VFS-0041")
+        self.assertIn("Not applicable", route["verification_status"])
+        self.assertIn("05-Jul-2023", route["scope_notes"])
+
+        verification = read_rows(DATA / "issuer-verification-register.csv")
+        record = next(row for row in verification if row.get("varta_id") == "VFS-0041")
+        self.assertIn("Dissolved by NCLT order 05-Jul-2023", record["current_status"])
+        self.assertIn("23-Nov-2023", record["identifier_or_status_conflict"])
+
 if __name__ == "__main__":
     unittest.main()
 
