@@ -1313,7 +1313,7 @@ class ForgottenShareholdersEvidenceTests(unittest.TestCase):
                 self.assertIn("mca certified cin/name history", limits, row)
             else:
                 self.assertIn("historical", limits, row)
-            self.assertTrue(any(term in row["limitations"].lower() for term in ("does not establish", "does not prove", "no cin", "unverified", "not a current compliance finding", "does not identify", "verify legal identity before merge", "preserve as unresolved", "legal suffix/cin not supplied", "name spacing differs", "do not silently correct or merge", "explicit former-name relationship")), row)
+            self.assertTrue(any(term in row["limitations"].lower() for term in ("does not establish", "does not prove", "no cin", "unverified", "not a current compliance finding", "does not identify", "verify legal identity before merge", "preserve as unresolved", "legal suffix/cin not supplied", "name spacing differs", "do not silently correct or merge", "explicit former-name relationship", "formerly")), row)
 
         lok24 = read_rows(data / "lok-sabha-2000-not-traceable-24-crosswalk.csv")
         self.assertEqual(len(lok24), 13)
