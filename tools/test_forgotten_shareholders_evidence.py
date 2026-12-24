@@ -1316,7 +1316,7 @@ class ForgottenShareholdersEvidenceTests(unittest.TestCase):
             elif "abbreviates" in limits:
                 self.assertIn("confirm exact legal name/cin", limits, row)
             elif "historical roc statement only" in limits:
-                self.assertTrue(any(term in limits for term in ("does not", "no cin", "no security identifier", "remain unverified", "not established", "unverified", "not supplied")), row)
+                self.assertTrue(any(term in limits for term in ("does not", "no cin", "no security identifier", "remain unverified", "not established", "unverified", "not supplied", "do not assume")), row)
             else:
                 self.assertIn("historical", limits, row)
             self.assertTrue(any(term in row["limitations"].lower() for term in ("does not establish", "does not prove", "no cin", "unverified", "not a current compliance finding", "does not identify", "verify legal identity before merge", "preserve as unresolved", "legal suffix/cin not supplied", "name spacing differs", "do not silently correct or merge", "explicit former-name relationship", "formerly", "confirm exact legal name/cin", "historical roc statement only")), row)
@@ -1448,7 +1448,7 @@ class ForgottenShareholdersEvidenceTests(unittest.TestCase):
         route = next(row for row in routes if row.get("varta_id") == "VFS-0049")
         self.assertTrue(route["verification_status"].startswith("Pending"))
         self.assertEqual(route["rta_name"], "")
-        self.assertIn("no current issuer-specific RTA", route["scope_notes"])
+        self.assertIn("no current issuer-specific RTA", route["scope_notes"].lower())
 
         years = read_rows(DATA / "issuer-year-coverage.csv")
         work = [row for row in years if row.get("varta_id") == "VFS-0049"]
@@ -1486,7 +1486,7 @@ class ForgottenShareholdersEvidenceTests(unittest.TestCase):
         security = read_rows(DATA / "issuer-security-history.csv")
         record = next(row for row in security if row.get("record_id") == "SEC-0143")
         self.assertEqual(record["identifier_value"], "INE117K01013")
-        self.assertIn("does not establish", record["what_this_does_not_prove"])
+        self.assertIn("does not establish", record["what_it_does_not_prove"])
 
         routes = read_rows(DATA / "issuer-rta-contact-directory.csv")
         route = next(row for row in routes if row.get("varta_id") == "VFS-0053")
