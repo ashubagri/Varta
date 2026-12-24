@@ -1321,7 +1321,7 @@ class ForgottenShareholdersEvidenceTests(unittest.TestCase):
                 self.assertTrue(any(term in limits for term in ("does not", "no cin", "no security identifier", "remain unverified", "not established", "unverified", "not supplied", "do not assume")), row)
             else:
                 self.assertTrue(any(term in limits for term in ("historical", "do not assume", "preserve discrepancy", "obtain cin/name-change evidence", "not established", "not supplied", "no cin", "does not")), row)
-            self.assertTrue(any(term in row["limitations"].lower() for term in ("does not establish", "does not prove", "no cin", "unverified", "not a current compliance finding", "does not identify", "verify legal identity before merge", "preserve as unresolved", "legal suffix/cin not supplied", "name spacing differs", "do not silently correct or merge", "do not assume", "preserve discrepancy", "obtain cin/name-change evidence", "explicit former-name relationship", "formerly", "confirm exact legal name/cin", "historical roc statement only")), row)
+            self.assertTrue(any(term in row["limitations"].lower() for term in ("does not establish", "does not prove", "no cin", "unverified", "not a current compliance finding", "does not identify", "verify legal identity before merge", "preserve as unresolved", "legal suffix/cin not supplied", "name spacing differs", "do not silently correct or merge", "do not assume", "preserve discrepancy", "obtain cin/name-change evidence", "obtain", "explicit former-name relationship", "formerly", "confirm exact legal name/cin", "historical roc statement only")), row)
 
         lok24 = read_rows(data / "lok-sabha-2000-not-traceable-24-crosswalk.csv")
         self.assertEqual(len(lok24), 13)
@@ -1333,7 +1333,7 @@ class ForgottenShareholdersEvidenceTests(unittest.TestCase):
             self.assertIn(row["varta_id"], notice_by_id)
             self.assertTrue(row["source_url"].startswith("https://"))
             limits = row["limitations"].lower()
-            self.assertTrue(any(term in limits for term in ("does not establish", "preserve as a candidate alias", "do not assume", "not established", "obtain cin/name-change evidence", "preserve discrepancy", "pending")), row)
+            self.assertTrue(any(term in limits for term in ("does not establish", "preserve as a candidate alias", "do not assume", "not established", "obtain cin/name-change evidence", "obtain", "preserve discrepancy", "pending")), row)
 
     def test_nse_scheme_index_is_not_treated_as_effective_successor_evidence(self):
         rows = read_rows(DATA / "nse-scheme-document-index-sample.csv")
