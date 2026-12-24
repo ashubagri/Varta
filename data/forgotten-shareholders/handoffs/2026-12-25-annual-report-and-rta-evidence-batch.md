@@ -16,8 +16,8 @@
 ## Current branch counts
 
 - Annual-report coverage: 352 rows; 320 Not yet checked; 325 blank document URLs; 27 reviewed.
-- RTA directory: 71 rows; 5 verified; 65 pending; 1 conflict.
-- Issuer/RTA evidence: 10 rows.
+- RTA directory: 71 rows; 6 verified; 64 pending; 1 conflict.
+- Issuer/RTA evidence: 11 rows.
 - Issuer security history: 140 rows, 0 exact duplicate full rows.
 - These are branch counts; main remains at its last fetched baseline until merge.
 
@@ -32,7 +32,7 @@
 - Original issuer-specific MCA IEPF-2/IEPF-4 receipts are not verified.
 - Certified ROC name-change certificates and historic BSE/MSEI security/ISIN continuity are not verified.
 - RTA appointment effective dates/current resolution are not verified.
-- Annual-report queue still has 320 unchecked rows and 325 missing document URLs; RTA directory still has 65 pending and one conflict.
+- Annual-report queue still has 320 unchecked rows and 325 missing document URLs; RTA directory still has 64 pending and one conflict.
 - External independent privacy/false-positive/accessibility review and Finder acceptance gates remain open.
 
 ## Next action
