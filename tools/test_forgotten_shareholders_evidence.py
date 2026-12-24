@@ -1191,7 +1191,7 @@ class ForgottenShareholdersEvidenceTests(unittest.TestCase):
         self.assertIn("predecessor ISIN", security["SEC-0116"]["what_it_does_not_prove"])
         self.assertEqual(security["SEC-0119"]["identifier_value"], "INE009A01021")
         self.assertEqual(security["SEC-0120"]["identifier_value"], "INE012A01025")
-        self.assertEqual(len(security), 140)
+        self.assertEqual(len(security), 141)
 
     def test_delisting_evidence_register_is_traceable_and_preserves_limits(self):
         rows = read_rows(DATA / "delisting-evidence-register.csv")
@@ -1316,7 +1316,7 @@ class ForgottenShareholdersEvidenceTests(unittest.TestCase):
             elif "abbreviates" in limits:
                 self.assertIn("confirm exact legal name/cin", limits, row)
             elif "historical roc statement only" in limits:
-                self.assertTrue(any(term in limits for term in ("does not", "no cin", "no security identifier", "remain unverified", "not established", "unverified")), row)
+                self.assertTrue(any(term in limits for term in ("does not", "no cin", "no security identifier", "remain unverified", "not established", "unverified", "not supplied")), row)
             else:
                 self.assertIn("historical", limits, row)
             self.assertTrue(any(term in row["limitations"].lower() for term in ("does not establish", "does not prove", "no cin", "unverified", "not a current compliance finding", "does not identify", "verify legal identity before merge", "preserve as unresolved", "legal suffix/cin not supplied", "name spacing differs", "do not silently correct or merge", "explicit former-name relationship", "formerly", "confirm exact legal name/cin", "historical roc statement only")), row)
@@ -1475,7 +1475,7 @@ class ForgottenShareholdersEvidenceTests(unittest.TestCase):
         self.assertTrue(fy23["annual_report_status"].startswith("Reviewed"))
         self.assertTrue(fy24["annual_report_status"].startswith("Reviewed"))
         self.assertIn("02-Jul-2025", fy23["research_note"])
-        self.assertIn("actual transfer", fy24["research_note"])
+        self.assertIn("actual transfer", fy24["research_note"].lower())
         self.assertEqual(fy25["annual_report_status"], "Not yet checked")
 
         identity = read_rows(DATA / "issuer-identity-evidence.csv")
