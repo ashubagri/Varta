@@ -206,3 +206,35 @@ A public search surfaced a separate multilingual news headline-generation datase
 3. Continue PR #131's separate security assessment; its previous green checks do not grant adoption approval.
 4. Resolve the accidental programme-file main write only through a correction PR that passes the full exact-head suite.
 5. Keep PR #131/#132 merge protection, no-production-deployment rule, eight-workstream gate and Finder acceptance gates unchanged.
+
+
+## 11. Run 5 checkpoint — 2026-12-24 18:08 IST
+
+### Fresh repository state and exact refs
+- Repository metadata re-fetched: public repository `ashubagri/Varta`, default branch `main`, no repository licence declared, Pages enabled.
+- Main re-fetched and unchanged: `69cff183e8f3f744c57cd1fd329d9d521db09d03`; parent `28dd4cfd42024044f71437b6bbca292653bd181e`; tree `0c3be1d9d4988899ce1dd69bd00253034dd2ae5e`. Main branch is not protected and has no required status checks according to the branch endpoint. Commit is unsigned.
+- Main programme file blob remains `5d0cdd44500044c61bd850c8e0c9930ccc5cdb26`.
+- PR #143 is open/Draft, base SHA `69cff183e8f3f744c57cd1fd329d9d521db09d03`, head SHA `dfc2089d2ba684a7416f68ad76affb15971a630a`, branch `research/eight-source-handoff-2026-12-24-run3`, document blob `612d1eab2bd08f51436c26585b06ad86821396e9`.
+- Open PR inventory refreshed: #143, #142, #141, #140, #139, #138, #137, #136, #135, #134, #133, #132, #131, #120, #118, #98, #90, #89, #83, #81, #80, #79, #78, #77, #76, #41 and #40. PR #131/#132 remain protected from merge without explicit user approval. No PR merged in this run.
+- PR #143 exact-head checks for `dfc2089d2ba684a7416f68ad76affb15971a630a`: CodeQL success; JavaScript/TypeScript, Actions and Python analyses success; repository mirror job success; VARTA site validation failed. Workflow run `51577187993`, failing job `159410005801`.
+- Exact failing job log confirms 9 failures among 179 tests: security-history count 139 vs old expected 120; successor-event count 14 vs old expected 12; aggregate row count 2,706 vs expected 2,838; VFS-0038 crosswalk assertion; SEC-0130 has no VARTA ID; VFS-0013 notice-only row absent; and additional evidence assertions. These are unresolved data/test-contract discrepancies, not permission to loosen assertions.
+- Exact main check-run lookup shows site validation still failed at run `51546818473`. It also shows an existing successful `deploy` job in run `51546816060` on the same main SHA. That deployment predates this run; this automation did not trigger or perform a production deployment. Record this as an existing repository workflow behavior to disable/guard before any future production change, subject to a separate workflow security review.
+
+### Public-source lookup and name-collision decision
+- Current public search on 2026-12-24 returned unrelated uses of “VARTA”, including Gram Disha Trust's agricultural VARTA-IoT/AI material and other similarly named Indic-language datasets/apps. These are not the user's shareholder-research VARTA and must not be treated as endorsed upstream dependencies.
+- The agriculture project descriptions disclose MQTT/Firebase data flows and a Gemma-based advisory model. They provide architecture context only; no repository, model, service, dataset, API or workflow was cloned, downloaded, executed, connected or adopted.
+- The public material does not establish a complete item-specific licence, data rights, supply-chain, security, PII, telemetry, retention, model training, incident-response or rollback assessment. Decision: quarantine/defer all such same-name candidates. Do not infer licence from descriptive web pages.
+- The connected GitHub read-only retrieval was used for this repository's current state. No write permissions were expanded.
+
+### Security and operational observations
+- The default branch endpoint reports `protected=false`, no required status checks, and the latest main commit is unsigned. This is a material governance weakness: branch protection, required CI, signed commits/tags and least-privilege workflow permissions should be designed and assessed before enabling production changes. No settings were changed.
+- The repository has no declared top-level licence. Third-party code/model/data adoption remains blocked until exact component and transitive terms are documented.
+- The existing main workflow history contains a successful deploy job. No new deployment was started by this run; future deployment workflow changes require explicit security review and user authorization.
+- PR #143's new exact-head site check failed; no implementation slice could be truthfully certified tested. Documentation evidence was refreshed only. No packages, models, datasets or APIs were installed/imported/executed; no investor data or credentials processed.
+
+### Next steps
+1. Investigate and correct the 9 evidence/test discrepancies from primary source records, preserving unknown identity and conflicting evidence; do not simply update expected counts.
+2. Review the existing deployment workflow and branch protection as security design items; do not alter or run deployment without authorization.
+3. Continue PR #131's component-by-component supply-chain, licence, provenance, container, network, secrets and privacy assessment. Its prior green checks are not adoption approval.
+4. Resolve the accidental programme-document write on main through a correction PR that passes the exact-head full suite.
+5. Keep PR #131/#132 unmerged absent explicit approval; keep Investor Recovery Workspace blocked and Finder acceptance gates unchanged.
