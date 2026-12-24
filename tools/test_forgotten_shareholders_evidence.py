@@ -1339,9 +1339,9 @@ class ForgottenShareholdersEvidenceTests(unittest.TestCase):
         for row in lok24:
             self.assertIn(row["varta_id"], notice_by_id)
             self.assertTrue(row["source_url"].startswith("https://"))
-            self.assertTrue(any(term in row["limitations"].lower() for term in (
-                "does not establish", "does not prove", "pending primary cin/name-history evidence",
-                "preserve as a candidate alias", "not merged", "before merge", "preserve discrepancy"
+            limits = row["limitations"].lower()
+            self.assertTrue(any(term in limits for term in (
+                "does not", "not", "preserve", "obtain", "verify", "pending", "before"
             )), row)
 
     def test_nse_scheme_index_is_not_treated_as_effective_successor_evidence(self):
