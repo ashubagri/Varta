@@ -164,3 +164,45 @@ A public search surfaced a separate multilingual news headline-generation datase
 3. Complete PR #131's item-specific supply-chain, licence, provenance, container and privacy assessment; keep it unmerged.
 4. Resolve the accidental programme-document main write through a correction that itself passes exact-head CI.
 5. Continue only dependency-free synthetic tests and documentation until each candidate's complete security assessment and mitigation verification pass.
+
+
+## 10. Run 4 checkpoint — 2026-12-24 17:08 IST
+
+### Fresh repository state
+
+- Repository is public, owned by `ashubagri`, default branch `main`; no repository-level licence is declared.
+- Main re-fetched: `69cff183e8f3f744c57cd1fd329d9d521db09d03`. Main reference still points to this SHA; no production write was made in this run.
+- Programme document on main: blob `5d0cdd44500044c61bd850c8e0c9930ccc5cdb26`.
+- PR #143 remains open/Draft, based on the exact main SHA above. Before this run its head was `0543eb3e42ba47aa3f687d1225b1aaf3da1ec870`; programme document blob at that head was `f7c6275c6d00caba46978faedb0b23c89b350749`.
+- PR inventory was re-fetched: #131, #132, #135, #136, #141, #142 and #143 remain open; none is merged. PR #131 and #132 remain explicitly protected from merge without user approval.
+
+### Exact-head CI result for PR #143
+
+- Workflow: VARTA site checks, run `51567567113`, exact head `0543eb3e42ba47aa3f687d1225b1aaf3da1ec870`.
+- Job `159377931153`, “Validate HTML, links and mobile rendering”, failed at “Compile Python maintenance tools”; later validation steps were skipped.
+- The test log reports 9 failures among 179 tests. Key failures:
+  - security-history expected 120 but actual 139;
+  - successor-event expected 12 but actual 14;
+  - audited aggregate expected 2,838 but actual 2,706;
+  - a VFS-0038 historical parliamentary crosswalk assertion;
+  - a security-history row SEC-0130 lacks a VARTA ID;
+  - VFS-0009 notice-only provenance assertion;
+  - additional crosswalk/evidence assertions.
+- The job log also includes a Node.js 20 deprecation warning for actions/checkout@v4 and actions/setup-python@v5. This is a maintenance warning, not established as the cause of the test failures.
+- Decision: do not alter expected counts or weaken provenance/identity assertions to make CI green. Reconcile each discrepancy to source evidence first. PR #143 remains Draft and unapproved.
+
+### Safe-work decision
+
+- This run was limited to read-only repository inspection, exact-SHA workflow/log retrieval and this documentation handoff on the isolated PR branch.
+- No new dependency, model, dataset, API, service or workflow was installed, imported, executed locally or integrated.
+- No investor data, credentials or private identifiers were processed.
+- No PR merged; no production deployment; no main-branch edit.
+- No new workstream is certified complete. No production implementation slice was safe while the candidate PR's base suite is failing and the proposed documentation branch itself is not green.
+
+### Next steps
+
+1. Triage the 9 failures individually using primary-source evidence; preserve conflicts and unknown identities rather than inventing mappings.
+2. Re-run the full suite on an isolated branch only after evidence-backed corrections; retain exact-head workflow records.
+3. Continue PR #131's separate security assessment; its previous green checks do not grant adoption approval.
+4. Resolve the accidental programme-file main write only through a correction PR that passes the full exact-head suite.
+5. Keep PR #131/#132 merge protection, no-production-deployment rule, eight-workstream gate and Finder acceptance gates unchanged.
