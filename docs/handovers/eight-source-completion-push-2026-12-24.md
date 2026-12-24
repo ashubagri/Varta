@@ -63,3 +63,15 @@ These are exact-head automated checks, not proof of source authority, complete l
 - Close operational security evidence for upload isolation, tool authorization, telemetry/retention, rollback and backup restore.
 - Re-fetch exact main/PR SHAs and workflows before every further edit. Attach evidence to exact commits and keep the programme matrix current.
 - Do not mark a workstream complete until its exit evidence is reproducible. All eight remain in progress; Finder acceptance remains a separate later phase.
+
+
+## Latest workflow revalidation — 2026-12-24
+
+- At the start of this run, PR #131 was open/Draft/unmerged at `9c276fa655876b0c3697926bf13f75650f5b46f5`; main remained `28dd4cfd42024044f71437b6bbca292653bd181e`. PR #132 remained open/Draft/unmerged at `6d431efe95dfe0d6864aeed6a27df46587dec736`.
+- Workflow lookup keyed to PR #131 head returned four successes: site checks `51512513582`, research static checks `51512513573`, isolated PDF worker `51512513539`, OSV dependency scan `51512513616`.
+- Logs show the Actions runner tested synthetic PR merge ref `a6360fdeaf64226814672a8d672d07a503866e45` (head merged with main), not a production deployment.
+- Research tests: 76 standard-library + 33 dependency-backed passed. Offline audit: 39/39 registers, 2,465 rows, zero schema errors, 38 structural passes, one optional-field review flag, 2,619 HTTPS references, 404 rows missing URL metadata, zero invalid/non-HTTPS URLs, one URL in event-reference field requiring semantic review.
+- Site: 179 unit tests passed; 87 responsive checks across 29 pages/3 widths; nine recovery journeys; Finder privacy/failure-state browser checks across five widths all passed. OGD live check logged two bounded network retries/timeouts; the suite completed successfully.
+- PDF worker: 12 tests passed in restricted networkless container. OSV: five exact locked packages scanned; no issues found.
+- These results do not establish source authority, complete national coverage, legal identity, ownership, entitlement, independent security review, or production readiness. The 404 metadata gaps and one optional-field issue remain unresolved pending source evidence/human review. VFS-0116 semantic mapping and publisher/freshness verification remain open.
+- No code/data change, new dependency/model/runtime adoption, investor data or credentials were involved in this evidence refresh. No merge/deployment occurred. All eight workstreams remain incomplete; Finder acceptance and Investor Recovery Workspace remain gated. Independent human review remains deferred at the user's request.
