@@ -1,6 +1,6 @@
 # VARTA Eight-Source Technology Programme
 
-**Status date:** 2026-12-23  
+**Status date:** 2026-12-24  
 **Production baseline:** `main` remains the sole production source of truth.  
 **Research base:** PR #131 branch `research/varta-open-source-foundations`.  
 **Scope:** eight technology workstreams first; then resume the preserved Individual Wealth Finder acceptance backlog.  
@@ -371,3 +371,15 @@ The prior source-audit evidence remains the baseline: 39 CSV contracts, 2,465 ro
 
 ### Security boundary
 No dependency, model, dataset, agent runtime, hosted service or production component was installed, imported, executed or connected in this run. No investor data or credentials were used. No PR was merged and no deployment was initiated. All eight workstreams remain incomplete; Finder acceptance gates remain open; Investor Recovery Workspace remains blocked until all eight exit criteria pass.
+
+
+## 2026-12-24 exact-head checkpoint
+
+- Re-fetched production `main`: `28dd4cfd42024044f71437b6bbca292653bd181e`; no production changes made.
+- PR #131 remains open, Draft and unmerged. Its latest verified head at this checkpoint is `e590459aad85d479e691d76d4711ce293b2a595e`; it is 227 commits ahead of main and 0 behind. The previous `61e3603...` head is superseded.
+- Exact-head GitHub Actions for `e590459aad85d479e691d76d4711ce293b2a595e`: research static checks run 51509189789 **success**; dependency advisory scan 51509189790 **success**; isolated PDF worker sandbox 51509189896 **success**; site checks 51509189856 **success**. This is the latest exact-head automated evidence. It does not replace primary-source validation, independent assurance or Finder acceptance.
+- PR #132 remains open, Draft and unmerged at `6d431efe95dfe0d6864aeed6a27df46587dec736`; its site-check run 51381148435 remains failed.
+- Main's site-check run 51345599845 remains failed; Finder live-acceptance run 51345599801 passed on the recorded main revision. Neither result closes the remaining Finder release gates.
+- The 39-register structural snapshot and URL metadata counts remain as last recorded above (2,465 rows; 2,619 HTTPS references; 404 rows without URL metadata; one optional-field review flag; VFS-0116 semantic review). These figures are not re-computed by this documentation-only checkpoint and must be re-run on the exact branch head before being represented as freshly verified.
+- No technology was newly adopted, installed, cloned, imported or connected in this checkpoint. No investor data or credentials used. No merge or production deployment.
+- All eight workstreams remain incomplete. Independent human review remains deferred at the user's request. Do not begin Investor Recovery Workspace until every eight-source exit criterion is evidenced.
