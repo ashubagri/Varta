@@ -269,3 +269,31 @@ A public search surfaced a separate multilingual news headline-generation datase
 3. Complete the component-by-component PR #131 security review across dependency graph, licence, container, network, secrets, parser, prompt injection and privacy/retention.
 4. Correct the accidental main documentation write only through a separately reviewed correction that passes exact-head site checks.
 5. Keep PR #131/#132 unmerged without explicit user approval, and retain the eight-workstream and Finder acceptance gates.
+
+
+## 13. Run 7 checkpoint — 2026-12-24 20:01 IST
+
+### Fresh repository state and exact-head workflow recheck
+- Re-fetched repository metadata, main branch, recent commits, open PR inventory, main programme file, PR #143, and the current main site-check workflow.
+- Main remains `69cff183e8f3f744c57cd1fd329d9d521db09d03`; latest main commit is still unsigned. Main programme file blob remains `5d0cdd44500044c61bd850c8e0c9930ccc5cdb26`. The accidental programme-document write is still present on main; no correction merged.
+- PR #143 remains open/Draft, based on main SHA `69cff183e8f3f744c57cd1fd329d9d521db09d03`, head `6b809fbc561f3ed8b6fdb6c449aeca55805394c8`, branch `research/eight-source-handoff-2026-12-24-run3`. The programme file blob at that head is `0707ef7a04f4917b034f0a186e76ba5abd100498` before this checkpoint.
+- Refreshed open PR inventory: #143, #142, #141, #140, #139, #138, #137, #136, #135, #134, #133, #132, #131, #120, #118, #98, #90, #89, #83, #81, #80, #79, #78, #77, #76, #41 and #40. None of #131 or #132 is merged. PR #131 head `2a2e40bcf1c8f7ab39dfaa8fb96d4b486596320b`, PR #132 head `6d431efe95dfe0d6864aeed6a27df46587dec736`.
+- Exact-head workflow recheck: PR #131 runs `51537247975` advisory scan success, `51537248009` static checks success, `51537248173` PDF sandbox success, and `51537248130` site checks success. These are evidence for that SHA only, not full adoption approval. PR #132 site checks run `51381148435` failed. PR #141 site checks run `51553232689` succeeded. PR #143 site checks run `51595562635` failed. Main exact-SHA push workflow history includes the successful live acceptance run `51546818550`, failed site checks `51546818473`, and mirror success `51567546105`; the successful live-browser result does not close overall Finder acceptance.
+- Current main `.github/workflows/site-checks.yml` blob is `fc492886bbbe0f4950157436d2971a43e4d77f71`. It declares read-only contents permission, but uses floating major tags `actions/checkout@v4` and `actions/setup-python@v5`; it installs Playwright and Chromium during the job. This is a supply-chain and network/egress assessment item. No workflow change or deployment was made. The PR #131 research workflows use pinned action SHAs and a restricted PDF worker, but their exact third-party image/action provenance and all data/licence terms remain subject to review.
+
+### Current public lookup and name-collision alert
+- Public search on 2026-12-24 returned several unrelated projects using the names “VARTA”, “VAARTA” or “Varta”: an Android digital-arrest scam safety assistant, a Decky plugin whose listing says its backend runs as root, and the Indic-language Varta news dataset/model family. These are not the shareholder-research VARTA repository.
+- The Android project describes optional remote Gemini processing, on-device scoring, microphone capture, encrypted local storage and government-portal guidance. Its public README states MIT; this is only a project-level claim and does not establish the licence or rights for every model, service, dataset or transitive component. The Decky listing's root execution is an immediate privilege concern. The Indic dataset card states CC-BY 4.0 and describes publisher-originated news content; this does not by itself settle publisher permissions or suitability for VARTA.
+- Security disposition for all same-name candidates: **quarantined / not adopted**. No cloning, download, installation, import, model inference, dataset processing, API connection, permissions grant or integration occurred. The public lookup was for collision awareness, not a technology endorsement.
+
+### Safe-work decision and blockers
+- No new implementation slice was safe to certify: the exact-head PR #143 site suite remains failed and no independent, passing baseline for a new code slice was established. This run made a documentation-only handoff update on the isolated PR #143 branch.
+- No investor data, credentials or private identifiers processed; no claims, emails, registrar contact, CAPTCHA/login bypass or undocumented scraping; no main write, PR merge or production deployment.
+- All eight workstreams remain open. Investor Recovery Workspace remains blocked. Finder acceptance remains incomplete: 39-register audits, provenance/freshness, primary lineage, complete 14-scenario actual-UI synthetic matrix, privacy/security/accessibility/false-positive review, exact-main green CI, Pages/live desktop/mobile validation and explicit user acceptance remain required. No nationwide completeness claim.
+
+### Next steps
+1. Reconcile the PR #143/main Python evidence failures against primary source records; preserve unknown identities and provenance conflicts.
+2. Complete PR #131's full component-level threat model, upstream authenticity, transitive dependency/licence, image/action provenance, network, secrets, sandbox, AI abuse, PII retention, telemetry and rollback assessment. Prior green CI does not authorize adoption.
+3. Assess and harden the current main workflow's floating action references and runtime dependency installation only in an isolated reviewed change; do not alter deployment or production settings in this run.
+4. Resolve the accidental main documentation write through a correction PR that passes exact-head full CI.
+5. Keep PR #131/#132 unmerged without explicit user approval and preserve all eight-workstream/Finder gates.
