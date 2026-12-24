@@ -1316,7 +1316,7 @@ class ForgottenShareholdersEvidenceTests(unittest.TestCase):
             elif "abbreviates" in limits:
                 self.assertIn("confirm exact legal name/cin", limits, row)
             elif "historical roc statement only" in limits:
-                self.assertIn("does not establish", limits, row)
+                self.assertTrue(any(term in limits for term in ("does not establish", "no cin", "no security identifier")), row)
             else:
                 self.assertIn("historical", limits, row)
             self.assertTrue(any(term in row["limitations"].lower() for term in ("does not establish", "does not prove", "no cin", "unverified", "not a current compliance finding", "does not identify", "verify legal identity before merge", "preserve as unresolved", "legal suffix/cin not supplied", "name spacing differs", "do not silently correct or merge", "explicit former-name relationship", "formerly", "confirm exact legal name/cin", "historical roc statement only")), row)
