@@ -41,6 +41,8 @@ def daily_wap_moving_averages(
 
     result = frame.copy()
     result[date_col] = pd.to_datetime(result[date_col], errors="raise")
+    if result[date_col].duplicated().any():
+        raise ValueError("daily WAP input must contain one observation per date")
     result[wap_col] = pd.to_numeric(result[wap_col], errors="coerce")
     if result[wap_col].isna().any():
         raise ValueError(f"{wap_col} contains missing or non-numeric observations")
