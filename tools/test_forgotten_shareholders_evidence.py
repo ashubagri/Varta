@@ -1298,7 +1298,8 @@ class ForgottenShareholdersEvidenceTests(unittest.TestCase):
                 or "name spacing differs" in limits
                 or "do not silently correct or merge" in limits
                 or "historical liquidation statement" in limits
-                or "formerly" in limits,
+                or "formerly" in limits
+                or "abbreviates" in limits,
                 row,
             )
             if "punctuation differs" in limits:
@@ -1311,9 +1312,11 @@ class ForgottenShareholdersEvidenceTests(unittest.TestCase):
                 self.assertIn("do not silently correct or merge", limits, row)
             elif "formerly" in limits:
                 self.assertIn("mca certified cin/name history", limits, row)
+            elif "abbreviates" in limits:
+                self.assertIn("confirm exact legal name/cin", limits, row)
             else:
                 self.assertIn("historical", limits, row)
-            self.assertTrue(any(term in row["limitations"].lower() for term in ("does not establish", "does not prove", "no cin", "unverified", "not a current compliance finding", "does not identify", "verify legal identity before merge", "preserve as unresolved", "legal suffix/cin not supplied", "name spacing differs", "do not silently correct or merge", "explicit former-name relationship", "formerly")), row)
+            self.assertTrue(any(term in row["limitations"].lower() for term in ("does not establish", "does not prove", "no cin", "unverified", "not a current compliance finding", "does not identify", "verify legal identity before merge", "preserve as unresolved", "legal suffix/cin not supplied", "name spacing differs", "do not silently correct or merge", "explicit former-name relationship", "formerly", "confirm exact legal name/cin")), row)
 
         lok24 = read_rows(data / "lok-sabha-2000-not-traceable-24-crosswalk.csv")
         self.assertEqual(len(lok24), 13)
