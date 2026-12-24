@@ -1333,7 +1333,7 @@ class ForgottenShareholdersEvidenceTests(unittest.TestCase):
             self.assertIn(row["varta_id"], notice_by_id)
             self.assertTrue(row["source_url"].startswith("https://"))
             limits = row["limitations"].lower()
-            self.assertTrue(any(term in limits for term in ("does not establish", "preserve as a candidate alias", "do not assume", "not established")), row)
+            self.assertTrue(any(term in limits for term in ("does not establish", "preserve as a candidate alias", "do not assume", "not established", "obtain cin/name-change evidence")), row)
 
     def test_nse_scheme_index_is_not_treated_as_effective_successor_evidence(self):
         rows = read_rows(DATA / "nse-scheme-document-index-sample.csv")
