@@ -8,7 +8,7 @@
 
 | Gap cohort | Rows | Classification |
 |---|---:|---|
-| `issuer-year-coverage.csv` missing `document_url` | 335 | 331 Not yet checked; 5 access restricted |
+| `issuer-year-coverage.csv` missing `document_url` | 336 | 331 Not yet checked; 5 access restricted |
 | `issuer-rta-contact-directory.csv` missing both evidence and secondary source URLs | 68 | Historical notice-name rows; no current RTA recipient established |
 | **Total distinct affected rows** | **404** | No URL guessed or fabricated |
 
