@@ -3,7 +3,9 @@
 **Date:** 2026-12-24  
 **Branch:** `research/404-provenance-wap-report-2026-12-24`  
 **Production baseline:** `28dd4cfd42024044f71437b6bbca292653bd181e`  
-**Status:** Isolated research/documentation branch; not merged; not deployed.
+**Status:** Isolated research/documentation branch; PR #134 is open as Draft; not merged; not deployed.
+**PR:** https://github.com/ashubagri/Varta/pull/134
+**Pre-handoff refresh head:** `2925274f5fccfea67d11fbdd571adfcb0403205e`.
 
 ## Completed in this batch
 
@@ -38,13 +40,23 @@
 - `market-data-integration-contract.md`: blob `d7df344852f20e33afbe97e0c9da66ffa6b4d6da`
 - Base `main`: `28dd4cfd42024044f71437b6bbca292653bd181e`
 
+## Exact remediation commits
+
+- Gap CSV first commit: `054d22f27eb5e21cc02911c0c788f7000bf930fd`
+- Gap audit first commit: `5bf446c15fa45638bd8df9283f510e77164f8f20`
+- Scientific report first commit: `9399f5d04ca55250dbd40dade3bae59febc40cea`
+- Handoff first commit: `c1895b68648e64ddaa864df4ed44ded7e63abb52`
+- Audit count correction: `de14d2b3e3e0071609887cc894175ad9027063a5`
+- WAP formula rendering correction: `8687549c26c668b0b39cf48c114797203c705350`
+- HLE-0061 wording correction: `2925274f5fccfea67d11fbdd571adfcb0403205e`
+
 ## Tests / validation
 
 - Deterministic CSV parsing and whitespace-trimmed blank-field checks completed against the exact source blobs.
 - Reconciled gap count: 404 = 336 + 68.
 - Synthetic WAP formula arithmetic checked manually in the report.
 - No code execution test is claimed; no empirical financial calculation was possible without authorised input data.
-- Exact-head GitHub Actions checks must be re-fetched after all files are committed.
+- Exact-head GitHub Actions run for pre-handoff head `2925274f5fccfea67d11fbdd571adfcb0403205e`: site checks queued; PR gate queued; GitLab mirror pending at last observation. These are not passes. Re-fetch after the handoff refresh commit.
 
 ## Blockers / next steps
 
