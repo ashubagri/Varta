@@ -327,7 +327,7 @@ class IndividualWealthFinderPrivacyTests(unittest.TestCase):
         newly_linked_verification_ids = {
             "VFS-0009", "VFS-0015", "VFS-0017", "VFS-0022", "VFS-0025",
             "VFS-0026", "VFS-0030", "VFS-0034",
-            *{f"VFS-{n:04d}" for n in range(49, 71)}
+            *{f"VFS-{n:04d}" for n in range(49, 71) if n not in {49, 53}}
         }
         for row in verification:
             if notice_url in (row.get("primary_source_urls") or ""):
