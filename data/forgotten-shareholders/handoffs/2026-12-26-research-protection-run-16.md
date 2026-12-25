@@ -27,8 +27,8 @@
 
 ## Count reconciliation — corrections required
 Physical CSV line counts were rechecked from the exact PR-head blobs:
-- Dependency graph: 74 data rows plus header (75 physical lines), not 73.
-- Public asset inventory: 59 data rows plus header (60 physical lines), not 60 data rows.
+- Dependency graph: 73 non-empty data rows plus header (74 non-empty lines); the CSV contains one trailing blank line. The earlier 74-data-row statement was incorrect.
+- Public asset inventory: 60 non-empty data rows plus header (61 non-empty lines); the CSV contains one trailing blank line. The earlier 59-data-row statement was incorrect.
 These are row counts, not exhaustive coverage. Existing audit/handoff statements that say 73 graph rows or 60 inventory data rows are stale and should be corrected in a subsequent controlled documentation edit. No rows were added or removed in this run.
 
 ## New source-inspection evidence
@@ -66,3 +66,27 @@ These are row counts, not exhaustive coverage. Existing audit/handoff statements
 6. Verify exact-head workflows after this handoff commit.
 
 **Rollback:** revert this handoff-only file on the PR branch to its parent commit. No production or main data is affected.
+
+
+## Run 17 — live reconciliation and count correction
+
+**Date:** 26 December 2026 (Asia/Kolkata)
+
+- Fresh repository metadata: public repository; default branch `main`.
+- Current main SHA: `b87ffb76c5bc8c4f2848a637bf6fbb1029d0b499`.
+- Main recursive tree SHA: `b87ffb76c5bc8c4f2848a637bf6fbb1029d0b499`; 499 entries, 480 blobs, `truncated=false`.
+- PR #158: open, Draft, unmerged; base `main` at `b87ffb76c5bc8c4f2848a637bf6fbb1029d0b499`; branch `research-protection-controlled-individual-2026-12-25`; exact starting head `f69494658dd88bdc38b56c3c374549629a20974a`; 87 commits ahead, 0 behind; GitHub reported mergeable=true before this documentation update.
+- Open PR search: 41 total, including #158; 40 other open PRs, left untouched.
+- PR recursive tree: 514 entries, 495 blobs, `truncated=false`.
+- Exact-head pull_request workflow: VARTA site checks run `51853067012`, completed successfully for `f69494658dd88bdc38b56c3c374549629a20974a`.
+- Re-fetched inventory blob `992bf05308be8514973f8a55c05b2885acfb3cb2`: 60 non-empty data rows plus header; one trailing blank line. This corrects the earlier Run 16 report of 59.
+- Re-fetched dependency graph blob `92185c95411f5112f7d3284acfdea176a0387a57`: 73 non-empty data rows plus header; one trailing blank line. This corrects the earlier Run 16 report of 74.
+- The exposure audit blob on the PR head remains `73045dc61134e13faa54c2f551f4da30d38eb8ed`; it is a first-pass audit and explicitly does not claim exhaustive classification.
+- PR #158 changes 21 paths; the 87-commit branch includes workflow changes, policy, architecture, inventory, dependency graph, audit and handoffs. No main changes.
+- This batch corrects only the handoff's row-count statements and records exact current evidence. No application, policy, inventory, graph or production data changed.
+- No tests were run in this documentation-only reconciliation; exact-head site workflow above is green.
+- Mergeability and CI must be rechecked after this commit. Keep PR Draft.
+
+**Next actions:** complete file-by-file inspection of remaining public assets and case-adjacent files; recover the historical Run 03 S1 path privately; assess workflow token scope and supply chain; implement synthetic-only query-response tests only after threat-model and operational/vendor review. No merge, deployment, main modification, dataset movement/deletion, history rewrite, robots.txt change, external contact or claim handling.
+
+**Rollback:** restore this handoff file to blob `5030364a2c844f6395f659efbae1b1e51a535c05` on the PR branch. Main and public datasets are unaffected.
