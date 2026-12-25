@@ -61,3 +61,13 @@ The issuer's public unclaimed-dividend list may contain shareholder names, folio
 ### Current RTA route — issuer website checked 25-Dec-2026
 
 The current issuer Investor Contact page https://www.rrmetalmakers.com/Investor-Contact.asp identifies RR MetalMakers India Limited (CIN L51901MH1995PLC331822) and names Adroit Corporate Services Pvt. Ltd. as its Registrar & Share Transfer Agent, with phone 022-4227 0400 and the 18/20 Jaferbhoy Industrial Estate, 1st Floor, Makwana Road, Marol Naka, Mumbai 400059 address. The RTA directory row was updated to Verified on this current issuer disclosure. The page does not establish the appointment's effective date or prove historical continuity to the 1999 SEBI notice. The RTA email field was left blank because no verifiable email was exposed in the current issuer page extraction.
+
+
+### Exact-head workflow recheck — 25-Dec-2026
+
+- PR #148 current branch head at recheck: `484df068e1ae584d3165c6a29c39a8bf5bb9c41b`.
+- Exact-head VARTA site-check run: [51670417945](https://github.com/ashubagri/Varta/actions/runs/51670417945) — **failed**. Do not describe this PR as CI-passed.
+- The later main-site-check failure at run [51709482748](https://github.com/ashubagri/Varta/actions/runs/51709482748) confirms a shared Python maintenance-tool compilation/test gate problem; the run's downstream HTML, sitemap and browser/Finder checks were skipped after the Python step failed.
+- The available failure log shows nine test failures, including stale audited register-count expectations (company-name-successor-events 14 vs 12; issuer-security-history 139 vs 120; aggregate 2,706 vs 2,838) and issuer-evidence assertions for VFS-0038, VFS-0009 and SEC-0130. These are not caused by the VFS-0053 row changes. No assertions were weakened and no unrelated evidence was altered.
+- This batch's expected register changes remain: annual-report rows 352; unchecked 331; blank report URLs 335; RTA directory 71 with 3 verified, 67 pending and 1 conflict. The FY2025-26 report remains Not yet checked because the PDF contents have not been reviewed.
+- Keep Draft; no merge, main write or deployment.
