@@ -26,6 +26,8 @@ jobs:
           private-key: ${{ secrets.VARTA_APP_PRIVATE_KEY }}
           owner: ${{ github.repository_owner }}
           repositories: Varta
+          permission-contents: write
+          permission-pull-requests: write
       - uses: actions/checkout@v4
         with:
           token: ${{ steps.app_token.outputs.token }}
