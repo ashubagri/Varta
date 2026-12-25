@@ -1,0 +1,59 @@
+name: VARTA GitHub App synthetic PR write check
+
+on:
+  push:
+    branches:
+      - research-protection-controlled-individual-2026-12-25
+    paths:
+      - .github/workflows/varta-app-synthetic-pr-write-check.yml
+
+permissions:
+  contents: read
+
+jobs:
+  synthetic-pr-write-check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - name: Create repository-scoped App token
+        id: app_token
+        uses: actions/create-github-app-token@fee1f7d63c2ff003460e3d139729b119787bc349
+        with:
+          app-id: ${{ secrets.VARTA_APP_ID }}
+          private-key: ${{ secrets.VARTA_APP_PRIVATE_KEY }}
+          owner: ${{ github.repository_owner }}
+          repositories: Varta
+          permission-contents: write
+          permission-pull-requests: write
+      - name: Check out isolated test branch
+        uses: actions/checkout@v4
+        with:
+          token: ${{ steps.app_token.outputs.token }}
+      - name: Create, open and close synthetic pull request
+        env:
+          GH_TOKEN: ${{ steps.app_token.outputs.token }}
+        run: |
+          set -euo pipefail
+          test_branch="automation/app-permission-test-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
+          test_file="tmp/app-permission-test-${GITHUB_RUN_ID}.txt"
+          cleanup() {
+            gh pr close "$test_branch" --delete-branch >/dev/null 2>&1 || true
+            git push origin --delete "$test_branch" >/dev/null 2>&1 || true
+          }
+          trap cleanup EXIT
+          mkdir -p tmp
+          printf 'Synthetic VARTA App permission test. No investor data. Run: %s\n' "$GITHUB_RUN_ID" > "$test_file"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -b "$test_branch"
+          git add "$test_file"
+          git commit -m "Test VARTA App PR permissions with synthetic data"
+          git push origin "HEAD:refs/heads/$test_branch"
+          pr_url="$(gh pr create --base main --head "$test_branch" --title "Temporary VARTA App permission test" --body "Synthetic-only permission test. No investor data or production changes. This PR is closed and its branch deleted by the workflow cleanup trap.")"
+          test -n "$pr_url"
+          echo "App created a synthetic pull request successfully."
+          gh pr close "$test_branch" --delete-branch
+          trap - EXIT
+          git push origin --delete "$test_branch" >/dev/null 2>&1 || true
+          rm -f "$test_file"
+          echo "Synthetic PR closed and temporary branch cleanup requested."
