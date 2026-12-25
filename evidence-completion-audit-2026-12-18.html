@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0f172a">
+<meta name="description" content="Source-access and pipeline validation audit covering the OGD importer, official IEPF access routes and data-quality boundaries.">
+<link rel="canonical" href="https://ashubagri.github.io/Varta/evidence-completion-audit-2026-12-18.html">
+<title>Evidence & Completion Audit — 18 December 2026 | VARTA</title>
+<link rel="stylesheet" href="css/style.css">
+<style>
+.doc-page{max-width:1040px;margin:0 auto;padding:28px 18px 64px}.doc-top{padding:34px 0 22px;border-bottom:1px solid #dbe3ec}.doc-top p{color:#64748b;line-height:1.65}.doc-actions{display:flex;gap:12px;flex-wrap:wrap;margin:18px 0}.doc-actions a{display:inline-block;padding:9px 13px;border:1px solid #cbd5e1;border-radius:9px;text-decoration:none;font-weight:650;color:#174b8c;background:#fff}.doc-content{margin-top:26px;color:#263449;line-height:1.75;overflow-wrap:anywhere}.doc-content h1,.doc-content h2,.doc-content h3,.doc-content h4{color:#172033;line-height:1.3;margin:1.6em 0 .55em}.doc-content h1{font-size:2rem}.doc-content h2{font-size:1.55rem;border-bottom:1px solid #e2e8f0;padding-bottom:8px}.doc-content h3{font-size:1.2rem}.doc-content p{margin:.75em 0}.doc-content ul,.doc-content ol{padding-left:1.5rem}.doc-content li{margin:.35em 0}.doc-content a{color:#174b8c;text-decoration:underline;text-underline-offset:3px}.doc-content blockquote{border-left:4px solid #d97706;margin:1.2em 0;padding:.5em 1em;background:#fff7ed;color:#475569}.doc-content pre{overflow:auto;background:#0f172a;color:#e2e8f0;padding:16px;border-radius:10px}.doc-content code{background:#f1f5f9;padding:2px 5px;border-radius:4px}.doc-content pre code{background:transparent;padding:0}.doc-content table{border-collapse:collapse;width:100%;display:block;overflow-x:auto;margin:1.2em 0}.doc-content th,.doc-content td{border:1px solid #dbe3ec;padding:9px 11px;text-align:left;vertical-align:top;min-width:110px}.doc-content th{background:#f1f5f9}.doc-state{padding:16px;border-radius:10px;background:#f1f5f9;color:#334155}.doc-error{background:#fff7ed;border-left:4px solid #b45309}.doc-meta{font-size:.9rem;color:#64748b}.doc-foot{border-top:1px solid #e2e8f0;margin-top:36px;padding-top:18px;color:#64748b;font-size:.9rem}
+@media(max-width:640px){.doc-page{padding:18px 13px 44px}.doc-top{padding-top:22px}.doc-content h1{font-size:1.65rem}.doc-content h2{font-size:1.35rem}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main-content">Skip to main content</a>
+<header class="site-header"><div class="container header-wrap"><a href="index.html" class="brand" aria-label="VARTA home">VARTA</a><nav class="main-nav" aria-label="Main navigation"><a href="index.html">Home</a><a href="forgotten-shareholders.html">Forgotten Shareholders</a><a href="forgotten-shareholders-platform.html">Top Five Features</a><a href="national-product-blueprint.html" >National Product Blueprint</a><a href="evidence-completion-audit-2026-12-18.html" aria-current="page">Evidence &amp; Completion Audit</a><a href="resources.html">Resources</a></nav></div></header>
+<main id="main-content" class="doc-page">
+<section class="doc-top"><span class="eyebrow">VARTA · Forgotten Shareholders</span><h1>Evidence & Completion Audit — 18 December 2026</h1><p>Source-access and pipeline validation audit covering the OGD importer, official IEPF access routes and data-quality boundaries.</p><div class="doc-actions"><a href="forgotten-shareholders-platform.html">← Back to Top Five Features</a><a href="data/forgotten-shareholders/execution-delta-2026-12-18-09-00-access-and-pipeline-audit.md" target="_blank" rel="noopener noreferrer">Open Markdown source</a></div><p class="doc-meta">This page presents the repository's source document in a readable website layout. The underlying Markdown file remains unchanged.</p></section>
+<div id="doc-status" class="doc-state" role="status" aria-live="polite">Loading the source document…</div>
+<article id="doc-content" class="doc-content" aria-label="Evidence & Completion Audit — 18 December 2026" hidden></article>
+<footer class="doc-foot">VARTA is an independent research and education resource. Evidence status and limitations in the source document remain applicable. <a href="forgotten-shareholders.html">Forgotten Shareholders</a> · <a href="index.html">VARTA Home</a></footer>
+</main>
+<script>
+(function(){
+const source="data/forgotten-shareholders/execution-delta-2026-12-18-09-00-access-and-pipeline-audit.md";
+const status=document.getElementById('doc-status');
+const article=document.getElementById('doc-content');
+function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');}
+function inline(s){
+ let x=esc(s);
+ x=x.replace(/`([^`]+)`/g,'<code>$1</code>');
+ x=x.replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+|[^\s)]+)\)/g,function(_,label,url){const safe=/^(https?:\/\/|#|\/|\.\.\/|\.\/|[A-Za-z0-9_-]+(?:\/|$))/.test(url)?url:'#';const external=/^https?:\/\//.test(safe);return '<a href="'+safe.replace(/"/g,'&quot;')+'"'+(external?' target="_blank" rel="noopener noreferrer"':'')+'>'+label+'</a>';});
+ x=x.replace(/\*\*([^*]+)\*\*/g,'<strong>$1</strong>').replace(/\*([^*]+)\*/g,'<em>$1</em>');
+ return x;
+}
+function render(md){
+ const lines=md.replace(/\r/g,'').split('\n');let out='',para=[],list=null,code=false,codeLines=[],table=[];
+ function flushPara(){if(para.length){out+='<p>'+inline(para.join(' '))+'</p>';para=[];}}
+ function flushList(){if(list){out+='</'+list+'>';list=null;}}
+ function flushTable(){if(table.length){const rows=table.filter(r=>!/^\s*\|?\s*:?-{3,}/.test(r));if(rows.length){out+='<table>';rows.forEach((r,i)=>{const cells=r.trim().replace(/^\|/,'').replace(/\|$/,'').split('|').map(c=>c.trim());out+='<tr>'+cells.map(c=>i===0?'<th>'+inline(c)+'</th>':'<td>'+inline(c)+'</td>').join('')+'</tr>';});out+='</table>';}table=[];}}
+ for(let i=0;i<lines.length;i++){
+  const line=lines[i];
+  if(code){if(line.startsWith('```')){out+='<pre><code>'+esc(codeLines.join('\n'))+'</code></pre>';code=false;codeLines=[];}else codeLines.push(line);continue;}
+  if(line.startsWith('```')){flushPara();flushList();flushTable();code=true;continue;}
+  if(/^\s*\|.*\|\s*$/.test(line)){flushPara();flushList();table.push(line);continue;}else flushTable();
+  if(!line.trim()){flushPara();flushList();continue;}
+  const h=line.match(/^(#{1,6})\s+(.*)$/);if(h){flushPara();flushList();const n=h[1].length;out+='<h'+n+'>'+inline(h[2])+'</h'+n+'>';continue;}
+  if(/^\s*([-*_])\1\1+\s*$/.test(line)){flushPara();flushList();out+='<hr>';continue;}
+  const q=line.match(/^>\s?(.*)$/);if(q){flushPara();flushList();out+='<blockquote>'+inline(q[1])+'</blockquote>';continue;}
+  const ul=line.match(/^\s*[-*+]\s+(.*)$/),ol=line.match(/^\s*\d+[.)]\s+(.*)$/);
+  if(ul||ol){flushPara();const kind=ul?'ul':'ol';if(list!==kind){flushList();list=kind;out+='<'+kind+'>';}out+='<li>'+inline((ul||ol)[1])+'</li>';continue;}
+  flushList();para.push(line.trim());
+ }
+ flushPara();flushList();flushTable();if(code)out+='<pre><code>'+esc(codeLines.join('\n'))+'</code></pre>';return out;
+}
+fetch(source,{credentials:'same-origin'}).then(r=>{if(!r.ok)throw new Error('HTTP '+r.status);return r.text();}).then(md=>{article.innerHTML=render(md);article.hidden=false;status.hidden=true;}).catch(err=>{status.classList.add('doc-error');status.textContent='The source document could not be loaded ('+err.message+'). You can still open the original Markdown source using the button above.';});
+})();
+</script>
+</body></html>
