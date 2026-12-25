@@ -201,3 +201,37 @@ Also re-inspected the public Radico restructuring page and IEPF claimant-workflo
 4. Build synthetic-only selective-response prototype and negative tests before evaluating infrastructure.
 5. Obtain independent privacy/security/accessibility and qualified Indian legal reviews; document migration and rollback.
 6. Re-fetch refs and exact-head workflows before any subsequent write. Keep PR #158 Draft.
+
+
+## Run 08 — fresh live-state, exact-head CI and case-adjacent content review
+
+**Run date:** 25 December 2026, 17:17 IST.
+
+### Live GitHub state
+- Repository default branch: `main`; repository is public.
+- Live main/base SHA: `b87ffb76c5bc8c4f2848a637bf6fbb1029d0b499` (PR #158 base SHA matches).
+- PR #158: open, Draft, mergeable; branch `research-protection-controlled-individual-2026-12-25`; exact head `f511b67e4e35b04dbb08cd0f530a8892d630765d`.
+- GitHub search returned 41 open PRs, including #158; the other 40 were not modified.
+- Exact-head `pull_request` workflow: VARTA site checks run `51773086482`, completed/success.
+- Exact-head `push` workflow: GitLab mirror run `51773084759`, completed/success.
+- Main audit and handoff paths requested under their current names returned 404; the protection audit and dated protection handoff are present on the PR branch. Do not describe them as already merged into main.
+
+### Existing inventory and dependency artifacts re-fetched
+- `docs/RESEARCH-PUBLIC-ASSET-INVENTORY.csv`: 60 data rows; blob `bf96d7265dd28a0113f18d47cc3d7545a7188162`. Columns cover path, main blob SHA, byte size, public URL, preliminary class, inspection, provenance/licensing, consumers, delivery, scan, decision, owner and rollback. Most individual-content, licence and scan fields remain pending; this is not a completed per-file audit.
+- `docs/RESEARCH-DEPENDENCY-GRAPH.csv`: 47 data rows; blob `c49cc23646a7968839f7746de551c8086182e549`. The known 39 Finder + 7 recovery-pathway + 1 exchange-search mapping is not exhaustive; lifecycle JSON and broader search/issuer panels still need complete consumer mapping.
+
+### Case-adjacent inspection increment
+Read current-main content for:
+- `data/forgotten-shareholders/radico-khaitan-three-company-restructuring-case.md` (blob `26f7e7a5deb0fc181fa501d70eddc331762e17f2`): issuer-level corporate-action lineage and public-source research. The note explicitly distinguishes issuer-level reconstruction from holder entitlement and says no investor-wise MCA/IEPFA data or personal shareholder information was accessed. No populated claimant folio/certificate/address/bank record was identified in this inspected content. The file is still a case-adjacent R1 review item because its detailed narrative and source trail require line-by-line public-interest/licensing review.
+- `data/forgotten-shareholders/research/iepf5-claimant-workflow-2026-12-20.md` (blob `69a7e472bd55e5949cf653444cac8bb0d7517fa9`): public MCA/IEPFA process guidance; its own privacy statement says no claimant records or investor-wise filing rows. Treat as P0 guidance candidate, subject to source-link currency checks.
+- `data/forgotten-shareholders/handoffs/2026-12-19-case-intelligence-foundation.md` (blob `c6ceec6b65978c58bc4729798a6bf8ace0e8212f`): historical foundation/test handoff; claims synthetic scenarios and no client personal data. It contains historical SHAs and should not be mistaken for current repository state.
+- `data/forgotten-shareholders/commercial/first-outreach-drafts.md` (blob `6160ee36c09d7e72885df1248c01a54475d562ab`): draft outreach copy, no populated claimant dossier identified. R1 due to unpublished commercial strategy; keep drafts out of automated public discovery until explicit classification.
+- Case-intelligence blank dossier template (blob `ca2d04b0934017b93de9e556e5c3cf747a13e190`), synthetic evidence ledger (blob `c2ec1610812eb97f7931e30ee7d0df6c5f791248`) and private-document architecture (blob `f69798f14e8a7bad86fca1120399aa680a2dbe72`) were re-read. Template is explicitly blank, ledger contains one illustrative synthetic row, architecture is design guidance and explicitly says live upload remains disabled pending gates.
+
+**Exposure disposition:** no actual populated claimant S1 record or credential C1 was confirmed in this inspected batch. This is not a repository-wide clearance: search surfaced additional case-adjacent handoffs, shareholder roadmap, IEPF registers, issuer-specific pages and research notes not yet fully inspected. Do not expose any sensitive value in public documentation.
+
+### Scope and next work
+- No source datasets, application code, robots, copy/print/accessibility controls or main files changed.
+- No Git history rewrite, merge, deployment, external service, contact or claim action.
+- Next: inspect remaining case-related search results and all 60 inventory rows by actual content; validate inventory blob SHAs against current main; complete per-asset provenance/licence, consumer, scan and rollback; extend dependencies beyond 47 rows; prototype and test selective response using synthetic fixtures only.
+- Keep PR #158 Draft. The two green workflows are automated checks only, not independent privacy/security/legal acceptance.
