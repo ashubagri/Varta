@@ -382,3 +382,34 @@ The older Run 03 potential-S1 alert in this audit was followed by Run 04's full 
 - Rollback: restore this handoff to preceding blob `a603f725a2888c89f72f6353f746b4b794eb8c10` using the PR branch's normal reviewed commit process. Main and production assets remain unchanged.
 
 **Next:** continue only after fresh ref/workflow checks; prioritize content inspection of remaining claimant/case-adjacent and binary assets, then close the per-file inventory and dependency graph. Keep PR #158 Draft and preserve free individual discovery, source links, provenance, print/save and accessibility.
+
+
+## Run 10 — live revalidation and dependency-search reconciliation
+
+**Run time:** 25 December 2026, 23:17 IST.  
+**Live main SHA:** `b87ffb76c5bc8c4f2848a637bf6fbb1029d0b499`; tree SHA `1f75698cf0a629d1f157a349e695d537f001a12e`. The recursive main tree returned 499 entries, 480 blobs, not truncated.  
+**PR #158 at run start:** open, unmerged, Draft; base main at the exact live main SHA; head `6cfc3a9c5743d7a8e6a42f55b5335e140f87773d`; GitHub mergeable=true. Compare: 40 commits ahead, 0 behind; nine changed paths.  
+**Other open PRs:** repository search returned 41 open PRs including #158 (40 others); none modified.  
+**Exact-head pull_request workflow:** `51817706968`, VARTA site checks, completed/success for starting head `6cfc3a9c5743d7a8e6a42f55b5335e140f87773d`. No other exact-head run was returned by this query.  
+**Audit blob at run start:** `04aee09991f435f872c910c2f43850d1691ab6d7`. **Handoff blob:** `d779cf48459d5bf89e04c4b3e0329d6679f0ef2d`.
+
+### Dependency-search findings (main code-search index)
+- `company-history-tracker.html` fetches `data/forgotten-shareholders/exchange-lifecycle-events.json` and renders normalized lifecycle events. `tools/test_forgotten_shareholders_evidence.py` checks that feed's separate rendering and evidence status. This is a verified consumer not previously represented in the 49-row graph summary; graph completeness must be reconciled against this additional consumer/asset relationship.
+- `recovery-pathway.html` is a consumer of the recovery-pathway register family; full file/line mapping remains to be recorded in the graph.
+- Code search for Finder provenance surfaced structural/provenance audit CSVs and numerous dated issuer-register handoffs. These are not necessarily browser consumers; distinguish research lineage documents from runtime data dependencies.
+- Search results are not exhaustive. Continue targeted source inspection and enumerate all consumers before claiming a complete graph.
+
+### Safety and current blockers
+- Main reports branch protection disabled (`protected=false`; required status checks off). No repository settings changed.
+- Audit and handoff exist on the PR branch, not main; fetching those paths from main returns 404. They remain unmerged/unpublished artifacts.
+- No new S1/C1 exposure was confirmed by this run. The Run 03 historical S1 lead remains unresolved because its exact path is not recorded in the accessible handoff; Run 04's Radico correction is limited to that exact file. Do not infer a repository-wide clearance.
+- No code, data, policy, robots, copy/print/accessibility behaviour, deployment, infrastructure or main content changed. This run only revalidated refs/workflows and searched source dependencies.
+- Inventory remains 60 candidate rows; dependency graph remains 49 rows pending correction/expansion. Main has 480 blobs; not all 480 have been content-inspected. Provenance/licensing and binary/history/fork/cache reviews remain incomplete.
+- Synthetic-only selective-response prototype, threat tests, independent privacy/security/accessibility review, qualified Indian legal review, migration/rollback plan remain outstanding.
+
+### Next actions
+1. Inspect `company-history-tracker.html` and lifecycle JSON fully; add the exact dependency edge only after confirming whether it is already represented under another graph key.
+2. Continue exhaustive current-main blob inventory, claimant/case-adjacent content review and provenance/licensing assessment.
+3. Recover the historical Run 03 S1 path from an authoritative private task record before closing that alert; do not publish a potentially sensitive path.
+4. Keep PR #158 Draft and main unchanged. No rebase or merge is required while base matches and GitHub reports mergeable.
+
