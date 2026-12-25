@@ -292,7 +292,7 @@ The older Run 03 potential-S1 alert in this audit was followed by Run 04's full 
 - Inventory remains 60 extension-based candidates, not exhaustive; tree includes 480 blobs. Two rows now have actual-content review. Dependency graph contains 49 data rows (47 prior rows plus two certificate-decoder edges); still not an exhaustive repository-wide dependency graph.
 - Rollback: restore each changed documentation file from its immediately preceding branch blob/commit; main and source datasets are unchanged.
 - No synthetic prototype, independent review, counsel review, production migration or history/fork/cache review completed.
-- S1: historical Run 03 alert remains unresolved because its exact path is absent from the accessible handoff; Radico Run 04 only clears that specific file. Do not infer the path or copy sensitive values into public artifacts.
+- S1: the Run 03 historical alert referred to the Radico restructuring research file. Run 04 re-inspected that exact current blob and superseded the alert for that file; it did not find claimant-specific identifiers or private personal records. This is not a repository-wide clearance. Other case-adjacent files, binary assets, history, forks and caches remain unreviewed.
 - Next: exact-head CI; full claimant/case-adjacent content review; identify original S1 path from prior private alert if available; continue per-file inventory and provenance/licence checks.
 
 
