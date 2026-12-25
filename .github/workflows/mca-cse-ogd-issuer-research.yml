@@ -19,8 +19,18 @@ jobs:
     env:
       DATA_GOV_IN_API_KEY: ${{ secrets.DATA_GOV_IN_API_KEY }}
     steps:
+      - name: Create least-privilege VARTA GitHub App token
+        id: app_token
+        uses: actions/create-github-app-token@fee1f7d63c2ff003460e3d139729b119787bc349
+        with:
+          app-id: ${{ secrets.VARTA_APP_ID }}
+          private-key: ${{ secrets.VARTA_APP_PRIVATE_KEY }}
+          owner: ${{ github.repository_owner }}
+          repositories: Varta
       - name: Check out VARTA
         uses: actions/checkout@v4
+        with:
+          token: ${{ steps.app_token.outputs.token }}
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
@@ -74,7 +84,7 @@ jobs:
       - name: Publish candidate checkpoint for review
         if: always()
         env:
-          GH_TOKEN: ${{ github.token }}
+          GH_TOKEN: ${{ steps.app_token.outputs.token }}
         run: |
           set -euo pipefail
           candidate="data/forgotten-shareholders/cse-217-ogd-company-master-candidates.csv"
