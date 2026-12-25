@@ -100,3 +100,45 @@ GitHub code-search checks found 17 matches for the issuer-verification register 
 2. Inspect the complete case-intelligence subtree and all claimant/case-related files for actual personal data; do not infer exposure from filenames.
 3. Preserve the issuer-level public record experience while designing a field-minimised individual response.
 4. Keep current public files unchanged until a dependency-safe migration is approved.
+
+
+## 9. Immediate execution — exact-main Finder and case-intelligence inspection
+
+**Rechecked:** 25 December 2026.  
+**Main SHA:** `b87ffb76c5bc8c4f2848a637bf6fbb1029d0b499`.  
+**Protection branch before this addendum:** `9777953b4952ed34e6d24eac924d1318f4a9f6c9`.
+
+### Individual Wealth Finder: verified browser data flow
+
+Inspected `individual-wealth-finder.html` on the reviewed main SHA, including its source registry, loader, search handler and result renderer. The page declares **39 fixed public CSV registers**. For a company-name search, it calls `Promise.all(sources.map(load))`; each loader performs `fetch(src.file)` and reads the complete response body with `response.text()` before parsing it in the browser. The page therefore downloads the full contents of all configured registers for an individual company query; it does not request a narrow server-side record response.
+
+The existing test `tools/test_individual_wealth_finder.py` explicitly checks all 39 configured filenames, confirms each file exists and contains rows, and asserts the count of 39. This establishes a concrete dependency that must be preserved or deliberately replaced during any migration.
+
+The inspected UI states that holder/family-name clues are not sent to these datasets and its test checks that personal clues are not persisted or transmitted. That is a meaningful client-side privacy safeguard, but it does **not** prevent bulk retrieval of the issuer-level source files by a visitor or independent HTTP client.
+
+**Classification decision:** the 39 source registers remain **R1 migration candidates pending per-file content/licensing review**, not automatically confidential. Their present full-browser delivery is inconsistent with the target minimum-field P1 response architecture. Do not move or block them until every consumer and rollback path is mapped.
+
+### Case-intelligence subtree: five tracked files inspected
+
+The recursive subtree contains exactly five files at main:
+- `README.md`
+- `case-record.schema.json`
+- `claim-dossier-template.md`
+- `evidence-ledger-template.csv`
+- `private-document-security-architecture.md`
+
+The README defines a public issuer-research domain and a separate private client domain, and expressly prohibits live client uploads, claimant personal data, private case records, credentials and investor-wise IEPF schedules in the public repository. The schema is a data contract, not a populated case record. The dossier template is blank and explicitly says it contains no client data. The evidence-ledger CSV contains one clearly illustrative synthetic example row. The security architecture is a design document describing a future private portal and storage boundary; it does not itself implement those controls.
+
+**Inspection result:** no populated claimant dossier, folio, signature, address, bank record or live client document was identified in these five inspected files. This finding is limited to this exact subtree and does not certify all research notes, handoffs, commercial materials, Git history, artifacts or other repository files as free of personal or confidential information. Keep the subtree's schemas/templates classified as public guidance only if their continued disclosure is intentional; keep any populated records out of public Git.
+
+### Exact-head CI
+
+GitHub Actions run `51734053620` (`VARTA site checks`) completed with conclusion **success** for PR #158 head `9777953b4952ed34e6d24eac924d1318f4a9f6c9`. This is the site-check workflow only; it is not an independent privacy/security review or acceptance of the protection design.
+
+### Next required work
+
+1. Enumerate and classify every one of the 39 CSVs by content, provenance/licensing, blob SHA, size and all consumers.
+2. Enumerate references beyond the Finder (including exchange-event search, issuer panels, scripts and workflows) before any change.
+3. Inspect all remaining claimant/case-adjacent handoffs, research notes and commercial files for actual sensitive content; report only paths and safe summaries.
+4. Prototype a selective response using synthetic fixtures and tests that preserve login-free individual access, provenance, print/save and accessibility.
+5. Keep the public source files unchanged until the dependency graph, backup and rollback plan are complete.
