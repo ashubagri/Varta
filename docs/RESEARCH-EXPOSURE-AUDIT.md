@@ -339,3 +339,33 @@ The repository metadata reports no declared GitHub licence. Source attribution i
 - Remaining: exact path for historical S1 alert; all 480 current blobs and binary assets not reviewed; 60-row inventory not complete; 49-edge graph partial; synthetic selective-response prototype and security tests not implemented; independent privacy/security/accessibility review, qualified Indian legal review, migration and rollback design still pending.
 
 **Disposition:** retain PR #158 as Draft. No merge, deployment, history rewrite, data movement/deletion, external contact or provider integration.
+
+
+## Run 12 — live revalidation and commercial/case-intelligence review
+
+**Run date:** 25 December 2026, 21:18 IST.
+
+### Live state
+- Repository is public; default branch main. Live main SHA: `b87ffb76c5bc8c4f2848a637bf6fbb1029d0b499`.
+- PR #158 is open, Draft, unmerged; base main at that SHA; current head at run start `e7a311a50a4a61401e4980c6cd25951c53a51cee`; GitHub reports mergeable=true.
+- GitHub search returned 41 open PRs including #158; 40 others untouched.
+- Exact-head pull_request workflow for PR head: VARTA site checks run `51802243638`, completed/success. Earlier workflow IDs are not substituted for this exact-head result.
+
+### Newly inspected current-main material
+- `data/forgotten-shareholders/commercial/first-25-prospect-research-list.md`, blob `432f53a2ef189436c1717d4f585f926ce608e8f3`, 9,841 bytes. It contains a 25-organisation prospect/channel shortlist, public directory-derived organisation contact routes, prioritisation and outreach sequencing. The inspected content says no organisation has been contacted or expressed interest. This is **R1 commercial research**, not a claimant dossier. Publicly listed organisation contact routes are present; no claimant folio, certificate, signature, bank record or credential was identified. Keep the shortlist out of automatic public discovery until its owner explicitly classifies it for publication and source terms are checked.
+- `data/forgotten-shareholders/commercial/first-outreach-drafts.md`, blob `6160ee36c09d7e72885df1248c01a54475d562ab`, 3,936 bytes. Draft templates only; no populated recipient or sent message. **R1 commercial strategy**; no claimant data or credential observed.
+- Re-inspected all five `data/forgotten-shareholders/case-intelligence/` current-main files: README `e482356c2af8ced19214bddc98e693297ff39881`; schema `23d39dc8a325380f5fdaac81d4b7d07eb120e636`; blank dossier template `ca2d04b0934017b93de9e556e5c3cf747a13e190`; synthetic evidence ledger `c2ec1610812eb97f7931e30ee7d0df6c5f791248`; proposed private-document architecture `f69798f14e8a7bad86fca1120399aa680a2dbe72`. No populated claimant dossier or actual S1/C1 value was confirmed in these five current blobs. The schema and templates describe sensitive fields but do not themselves contain claimant values.
+- The evidence-ledger example is explicitly synthetic. The private-document architecture says live upload remains disabled pending release gates.
+
+### Exposure and dependency disposition
+- Newly reviewed commercial files are R1 because they expose unpublished prospect selection and outreach strategy. Their presence on public main is an actual public-disclosure of business research, but not a confirmed S1 claimant-data or C1 credential incident. No removal or history rewrite was performed.
+- Public directory contact routes are organisation-level contacts. Their presence is not evidence of private claimant contact details. Recheck source terms and currentness before any republication or outreach.
+- Existing inventory remains 60 rows and dependency graph 49 rows, both partial. No count is increased by this inspection because no new browser-fetch edge was established.
+- The full case-intelligence subtree is five files and has been content-inspected in this run; wider case/claim-related repository material, binaries, history, forks and caches remain incomplete.
+- Historical Run 03 S1 alert still lacks an exact path in accessible handoff text. Run 04 clears only the Radico current blob. Do not infer equivalence; the historical lead remains unresolved.
+
+### Actions and remaining gates
+- Updated only this audit and laptop handoff on the existing PR branch. No application code, data asset, main, robots, production configuration, access restriction or print/accessibility feature changed.
+- Rollback: restore each updated document to its immediately preceding branch blob. No source dataset was moved or deleted.
+- Still required: exhaustive 480-blob and binary review; complete 60-row actual-content/provenance/licensing/consumer/scan/owner/rollback inventory; complete dependency graph; recover and inspect historical S1 path; history/fork/cache review; synthetic-only selective-response prototype and security tests; independent privacy/security/accessibility review; qualified Indian legal review; migration/rollback plan.
+- Keep PR #158 Draft. No merge, deployment, external contact, investor-claim handling, new provider or production service integration.
