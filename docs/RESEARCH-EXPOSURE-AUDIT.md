@@ -427,3 +427,10 @@ Eight additional assets were retrieved and inspected; the inventory now records 
 - Keep explicit caveats: no inference of legal successor, current listing, ISIN continuity, exit payment or shareholder entitlement beyond each cited source.
 
 The eight corresponding inventory rows were updated in commit `e324b249ba2c09377a3091be539f6cfee2eef01c`. No main change, merge, deployment, data migration, history rewrite or infrastructure selection. Remaining inventory candidates and complete dependency, licensing, S1/C1 and history scans remain open.
+
+
+## Run 07 — BSE delisting cohorts and corporate-action templates
+
+**Source:** main SHA `b87ffb76c5bc8c4f2848a637bf6fbb1029d0b499`. Retrieved five additional assets: BSE 2017 delisting cohort (55 rows), BSE 2023 compulsory-delisting cohort (73 rows), BSE status corrections (8 rows), and two empty corporate-action templates (header-only). The BSE files contain issuer/scrip/event data and primary notice URLs. Notice-level verification is not proof of exit price, current status, successor, payment or holder entitlement; separate fair-value/exit notices and later status changes require verification. The calculator template is not a validated valuation engine. The blank event template contains no case records.
+
+Targeted credential-pattern scan found no match in these retrieved files. This is not a full row-by-row review of every asset or a repository/history S1/C1 clearance. Source terms/licensing remain unverified. No data was moved, hidden, deleted or changed on `main`; no production access control is deployed.
