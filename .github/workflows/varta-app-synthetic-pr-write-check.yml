@@ -25,9 +25,10 @@ jobs:
           repositories: Varta
           permission-contents: write
           permission-pull-requests: write
-      - name: Check out isolated test branch
+      - name: Check out main as the isolated test base
         uses: actions/checkout@v4
         with:
+          ref: main
           token: ${{ steps.app_token.outputs.token }}
       - name: Create, open and close synthetic pull request
         env:
