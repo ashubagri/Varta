@@ -378,3 +378,28 @@ Re-fetched 25-Dec-2026 22:22 IST. Current main and PR base are `b87ffb76c5bc8c4f
 **Stale-reference correction:** Run 12's handoff text identifies `e7a311a50a4a61401e4980c6cd25951c53a51cee` as the final head, but live PR metadata/compare identify `5cc6e306a9ada6b7308f4277ed8f5adced3697f0`. Use the live head. Earlier assistant reports of additional Run 12 commits/commercial-file changes are not corroborated by the current PR compare: its nine changed paths do not include those commercial files. Do not treat those claims as implemented PR changes. Audit and handoff exist on the PR branch only; corresponding main paths return 404. Actual policy path is `docs/PUBLIC-RESEARCH-REUSE-POLICY.md`.
 
 Inventory remains 60 candidate rows and dependency graph 49 rows; neither is complete. The five-file case-intelligence inspection is limited to those files. No repository-wide S1/C1 clearance, history/fork/cache review, synthetic query prototype, independent privacy/security/accessibility review or qualified Indian legal review is complete. Policy remains draft. No main edit, merge, deployment, dataset movement, history rewrite, crawler block or copy/print/accessibility restriction occurred.
+
+
+## 9. Run 05 — eight issuer research registers inspected
+
+**Review base:** `main` at `b87ffb76c5bc8c4f2848a637bf6fbb1029d0b499`. **Protection branch:** `research-protection-controlled-individual-2026-12-25`.
+
+Eight full CSV files were retrieved from the exact main ref; schemas and representative rows were inspected. The inventory now records file-specific scope, provisional handling, source-quality caveats, known delivery mode and remaining review requirements:
+
+- `issuer-verification-register.csv` — 136 issuer records; CIN/name conflicts and identity assessments.
+- `iepf-issuer-filing-index.csv` — 164 issuer/form/FY records; filing status, aggregate-evidence gaps and source requirements.
+- `issuer-year-coverage.csv` — 352 issuer/FY rows; annual-report and IEPF coverage states with detailed research notes.
+- `issuer-identity-evidence.csv` — 115 issuer evidence records with source classes and identity assessments.
+- `issuer-security-history.csv` — 139 issuer/security identifier lineage records with explicit proof limitations.
+- `delisting-evidence-register.csv` — 155 issuer/event records; provisional leads remain distinguished from supported exchange evidence.
+- `cse-217-issuer-research-queue.csv` — 217 issuer research rows with unresolved CIN, successor, security and RTA fields.
+- `individual-wealth-finder-register-source-provenance-audit-2026-12-22.csv` — 39 register-level provenance/coverage records.
+
+### Findings and limits
+- The inspected schemas and representative rows are issuer-, issuer-year-, issuer-event- or dataset-level; no claimant folio or identity-document fields were observed in the inspected samples.
+- A targeted credential-pattern scan of each retrieved file returned no match. This is not a repository-wide secret scan or a complete manual row-by-row personal-data review.
+- Source provenance is mixed. Official source URLs, issuer disclosures, parliamentary records, exchange data and secondary research are not interchangeable; a URL is not a reuse licence or proof of every proposition.
+- Several files expose operational research assessments, unresolved identity conflicts, evidence gaps and verification queues. They remain classified R1 candidates for controlled handling even though the inspected samples are not claimant dossiers.
+- Existing Finder/browser dependencies still retrieve full CSV responses. No data was moved, hidden, deleted or rewritten; individual access must not be broken.
+
+Inventory update committed on the protection branch as `2f8d2a5cb9a51af40d7db444bc99fee9186c6766`. No main change, merge, deployment, history rewrite or infrastructure selection. Complete row-by-row review, full dependency mapping, licensing review and repository/history S1/C1 scan remain open.
