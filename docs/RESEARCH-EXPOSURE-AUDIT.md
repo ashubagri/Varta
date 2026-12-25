@@ -369,3 +369,12 @@ The repository metadata reports no declared GitHub licence. Source attribution i
 - Rollback: restore each updated document to its immediately preceding branch blob. No source dataset was moved or deleted.
 - Still required: exhaustive 480-blob and binary review; complete 60-row actual-content/provenance/licensing/consumer/scan/owner/rollback inventory; complete dependency graph; recover and inspect historical S1 path; history/fork/cache review; synthetic-only selective-response prototype and security tests; independent privacy/security/accessibility review; qualified Indian legal review; migration/rollback plan.
 - Keep PR #158 Draft. No merge, deployment, external contact, investor-claim handling, new provider or production service integration.
+
+
+## Run 13 — live PR and artifact reconciliation
+
+Re-fetched 25-Dec-2026 22:22 IST. Current main and PR base are `b87ffb76c5bc8c4f2848a637bf6fbb1029d0b499`. PR #158 is open, Draft, unmerged; head `5cc6e306a9ada6b7308f4277ed8f5adced3697f0`, 38 commits ahead and 0 behind main, GitHub mergeable=true. Exact-head VARTA site checks `51809789419` and mirror `51809785546` completed successfully; mirror is not a security test.
+
+**Stale-reference correction:** Run 12's handoff text identifies `e7a311a50a4a61401e4980c6cd25951c53a51cee` as the final head, but live PR metadata/compare identify `5cc6e306a9ada6b7308f4277ed8f5adced3697f0`. Use the live head. Earlier assistant reports of additional Run 12 commits/commercial-file changes are not corroborated by the current PR compare: its nine changed paths do not include those commercial files. Do not treat those claims as implemented PR changes. Audit and handoff exist on the PR branch only; corresponding main paths return 404. Actual policy path is `docs/PUBLIC-RESEARCH-REUSE-POLICY.md`.
+
+Inventory remains 60 candidate rows and dependency graph 49 rows; neither is complete. The five-file case-intelligence inspection is limited to those files. No repository-wide S1/C1 clearance, history/fork/cache review, synthetic query prototype, independent privacy/security/accessibility review or qualified Indian legal review is complete. Policy remains draft. No main edit, merge, deployment, dataset movement, history rewrite, crawler block or copy/print/accessibility restriction occurred.
