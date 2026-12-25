@@ -273,3 +273,24 @@ The older Run 03 potential-S1 alert in this audit was followed by Run 04's full 
 - Remaining gates: inspect all tracked public data/downloadable/browser-fetched assets by actual content; validate provenance/licensing and scans; map all remaining page/script/workflow consumers; finish case-adjacent S1/C1 review; assess Git history/forks/caches; design and test a synthetic-only selective response; independent privacy/security/accessibility review; qualified Indian legal review; migration and rollback plan.
 
 **Disposition:** continue on the existing PR only while its base remains current main and GitHub reports no conflict. Preserve free individual access, source links, evidence status, print/save and accessibility. Keep PR #158 Draft.
+
+
+## Run 10 — 25 December 2026, 19:21 IST
+
+### Live refs and exact-head checks
+- Main SHA: `b87ffb76c5bc8c4f2848a637bf6fbb1029d0b499`; main tree SHA `1f75698cf0a629d1f157a349e695d537f001a12e`; 499 tree entries / 480 blobs.
+- PR #158: open, Draft, base main at the live SHA; starting head `d58bdc8869bdf880daa9656950660e409385bb89`; GitHub mergeability refreshed to true / clean.
+- 41 open PRs total; 40 other PRs untouched.
+- Exact starting-head workflows: VARTA site checks `51788340082` success; mirror `51788334704` success. They do not validate the documentation commit made in Run 10.
+### Files changed
+- `docs/RESEARCH-DEPENDENCY-GRAPH.csv`: add two verified certificate-decoder full-fetch edges; prior file had 47 data rows, including an existing repeated SEBI/Finder relationship. Recount after update.
+- `docs/RESEARCH-PUBLIC-ASSET-INVENTORY.csv`: complete current-content, P1 classification, provenance caveat, full-fetch consumers and scan result for the two SEBI cohort/alias CSVs.
+- `docs/RESEARCH-EXPOSURE-AUDIT.md`: append Run 10 evidence, correct stale mergeability and record unresolved S1 alert limitation.
+- This handoff: append Run 10.
+### Test / rollback / blockers
+- Documentation/data-map only; no runtime code changes. Existing exact-head workflows are green for the starting head; new head must receive its own checks.
+- Inventory remains 60 extension-based candidates, not exhaustive; tree includes 480 blobs. Two rows now have actual-content review. Dependency graph count must be counted from updated CSV; it is not yet an exhaustive graph.
+- Rollback: restore each changed documentation file from its immediately preceding branch blob/commit; main and source datasets are unchanged.
+- No synthetic prototype, independent review, counsel review, production migration or history/fork/cache review completed.
+- S1: historical Run 03 alert remains unresolved because its exact path is absent from the accessible handoff; Radico Run 04 only clears that specific file. Do not infer the path or copy sensitive values into public artifacts.
+- Next: exact-head CI; full claimant/case-adjacent content review; identify original S1 path from prior private alert if available; continue per-file inventory and provenance/licence checks.
