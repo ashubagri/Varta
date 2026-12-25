@@ -235,3 +235,16 @@ As a minimisation step, the PR branch version now removes direct registrar email
 
 **Exact PR branch replacement blob:** `1d9afb67fe86472afbf45ab2276596832e2554d2`.  
 **Replacement commit:** `1962cd27029cd33ac17df5cb4df1c83882427f89`.
+
+
+## Run 05 — live ref and exact-head CI recheck
+
+**Run date:** 25 December 2026, 14:15 IST. This addendum records verification only; no source data, runtime code, public access, or main-branch content was changed.
+
+- Live PR #158: open, Draft, mergeable; base branch `main`; base SHA `b87ffb76c5bc8c4f2848a637bf6fbb1029d0b499`; head branch `research-protection-controlled-individual-2026-12-25`; head SHA `220a56bce62c1b31a7d7a33d6459528a67db7bcd`.
+- Exact-head `pull_request` workflow: VARTA site checks run `51752945810`, completed successfully for head `220a56bce62c1b31a7d7a33d6459528a67db7bcd`. Its job completed HTML/local-link, sitemap, mobile/tablet shareholder-page and Finder privacy/failure-state steps. The workflow step labels itself as using the existing Python regression suite with known main-branch baseline failures; a green workflow is not evidence those baseline failures were fixed.
+- Exact-head `push` workflow: repository mirror run `51752941625`, completed successfully. This is a mirror workflow, not a protection/security test.
+- Current inventory baseline remains 60 extension-identified public asset candidates; 47 dependency edges documented (39 Finder CSVs, 7 recovery-pathway datasets, 1 exchange-search CSV). These are not a complete file-by-file content/provenance/security classification.
+- Case-intelligence subtree review remains limited to its five files. The earlier Run 03 claimant-material alert was corrected in Run 04 after exact-file reinspection; no repository-wide or Git-history S1/C1 clearance is implied.
+- No safe additional code change was justified by this recheck. Remaining blockers: exhaustive tracked-public-asset inventory including extensionless/HTML/JS/LFS/Pages artifacts; per-file content, provenance/licensing and sensitive scan; all consumer mapping; case-adjacent notes/handoffs; synthetic-only selective-response prototype and threat tests; independent privacy/security/accessibility review; qualified Indian legal review; migration/rollback plan; history/forks/caches review (history rewrite not approved).
+- Preserve free/login-free individual discovery, source links, provenance, print/save and accessibility. No robots, copy/print, data-movement, deletion, merge, deploy, history rewrite or external contact action was taken.
