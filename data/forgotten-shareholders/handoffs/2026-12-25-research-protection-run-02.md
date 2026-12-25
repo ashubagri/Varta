@@ -301,3 +301,16 @@ The older Run 03 potential-S1 alert in this audit was followed by Run 04's full 
 - Updated dependency graph count verified from CSV: 49 data rows. Inventory count: 60 data rows.
 - Starting-head workflows `51788340082` (site checks) and `51788334704` (mirror) passed. Workflows triggered for the intermediate documentation head `7c2d7b2bfd25093f8bb8b24ab01ccc05a590dfd6` were queued at recheck: site checks `51795401852`, mirror `51795393893`; neither validates the final handoff refresh.
 - Live PR recheck: open, Draft, base still current main, mergeable=true, mergeable_state=unstable while checks are pending. Main SHA unchanged.
+
+
+## Run 11 — 25 December 2026, 20:17 IST
+
+- Live main: `b87ffb76c5bc8c4f2848a637bf6fbb1029d0b499`; recursive tree 499 entries / 480 blobs.
+- PR #158: open, Draft, unmerged, base equals current main, starting head `603a486bb838d5c90bc4da41a10afa4e50ea7497`, mergeable=true; compare 34 ahead / 0 behind. 41 open PRs total; 40 others untouched.
+- Exact-head site checks: `51795530015` success (pull_request). Exact-head mirror: `51795524292` success (push).
+- Inventory: 60 data rows, still partial; graph: 49 data rows, still partial. Most inventory rows remain uninspected/unverified/unmapped.
+- Re-inspected all five current case-intelligence files plus the case-intelligence foundation handoff, Radico research, CSE official claim-routing research and IEPF-5 workflow. No populated claimant dossier or confirmed S1/C1 value found in this batch. One published official contact route in CSE guidance is not a private claimant contact or credential.
+- Run 03's S1 alert still cannot be conclusively reconciled: its handoff records the category of the exposure but not the exact path. Run 04 clears only the current Radico file. Do not infer they are the same file. Historical S1 lead remains unresolved pending exact path recovery and complete inspection.
+- Repository metadata has no declared licence; dataset-specific source terms remain unverified. Attribution is not a reuse licence.
+- Files changed: exposure audit (Run 11 evidence) and this handoff. Documentation only. Rollback: restore preceding PR-branch blobs. No main, app code, datasets, robots, copy/print/accessibility, deployment or history changes.
+- Next: resolve historical S1 path from original private alert if available; inspect remaining claimant/case-related material and binary assets; complete actual-content/provenance/licence/consumer review for all inventory candidates; extend dependency graph; synthetic-only query prototype and tests; independent reviews and counsel.
