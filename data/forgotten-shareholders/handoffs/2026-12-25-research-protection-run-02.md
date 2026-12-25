@@ -479,3 +479,41 @@ Critical privacy boundary: IEPF-4 investor-wise records and investor-wise IEPF-2
 Targeted review found no real claimant identifiers in these selected files. This is not a full repository/history secret scan or complete privacy clearance. Source terms and dependencies remain incompletely mapped. No main edit, merge, deployment, migration, deletion, history rewrite or vendor selection.
 
 Next: complete remaining unreviewed assets (including playlist index and any other inventory rows not yet reviewed), inspect exact Finder consumer graph and test harness behavior, then perform full repository/history S1/C1 scans and synthetic-only selective-response testing. Keep PR #158 draft and main unchanged.
+
+
+## Run 11 — fresh reconciliation (26 December 2026, 00:14 IST)
+
+### Live GitHub state
+- Re-fetched repository metadata: public repository `ashubagri/Varta`, default branch `main`.
+- Main commit: `b87ffb76c5bc8c4f2848a637bf6fbb1029d0b499`; main tree: `1f75698cf0a629d1f157a349e695d537f001a12e`.
+- Recursive main tree response was not truncated: 499 entries / 480 blobs.
+- PR #158: open, Draft, unmerged, mergeable at inspection; base SHA equals current main; head at start of this run: `0c74fe141c2f35178823c8b10b56c7cfda8e4b0d`.
+- Open PR collection returned 41 total (PR #158 plus 40 others); no other PR was changed.
+- Exact-head PR workflow run for starting head: VARTA site checks, run `51830173671`, completed successfully.
+- Main branch API response reports branch protection disabled and required status checks off. No settings were changed.
+- The audit and dedicated handoff are present on the PR head, but not on current main at the same paths. Do not describe them as main-published documents.
+
+### Inventory / dependency evidence
+- Re-fetched `docs/RESEARCH-EXPOSURE-AUDIT.md` from PR head; blob `73045dc61134e13faa54c2f551f4da30d38eb8ed`, 70,630 bytes.
+- Its latest appended finding reports 73 asset-to-consumer rows. This supersedes earlier 49-row reports; verify the companion inventory/graph paths and row counts before quoting a new total as complete.
+- Main tree baseline remains 480 tracked blobs. Audit records 241 data-oriented candidates and 60 extension-based downloadable/structured candidates; neither count is a full classification.
+- Finder source on main configures 39 register files and loads them through browser `fetch(src.file)`, `response.text()`, and `Promise.all(sources.map(load))` (around lines 155–157 and 281 in the inspected source).
+- `company-history-tracker.html` fetches six CSVs in one `Promise.all` at line 60 and separately fetches `exchange-lifecycle-events.json` around line 92; it renders source/evidence fields and provides an export action.
+- No production query gateway or selective server response is implemented by this documentation update.
+
+### PR scope / security review flag
+- Current PR comparison reports 19 changed files. The PR diff includes changes to `.github/workflows/ogd-company-master-sync.yml` and `.github/workflows/ogd-national-company-master-import.yml`: each adds a GitHub App token action pinned to a commit, grants contents/pull-requests write to that token, checks out using the token, and changes candidate publication from direct main pushes to a generated review PR.
+- This is safer than direct workflow pushes to main in principle, but it is a material workflow/security-scope change unrelated to the narrow protection documentation batch. Before approval, verify the App's installation scope and secret custody, token lifetime, fork/PR trigger exposure, action pin provenance, checkout/setup action pinning, branch naming/collision behaviour, duplicate PR handling, and whether workflow execution can expose candidate data in logs/artifacts. No secrets were fetched or printed.
+- PR body and exact diff must be reviewed file-by-file; passing site checks alone does not approve these workflow changes.
+
+### Limitations / blockers
+- Audit/handoff paths return 404 on main because they are PR additions; main remains unchanged.
+- The current handoff's opening metadata is stale (it names an earlier PR head). This append records the live starting head; it does not rewrite earlier historical entries.
+- No complete 480-blob scan, full binary scan, repository-history/fork/cache scan, or independent S1/C1 clearance is evidenced here.
+- The earlier Run 03 potential-S1 alert still lacks a recoverable exact path in the current handoff. Run 04 clears only the specifically re-inspected Radico current blob; it does not close an unidentified alert.
+- No legal review, independent privacy/security/accessibility review, or production migration/rollback test is evidenced.
+
+### Changes and tests
+- This run's only planned write is this handoff append on the existing PR branch; no application code, dataset, public main file, crawler policy, or access control is changed.
+- Starting-head site check: run `51830173671` success. A new exact-head run is required after this handoff commit.
+- Rollback: restore this handoff to its pre-run blob `0778ede7a8eb4abf4c8ba6059400d1d5cdb5c37a` on the PR branch; no main rollback is needed.
