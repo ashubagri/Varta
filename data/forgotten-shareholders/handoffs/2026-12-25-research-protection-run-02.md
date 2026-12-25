@@ -424,3 +424,12 @@ Eight issuer-level CSVs were fully retrieved and their schemas/representative ro
 No claimant folio or identity-document fields were observed in inspected samples. Targeted credential-pattern scans found no match. These are bounded findings only: no complete manual row-by-row personal-data review or repository-wide/history S1/C1 scan has been completed. All eight remain R1 candidates because of consolidated research assessments, operational queues, unresolved conflicts or provenance detail. Mixed source references do not establish blanket reuse permission. Full-browser CSV delivery remains a bulk-extraction exposure; do not move or hide data before a tested selective replacement protects individual investor access.
 
 No main modification, merge, deployment, migration, history rewrite or vendor selection. Next: finish exact per-file source/consumer mapping, inspect the remaining asset candidates and research/handoff paths, run a repository/history secret and sensitive-data scan, then build a synthetic-only selective-response prototype and threat tests.
+
+
+## Run 06 — exchange/corporate-history inspection
+
+**Run date:** 25 December 2026. **Source:** main SHA `b87ffb76c5bc8c4f2848a637bf6fbb1029d0b499`. **Inventory update:** `e324b249ba2c09377a3091be539f6cfee2eef01c`.
+
+Inspected eight more files: company-history events (33 rows), company-name/successor events (14), corporate-action history (8), CSE Rule 21(2)(b) notice cohort (217), lifecycle event schema, lifecycle events JSON (26 normalized events / 8 issuers; partial coverage), exchange policy frameworks JSON, and historical listing evidence (63 rows). Inventory entries now capture scope, source limitations, delivery and handling. Samples are issuer/security/event-level. Targeted credential-pattern checks found no match; full row-by-row personal-data review and repository/history S1/C1 scan remain incomplete. Source URLs are not reuse licences; third-party copies and official primary records must remain distinguished. Preserve explicit no-auto-merge, partial coverage and no-entitlement caveats.
+
+No main changes, merge, deployment, migration, history rewrite or vendor selection. Continue remaining asset review, exact consumer mapping and source/licensing checks. The exact-head CI run on the prior branch commit was still in progress at start of this batch; recheck it after the new commits.
