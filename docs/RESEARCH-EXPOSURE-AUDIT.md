@@ -223,3 +223,15 @@ Pattern scans across six selected claimant/case-related files found no PAN-like,
 7. Exact-head CI and review; migration, rollback and user-access acceptance evidence.
 
 **No completion claim:** the inventory remains a 60-candidate baseline with only a small subset individually inspected. The dependency graph is a verified first increment, not an exhaustive graph.
+
+
+## 12. Reinspection and correction of the Radico restructuring research file — 25 December 2026
+
+The specific public issuer-research document previously flagged in Run 03 was re-fetched from both current `main` and the PR #158 head and inspected in full. **The earlier S1 alert was overstated for the current file content.** The inspected document contains issuer-level corporate-action research, public company identifiers, scheme ratios, public source URLs and published registrar/business contact routes. It did not contain claimant names, claimant folio/certificate numbers, distinctive numbers, personal addresses, personal email/phone details, bank details, signatures, PAN/Aadhaar or investor-wise IEPF schedules. Generic discussion of holder-level verification and folio mapping is not itself a disclosure of a claimant identifier.
+
+As a minimisation step, the PR branch version now removes direct registrar email addresses and telephone numbers and directs readers to verify current contact routes through the official issuer websites. It adds a clear public-data boundary prohibiting claimant identifiers and private records. The issuer-level research, public scheme ratios, source links, uncertainty labels and investor guidance are retained.
+
+**Current decision for this file:** public issuer-level research; no confirmed live claimant-data exposure in the inspected current blob. This is a file-specific finding only, not a repository-wide privacy clearance or Git-history scan. No conclusion is made about other files, prior versions, forks, caches, generated Pages artifacts or repository history. No history rewrite, main-branch edit, merge, deployment or data migration was performed.
+
+**Exact PR branch replacement blob:** `1d9afb67fe86472afbf45ab2276596832e2554d2`.  
+**Replacement commit:** `1962cd27029cd33ac17df5cb4df1c83882427f89`.
