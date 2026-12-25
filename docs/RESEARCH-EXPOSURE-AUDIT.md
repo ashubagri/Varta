@@ -546,3 +546,19 @@ Inspected the current branch versions of `forgotten-shareholders.html`, `company
 - No production code or user-facing behaviour changed. No dataset moved, hidden, deleted or rewritten. No main edit, merge, deployment, migration, history rewrite or vendor selection.
 
 **Next:** complete a systematic repository-wide search for every data-file reference and download route, including workflow/test/build consumers, then compare those findings against the 60-row inventory. Keep PR #158 draft and main unchanged.
+
+
+## 16. Run 14 — Old Shares Problem Solver and test dependency checks
+
+Inspected `old-shares-problem-solver.html`, `tools/test_forgotten_shareholders_evidence.py` and `tools/test_individual_wealth_finder.py`.
+
+- Old Shares Problem Solver loads eight complete issuer/security CSVs in parallel when issuer evidence is requested: issuer verification, issuer security history, issuer identity evidence, company-history events, regional-exchange register, historical-listing evidence, CSE 217 notice register and company aliases. These are full browser responses; the user's entered company clue is used locally to filter the loaded data.
+- The Finder regression test asserts the 39 configured source filenames and expected row counts, and includes the explicit `fetch(src.file)` full-register loader assertion. The evidence test suite reads many issuer registers and JSON event/schema files from the repository for offline validation. These are test dependencies, not separate public web endpoints.
+- Updated the dependency graph with eight additional Old Shares Problem Solver edges; graph now contains 73 asset-to-consumer rows. Test-suite dependency mapping remains to be expanded and reconciled systematically, especially the broad evidence test suite's file reads and workflow invocations.
+
+### Findings and limits
+- This confirms another full-register browser consumer beyond the Finder, recovery page and history tracker. It must be included in any future selective-response parity tests.
+- No application code or live behaviour changed. No data moved, hidden, deleted or rewritten. No main edit, merge, deployment, migration, history rewrite or vendor selection.
+- GitHub code search and targeted source inspection are useful discovery aids but do not prove that every repository reference, historical commit, archive, build artifact or external mirror has been scanned.
+
+**Next:** inventory all test/workflow/build dependencies, then perform the repository and Git-history S1/C1 scan with findings safely redacted. Keep PR #158 draft and main unchanged.
