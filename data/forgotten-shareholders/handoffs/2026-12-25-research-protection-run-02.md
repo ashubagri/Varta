@@ -453,3 +453,16 @@ Retrieved and inspected eight assets at full-file retrieval plus header/schema a
 Key caveats: parliamentary status is historical; MCA national source register adds zero issuer rows and zero verified identities and notes OGD cutoff 2023-11-03; the 70-name NSE cross-check uses only 30 ingested order rows and exact-name matching; NSE order datasets mix individual orders/circulars, final notices and index-only leads. No negative conclusion, legal identity, final delisting, exit payment or holder entitlement should be inferred beyond each row's evidence.
 
 Targeted credential-pattern scans found no match in these eight retrieved files. This is not full row-by-row review, repository-wide secret scan or Git-history S1/C1 clearance. Source licensing and full dependency graph remain incomplete. No `main` modification, merge, deployment, migration, deletion, history rewrite or vendor selection.
+
+
+## Run 09 — CSE/MCA, IEPF and RTA records
+
+**Run date:** 25 December 2026. **Source main SHA:** `b87ffb76c5bc8c4f2848a637bf6fbb1029d0b499`. **Inventory update:** `66ff34e16b96c90feba1b32b16bf47279b6ba761`.
+
+Inspected eight additional files: CSE 217 OGD company-master candidates (217 rows); IEPF public disclosures (23); issuer alias evidence (14); issuer dividend disclosures (46); issuer IEPF evidence (18); issuer/RTA contact directory (71); issuer/RTA contacts (5); issuer/RTA evidence (6). Inventory and exposure audit now capture each file's scope, source limits, dependency/delivery status, bounded scan and handling.
+
+Important controls: MCA company-master cutoff is 2023-11-03 despite catalogue metadata update in October 2026; CSE/MCA matches remain candidates, not verified legal identity. Issuer annual reports and pre-transfer notices do not prove completed IEPF transfer or holder entitlement. Issuer indexes/notices are not original IEPF-2/IEPF-4 receipts. RTA contact records include institutional contact details; historical appointments and registrar transitions must remain explicit and be reconfirmed before use.
+
+Targeted credential-pattern scans found no match in these eight files. No complete row-by-row privacy review, repository-wide secret scan or Git-history S1/C1 clearance was performed. Source reuse terms and complete consumer graph remain incomplete. No main edit, merge, deployment, migration, deletion, history rewrite or vendor selection.
+
+Next: inspect remaining unreviewed assets (including IEPF access controls, provenance/structural audit files, official data access, OGD sync, quantity rules, regional exchange and SEBI registers, Finder synthetic fixtures); then complete source/consumer mapping, full repository/history scans and synthetic selective-access threat testing. Keep PR #158 draft and main unchanged.
