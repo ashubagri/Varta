@@ -173,3 +173,53 @@ GitHub code-search queries were run for `individual-wealth-finder`, `exchange-li
 ### Next safe batch
 
 Inspect all 60 asset contents and their exact page/script/workflow consumers; scan case-related handoffs and research material with redacted reporting; then extend the inventory with evidence-backed classification, licensing/provenance, fetch mode, test results and rollback owner. Preserve main and public access until migration gates are independently evidenced.
+
+
+## 11. Current-run verified dependency mapping and sensitive-material triage — 25 December 2026
+
+**Live main:** `b87ffb76c5bc8c4f2848a637bf6fbb1029d0b499`.  
+**PR #158 head at run start:** `495232a460c65f707853d344f9dd0236f587461d`; PR remained open and Draft, based on current main.  
+**Protection branch:** `research-protection-controlled-individual-2026-12-25`.
+
+### Exact dependency graph increment
+
+Added `docs/RESEARCH-DEPENDENCY-GRAPH.csv` with 47 verified dependency rows: all 39 configured Finder CSVs plus the exchange search dataset and seven issuer-research panel datasets used by the recovery pathway. The graph records main blob SHA and byte size, consumer page and line region, fetch behaviour, personal-clue behaviour, user-access impact, decision and evidence.
+
+Source inspection confirms:
+
+- `individual-wealth-finder.html` lines 111–153 declares 39 CSV sources; lines 154–160 fetches each full response and parses it; lines 281–286 loads all 39 sources in parallel for a company query. The personal holder/family clues remain local in the inspected handler and the existing test asserts no transmission/persistence. This is not a server-side selective response.
+- `exchange-event-search.html` line 46 links directly to the complete `delisting-evidence-register.csv`; lines 96–99 fetch and parse the complete CSV in-browser. The page checks for 155 rows before rendering. Print/save controls were not disabled.
+- `recovery-pathway.html` lines 24–30 fetches seven public issuer datasets in parallel when populating a selected issuer research panel; lines 58 renders issuer-level IEPF evidence and source links. Its local checklist selections remain in the browser page; no claimant data is submitted by the inspected code.
+- `exchange-lifecycle-events.json` is a separate normalized lifecycle dataset with 26 event records across 8 normalized issuers, 217 CSE notice rows in its stated source cohort and 6 normalized CSE rows. The inspected exchange-event search page uses the 155-row delisting CSV, not this JSON file. Additional consumer mapping for the JSON remains open.
+
+### Provenance and actual-content checks
+
+Inspected `individual-wealth-finder-register-source-provenance-audit-2026-12-22.csv`. It documents mixed source publishers, dates, row-grain and material coverage limitations for 40 registers. It also explicitly identifies non-primary candidate crosswalks and incomplete source links. This is useful provenance evidence, but it is not a blanket licence grant. Per-source terms and field-level review remain outstanding.
+
+Opened the actual `issuer-verification-register.csv` and `issuer-year-coverage.csv` contents. They contain issuer-level candidate identity, CIN/status conflicts, research notes, source links and issuer/FY workqueue status; the inspected rows are not investor-wise claim schedules. Their internal research detail remains an R1 migration candidate pending a documented decision on which fields are needed for public individual search.
+
+### Sensitive-material triage — limited and not a clean bill of health
+
+The five-file case-intelligence subtree was inspected earlier and contains schemas, blank templates, a synthetic example row and architecture guidance. A separate claimant/case-related public research file was also inspected in this run. Its content includes a real-world recovery-case context, case-specific folio/certificate identifiers and contact-address references despite anonymisation language. This is treated as a **potential S1 exposure requiring immediate private maintainer review**. The exact path and sensitive values are deliberately omitted from this public audit and commit. Do not quote, copy, issue-link or reproduce any identifying values in public reports. No removal, rewrite or history operation was performed.
+
+Pattern scans across six selected claimant/case-related files found no PAN-like, Aadhaar-like or Indian mobile-number pattern in the inspected text. That does not prove the repository is free of personal data: structured names, folio/certificate identifiers, addresses, email addresses, signatures, historical notices and image/PDF content require separate manual and binary-aware review. Email-pattern matches in the case file were provider-domain contacts, not automatically treated as claimant addresses; each use still requires context review. No credential/secret scan of the full repository or Git history has yet been completed.
+
+### Current decisions
+
+- Preserve all public files and individual search as-is pending review; no dataset move, deletion, crawler block, copy/print restriction or production migration.
+- Keep the 39 Finder CSVs and exchange delisting CSV as full-browser exposure findings with an identified selective-response migration objective, not as a reason to break current access.
+- Keep issuer research registers R1 candidates until source terms, content, legitimate public fields and dependency graph are fully reviewed.
+- Keep the potentially case-specific material under private review. Any containment proposal must preserve evidence and rollback and must not rewrite Git history without explicit user approval.
+- No backend, provider, WAF, database, package, AI service or external script selected or introduced.
+
+### Remaining gates
+
+1. Private maintainer decision and safe containment plan for the potential S1 case material; inspect historical Git exposure and forks without copying values into public channels.
+2. Complete all 60 candidate asset content/provenance/licensing and consumer reviews; extend beyond extension-based inventory to HTML/JS, extensionless assets, LFS, Pages artifacts and Git history.
+3. Finish JSON lifecycle dataset consumer graph and all search/issuer panel references.
+4. Full repository and history credential scan; binary-aware personal-data review.
+5. Synthetic-only selective-response prototype and negative tests for access control, enumeration, rate limiting, privacy-safe logging, appeal/correction, source links, print/save, accessibility and mobile behaviour.
+6. Independent privacy, security and accessibility review; qualified Indian counsel review of the draft reuse policy.
+7. Exact-head CI and review; migration, rollback and user-access acceptance evidence.
+
+**No completion claim:** the inventory remains a 60-candidate baseline with only a small subset individually inspected. The dependency graph is a verified first increment, not an exhaustive graph.
