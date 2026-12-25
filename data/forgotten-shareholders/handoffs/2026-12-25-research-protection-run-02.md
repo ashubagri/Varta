@@ -93,3 +93,16 @@ One claimant/case-related file in the public research tree contains real-case co
 4. Full secret and binary-aware privacy scan.
 5. Synthetic-only selective-response prototype; test rate limits, anti-enumeration, access control, privacy-safe logs, appeal/correction, provenance, print/save, accessibility and mobile.
 6. Independent privacy/security/accessibility and Indian legal review; migration and rollback plan.
+
+
+## Run 04 — Radico file reinspection and approved public minimisation
+
+**Date:** 25 December 2026. The file flagged in Run 03 was re-fetched from current main and PR #158 head and inspected in full. The prior S1 alert was overstated for the current blob: the document contains issuer-level corporate-action research and published registrar contact routes, but no claimant names, folio/certificate identifiers, distinctive numbers, personal addresses/contact details, bank details, signatures, PAN/Aadhaar or investor-wise schedules. This is a file-specific correction, not a repository-wide clearance or history scan.
+
+With the user's approval, the PR branch copy was updated to remove direct registrar email/telephone lines, add a strict public-data boundary and direct users to official issuer websites for current contacts. Issuer-level research and evidence were preserved. No main edit, merge, deployment, history rewrite, dataset migration or deletion was performed.
+
+- Replacement blob: `1d9afb67fe86472afbf45ab2276596832e2554d2`
+- Replacement commit: `1962cd27029cd33ac17df5cb4df1c83882427f89`
+- Audit correction appended to `docs/RESEARCH-EXPOSURE-AUDIT.md`.
+- Exact-head CI for the final PR head remains to be checked.
+- Historical Git objects, forks, caches and generated Pages artifacts were not remediated; history rewriting remains unapproved and separately gated.
