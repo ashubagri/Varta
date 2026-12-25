@@ -58,7 +58,7 @@
 **Live main SHA:** `b87ffb76c5bc8c4f2848a637bf6fbb1029d0b499`.  
 **PR #158 at run start:** open, Draft, base main at the live SHA; head `495232a460c65f707853d344f9dd0236f587461d`.  
 **Branch:** `research-protection-controlled-individual-2026-12-25`.  
-**Batch commits:** inventory/dependency graph update `fb525922c72c2ba17ecbdc1dc854f3e35144bdfb`; dependency graph file commit `bf2c73c8a7cbe6a512d5df9c091f14194477fb7c`; audit update follows this handoff update.  
+**Batch commits:** inventory/dependency graph update `fb525922c72c2ba17ecbdc1dc854f3e35144bdfb`; dependency graph file commit `bf2c73c8a7cbe6a512d5df9c091f14194477fb7c`; audit update commit `18d75c2564b85cd87fd20749adc6f9a668877bc7`; handoff update is recorded in the current branch history.  
 **Files changed:** `docs/RESEARCH-PUBLIC-ASSET-INVENTORY.csv` (updated), `docs/RESEARCH-DEPENDENCY-GRAPH.csv` (new), `docs/RESEARCH-EXPOSURE-AUDIT.md` (updated), this handoff (updated). No main or production data changes.
 
 ### Exact inspected evidence
