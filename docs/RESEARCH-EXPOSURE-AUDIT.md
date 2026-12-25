@@ -277,3 +277,26 @@ The same page loads Tesseract.js v5 from jsDelivr. This pre-existing third-party
 **Correction to stale alert:** Run 03's potential-S1 statement was subsequently re-investigated in Run 04 for the exact flagged Radico restructuring file. Run 04 found issuer-level corporate-action research and no claimant-specific identifiers in that current blob. The Run 03 alert is superseded for that exact file only. Other case-adjacent material, current blobs outside inspected scope, binary assets and Git history/forks/caches remain unreviewed; no repository-wide S1/C1 clearance is asserted.
 
 The 60-row extension-based asset list remains a candidate baseline, not a complete file-by-file audit. Inventory, dependency graph, audit and handoff are PR-branch documents, not present at the corresponding paths on main. No application code, datasets, main, robots, copy/print/accessibility controls, deployment or history were changed.
+
+
+## Run 10 — certificate-decoder dependency verification and inventory correction
+
+**Run date:** 25 December 2026, 19:21 IST.
+- Live main SHA: `b87ffb76c5bc8c4f2848a637bf6fbb1029d0b499`; recursive tree: 499 entries, 480 blobs, not truncated.
+- PR #158: open, Draft; base remains current main; live head at run start `d58bdc8869bdf880daa9656950660e409385bb89`; GitHub now reports mergeable=true / clean. The prior Run 09 mergeable=false observation is stale and is not the current state.
+- Open PR search returned 41 open PRs total including #158; 40 others untouched.
+- Exact-head VARTA site checks run `51788340082` (pull_request) and mirror run `51788334704` (push) both completed successfully for the starting head above.
+
+### Two additional full-browser dependencies verified
+Inspected the complete current-main CSVs and `certificate-decoder.html`:
+- `data/forgotten-shareholders/sebi-vanishing-notice-1999.csv`: blob `7388bdff0b5985f879ed010b7c10eaa441e87298`, 20,410 bytes. Issuer names from the 14-Sep-1999 SEBI public notice, with explicit caveats that listing/CIN/current status are unverified. The certificate decoder fetches the entire file and parses it in-browser at page load.
+- `data/forgotten-shareholders/company-identity-aliases.csv`: blob `77796b5f91167c66174acae706dca46f35b56e90`, 15,061 bytes. Issuer aliases and identity statuses, including “Unverified” and “No automatic merge”. The certificate decoder fetches the entire file and parses it in-browser at page load.
+- Consumer evidence: `certificate-decoder.html` inline script uses `Promise.all` over both CSV URLs, `fetch`, and `response.text()`; its issuer search runs locally over the complete cohort/alias arrays. OCR image processing is local in the browser, but Tesseract.js v5 is loaded from jsDelivr and remains a third-party supply-chain/privacy/licensing/worker-data review item.
+- Both CSVs are P1 issuer-discovery data on inspected contents, not claimant datasets. No claimant identifiers or credentials were observed in these two current blobs. The SEBI notice is linked in the source rows; no explicit reuse licence was identified. Preserve attribution and verify source terms before redistribution.
+- The inventory already contained both files, but their classification, content-inspection and consumer fields were incomplete. Those rows are corrected. Two certificate-decoder dependency edges are added. Graph count should be recalculated from the updated file rather than inferred from prior audit text.
+
+### S1 alert handling
+Run 03's historical handoff records a separate claimant/case-related S1 lead, but the exact affected path is not preserved in the accessible handoff text; it says the path had been given privately in the earlier response. Run 04 clears only the specific Radico restructuring file and does not clear this separate lead. I cannot responsibly name a path from inference. This S1 lead remains unresolved pending retrieval of the original private alert/path or a complete case-adjacent content inspection. No sensitive values were reproduced or copied.
+
+### Disposition
+No main change, merge, deployment, dataset movement/deletion, history rewrite, robots/copy/print/accessibility change, external contact or provider integration. Preserve free individual access and source links. Next: complete claimant/case-adjacent file inspection and reconcile the historical S1 path; then continue asset-by-asset content/provenance/consumer review and synthetic-only architecture tests.
