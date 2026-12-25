@@ -1,0 +1,35 @@
+name: VARTA GitHub App read-only authentication check
+
+on:
+  push:
+    branches:
+      - research-protection-controlled-individual-2026-12-25
+    paths:
+      - .github/workflows/varta-app-readonly-auth-check.yml
+
+permissions:
+  contents: read
+
+jobs:
+  verify-app-read-only-access:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Create repository-scoped read-only App token
+        id: app_token
+        uses: actions/create-github-app-token@fee1f7d63c2ff003460e3d139729b119787bc349
+        with:
+          app-id: ${{ secrets.VARTA_APP_ID }}
+          private-key: ${{ secrets.VARTA_APP_PRIVATE_KEY }}
+          owner: ${{ github.repository_owner }}
+          repositories: Varta
+          permission-contents: read
+      - name: Verify read-only repository access
+        env:
+          GH_TOKEN: ${{ steps.app_token.outputs.token }}
+        run: |
+          set -euo pipefail
+          result="$(gh api "repos/${GITHUB_REPOSITORY}" --jq '{full_name: .full_name, private: .private, default_branch: .default_branch}')"
+          test -n "$result"
+          echo "GitHub App read-only authentication succeeded."
+          echo "$result"
