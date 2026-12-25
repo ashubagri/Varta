@@ -464,3 +464,26 @@ Targeted credential-pattern scans found no match in the eight retrieved files. T
 - Source provenance is mixed and row-specific; public availability and a source URL do not establish a blanket redistribution licence.
 - Existing full-browser delivery remains a bulk extraction risk where configured. No records were moved, hidden, deleted or rewritten; no selective-access gateway was deployed.
 - No `main` modification, merge, deployment, migration, history rewrite or vendor selection. Remaining unreviewed assets, dependency mapping, licensing, full repository/history scans, selective-response testing, legal and independent reviews remain open.
+
+
+## 12. Run 10 — IEPF access, provenance audits, source access, OGD, regional exchange, SEBI and synthetic fixtures
+
+**Reviewed source:** `main` at `b87ffb76c5bc8c4f2848a637bf6fbb1029d0b499`. **Inventory update:** `8cc0476c38a29cb571ed1f1cdb980a999913ebc9`. Sixteen additional assets were retrieved; the 60-row inventory was updated.
+
+- IEPF filing index, issuer document coverage and public disclosure templates are header-only; no filing/claim records are present in those templates.
+- IEPF public access assessment distinguishes the restricted underlying IEPF-2/IEPF-4 datasets from a public issuer-level IEPF-2 search facility. The detailed access-control JSON prohibits collecting or reproducing investor-wise IEPF-2/IEPF-4 rows and personal identifiers; JMA's issuer-specific search remains not checked.
+- Provenance field profile and structural audit cover 39 Finder registers. They document gaps in publisher, source vintage, retrieval dates, missing URLs and external source access; they do not certify all 39 registers as provenance-complete.
+- Official data access register has 54 service/dataset entries spanning open, registered, restricted, licensed and authenticated access. Respect each classification; do not bypass CAPTCHA, login or subscription restrictions.
+- OGD candidate file covers 70 SEBI 1999 starter names: checkpoint summary records 1 exact-name candidate, 34 alias candidates and 35 no-match. Last sync was a successful no-op with zero issuer rows processed; source cutoff remains 2023-11-03. This is not a fresh nationwide sync or identity verification.
+- Quantity reconstruction file contains two illustrative arithmetic examples (100→1,000 split; 100→300 bonus); neither is a holder claim or validated entitlement engine.
+- Regional exchange register contains 24 exchange records; SEBI directory source is stale and some exit-order evidence is incomplete. Exchange exit must not be conflated with issuer delisting.
+- SEBI 1999 debarment files contain 49 historical name/event records each; names do not establish CIN, listing or current claim status.
+- SEBI lifecycle controls summarize selected rules in the 2021 Delisting Regulations consolidated through 2025-09-03; apply the event-date version and transitional provisions, not automatic retrospective application.
+- Finder fixture contains 14 explicitly synthetic scenarios; all private clues are synthetic and public_result fields are null in the fixture inputs.
+
+### Findings and limits
+- Targeted content inspection found no real claimant identifiers in the reviewed access-control, template, audit and synthetic-fixture records. This is bounded to these files; it is not a complete repository-wide secret scan, full manual privacy audit or Git-history S1/C1 clearance.
+- IEPF-4 investor-wise information is restricted and must not enter VARTA. Public IEPF-2 issuer search is a discovery aid; no-result or inaccessible interface is not proof of non-filing.
+- Access classifications, source dates and licence terms need periodic verification. Public URL does not equal permission for bulk redistribution.
+- No data was moved, hidden, deleted or rewritten; no production selective-access gateway was implemented. No `main` edit, merge, deployment, migration, history rewrite or vendor selection.
+- Remaining work: full per-file licensing and dependency mapping; full repository/history S1/C1 scans; independent privacy/security/accessibility review; synthetic gateway tests; qualified Indian legal review; and exact-head CI/acceptance checks.
