@@ -71,3 +71,14 @@ The current issuer Investor Contact page https://www.rrmetalmakers.com/Investor-
 - The available failure log shows nine test failures, including stale audited register-count expectations (company-name-successor-events 14 vs 12; issuer-security-history 139 vs 120; aggregate 2,706 vs 2,838) and issuer-evidence assertions for VFS-0038, VFS-0009 and SEC-0130. These are not caused by the VFS-0053 row changes. No assertions were weakened and no unrelated evidence was altered.
 - This batch's expected register changes remain: annual-report rows 352; unchecked 331; blank report URLs 335; RTA directory 71 with 3 verified, 67 pending and 1 conflict. The FY2025-26 report remains Not yet checked because the PDF contents have not been reviewed.
 - Keep Draft; no merge, main write or deployment.
+
+
+### Run 10 revalidation — 25-Dec-2026 10:48 IST
+
+- Re-fetched the issuer's official annual-report index. It lists the 31st Annual Report FY2025-26 at https://www.rrmetalmakers.com/annual-report.asp (page entry for the 31st Annual Report).
+- Followed the issuer page's FY2025-26 report link; the public document reader returned an access/internal error, and a direct retrieval attempt also failed. The URL and 15-Jul-2026 issuer submission-letter date remain recorded, but the PDF content remains unreviewed. Do not change annual_report_status from **Not yet checked**.
+- Re-fetched the current issuer Investor Contact page https://www.rrmetalmakers.com/Investor-Contact.asp; it names Adroit Corporate Services Private Limited as RTA and publishes current contact details. The branch RTA CSV was parsed independently: 71 rows, 3 Verified, 67 Pending, 1 Conflict, 0 Not applicable. VFS-0053 is the third Verified row; appointment effective date remains unestablished.
+- Branch CSV blob at this check: issuer-year coverage `4891547a32ee70820b289271661f6a0cd89ef4b6`; RTA directory `e8dfe25831385ce234609c8d92507fe234d945a0`.
+- The main-branch source CSV blobs remain issuer-year `4593f73418e000c334961692815704a641ca9d7a` and RTA `8def81bc50a8053e4917d1d830a87a2a487d9555`; PR #148 remains a Draft research branch, not main.
+- Exact reviewed research commit `ca99ae09205cb751283e417f001c8f0c5594cf9e` has VARTA site-check run [51723618689](https://github.com/ashubagri/Varta/actions/runs/51723618689), conclusion **failure**. Do not treat this research branch as CI-passed.
+- No IEPF-2/IEPF-4 receipt, dividend transfer completion, or shareholder entitlement is inferred. No personal data was copied. No main write, merge or deployment.
