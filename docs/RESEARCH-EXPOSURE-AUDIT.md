@@ -248,3 +248,19 @@ As a minimisation step, the PR branch version now removes direct registrar email
 - Case-intelligence subtree review remains limited to its five files. The earlier Run 03 claimant-material alert was corrected in Run 04 after exact-file reinspection; no repository-wide or Git-history S1/C1 clearance is implied.
 - No safe additional code change was justified by this recheck. Remaining blockers: exhaustive tracked-public-asset inventory including extensionless/HTML/JS/LFS/Pages artifacts; per-file content, provenance/licensing and sensitive scan; all consumer mapping; case-adjacent notes/handoffs; synthetic-only selective-response prototype and threat tests; independent privacy/security/accessibility review; qualified Indian legal review; migration/rollback plan; history/forks/caches review (history rewrite not approved).
 - Preserve free/login-free individual discovery, source links, provenance, print/save and accessibility. No robots, copy/print, data-movement, deletion, merge, deploy, history rewrite or external contact action was taken.
+
+
+## Run 07 — live repository and workflow verification
+
+**Run date:** 25 December 2026, 16:18 IST. Evidence-only update; no data, application code, access policy or main-branch content changed.
+
+- Fresh main ref: `b87ffb76c5bc8c4f2848a637bf6fbb1029d0b499`; main tree SHA: `1f75698cf0a629d1f157a349e695d537f001a12e`.
+- Fresh PR #158: open, Draft, mergeable; base `main` at the same SHA; branch `research-protection-controlled-individual-2026-12-25`; head `3382c84ba0f85eac42016f64ef9d0f94a9bdfd8f`.
+- PR recursive tree: 506 entries, including the five case-intelligence files, audit and handoff. Main recursive tree: 480 tracked blobs in the prior tree summary; PR tree is 506 entries. Audit and handoff are PR-branch documents and are not present at the current main paths (raw/main fetch returned 404); their current content was fetched from the PR branch.
+- Exact-head `pull_request` VARTA site checks run `51765430241` completed successfully for the current head. Exact-head `push` mirror run `51765424025` completed successfully. These do not constitute independent privacy/security/accessibility certification.
+- GitHub search returned 41 open PRs including #158 (40 others). No other PR was changed.
+- Inventory remains 60 extension-identified candidates and 47 mapped dependency rows (39 Finder, 7 recovery-pathway, 1 exchange search); still not exhaustive, no per-file completion claim.
+- The five case-intelligence files remain the only fully inspected subtree set documented to date. No new S1/C1 exposure finding is asserted in this run; claimant/case-adjacent repository-wide coverage, Git history, forks and caches remain unreviewed.
+- No main write, merge, deployment, data move/deletion, robots/copy/print restriction, history rewrite or external contact. Branch protection status was not re-queried in this run; do not carry forward the earlier governance observation as a newly verified result.
+
+**Remaining gates:** exhaustive content/provenance/licence/consumer inventory; full case-adjacent and S1/C1 scan; complete search/issuer/lifecycle dependency graph; synthetic-data selective-response prototype and negative tests; independent privacy/security/accessibility review; qualified Indian counsel review; migration/rollback plan; history/fork/cache review. Preserve free, login-free individual access, sources, print/save and accessibility.
