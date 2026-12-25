@@ -31,7 +31,7 @@ function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g
 function inline(s){
  let x=esc(s);
  x=x.replace(/`([^`]+)`/g,'<code>$1</code>');
- x=x.replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+|[^\s)]+)\)/g,function(_,label,url){const safe=/^(https?:\/\/|#|\/|[A-Za-z0-9._-])/.test(url)?url:'#';return '<a href="'+safe.replace(/"/g,'&quot;')+'">'+label+'</a>';});
+ x=x.replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+|[^\s)]+)\)/g,function(_,label,url){const safe=/^(https?:\/\/|#|\/|\.\.\/|\.\/|[A-Za-z0-9_-]+(?:\/|$))/.test(url)?url:'#';const external=/^https?:\/\//.test(safe);return '<a href="'+safe.replace(/"/g,'&quot;')+'"'+(external?' target="_blank" rel="noopener noreferrer"':'')+'>'+label+'</a>';});
  x=x.replace(/\*\*([^*]+)\*\*/g,'<strong>$1</strong>').replace(/\*([^*]+)\*/g,'<em>$1</em>');
  return x;
 }
