@@ -135,3 +135,48 @@ With the user's approval, the PR branch copy was updated to remove direct regist
 - Mapped dependency edges: 47 (39 + 7 + 1).
 - Case-intelligence subtree files inspected: 5 (scope-limited).
 - PR files changed: 8; latest commit for this run's handoff/audit update will be recorded after the sequential writes complete.
+
+
+## Run 06 — live revalidation and case-intelligence boundary review
+
+**Run date:** 25 December 2026.
+**Live main SHA:** b87ffb76c5bc8c4f2848a637bf6fbb1029d0b499.
+**PR #158:** open, Draft, mergeable; base main at the exact live SHA; head at run start 24817c0d78bbc86825d26cc4194f561634e810a8.
+**Exact-head workflows:** VARTA site checks run 51757599231 completed successfully; PR #158 run 51757592629 completed successfully; GitLab mirror run 51757591506 completed successfully. All three are attached to the exact PR head above.
+**Other open PRs:** GitHub returned 40 open PRs in this repository; #158 remains the only PR touched in this protection task. Other branches target older base SHAs and were not modified.
+
+### Current tree and documents
+- Main recursive tree: 480 tracked blobs; PR tree: 506 entries, complete (truncated=false).
+- Existing public asset inventory: 60 extension-based candidates; not exhaustive and not fully classified.
+- Dependency graph: 47 mapped rows (39 Finder CSVs, 7 recovery-pathway CSVs, 1 exchange-search CSV).
+- Current inventory blob: bf96d7265dd28a0113f18d47cc3d7545a7188162.
+- Current dependency graph blob: c49cc23646a7968839f7746de551c8086182e549.
+- Current audit blob: b1d6b40078cfc4c70cb38f216f626942e34c7fac.
+
+### Case-intelligence content review
+Re-fetched and inspected all five tracked files under data/forgotten-shareholders/case-intelligence/ on the PR branch: README operating model; case-record JSON schema; blank claim-dossier template; evidence-ledger CSV template; private-document security architecture.
+The five files describe a public/private boundary and contain schemas, blank templates, architecture guidance and an explicitly synthetic example row. No populated claimant dossier or live client document was identified in these five files. This finding is limited to those five current blobs; it does not clear all claimant/case-related files, Git history, forks or caches.
+
+Also re-inspected the public Radico restructuring page and IEPF claimant-workflow note. The Radico page currently contains issuer-level corporate-action research and a public-data boundary, not claimant-specific personal records. The IEPF workflow note is general process guidance. The earlier Run 03 S1 alert was subsequently corrected in Run 04 for the exact Radico file; do not treat that correction as a repository-wide S1 clearance. No actual S1/C1 value was copied into this handoff.
+
+### New evidence and limitations
+- The live main branch is not protected by branch protection (GitHub branch response reports protected=false, protection disabled). This is a repository governance risk; no setting was changed.
+- Public repository code search confirms the Finder, recovery-pathway and exchange search are discoverable consumers, but search excerpts are not a complete dependency graph.
+- GitHub Pages remains static; no server-side selective-response controls are deployed.
+- No source licence grant was found in the inspected provenance audit. Public availability is not a licence conclusion.
+
+### Actions and tests
+- Documentation-only handoff update; no application code, dataset, robots file, deployment, main branch or PR state changed.
+- Exact-head workflows listed above passed. No claim is made that these checks constitute independent privacy/security/accessibility certification.
+- No new provider, package, external script, database, WAF or analytics integration was introduced.
+
+### Remaining acceptance gates
+1. Inspect every tracked public downloadable/browser-fetched asset by actual content; expand beyond extension-based 60-row candidate baseline, include non-extension assets and generated Pages artifacts; record per-file provenance/licence, consumers, classification, scan, decision, owner and rollback.
+2. Finish complete consumer graph, including all search and issuer panels and lifecycle JSON consumers.
+3. Complete repository-wide current-blob S1/C1 scan and separate Git-object/history/fork/cache review; maintain private handling of any confirmed sensitive path.
+4. Build isolated synthetic-data-only selective-response prototype and test server-side authorisation, rate limits, anti-enumeration, privacy-safe logs, appeal/correction, provenance, source links, print/save, keyboard/screen-reader and mobile access.
+5. Obtain independent privacy/security/accessibility review and qualified Indian counsel review of policy; legal enforceability remains unassessed.
+6. Produce migration and rollback plan before any production movement. No migration or history rewrite is authorised.
+7. Keep PR #158 Draft and preserve free, login-free individual discovery and accessibility.
+
+**Run 06 disposition:** safe progress is evidence capture and scope clarification only. No production changes. Main remains unchanged.
