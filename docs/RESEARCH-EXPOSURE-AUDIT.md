@@ -264,3 +264,16 @@ As a minimisation step, the PR branch version now removes direct registrar email
 - No main write, merge, deployment, data move/deletion, robots/copy/print restriction, history rewrite or external contact. Branch protection status was not re-queried in this run; do not carry forward the earlier governance observation as a newly verified result.
 
 **Remaining gates:** exhaustive content/provenance/licence/consumer inventory; full case-adjacent and S1/C1 scan; complete search/issuer/lifecycle dependency graph; synthetic-data selective-response prototype and negative tests; independent privacy/security/accessibility review; qualified Indian counsel review; migration/rollback plan; history/fork/cache review. Preserve free, login-free individual access, sources, print/save and accessibility.
+
+
+## 12. Run 09 — certificate-scanner dependency and alert reconciliation
+
+Live main remains `b87ffb76c5bc8c4f2848a637bf6fbb1029d0b499`; its complete recursive tree contains 499 entries / 480 blobs. PR #158 remains open and Draft on the current main base. The starting PR head's exact-head VARTA site-check workflow `51780304354` completed successfully; this does not certify the new documentation commit or independent security/privacy acceptance.
+
+Source inspection of current-main `certificate-decoder.html` (blob `cf350c178607da1ac52b0a89c8b9708bfc1e7f1e`) found a further browser data consumer at line 30: it downloads and parses two complete issuer datasets in parallel. The dependency graph now includes both: `sebi-vanishing-notice-1999.csv` (blob `7388bdff0b5985f879ed010b7c10eaa441e87298`, 20,410 bytes) and `company-identity-aliases.csv` (blob `77796b5f91167c66174acae706dca46f35b56e90`, 15,061 bytes). Both contain issuer-level discovery records, not claimant records in the inspected content. Total mapped edges are now 49 (39 Finder + 7 recovery pathway + 1 exchange search + 2 certificate scanner). This is still partial.
+
+The same page loads Tesseract.js v5 from jsDelivr. This pre-existing third-party script is a supply-chain/licensing/privacy review item; it was not added or changed in this run. CDN integrity, worker and language-data network behaviour, licence and operational fallback remain to be assessed.
+
+**Correction to stale alert:** Run 03's potential-S1 statement was subsequently re-investigated in Run 04 for the exact flagged Radico restructuring file. Run 04 found issuer-level corporate-action research and no claimant-specific identifiers in that current blob. The Run 03 alert is superseded for that exact file only. Other case-adjacent material, current blobs outside inspected scope, binary assets and Git history/forks/caches remain unreviewed; no repository-wide S1/C1 clearance is asserted.
+
+The 60-row extension-based asset list remains a candidate baseline, not a complete file-by-file audit. Inventory, dependency graph, audit and handoff are PR-branch documents, not present at the corresponding paths on main. No application code, datasets, main, robots, copy/print/accessibility controls, deployment or history were changed.
