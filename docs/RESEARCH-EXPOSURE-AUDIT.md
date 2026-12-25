@@ -142,3 +142,34 @@ GitHub Actions run `51734053620` (`VARTA site checks`) completed with conclusion
 3. Inspect all remaining claimant/case-adjacent handoffs, research notes and commercial files for actual sensitive content; report only paths and safe summaries.
 4. Prototype a selective response using synthetic fixtures and tests that preserve login-free individual access, provenance, print/save and accessibility.
 5. Keep the public source files unchanged until the dependency graph, backup and rollback plan are complete.
+
+
+## 10. Current-run exact-main inventory baseline — 25 December 2026
+
+Live re-fetch confirms main remains `b87ffb76c5bc8c4f2848a637bf6fbb1029d0b499`. Its recursive tree is complete (not truncated): 499 tree entries, 480 tracked blobs. A deterministic extension scan found **60 tracked public-data/downloadable-asset candidates** (CSV, JSON, PDF, spreadsheet, archive, image, audio/video, font and calendar extensions). The full path, main blob SHA, byte size, raw public URL, preliminary classification, inspection state, unresolved provenance/dependency fields and rollback reference are recorded in `docs/RESEARCH-PUBLIC-ASSET-INVENTORY.csv` on this protection branch.
+
+This is an inventory baseline, **not** a completed file-by-file audit. For all rows other than the five inspected case-intelligence files, content inspection, provenance/licensing, consumer mapping and sensitive-data scanning remain explicitly pending. Preliminary R1 labels are risk-screening candidates, not a determination that underlying public facts or official records are proprietary. No source files were moved, deleted, hidden or rewritten.
+
+### Live PR and CI recheck
+
+- Main: `b87ffb76c5bc8c4f2848a637bf6fbb1029d0b499` (unchanged).
+- PR #158: open, draft, mergeable, base `main` at the current main SHA; head `bc14a561d64fbf02df5208c99bcc64cc67ff8446`.
+- Exact-head pull-request workflow: run `51734979704`, `VARTA site checks`, completed / success.
+- Combined commit-status endpoint returned no status entries. This is not evidence of additional checks.
+- Other open PRs remain in the repository; this run made no changes to them. PR #158 remains isolated from main.
+
+### Dependency mapping status
+
+GitHub code-search queries were run for `individual-wealth-finder`, `exchange-lifecycle-events`, `recovery-pathway`, `issuer-verification-register` and `data/forgotten-shareholders`. Search output was broad and some output was truncated by the retrieval limit; it is discovery evidence only, not an exhaustive dependency graph. Exact source-level inspection has confirmed the Finder's 39-register full-browser fetch described above. Exchange-event, recovery-pathway and other public panel dependencies still require targeted file inspection and line-level mapping.
+
+### Important current limitations
+
+- Main does not contain `docs/RESEARCH-EXPOSURE-AUDIT.md`; that document exists on the PR branch. The latest main dated handoff surfaced by the tree is `data/forgotten-shareholders/handoff-rendered-blueprint-audit-pages-2026-12-25.md`, which is not a Research Protection handoff.
+- The public asset inventory is not complete against all possible downloadable files (for example extensionless files, HTML/JS source, generated artifacts, Git LFS objects and Git history require separate review).
+- No S1/C1 conclusion can be made for the repository as a whole from the limited subtree review.
+- No synthetic query gateway has been implemented; only the architecture proposal exists. No vendor or infrastructure was selected.
+- No independent legal, privacy, security or accessibility review has been completed.
+
+### Next safe batch
+
+Inspect all 60 asset contents and their exact page/script/workflow consumers; scan case-related handoffs and research material with redacted reporting; then extend the inventory with evidence-backed classification, licensing/provenance, fetch mode, test results and rollback owner. Preserve main and public access until migration gates are independently evidenced.
