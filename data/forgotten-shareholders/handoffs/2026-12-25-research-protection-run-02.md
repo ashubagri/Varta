@@ -289,8 +289,15 @@ The older Run 03 potential-S1 alert in this audit was followed by Run 04's full 
 - This handoff: append Run 10.
 ### Test / rollback / blockers
 - Documentation/data-map only; no runtime code changes. Existing exact-head workflows are green for the starting head; new head must receive its own checks.
-- Inventory remains 60 extension-based candidates, not exhaustive; tree includes 480 blobs. Two rows now have actual-content review. Dependency graph count must be counted from updated CSV; it is not yet an exhaustive graph.
+- Inventory remains 60 extension-based candidates, not exhaustive; tree includes 480 blobs. Two rows now have actual-content review. Dependency graph contains 49 data rows (47 prior rows plus two certificate-decoder edges); still not an exhaustive repository-wide dependency graph.
 - Rollback: restore each changed documentation file from its immediately preceding branch blob/commit; main and source datasets are unchanged.
 - No synthetic prototype, independent review, counsel review, production migration or history/fork/cache review completed.
 - S1: historical Run 03 alert remains unresolved because its exact path is absent from the accessible handoff; Radico Run 04 only clears that specific file. Do not infer the path or copy sensitive values into public artifacts.
 - Next: exact-head CI; full claimant/case-adjacent content review; identify original S1 path from prior private alert if available; continue per-file inventory and provenance/licence checks.
+
+
+### Run 10 final documentation-head checkpoint
+- Final Run 10 documentation head before this handoff refresh: `7c2d7b2bfd25093f8bb8b24ab01ccc05a590dfd6`; the final handoff refresh commit is the branch head after this entry.
+- Updated dependency graph count verified from CSV: 49 data rows. Inventory count: 60 data rows.
+- Starting-head workflows `51788340082` (site checks) and `51788334704` (mirror) passed. Workflows triggered for the intermediate documentation head `7c2d7b2bfd25093f8bb8b24ab01ccc05a590dfd6` were queued at recheck: site checks `51795401852`, mirror `51795393893`; neither validates the final handoff refresh.
+- Live PR recheck: open, Draft, base still current main, mergeable=true, mergeable_state=unstable while checks are pending. Main SHA unchanged.
