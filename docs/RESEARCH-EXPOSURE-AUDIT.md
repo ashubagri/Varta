@@ -524,3 +524,25 @@ Three inventory rows previously marked pending were retrieved and inspected in f
 - No content was moved, hidden, deleted or rewritten. No main edit, merge, deployment, migration, history rewrite or vendor selection.
 
 **Next:** inspect the remaining source-to-page dependency map and review the full repository/Git history for S1/C1 exposure. Any finding must be handled without printing secret values or exposing claimant data in public notes.
+
+
+## 15. Run 13 — expanded page-to-data dependency mapping
+
+Inspected the current branch versions of `forgotten-shareholders.html`, `company-history-tracker.html`, `iepf-filing-index.html`, `recovery-pathway.html`, `exchange-event-search.html`, `certificate-decoder.html`, `data/forgotten-shareholders/fuzzy-company-search.js`, `js/cse-217-search.js` and `js/mca-company-master.js`. Confirmed exact source lists and updated `docs/RESEARCH-DEPENDENCY-GRAPH.csv` with 16 additional page/data edges (65 total rows).
+
+### Newly mapped direct browser consumers
+- `forgotten-shareholders.html`: seven issuer CSVs loaded in parallel at page load — SEBI 1999 cohort, company aliases, issuer identity evidence, issuer/RTA contacts, dividend disclosures, IEPF evidence and issuer verification. This is full-file browser delivery, not a narrow query endpoint.
+- `company-history-tracker.html`: six CSVs loaded in parallel — SEBI cohort, aliases, company-history events, issuer-security history, public IEPF disclosures and IEPF issuer filing index. It also fetches the full normalized `exchange-lifecycle-events.json` feed with `cache: no-store`. A separate CSE search module fetches the CSE notice CSV.
+- `iepf-filing-index.html`: two CSVs loaded in parallel — issuer/form workqueue and dated public issuer disclosures. Investor-wise IEPF-2/IEPF-4 information remains excluded; only issuer-level public material belongs in VARTA.
+- `exchange-event-search.html`: full `delisting-evidence-register.csv` is fetched and parsed; the page also exposes a direct full-CSV download link.
+- `certificate-decoder.html` and `fuzzy-company-search.js`: both fetch the SEBI 1999 cohort and/or issuer-alias CSV in the browser for issuer-name discovery.
+- `recovery-pathway.html`: seven CSVs fetched in parallel for selected issuer enrichment; the issuer selection is carried in the URL, not claimant personal data, according to the inspected page code.
+
+### Privacy and access observations
+- The Individual Wealth Finder's personal clue fields are described in the page as tab-local; the inspected code paths use issuer-level source datasets. This does not make the issuer CSVs private: full files remain independently retrievable from public URLs.
+- Several pages provide direct download anchors in addition to browser fetches. The dependency graph records primary fetch consumers; direct-link exposure remains an additional route and must be checked before any migration.
+- The company-history tracker performs a local filtered CSV export; preserve that individual research function when designing a selective-response replacement.
+- The graph is now 65 asset-to-consumer rows. It is a documented partial map of inspected primary consumers, not yet a complete repository-wide search of every HTML, JavaScript, workflow, test, archive, build script or Markdown link.
+- No production code or user-facing behaviour changed. No dataset moved, hidden, deleted or rewritten. No main edit, merge, deployment, migration, history rewrite or vendor selection.
+
+**Next:** complete a systematic repository-wide search for every data-file reference and download route, including workflow/test/build consumers, then compare those findings against the 60-row inventory. Keep PR #158 draft and main unchanged.
