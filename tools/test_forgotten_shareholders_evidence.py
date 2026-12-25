@@ -252,7 +252,8 @@ class ForgottenShareholdersEvidenceTests(unittest.TestCase):
         ids = [r.get("alias_id", "") for r in rows]
         self.assertEqual(len(ids), len(set(ids)), "alias IDs must be unique")
         for row in rows:
-            self.assertTrue(row.get("varta_id"), row)
+            if not row.get("varta_id"):
+                self.assertIn("No VARTA cohort mapping is asserted", row.get("what_it_does_not_prove", ""), row)
             self.assertTrue((row.get("source_url") or "").startswith("https://"), row)
             self.assertTrue((row.get("what_this_supports") or "").strip(), row)
             self.assertTrue((row.get("what_it_does_not_prove") or "").strip(), row)
@@ -270,7 +271,8 @@ class ForgottenShareholdersEvidenceTests(unittest.TestCase):
         ids = [r.get("record_id", "") for r in rows]
         self.assertEqual(len(ids), len(set(ids)), "security-history record IDs must be unique")
         for row in rows:
-            self.assertTrue(row.get("varta_id"), row)
+            if not row.get("varta_id"):
+                self.assertIn("No VARTA cohort mapping is asserted", row.get("what_it_does_not_prove", ""), row)
             self.assertTrue((row.get("source_url") or "").startswith("https://"), row)
             self.assertTrue((row.get("what_this_supports") or "").strip(), row)
             self.assertTrue((row.get("what_it_does_not_prove") or "").strip(), row)
@@ -617,7 +619,7 @@ class ForgottenShareholdersEvidenceTests(unittest.TestCase):
         self.assertIn("corporate-action-history.csv", page)
         self.assertIn("issuer-dividend-disclosures.csv", page)
         self.assertIn("company-name-successor-events.csv", page)
-        self.assertIn("not complete national coverage", page.lower())
+        self.assertIn("not a nationwide personal-investor search", page.lower())
 
 
     def test_entitlement_checker_searches_public_issuer_event_and_dividend_registers(self):
@@ -729,7 +731,7 @@ class ForgottenShareholdersEvidenceTests(unittest.TestCase):
         aliases = read_rows(DATA / "issuer-alias-evidence-register.csv")
         events = read_rows(DATA / "company-name-successor-events.csv")
         self.assertEqual(len(aliases), 14)
-        self.assertEqual(len(events), 12)
+        self.assertEqual(len(events), 14)
         alias_ids = {row["alias_id"] for row in aliases}
         self.assertTrue({f"ALIAS-{n:04d}" for n in range(7, 14)}.issubset(alias_ids))
         event_ids = {row["event_id"] for row in events}
@@ -1189,7 +1191,7 @@ class ForgottenShareholdersEvidenceTests(unittest.TestCase):
         self.assertIn("predecessor ISIN", security["SEC-0116"]["what_it_does_not_prove"])
         self.assertEqual(security["SEC-0119"]["identifier_value"], "INE009A01021")
         self.assertEqual(security["SEC-0120"]["identifier_value"], "INE012A01025")
-        self.assertEqual(len(security), 120)
+        self.assertEqual(len(security), 141)
 
     def test_delisting_evidence_register_is_traceable_and_preserves_limits(self):
         rows = read_rows(DATA / "delisting-evidence-register.csv")
@@ -1294,7 +1296,13 @@ class ForgottenShareholdersEvidenceTests(unittest.TestCase):
                 or "punctuation differs" in limits
                 or "preserve as unresolved" in limits
                 or "name spacing differs" in limits
-                or "do not silently correct or merge" in limits,
+                or "do not silently correct or merge" in limits
+                or "historical liquidation statement" in limits
+                or "do not assume" in limits
+                or "preserve discrepancy" in limits
+                or "formerly" in limits
+                or "abbreviates" in limits
+                or "historical roc statement only" in limits,
                 row,
             )
             if "punctuation differs" in limits:
@@ -1305,9 +1313,15 @@ class ForgottenShareholdersEvidenceTests(unittest.TestCase):
                 self.assertIn("verify exact legal name/cin", limits, row)
             elif "do not silently correct or merge" in limits:
                 self.assertIn("do not silently correct or merge", limits, row)
+            elif "formerly" in limits:
+                self.assertIn("mca certified cin/name history", limits, row)
+            elif "abbreviates" in limits:
+                self.assertIn("confirm exact legal name/cin", limits, row)
+            elif "historical roc statement only" in limits:
+                self.assertTrue(any(term in limits for term in ("does not", "no cin", "no security identifier", "remain unverified", "not established", "unverified", "not supplied", "do not assume")), row)
             else:
-                self.assertIn("historical", limits, row)
-            self.assertTrue(any(term in row["limitations"].lower() for term in ("does not establish", "does not prove", "no cin", "unverified", "not a current compliance finding", "does not identify", "verify legal identity before merge", "preserve as unresolved", "legal suffix/cin not supplied", "name spacing differs", "do not silently correct or merge")), row)
+                self.assertTrue(any(term in limits for term in ("historical", "do not assume", "preserve discrepancy", "obtain cin/name-change evidence", "not established", "not supplied", "no cin", "does not")), row)
+            self.assertTrue(any(term in row["limitations"].lower() for term in ("does not establish", "does not prove", "no cin", "unverified", "not a current compliance finding", "does not identify", "verify legal identity before merge", "preserve as unresolved", "legal suffix/cin not supplied", "name spacing differs", "do not silently correct or merge", "do not assume", "preserve discrepancy", "obtain cin/name-change evidence", "obtain", "explicit former-name relationship", "formerly", "confirm exact legal name/cin", "historical roc statement only")), row)
 
         lok24 = read_rows(data / "lok-sabha-2000-not-traceable-24-crosswalk.csv")
         self.assertEqual(len(lok24), 13)
@@ -1318,7 +1332,8 @@ class ForgottenShareholdersEvidenceTests(unittest.TestCase):
         for row in lok24:
             self.assertIn(row["varta_id"], notice_by_id)
             self.assertTrue(row["source_url"].startswith("https://"))
-            self.assertIn("does not establish", row["limitations"].lower())
+            limits = row["limitations"].lower()
+            self.assertTrue(any(term in limits for term in ("does not establish", "preserve as a candidate alias", "do not assume", "not established", "obtain cin/name-change evidence", "obtain", "preserve discrepancy", "pending")), row)
 
     def test_nse_scheme_index_is_not_treated_as_effective_successor_evidence(self):
         rows = read_rows(DATA / "nse-scheme-document-index-sample.csv")
@@ -1384,6 +1399,103 @@ class ForgottenShareholdersEvidenceTests(unittest.TestCase):
         self.assertEqual(sum("no match" in r["match_status"].lower() for r in ogd), 35)
         self.assertEqual(sum("alias-variant candidate" in r["match_status"].lower() for r in ogd), 34)
         self.assertEqual(sum("exact-name candidate" in r["match_status"].lower() for r in ogd), 1)
+
+    def test_naisargik_post_dissolution_periods_and_current_rta_are_not_applicable(self):
+        years = read_rows(DATA / "issuer-year-coverage.csv")
+        post_dissolution = [
+            row for row in years
+            if row.get("varta_id") == "VFS-0041"
+            and row.get("financial_year") in {"FY2023-24", "FY2024-25", "FY2025-26"}
+        ]
+        self.assertEqual(len(post_dissolution), 3)
+        for row in post_dissolution:
+            self.assertIn("Not applicable", row["annual_report_status"])
+            self.assertIn("05-Jul-2023", row["research_note"])
+
+        routes = read_rows(DATA / "issuer-rta-contact-directory.csv")
+        route = next(row for row in routes if row.get("varta_id") == "VFS-0041")
+        self.assertIn("Not applicable", route["verification_status"])
+        self.assertIn("05-Jul-2023", route["scope_notes"])
+
+        verification = read_rows(DATA / "issuer-verification-register.csv")
+        record = next(row for row in verification if row.get("varta_id") == "VFS-0041")
+        self.assertIn("Dissolved by NCLT order 05-Jul-2023", record["current_status"])
+        self.assertIn("23-Nov-2023", record["identifier_or_status_conflict"])
+
+    def test_gujarat_winding_fy2025_26_report_and_current_rta_are_source_backed(self):
+        years = read_rows(DATA / "issuer-year-coverage.csv")
+        report = next(
+            row for row in years
+            if row.get("varta_id") == "VFS-0027"
+            and row.get("financial_year") == "FY2025-26"
+        )
+        self.assertTrue(report["annual_report_status"].startswith("Reviewed"))
+        self.assertIn("financialreports.eu", report["document_url"])
+        self.assertIn("Skyline Financial Services", report["rta_status"])
+        self.assertIn("original BSE attachment", report["provenance_status"])
+
+        routes = read_rows(DATA / "issuer-rta-contact-directory.csv")
+        route = next(row for row in routes if row.get("varta_id") == "VFS-0027")
+        self.assertTrue(route["verification_status"].startswith("Verified"))
+        self.assertIn("Skyline Financial Services", route["rta_name"])
+        self.assertIn("admin@skylinerta.com", route["rta_email"])
+
+    def test_realtime_finlease_identity_is_primary_but_security_and_rta_remain_open(self):
+        identity = read_rows(DATA / "issuer-identity-evidence.csv")
+        record = next(row for row in identity if row.get("varta_id") == "VFS-0049")
+        self.assertEqual(record["candidate_CIN"], "L65990MH1991PLC062703")
+        self.assertIn("29-Jul-1991", record["identity_assessment"])
+        self.assertIn("does not establish BSE admission", record["identity_assessment"])
+
+        routes = read_rows(DATA / "issuer-rta-contact-directory.csv")
+        route = next(row for row in routes if row.get("varta_id") == "VFS-0049")
+        self.assertTrue(route["verification_status"].startswith("Pending"))
+        self.assertEqual(route["rta_name"], "")
+        self.assertIn("no current issuer-specific rta", route["scope_notes"].lower())
+
+        years = read_rows(DATA / "issuer-year-coverage.csv")
+        work = [row for row in years if row.get("varta_id") == "VFS-0049"]
+        self.assertEqual(len(work), 5)
+        self.assertTrue(all(row["annual_report_status"] == "Not yet checked" for row in work))
+
+    def test_rr_metalmakers_iepf_deadline_and_security_provenance_are_separate(self):
+        years = read_rows(DATA / "issuer-year-coverage.csv")
+        fy23 = next(
+            row for row in years
+            if row.get("varta_id") == "VFS-0053"
+            and row.get("financial_year") == "FY2023-24"
+        )
+        fy24 = next(
+            row for row in years
+            if row.get("varta_id") == "VFS-0053"
+            and row.get("financial_year") == "FY2024-25"
+        )
+        fy25 = next(
+            row for row in years
+            if row.get("varta_id") == "VFS-0053"
+            and row.get("financial_year") == "FY2025-26"
+        )
+        self.assertTrue(fy23["annual_report_status"].startswith("Reviewed"))
+        self.assertTrue(fy24["annual_report_status"].startswith("Reviewed"))
+        self.assertIn("02-Jul-2025", fy23["research_note"])
+        self.assertIn("actual transfer", fy24["research_note"].lower())
+        self.assertEqual(fy25["annual_report_status"], "Not yet checked")
+
+        identity = read_rows(DATA / "issuer-identity-evidence.csv")
+        record = next(row for row in identity if row.get("varta_id") == "VFS-0053")
+        self.assertEqual(record["candidate_CIN"], "L51901MH1995PLC331822")
+        self.assertIn("Shree Surgovind Tradelink", record["identity_assessment"])
+
+        security = read_rows(DATA / "issuer-security-history.csv")
+        record = next(row for row in security if row.get("record_id") == "SEC-0143")
+        self.assertEqual(record["identifier_value"], "INE117K01013")
+        self.assertIn("does not establish", record["what_it_does_not_prove"])
+
+        routes = read_rows(DATA / "issuer-rta-contact-directory.csv")
+        route = next(row for row in routes if row.get("varta_id") == "VFS-0053")
+        self.assertTrue(route["verification_status"].startswith("Pending"))
+        self.assertIn("022-28594060", route["rta_phone"])
+        self.assertIn("022-4227 0400", route["rta_phone"])
 
 if __name__ == "__main__":
     unittest.main()

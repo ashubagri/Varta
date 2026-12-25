@@ -197,12 +197,12 @@ class IndividualWealthFinderPrivacyTests(unittest.TestCase):
             "issuer-dividend-disclosures.csv": 46,
             "iepf-public-disclosures.csv": 23,
             "corporate-action-history.csv": 8,
-            "company-name-successor-events.csv": 12,
+            "company-name-successor-events.csv": 14,
             "company-history-events.csv": 33,
             "company-identity-aliases.csv": 84,
             "issuer-alias-evidence-register.csv": 14,
-            "issuer-identity-evidence.csv": 115,
-            "issuer-security-history.csv": 120,
+            "issuer-identity-evidence.csv": 117,
+            "issuer-security-history.csv": 141,
             "historical-listing-evidence.csv": 63,
             "delisting-evidence-register.csv": 155,
             "iepf-issuer-filing-index.csv": 164,
@@ -210,7 +210,7 @@ class IndividualWealthFinderPrivacyTests(unittest.TestCase):
             "issuer-year-coverage.csv": 352,
             "issuer-rta-contact-directory.csv": 71,
             "issuer-rta-contacts.csv": 5,
-            "issuer-rta-evidence.csv": 6,
+            "issuer-rta-evidence.csv": 12,
             "issuer-verification-register.csv": 136,
             "bse-2017-delisting-55.csv": 55,
             "bse-2023-compulsory-delisting-73.csv": 73,
@@ -245,7 +245,7 @@ class IndividualWealthFinderPrivacyTests(unittest.TestCase):
                 self.assertEqual(len(rows), len({tuple(sorted(row.items())) for row in rows}),
                                  "Exact duplicate full rows must be reviewed, not silently retained")
                 total_rows += len(rows)
-        self.assertEqual(total_rows, 2838)
+        self.assertEqual(total_rows, 2869)
 
 
     def test_bhuvan_and_blue_diamond_have_separate_issuer_ids(self):
@@ -293,8 +293,17 @@ class IndividualWealthFinderPrivacyTests(unittest.TestCase):
         for row in identity:
             if notice_url in (row.get("source_url") or ""):
                 self.assertEqual(row["notice_name"], notice_by_id[row["varta_id"]]["company_name_as_published"])
-        newly_linked_identity_ids = {"VFS-0009", "VFS-0013", "VFS-0015", "VFS-0017", "VFS-0022",
-                                     "VFS-0025", "VFS-0026", "VFS-0030", "VFS-0031", "VFS-0034"}
+        newly_linked_identity_ids = {"VFS-0015", "VFS-0017", "VFS-0022",
+                                     "VFS-0025", "VFS-0026", "VFS-0030", "VFS-0034"}
+        arrow = next(row for row in identity if row["varta_id"] == "VFS-0009")
+        self.assertIn("SEBI ISIN directory", arrow["source_class"])
+        self.assertIn("CIN/exchange status unresolved", arrow["provenance_status"])
+        self.assertNotIn("notice-name only", arrow["provenance_status"].lower())
+        kemistar_identity = next(row for row in identity if row["varta_id"] == "VFS-0031")
+        self.assertIn("kemistar corporation limited", kemistar_identity["candidate_entity_name"].lower())
+        self.assertIn("L24233GJ1994PLC022845", kemistar_identity["candidate_CIN"])
+        self.assertIn("INE971L01029", kemistar_identity["identity_assessment"])
+        self.assertIn("1999 SEBI notice", kemistar_identity["identity_assessment"])
         for varta_id in newly_linked_identity_ids:
             matching = [row for row in identity if row["varta_id"] == varta_id]
             self.assertTrue(matching, varta_id)
@@ -303,10 +312,22 @@ class IndividualWealthFinderPrivacyTests(unittest.TestCase):
             self.assertTrue(all("notice-name only" in (row.get("provenance_status") or "").lower()
                                 for row in notice_rows), varta_id)
 
+        chirau = next(row for row in verification if row["varta_id"] == "VFS-0013")
+        self.assertEqual(chirau["candidate_CIN"], "L92100DL1994PLC059093")
+        self.assertIn("Crystal Business System Limited", chirau["source_assessment"])
+        self.assertIn("security/ISIN continuity", chirau["source_assessment"])
+        self.assertNotIn("notice-name only", chirau["source_assessment"].lower())
+        kemistar = next(row for row in verification if row["varta_id"] == "VFS-0031")
+        self.assertEqual(kemistar["candidate_CIN"], "L24233GJ1994PLC022845")
+        self.assertIn("INE971L01029", kemistar["source_assessment"])
+        self.assertIn("1999 notice cohort", kemistar["source_assessment"])
+        self.assertNotIn("notice-name only", kemistar["source_assessment"].lower())
+
+
         newly_linked_verification_ids = {
-            "VFS-0009", "VFS-0013", "VFS-0015", "VFS-0017", "VFS-0022", "VFS-0025",
-            "VFS-0026", "VFS-0030", "VFS-0031", "VFS-0034",
-            *{f"VFS-{n:04d}" for n in range(49, 71)}
+            "VFS-0009", "VFS-0015", "VFS-0017", "VFS-0022", "VFS-0025",
+            "VFS-0026", "VFS-0030", "VFS-0034",
+            *{f"VFS-{n:04d}" for n in range(49, 71) if n not in {49, 53}}
         }
         for row in verification:
             if notice_url in (row.get("primary_source_urls") or ""):
