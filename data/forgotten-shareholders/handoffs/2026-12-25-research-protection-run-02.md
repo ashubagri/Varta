@@ -49,3 +49,47 @@
 4. Inspect claimant/case-related handoffs and research notes; report sensitive paths only through a private task channel, never values.
 5. Build a synthetic-only selective-response prototype and threat tests without choosing infrastructure or introducing dependencies.
 6. Keep PR #158 draft and main unchanged.
+
+
+
+## Run 03 — dependency graph and sensitive-material triage
+
+**Run date:** 25 December 2026.  
+**Live main SHA:** `b87ffb76c5bc8c4f2848a637bf6fbb1029d0b499`.  
+**PR #158 at run start:** open, Draft, base main at the live SHA; head `495232a460c65f707853d344f9dd0236f587461d`.  
+**Branch:** `research-protection-controlled-individual-2026-12-25`.  
+**Batch commits:** inventory/dependency graph update `fb525922c72c2ba17ecbdc1dc854f3e35144bdfb`; dependency graph file commit `bf2c73c8a7cbe6a512d5df9c091f14194477fb7c`; audit update follows this handoff update.  
+**Files changed:** `docs/RESEARCH-PUBLIC-ASSET-INVENTORY.csv` (updated), `docs/RESEARCH-DEPENDENCY-GRAPH.csv` (new), `docs/RESEARCH-EXPOSURE-AUDIT.md` (updated), this handoff (updated). No main or production data changes.
+
+### Exact inspected evidence
+- Finder: 39 CSV sources; full browser fetch and parse for every search (`individual-wealth-finder.html` lines 111–153, 154–160, 281–286). Existing test checks no transmission/persistence of personal clues and validates the 39 source files.
+- Exchange search: full CSV download link at `exchange-event-search.html` line 46; full browser fetch at lines 96–99; expected 155 rows.
+- Recovery issuer panel: seven CSVs fetched in parallel at `recovery-pathway.html` lines 24–30; issuer-level IEPF/source rendering at line 58. No claimant values submitted by inspected panel code.
+- Exchange lifecycle JSON: 26 normalized events, 8 issuers, 217 CSE notice rows in cohort and 6 normalized CSE rows. Not consumed by the inspected exchange-event-search page; other consumers remain to be mapped.
+- Issuer verification and issuer-year files opened; inspected content is issuer-level identity/coverage and research notes, not investor-wise claim schedules.
+- Provenance audit file opened; it documents mixed publishers, source dates, gaps and limitations; not a licence grant.
+
+### Inventory and dependency counts
+- Extension-based public data/downloadable candidate baseline: 60 rows, unchanged as a baseline.
+- Finder source dependencies mapped: 39.
+- Recovery pathway panel datasets mapped: 7.
+- Exchange search CSV dependency mapped: 1.
+- Dependency graph rows: 47 (39 + 7 + 1; one asset may be shared by pages).
+- Case-intelligence subtree: 5 tracked files inspected earlier (schemas/templates/synthetic example/architecture).
+- Six selected case-related files received pattern scanning; no PAN-like/Aadhaar-like/Indian-mobile-number matches in those inspected texts. This is not a full repository or history scan.
+
+### Sensitive-material alert (private; do not copy into public issue/PR/audit)
+One claimant/case-related file in the public research tree contains real-case context and case-specific folio/certificate identifiers and contact references despite anonymisation language. Treat as potential S1 exposure. Exact path was provided privately to the user in the run response; keep it out of public commits and reports. No file deletion, edit, history rewrite or containment action was performed. Next step is private maintainer review and an evidence-preserving containment plan, with explicit user approval before any removal or history operation.
+
+### Tests / CI
+- No runtime code changed in this batch; no new automated test run was started for the documentation/data-map changes.
+- Exact-head workflow must be fetched for the final commit after the audit and handoff updates. Previous exact-head run at run start was `51742892701` (VARTA site checks, success) for the pre-batch head `495232a460c65f707853d344f9dd0236f587461d`; it does not validate this batch.
+- Combined status endpoint returned no status entries at run start.
+
+### Blockers / next steps
+1. Private S1 triage, decide approved containment, review history/forks; no speculative public action.
+2. Complete content/provenance/licensing/consumer review for all 60 candidates and non-extension assets.
+3. Map all JSON lifecycle consumers and remaining issuer/search panels.
+4. Full secret and binary-aware privacy scan.
+5. Synthetic-only selective-response prototype; test rate limits, anti-enumeration, access control, privacy-safe logs, appeal/correction, provenance, print/save, accessibility and mobile.
+6. Independent privacy/security/accessibility and Indian legal review; migration and rollback plan.
