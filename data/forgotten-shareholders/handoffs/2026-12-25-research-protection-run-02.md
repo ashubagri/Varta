@@ -180,3 +180,24 @@ Also re-inspected the public Radico restructuring page and IEPF claimant-workflo
 7. Keep PR #158 Draft and preserve free, login-free individual discovery and accessibility.
 
 **Run 06 disposition:** safe progress is evidence capture and scope clarification only. No production changes. Main remains unchanged.
+
+
+## Run 07 — current exact-head checkpoint
+
+**Run date:** 25 December 2026, 16:18 IST.
+- Live main SHA: `b87ffb76c5bc8c4f2848a637bf6fbb1029d0b499`; main tree SHA: `1f75698cf0a629d1f157a349e695d537f001a12e`.
+- PR #158: open, Draft, mergeable; base main SHA matches live main; branch `research-protection-controlled-individual-2026-12-25`; starting head SHA `3382c84ba0f85eac42016f64ef9d0f94a9bdfd8f`.
+- PR recursive tree: 506 entries; main tree: 480 tracked blobs. Audit and handoff files are present on the PR branch, not at their corresponding main paths.
+- Exact-head pull_request site-check run `51765430241`: completed/success. Exact-head push mirror run `51765424025`: completed/success. These are automated workflow results, not independent certification.
+- GitHub search returned 41 open PRs total, including #158; 40 others were left untouched.
+- Existing inventory: 60 extension-based candidate assets; dependency graph: 47 rows (39 Finder, 7 recovery pathway, 1 exchange search). Neither is exhaustive.
+- No additional S1/C1 finding is made. Case-intelligence review is limited to the five files already inspected; repository-wide case-adjacent material, history, forks and caches remain open.
+- This batch changes only audit/handoff documentation on the existing PR branch. No main, merge, deployment, data migration, robots/copy/print/accessibility change, history rewrite or external contact.
+
+### Next actions
+1. Continue actual-content inspection beyond the five-file case-intelligence subtree, prioritising claimant/case-adjacent material.
+2. Expand the 60-candidate inventory to every tracked public data/download/browser-fetched asset, recording blob SHA, byte size, URL, provenance/licence, consumers, fetch mode, scan, decision, owner and rollback.
+3. Complete the Finder, exchange search, recovery pathway, search, issuer-panel and lifecycle JSON dependency graph.
+4. Build synthetic-only selective-response prototype and negative tests before evaluating infrastructure.
+5. Obtain independent privacy/security/accessibility and qualified Indian legal reviews; document migration and rollback.
+6. Re-fetch refs and exact-head workflows before any subsequent write. Keep PR #158 Draft.
