@@ -466,3 +466,16 @@ Important controls: MCA company-master cutoff is 2023-11-03 despite catalogue me
 Targeted credential-pattern scans found no match in these eight files. No complete row-by-row privacy review, repository-wide secret scan or Git-history S1/C1 clearance was performed. Source reuse terms and complete consumer graph remain incomplete. No main edit, merge, deployment, migration, deletion, history rewrite or vendor selection.
 
 Next: inspect remaining unreviewed assets (including IEPF access controls, provenance/structural audit files, official data access, OGD sync, quantity rules, regional exchange and SEBI registers, Finder synthetic fixtures); then complete source/consumer mapping, full repository/history scans and synthetic selective-access threat testing. Keep PR #158 draft and main unchanged.
+
+
+## Run 10 — access-control, provenance, OGD and synthetic fixture review
+
+**Run date:** 25 December 2026. **Source main SHA:** `b87ffb76c5bc8c4f2848a637bf6fbb1029d0b499`. **Inventory update:** `8cc0476c38a29cb571ed1f1cdb980a999913ebc9`.
+
+Inspected 16 additional assets: IEPF filing-index template, IEPF public-access assessment and controls, 39-register provenance field profile and structural audit, issuer-document and public-disclosure templates, official data access register (54 entries), OGD candidate crosswalk (70 rows) and sync status, quantity reconstruction examples (2), regional exchange register (24), SEBI 1999 debarment event/name registers (49 each), SEBI delisting lifecycle controls, and Finder synthetic fixture (14 scenarios). Updated the 60-row asset inventory and exposure audit.
+
+Critical privacy boundary: IEPF-4 investor-wise records and investor-wise IEPF-2 attachments are restricted; do not collect, ingest, mirror or publish personal identifiers. Public IEPF-2 nodal search is issuer-level discovery only and does not prove a specific filing until a result is captured. OGD sync status is a successful no-op with 70 checkpoints, 1 exact, 34 alias, 35 no-match; zero issuer rows were processed in the last run. Underlying data cutoff is 2023-11-03. The two quantity examples are illustrative only. SEBI lifecycle summaries must be applied with the event-date regulation and transitional provisions. All 14 Finder fixture scenarios are explicitly synthetic.
+
+Targeted review found no real claimant identifiers in these selected files. This is not a full repository/history secret scan or complete privacy clearance. Source terms and dependencies remain incompletely mapped. No main edit, merge, deployment, migration, deletion, history rewrite or vendor selection.
+
+Next: complete remaining unreviewed assets (including playlist index and any other inventory rows not yet reviewed), inspect exact Finder consumer graph and test harness behavior, then perform full repository/history S1/C1 scans and synthetic-only selective-response testing. Keep PR #158 draft and main unchanged.
