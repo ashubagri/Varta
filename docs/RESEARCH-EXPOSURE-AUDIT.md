@@ -507,3 +507,20 @@ Targeted credential-pattern scans found no match in the eight retrieved files. T
 - No data was moved, hidden, deleted or rewritten; no live intake enabled; no main edit, merge, deployment, migration, history rewrite or vendor selection.
 
 **Next:** continue the remaining inventory rows, then perform repository-wide and Git-history privacy/secret review, full dependency/provenance mapping, and synthetic selective-response testing. Keep PR #158 draft and main unchanged.
+
+
+## 14. Run 12 — final explicitly pending inventory assets
+
+Three inventory rows previously marked pending were retrieved and inspected in full:
+
+- `nse-scheme-document-index-sample.csv` — 20 issuer scheme-index rows from the NSE corporate-filings index. Every row is a filing-stage lead, not a confirmed effective merger. NCLT order, effective date, allotment ratio, record date and new ISIN must be established before a successor chain is asserted. Public index access does not establish redistribution terms.
+- `rta-directory.csv` — four provider records. Three are directory seeds not mapped to a cohort issuer. Bigshare is mapped to Charms Industries, but appointment effective date remains unestablished. A provider service page does not prove the issuer's current RTA mandate.
+- `hydrogen-awakening-playlist-index.json` — full 616 KB JSON parsed; generated 2026-12-04; 18 playlist IDs, 20 API responses, 765 membership records, 397 unique video IDs, 13 playlists with item data, 40 exact duplicate-title groups, 165 multi-playlist memberships and two unclassified titles. Classification is provisional title-keyword routing; no transcript/content/rights review is implied. Platform terms and reuse rights for the compilation remain unreviewed.
+
+### Findings and limits
+- The two issuer research files contain issuer/provider metadata and public source URLs, not claimant records in the inspected content. Keep scheme entries as leads and RTA provider seeds distinct from issuer-mandate proof.
+- The playlist index contains public playlist/video identifiers, titles and VARTA's title-based classification/arrangement. Do not claim ownership of underlying videos or platform facts; the original compilation may have distinct protectable elements, subject to legal/platform terms review. The file is directly downloadable as a large JSON object; no access restriction has been implemented.
+- The three inventory rows are now populated with content, provenance, dependency and bounded scan notes. Inventory remains 60 rows. This closes only the three explicitly pending rows surfaced by the current inventory review; it does not close full licensing, consumer mapping, repository/history scans or independent review.
+- No content was moved, hidden, deleted or rewritten. No main edit, merge, deployment, migration, history rewrite or vendor selection.
+
+**Next:** inspect the remaining source-to-page dependency map and review the full repository/Git history for S1/C1 exposure. Any finding must be handled without printing secret values or exposing claimant data in public notes.
