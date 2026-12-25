@@ -5,6 +5,7 @@ on:
 
 permissions:
   contents: write
+  pull-requests: write
 
 concurrency:
   group: varta-ogd-company-master-sync
@@ -32,18 +33,30 @@ jobs:
         run: python tools/import_ogd_company_master.py --timeout 45 --preflight-timeout 120 --retries 3 --retry-base-delay 5 --preflight-only
       - name: Query official MCA Company Master Data (bounded requests and early stop)
         run: python tools/import_ogd_company_master.py --timeout 45 --preflight-timeout 120 --retries 3 --retry-base-delay 5 --delay 3 --max-consecutive-errors 3 --preflight-validated
-      - name: Commit completed issuer candidate register
-        if: success()
+      - name: Publish issuer candidate register for review
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
+          set -euo pipefail
+          candidate="data/forgotten-shareholders/ogd-company-master-candidates.csv"
+          if [ ! -f "$candidate" ]; then
+            echo "No issuer candidate register was written; no PR is needed."
+            exit 0
+          fi
+          git add "$candidate"
+          if git diff --cached --quiet; then
+            echo "Issuer candidate register unchanged; no PR is needed."
+            exit 0
+          fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/forgotten-shareholders/ogd-company-master-candidates.csv
-          if git diff --cached --quiet; then
-            echo "Issuer candidate register is unchanged; no commit required."
-          else
-            git commit -m "Add completed MCA issuer candidate lookup"
-            git push
-          fi
+          git commit -m "Stage MCA issuer candidate register"
+          branch="automation/mca-issuer-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
+          git push origin "HEAD:refs/heads/$branch"
+          gh pr create --base main --head "$branch" \
+            --title "Review MCA issuer candidate register" \
+            --body "Automated candidate output from workflow run ${GITHUB_RUN_ID}. Review-only: no direct write to main. Candidates do not establish historical listing, legal successor, ISIN continuity, IEPF filing or shareholder entitlement. Verify provenance and completeness before merging."
       - name: Upload issuer-level candidate research output
         if: always() && hashFiles('data/forgotten-shareholders/ogd-company-master-candidates.csv') != ''
         uses: actions/upload-artifact@v4
