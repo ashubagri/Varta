@@ -443,3 +443,24 @@ Targeted credential-pattern scan found no match in these retrieved files. This i
 The parliamentary files are historical government findings, not current legal status or proof of security continuity/entitlement. The MCA source register explicitly says its national-source work adds zero issuer rows and zero verified identities; the OGD company master underlying data cutoff is 2023-11-03, despite a later catalogue update. The 70-name NSE comparison checks only exact names against a partial 30-row index; a no-match is not evidence of no NSE listing/order. NSE order files mix individual primary orders/circulars, final notices and index-only entries; keep evidence granularity and committee/order/operative dates distinct. Exit/fair-value notices do not establish holder-specific payment.
 
 Targeted credential-pattern scans found no match in the eight retrieved files. This is not full row-by-row clearance, a repository-wide scan or Git-history S1/C1 review. Source terms/licensing and complete page/workflow consumers remain open. No main edit, merge, deployment, data migration, deletion, history rewrite or vendor selection.
+
+
+## 11. Run 09 — CSE/MCA candidates, IEPF disclosures and RTA records
+
+**Reviewed source:** `main` at `b87ffb76c5bc8c4f2848a637bf6fbb1029d0b499`. **Protection branch:** `research-protection-controlled-individual-2026-12-25`. Eight assets were fully retrieved and inspected at full-file/header plus representative-record level; inventory rows were updated in commit `66ff34e16b96c90feba1b32b16bf47279b6ba761`.
+
+- `cse-217-ogd-company-master-candidates.csv` — 217 CSE issuer candidate rows. The underlying MCA OGD company-master data cutoff is 2023-11-03 although catalogue metadata was updated 2026-10-13. Exact/alias matches remain candidates; no-match is not proof of absence and no legal identity is auto-verified.
+- `iepf-public-disclosures.csv` — 23 issuer-level annual-report, aggregate and pre-transfer disclosure records. A notice is not proof of completed transfer; cumulative amount is not a period allocation or holder entitlement.
+- `issuer-alias-evidence-register.csv` — 14 issuer identity/alias evidence records, mixing official MCA/SEBI and issuer/third-party-hosted evidence. Confidence and legal/security continuity limitations must be preserved.
+- `issuer-dividend-disclosures.csv` — 46 issuer-level dividend/IEPF disclosures, including due dates and aggregate amounts; no holder-level entitlement inferred.
+- `issuer-iepfevidence-register.csv` — 18 issuer-level evidence records. Issuer website indexes, notices and annual reports are not original MCA IEPF-2/IEPF-4 filing receipts unless specifically evidenced.
+- `issuer-rta-contact-directory.csv` — 71 records with institutional email/phone/postal contact fields; many historical names remain pending, and current mandate must be distinguished from historic contact details.
+- `issuer-rta-contacts.csv` — 5 records, including registrar transition/historical conflict notes (Vesuvius CBMSL vs current MUFG Intime).
+- `issuer-rta-evidence.csv` — 6 report-period/issuer-site RTA records; report-period evidence does not establish appointment start/end or current mandate unless stated.
+
+### Findings and limits
+- Targeted credential-pattern scans found no match in the eight retrieved files. This is not a complete row-by-row privacy review, repository-wide secret scan or Git-history S1/C1 clearance.
+- The RTA contact files contain institutional contact details and operational verification assessments; they remain R1 controlled-research candidates. Do not mistake public institutional contact details for claimant personal data, but do not treat historical contacts as current without reconfirmation.
+- Source provenance is mixed and row-specific; public availability and a source URL do not establish a blanket redistribution licence.
+- Existing full-browser delivery remains a bulk extraction risk where configured. No records were moved, hidden, deleted or rewritten; no selective-access gateway was deployed.
+- No `main` modification, merge, deployment, migration, history rewrite or vendor selection. Remaining unreviewed assets, dependency mapping, licensing, full repository/history scans, selective-response testing, legal and independent reviews remain open.
