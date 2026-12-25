@@ -80,3 +80,23 @@ This audit does not:
 ## 7. Exit criteria
 
 The audit is complete only when every public file has a classification and dependency record, all S1/C1 exposures are resolved, R1 assets are removed from public delivery and Git history risks are assessed, individual search remains usable, and independent tests verify both protection and investor access.
+
+
+## 8. Sample content inspection and dependency-search results
+
+Representative files were opened read-only after the initial inventory:
+
+- `issuer-verification-register.csv` contains issuer-level candidate names, CINs, evidence assessments, source URLs, unresolved identity conflicts and next-verification notes. The inspected sample did not contain shareholder folios or claimant identity documents. It remains an R1 candidate because the complete structured register and its research assessments are exposed.
+- `issuer-year-coverage.csv` contains issuer/FY-level coverage states and detailed research notes, including access restrictions, unreviewed filing states and source lineage. The inspected sample is issuer-level, not investor-wise. Treat as R1 pending a field-by-field review.
+- `individual-wealth-finder-register-source-provenance-audit-2026-12-22.csv` contains register row counts, record grain, source lineage, coverage and limitations. It reveals internal audit structure and should be classified R1 unless a deliberately reduced public summary is designed.
+- `data/forgotten-shareholders/case-intelligence/README.md` explicitly defines a public issuer research domain and a private client domain. It says the public repository may contain schemas, generic workflows, public issuer evidence and synthetic tests only; live client uploads, claimant personal data, private case records, credentials and investor-wise IEPF schedules must never be placed there. The README is a control statement, not proof that every other file complies.
+- `progress-log.md` includes detailed operational status, source-access findings, workflow/run references and research process notes. It is not a claimant dossier in the inspected excerpt, but broad operational detail can aid reconstruction and should be reviewed as R1.
+
+GitHub code-search checks found 17 matches for the issuer-verification register filename and 15 for the issuer-year coverage filename, confirming that multiple tracked files/pages refer to these assets. Search results must be fully enumerated and reviewed before moving any dataset. This is not yet a complete dependency graph.
+
+### Revised immediate priorities
+
+1. Finish enumerating all references and browser fetches for the highest-priority registers, especially the Finder and exchange-event search.
+2. Inspect the complete case-intelligence subtree and all claimant/case-related files for actual personal data; do not infer exposure from filenames.
+3. Preserve the issuer-level public record experience while designing a field-minimised individual response.
+4. Keep current public files unchanged until a dependency-safe migration is approved.
