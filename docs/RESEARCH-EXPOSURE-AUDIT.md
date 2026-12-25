@@ -403,3 +403,27 @@ Eight full CSV files were retrieved from the exact main ref; schemas and represe
 - Existing Finder/browser dependencies still retrieve full CSV responses. No data was moved, hidden, deleted or rewritten; individual access must not be broken.
 
 Inventory update committed on the protection branch as `2f8d2a5cb9a51af40d7db444bc99fee9186c6766`. No main change, merge, deployment, history rewrite or infrastructure selection. Complete row-by-row review, full dependency mapping, licensing review and repository/history S1/C1 scan remain open.
+
+
+## 10. Run 06 — eight exchange/corporate-history assets inspected
+
+**Reviewed source:** `main` at `b87ffb76c5bc8c4f2848a637bf6fbb1029d0b499`. **Protection branch:** `research-protection-controlled-individual-2026-12-25`.
+
+Eight additional assets were retrieved and inspected; the inventory now records their file-specific scope, source limitations, consumers/delivery and handling:
+
+- `company-history-events.csv` — 33 issuer/security lifecycle events; sampled evidence includes third-party-hosted notice copies and provisional continuity claims.
+- `company-name-successor-events.csv` — 14 issuer name-change/successor records; preserve distinctions between active and demat ISINs and do not auto-merge identities.
+- `corporate-action-history.csv` — 8 issuer corporate-action records; aggregate split/conversion evidence is not proof of holder-level credit.
+- `cse-2023-rule21b-delist.csv` — 217 rows from the CSE notice cohort; the notice does not by itself prove effective delisting date, exit price, successor or entitlement.
+- `exchange-lifecycle-event.schema.json` — public schema/validation contract; no personal records observed.
+- `exchange-lifecycle-events.json` — 26 normalized events across 8 issuers; coverage explicitly partial, with 217 CSE notice rows but only 6 normalized CSE events.
+- `exchange-policy-frameworks.json` — exchange-wide policy frameworks, explicitly not issuer-specific lifecycle events.
+- `historical-listing-evidence.csv` — 63 issuer/security evidence rows with unresolved historical continuity and verification caveats.
+
+### Findings and limits
+- Sampled data is issuer/security/event-level, not claimant folio-level. Targeted credential-pattern scans returned no matches. These findings do not constitute a full row-by-row personal-data or repository/history secrets clearance.
+- Evidence quality varies by row and source. Third-party copies, issuer disclosures, exchange notices and primary regulator/exchange records must not be treated as equivalent. Source URLs do not establish redistribution rights.
+- Several datasets are fetched in full by the Finder; keep them unchanged until dependencies, licensing, a synthetic selective response and rollback are verified.
+- Keep explicit caveats: no inference of legal successor, current listing, ISIN continuity, exit payment or shareholder entitlement beyond each cited source.
+
+The eight corresponding inventory rows were updated in commit `e324b249ba2c09377a3091be539f6cfee2eef01c`. No main change, merge, deployment, data migration, history rewrite or infrastructure selection. Remaining inventory candidates and complete dependency, licensing, S1/C1 and history scans remain open.
