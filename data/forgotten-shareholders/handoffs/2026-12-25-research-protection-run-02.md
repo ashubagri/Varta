@@ -235,3 +235,41 @@ Read current-main content for:
 - No Git history rewrite, merge, deployment, external service, contact or claim action.
 - Next: inspect remaining case-related search results and all 60 inventory rows by actual content; validate inventory blob SHAs against current main; complete per-asset provenance/licence, consumer, scan and rollback; extend dependencies beyond 47 rows; prototype and test selective response using synthetic fixtures only.
 - Keep PR #158 Draft. The two green workflows are automated checks only, not independent privacy/security/legal acceptance.
+
+
+## Run 09 — live revalidation and certificate-scanner dependency increment
+
+**Run date:** 25 December 2026, 18:23 IST.
+
+### Live repository and PR state
+- Live main SHA: `b87ffb76c5bc8c4f2848a637bf6fbb1029d0b499`; main tree SHA: `1f75698cf0a629d1f157a349e695d537f001a12e`.
+- Main recursive tree: 499 entries, 480 blobs, complete (not truncated).
+- PR #158: open, Draft, mergeable; base main at the exact live main SHA; branch `research-protection-controlled-individual-2026-12-25`; head at run start `627022f8cbfe69b7caa39391eb6d7ead969be731`.
+- GitHub returned 41 open PRs including #158; 40 others were left untouched.
+- Exact-head pull_request VARTA site checks for the starting head: run `51780304354`, completed/success. This is an automated site workflow, not independent privacy/security/accessibility certification.
+
+### New dependency evidence
+Inspected current-main `certificate-decoder.html` (blob `cf350c178607da1ac52b0a89c8b9708bfc1e7f1e`). At line 30 it fetches two complete CSV responses in parallel and parses them in-browser for issuer-name matching. Added both confirmed edges to `docs/RESEARCH-DEPENDENCY-GRAPH.csv`:
+- `data/forgotten-shareholders/sebi-vanishing-notice-1999.csv` — blob `7388bdff0b5985f879ed010b7c10eaa441e87298`, 20,410 bytes, 70 data rows plus header.
+- `data/forgotten-shareholders/company-identity-aliases.csv` — blob `77796b5f91167c66174acae706dca46f35b56e90`, 15,061 bytes, 84 data rows plus header.
+
+Both are issuer-level discovery data. The inspected page asks for issuer/company clues and does not submit holder names or folio identifiers. The two datasets remain full-browser downloads; source terms/licensing and complete field-level review are still pending. The graph now has 49 mapped edges (39 Finder + 7 recovery pathway + 1 exchange search + 2 certificate scanner). This remains a partial dependency graph, not a complete repository-wide map.
+
+The same page loads Tesseract.js v5 from jsDelivr at line 17. This is an existing third-party script dependency, not introduced in this run. Its integrity pinning, CDN supply-chain, worker/language-data network behaviour, licence and privacy implications remain to be assessed before any approval or change. No new external script or package was added.
+
+### Sensitive-material alert reconciliation
+The older Run 03 potential-S1 alert in this audit was followed by Run 04's full reinspection of the specifically flagged Radico restructuring file, which found issuer-level corporate-action research and no claimant-specific personal identifiers in that current blob. The Run 03 alert must therefore be treated as superseded for that exact file. This does not clear other case-adjacent material, other blobs or historical Git objects. Current Run 08/09 sampled inspections did not confirm a populated claimant dossier or credential. Repository-wide current-blob, binary, history, fork and cache review remains incomplete; no blanket clearance is claimed.
+
+### Inventory and outstanding scope
+- Main: 480 tracked blobs; the extension-based inventory remains 60 candidate rows and is not exhaustive.
+- Dependency graph before this increment: 47 rows; after this increment: 49 rows.
+- Five case-intelligence files previously inspected; broader claimant/case-related research and handoffs remain to be inspected.
+- Audit and handoff files, as well as the inventory and dependency graph, are PR-branch artifacts and are not present at these paths on main. No claim that they are deployed or merged.
+
+### Actions, validation and blockers
+- One documentation/data-map file updated on PR branch; no application code, production data, main, robots, copy/print/accessibility settings changed.
+- Starting-head site workflow passed; the new commit must receive its own exact-head workflow before CI is called current.
+- No merge, deployment, dataset move/deletion, history rewrite, external contact, service/provider integration or claim processing.
+- Remaining gates: inspect all tracked public data/downloadable/browser-fetched assets by actual content; validate provenance/licensing and scans; map all remaining page/script/workflow consumers; finish case-adjacent S1/C1 review; assess Git history/forks/caches; design and test a synthetic-only selective response; independent privacy/security/accessibility review; qualified Indian legal review; migration and rollback plan.
+
+**Disposition:** continue on the existing PR only while its base remains current main and GitHub reports no conflict. Preserve free individual access, source links, evidence status, print/save and accessibility. Keep PR #158 Draft.
