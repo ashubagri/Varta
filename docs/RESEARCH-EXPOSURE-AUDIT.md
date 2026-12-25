@@ -487,3 +487,23 @@ Targeted credential-pattern scans found no match in the eight retrieved files. T
 - Access classifications, source dates and licence terms need periodic verification. Public URL does not equal permission for bulk redistribution.
 - No data was moved, hidden, deleted or rewritten; no production selective-access gateway was implemented. No `main` edit, merge, deployment, migration, history rewrite or vendor selection.
 - Remaining work: full per-file licensing and dependency mapping; full repository/history S1/C1 scans; independent privacy/security/accessibility review; synthetic gateway tests; qualified Indian legal review; and exact-head CI/acceptance checks.
+
+
+## 13. Run 11 — case-intelligence boundary and private-document architecture
+
+**Reviewed source:** protection branch at the start of this run; the public main baseline remains `b87ffb76c5bc8c4f2848a637bf6fbb1029d0b499`. Five files in `data/forgotten-shareholders/case-intelligence/` were retrieved and inspected.
+
+- `README.md` separates public issuer research from private client records and states that live intake must not begin until authenticated, encrypted, access-controlled storage and retention/audit controls exist. Its lifecycle distinguishes OCR drafts from human-verified evidence and keeps unidentified amounts separate.
+- `case-record.schema.json` is a data contract, not a service. It uses opaque case/vault references, private evidence scope, explicit verification states, and separate issuer links, holding events, dividends, objections and actions. It defines sensitive fields but contains no populated case record.
+- `claim-dossier-template.md` is blank and explicitly prohibits committing populated dossiers or client identifiers. It requires evidence citations, separate calculated versus allotted quantities, issuer-level IEPF distinctions, unresolved discrepancies and human approval before client use.
+- `evidence-ledger-template.csv` contains one clearly synthetic demonstration row (CASE-DEMO-0001 / EVD-0001), a placeholder vault reference, an all-zero illustrative digest and an example.invalid URL. No real claimant case was observed.
+- `private-document-security-architecture.md` is an implementation specification, not certification. It requires live upload to remain disabled pending authentication, case-scoped authorization, private object storage/KMS, quarantine/malware scanning, isolated OCR, no-PII logging, retention/deletion drills, independent review and human approval gates.
+
+### Findings and limits
+- These five files document a strong public/private boundary, but they do not implement a secure case-management service. Do not accept live claimant documents, upload real certificates/folios/signatures/bank or identity records, or ingest investor-wise IEPF schedules into this repository or public OCR services.
+- The schema/template and synthetic row are safe to keep public subject to continued synthetic-only content. The private architecture document is a specification; its control list must not be represented as deployed controls.
+- No live claimant record or credential was observed in the five inspected files. This is a bounded content inspection, not a full repository scan, Git-history S1/C1 clearance, independent privacy review or security certification.
+- Inventory updated for the two case-intelligence assets included in the 60-row public asset register. The remaining three subtree documents are governance/specification material and are documented here; the 60-row inventory count is unchanged.
+- No data was moved, hidden, deleted or rewritten; no live intake enabled; no main edit, merge, deployment, migration, history rewrite or vendor selection.
+
+**Next:** continue the remaining inventory rows, then perform repository-wide and Git-history privacy/secret review, full dependency/provenance mapping, and synthetic selective-response testing. Keep PR #158 draft and main unchanged.
