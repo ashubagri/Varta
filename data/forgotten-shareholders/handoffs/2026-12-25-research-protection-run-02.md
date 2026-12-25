@@ -442,3 +442,14 @@ No main changes, merge, deployment, migration, history rewrite or vendor selecti
 Inspected five more main-branch assets: `bse-2017-delisting-55.csv` (55 rows), `bse-2023-compulsory-delisting-73.csv` (73 rows), `bse-delisting-status-corrections.csv` (8 rows), `corporate-action-calculator-template.csv` (header only), and `corporate-actions-template.csv` (header only). Inventory now records their scope, source limits, provisional handling and rollback reference. The BSE cohorts are notice-level issuer/event evidence only; do not infer exit price, payment, successor or holder entitlement. The 2018 rescission/status corrections and 2026 delisting notices require current-status and separate exit-process verification. Templates contain no claimant data; calculator is not validated as a valuation/entitlement engine.
 
 Targeted credential-pattern scan found no match in these five retrieved files. No complete row-by-row scan of all remaining assets, repository-wide secret scan or Git-history S1/C1 review was performed. Source licensing remains unverified. No main changes, merge, deployment, migration, deletion, history rewrite or vendor selection. Next: inspect remaining unreviewed data assets and complete source/consumer mapping; then conduct full repository/history scans and synthetic selective-access testing.
+
+
+## Run 08 — parliamentary, MCA and NSE register inspection
+
+**Main source SHA:** `b87ffb76c5bc8c4f2848a637bf6fbb1029d0b499`. **Protection branch prior head:** `3a47a74519620bbf51feb596c05a2b5ae9dc6578`.
+
+Retrieved and inspected eight assets at full-file retrieval plus header/schema and representative-row level: `lok-sabha-2000-142-company-status-crosswalk.csv`, `lok-sabha-2000-not-traceable-24-crosswalk.csv`, `mca-national-issuer-source-register.json`, `national-source-coverage-register.csv`, `nse-70-cohort-index-crosscheck-2026-12-11.csv`, `nse-delisting-committee-order-index.csv`, `nse-delisting-committee-orders-2016-2018.csv`, and `nse-delisting-committee-orders-2020.csv`. Updated the 60-row inventory with source scope, limitations, dependency uncertainty, scan scope and handling.
+
+Key caveats: parliamentary status is historical; MCA national source register adds zero issuer rows and zero verified identities and notes OGD cutoff 2023-11-03; the 70-name NSE cross-check uses only 30 ingested order rows and exact-name matching; NSE order datasets mix individual orders/circulars, final notices and index-only leads. No negative conclusion, legal identity, final delisting, exit payment or holder entitlement should be inferred beyond each row's evidence.
+
+Targeted credential-pattern scans found no match in these eight retrieved files. This is not full row-by-row review, repository-wide secret scan or Git-history S1/C1 clearance. Source licensing and full dependency graph remain incomplete. No `main` modification, merge, deployment, migration, deletion, history rewrite or vendor selection.
