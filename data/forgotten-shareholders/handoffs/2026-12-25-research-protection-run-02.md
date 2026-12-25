@@ -413,3 +413,14 @@ The older Run 03 potential-S1 alert in this audit was followed by Run 04's full 
 3. Recover the historical Run 03 S1 path from an authoritative private task record before closing that alert; do not publish a potentially sensitive path.
 4. Keep PR #158 Draft and main unchanged. No rebase or merge is required while base matches and GitHub reports mergeable.
 
+
+
+## Run 05 — eight-register review and inventory update
+
+**Run date:** 25 December 2026. **Reviewed source:** main SHA `b87ffb76c5bc8c4f2848a637bf6fbb1029d0b499`. **Branch commit:** `2f8d2a5cb9a51af40d7db444bc99fee9186c6766` (inventory update); audit document update follows in branch history.
+
+Eight issuer-level CSVs were fully retrieved and their schemas/representative rows inspected: issuer verification (136 rows), IEPF filing index (164), issuer-year coverage (352), issuer identity evidence (115), issuer security history (139), delisting evidence (155), CSE 217 queue (217), and Finder source-provenance audit (39). File-specific descriptions, source caveats, consumer/delivery status and safe handling decisions are now recorded in `docs/RESEARCH-PUBLIC-ASSET-INVENTORY.csv`.
+
+No claimant folio or identity-document fields were observed in inspected samples. Targeted credential-pattern scans found no match. These are bounded findings only: no complete manual row-by-row personal-data review or repository-wide/history S1/C1 scan has been completed. All eight remain R1 candidates because of consolidated research assessments, operational queues, unresolved conflicts or provenance detail. Mixed source references do not establish blanket reuse permission. Full-browser CSV delivery remains a bulk-extraction exposure; do not move or hide data before a tested selective replacement protects individual investor access.
+
+No main modification, merge, deployment, migration, history rewrite or vendor selection. Next: finish exact per-file source/consumer mapping, inspect the remaining asset candidates and research/handoff paths, run a repository/history secret and sensitive-data scan, then build a synthetic-only selective-response prototype and threat tests.
