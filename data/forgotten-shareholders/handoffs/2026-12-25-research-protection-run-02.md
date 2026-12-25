@@ -344,3 +344,41 @@ The older Run 03 potential-S1 alert in this audit was followed by Run 04's full 
 - Rollback: restore each updated document to its immediately preceding branch blob. No source dataset was moved or deleted.
 - Still required: exhaustive 480-blob and binary review; complete 60-row actual-content/provenance/licensing/consumer/scan/owner/rollback inventory; complete dependency graph; recover and inspect historical S1 path; history/fork/cache review; synthetic-only selective-response prototype and security tests; independent privacy/security/accessibility review; qualified Indian legal review; migration/rollback plan.
 - Keep PR #158 Draft. No merge, deployment, external contact, investor-claim handling, new provider or production service integration.
+
+
+## Run 13 — live repository reconciliation and exact-head verification
+
+**Run date:** 25 December 2026, 22:22 IST.
+
+### Live GitHub state (re-fetched this run)
+- Repository: public; default branch `main`; repository metadata confirms `ashubagri/Varta`.
+- Latest main commit from GitHub commit search: `b87ffb76c5bc8c4f2848a637bf6fbb1029d0b499` (25-Dec-2026 05:17:06 UTC). This matches PR #158 base SHA.
+- PR #158: open, Draft, unmerged; base `main` at `b87ffb76c5bc8c4f2848a637bf6fbb1029d0b499`; branch `research-protection-controlled-individual-2026-12-25`; head `5cc6e306a9ada6b7308f4277ed8f5adced3697f0`; GitHub reports mergeable=true.
+- Compare current main to PR head: 38 commits ahead, 0 behind; merge base is current main. Nine changed paths; 1,098 additions and 6 deletions in compare summary. No rebase or force update required for this documentation-only append.
+- Repository open-PR search returned 41 entries in the first result page; PR #158 is included. No other PR was modified.
+
+### Exact-head workflows
+- Pull-request event on exact head `5cc6e306a9ada6b7308f4277ed8f5adced3697f0`: VARTA site checks run `51809789419`, completed/success.
+- Push event on exact head: GitLab mirror run `51809785546`, completed/success. Mirror success is not a security test.
+- The successful site workflow is automated repository validation only; it is not independent privacy, security, accessibility or legal certification.
+
+### Reconciliation of stale prior handoff claims
+- The Run 12 entry above names `e7a311a50a4a61401e4980c6cd25951c53a51cee` as its final PR head. Live GitHub PR metadata and commit comparison do not identify that SHA as the current PR head. The authoritative current head is `5cc6e306a9ada6b7308f4277ed8f5adced3697f0`. Treat the Run 12 head statement as stale/unverified; do not cite it as the branch head.
+- Earlier assistant status reports described additional Run 12 commits and a changed commercial-file exposure batch. The live PR compare currently lists only nine changed paths and does not show those commercial files among the PR changes. Their current-main inspection statements remain historical notes, not evidence that commercial files were changed or contained by this PR.
+- The live audit and handoff are PR-branch artifacts. Fetching their paths from `main` returned 404; they are not merged or deployed. The actual public policy file is `docs/PUBLIC-RESEARCH-REUSE-POLICY.md`, not the previously queried alternate filename.
+
+### Re-fetched artifact state
+- Audit blob: `fd74100544b762266173b7ec2ee73198a21d74b5`.
+- Handoff blob before this Run 13 append: `a603f725a2888c89f72f6353f746b4b794eb8c10`.
+- Inventory: 60 data rows; extension/candidate baseline only, not a completed audit.
+- Dependency graph: 49 data rows; known mappings remain partial. Its rows include 39 Finder dependencies, 7 recovery-pathway dependencies, 1 exchange-search dependency and 2 certificate-decoder dependencies; duplicate/shared assets can make row count differ from unique asset count.
+- Case-intelligence README current-main blob: `e482356c2af8ced19214bddc98e693297ff39881`; it explicitly distinguishes public issuer research from private claimant data. The five-file subtree review is scope-limited and does not clear other claimant/case material, Git history, forks, caches or generated artifacts.
+- No actual S1/C1 exposure is newly confirmed by this run. The Run 03 historical S1 alert was corrected for the exact Radico file in Run 04 only; no repository-wide clearance is asserted.
+
+### Safe work and blockers
+- This run is a read-only live reconciliation plus this handoff update. No application code, source dataset, policy, robots, copy/print/accessibility behaviour, main, deployment or infrastructure was changed.
+- The public research policy remains a draft requiring qualified Indian counsel; it is not represented as enforceable or technically enforced. No server-side selective-response service or synthetic security prototype is implemented.
+- Outstanding: full tracked-blob and binary/Pages/history exposure inventory; actual-content/provenance/licensing review per asset; complete consumer graph; unresolved historical S1 path recovery; synthetic-only selective-response prototype and negative tests; independent privacy/security/accessibility review; legal review; migration/rollback; history/fork/cache assessment.
+- Rollback: restore this handoff to preceding blob `a603f725a2888c89f72f6353f746b4b794eb8c10` using the PR branch's normal reviewed commit process. Main and production assets remain unchanged.
+
+**Next:** continue only after fresh ref/workflow checks; prioritize content inspection of remaining claimant/case-adjacent and binary assets, then close the per-file inventory and dependency graph. Keep PR #158 Draft and preserve free individual discovery, source links, provenance, print/save and accessibility.
