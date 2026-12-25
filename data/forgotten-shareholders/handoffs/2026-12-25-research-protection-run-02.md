@@ -106,3 +106,32 @@ With the user's approval, the PR branch copy was updated to remove direct regist
 - Audit correction appended to `docs/RESEARCH-EXPOSURE-AUDIT.md`.
 - Exact-head CI for the final PR head remains to be checked.
 - Historical Git objects, forks, caches and generated Pages artifacts were not remediated; history rewriting remains unapproved and separately gated.
+
+
+## Run 05 — 25 December 2026, 14:15 IST
+
+### Live refs and workflow evidence
+- Main base SHA re-fetched from live PR metadata: `b87ffb76c5bc8c4f2848a637bf6fbb1029d0b499`.
+- PR #158: open, Draft, mergeable; base `main` at that SHA; branch `research-protection-controlled-individual-2026-12-25`; head at run start `220a56bce62c1b31a7d7a33d6459528a67db7bcd`.
+- Exact-head pull_request workflow: VARTA site checks run `51752945810`, success. Job steps included HTML/local links, sitemap, mobile/tablet shareholder pages, Finder privacy/failure states. Python regression step label notes known main-branch baseline failures; green workflow must not be represented as all regressions passing.
+- Exact-head push workflow: mirror run `51752941625`, success; not a protection test.
+- Open PR search re-fetched; #158 remains the protection PR. Other open PRs were not changed.
+
+### This run's work
+- Re-fetched live PR #158, current branch inventory/dependency graph/audit/handoff, exact-head workflows and changed-file list.
+- Verified current audit and inventory are still a first-pass 60-candidate extension-based baseline, not complete file-by-file review. Dependency graph contains 47 edges: 39 Finder, 7 recovery-pathway, 1 exchange-search.
+- No safe code or dataset change was warranted. No files moved/deleted/hidden; no main edit, merge, deployment, history rewrite, external contact or access restriction.
+
+### Current blockers / next batch
+1. Complete exhaustive public tree inventory, including extensionless files, HTML/JS, binary/LFS, generated Pages artifacts and workflow exposures.
+2. Inspect actual contents and provenance/licensing for each asset; record exact main blob SHA, size, URL, scan outcome, consumers, decision, owner and rollback.
+3. Expand dependency graph beyond 47 mapped edges and inspect all claimant/case-adjacent research notes/handoffs.
+4. Build isolated synthetic-only selective-response prototype and tests; no provider/package/service selection before risk review and approval.
+5. Independent privacy/security/accessibility review, Indian counsel review, migration and rollback plan remain outstanding.
+6. Historical Git objects, forks and caches remain unreviewed; history rewrite is not approved.
+
+### Counts
+- Extension-identified public candidates: 60 (baseline, not exhaustive).
+- Mapped dependency edges: 47 (39 + 7 + 1).
+- Case-intelligence subtree files inspected: 5 (scope-limited).
+- PR files changed: 8; latest commit for this run's handoff/audit update will be recorded after the sequential writes complete.
