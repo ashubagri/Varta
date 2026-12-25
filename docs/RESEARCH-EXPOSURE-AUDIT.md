@@ -300,3 +300,42 @@ Run 03's historical handoff records a separate claimant/case-related S1 lead, bu
 
 ### Disposition
 No main change, merge, deployment, dataset movement/deletion, history rewrite, robots/copy/print/accessibility change, external contact or provider integration. Preserve free individual access and source links. Next: complete claimant/case-adjacent file inspection and reconcile the historical S1 path; then continue asset-by-asset content/provenance/consumer review and synthetic-only architecture tests.
+
+
+## Run 11 — live-head revalidation and case-adjacent content review
+
+**Run date:** 25 December 2026, 20:17 IST.
+
+### Live repository and PR state
+- Main ref re-fetched: `b87ffb76c5bc8c4f2848a637bf6fbb1029d0b499`.
+- Recursive main tree: 499 entries, 480 blobs, not truncated.
+- PR #158: open, Draft, not merged; base SHA equals current main; head at run start `603a486bb838d5c90bc4da41a10afa4e50ea7497`; GitHub reports mergeable=true.
+- Commit comparison: 34 commits ahead, 0 behind; merge base is current main. 41 open PRs total, including #158; 40 other PRs untouched.
+- Exact-head pull_request workflow: VARTA site checks run `51795530015`, completed success. Exact-head push workflow: GitLab mirror run `51795524292`, completed success.
+
+### Inventory and dependency artifact recount
+- Public asset inventory: 60 data rows; blob `ba6d17471b0fb6723b32e021efbc0f918a0178a5`.
+- Dependency graph: 49 data rows; blob `4b53fa742830fc9f213205d67102a47df8f2e8b8`.
+- These are still partial artifacts. Inventory header has all requested fields, but most candidate rows explicitly remain uninspected/unverified/unmapped. The graph is not a complete repository-wide dependency map.
+
+### Case-adjacent current-blob inspection
+Re-fetched and inspected the five files under `data/forgotten-shareholders/case-intelligence/` plus four related current-main files: the 19-Dec case-intelligence foundation handoff, Radico restructuring research, CSE claim-routing/privacy research, and IEPF-5 claimant workflow.
+- The five case-intelligence files are schemas, blank templates, synthetic examples and proposed security architecture; no populated claimant dossier was identified in these current blobs.
+- The Radico current blob is issuer-level restructuring research; no claimant-specific identifier or credential pattern was observed. The Run 04 file-specific correction remains applicable only to this current file.
+- The CSE routing note contains one published official contact route in the relevant official-routing section; this is not evidence of a private claimant contact or credential. No credential-assignment pattern was found.
+- The IEPF-5 workflow note contains process guidance and evidence-field descriptions, not populated claimant records.
+- Pattern scans were triage aids only; they do not replace human review, binary inspection or a secret scanner. No confirmed S1/C1 exposure was established in this inspected batch.
+
+### Historical S1 alert limitation
+The Run 03 handoff says one claimant/case-related public-research file contained real-case context and case-specific identifiers, but the exact path is not recorded in that handoff section. Run 04 re-inspected the Radico file and superseded the alert for that exact current blob only. I cannot safely infer that this was the same file referred to in the Run 03 alert. The historical S1 lead therefore remains unresolved; exact path recovery and full current-file inspection are required. No sensitive values are reproduced here.
+
+### Licensing and public-access boundary
+The repository metadata reports no declared GitHub licence. Source attribution in individual datasets does not establish a blanket reuse licence. Preserve public access and source links, but do not redistribute or migrate material until per-source terms are checked. No access restriction, copy/print restriction, crawler block or accessibility change was made.
+
+### Changes, tests, rollback and blockers
+- Documentation-only update to this audit and the laptop handoff; no application code, dataset, main, robots file or production configuration changed.
+- Starting PR-head exact-head site checks and mirror checks both passed as recorded above. No code changed in this batch.
+- Rollback: restore each document from its immediately preceding PR-branch blob/commit. Main and production remain unchanged.
+- Remaining: exact path for historical S1 alert; all 480 current blobs and binary assets not reviewed; 60-row inventory not complete; 49-edge graph partial; synthetic selective-response prototype and security tests not implemented; independent privacy/security/accessibility review, qualified Indian legal review, migration and rollback design still pending.
+
+**Disposition:** retain PR #158 as Draft. No merge, deployment, history rewrite, data movement/deletion, external contact or provider integration.
