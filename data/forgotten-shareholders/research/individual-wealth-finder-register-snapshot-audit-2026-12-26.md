@@ -59,22 +59,27 @@
 | `official-data-access-register.csv` | 54 | 8 | 54 | 45 | 0 |
 | `rta-directory.csv` | 4 | 5 | 4 | 4 | 0 |
 
-## Count changes against the 22-Dec audit
+## Count changes against the 22-Dec ledgers
 
+**Compared with the 22-Dec structural audit:**
+- `company-name-successor-events.csv`: 12 → **14** rows.
+- `issuer-security-history.csv`: 120 → **139** rows.
+
+**Compared with the 22-Dec source-provenance ledger:**
 - `company-name-successor-events.csv`: 12 → **14** rows.
 - `issuer-verification-register.csv`: 137 → **136** rows.
 
-These changes are not issuer growth metrics. The largest changes are the security-history register (120 → 139), successor/name events (12 → 14), NSE committee-order index (32 → 30), national-source coverage register (10 → 12), and official-data access register (53 → 54).
+The two prior ledgers were not fully synchronized with each other. The new snapshot preserves both historical baselines rather than silently reconciling them. These are register-row changes, not issuer growth metrics.
 
 ## Source provenance, vintage and retrieval limits
 
-The accompanying CSV carries forward, for each of the 39 registers, the prior source title, publisher, source publication/cutoff vintage, source last-updated date, retrieval/recheck date, source-lineage/row-coverage description, access/test outcome and known gaps. It also carries the previous audit row count and previous register blob SHA so changes are traceable.
+The accompanying CSV carries forward, for each of the 39 registers, the prior source title, publisher, source publication/cutoff vintage, source last-updated date, retrieval/recheck date, source-lineage and row/page locator notes, access/test outcome, known gaps, and field-profile measures for source-title, publisher, publication-date and retrieval-date coverage. It also carries the previous audit row count and previous register blob SHA so changes are traceable.
 
 **Important:** this 26-Dec pass re-fetched the repository CSVs and checked their structure; it did **not** re-fetch all 39 external source URLs. Therefore the external source access results and recheck dates remain the prior recorded observations (mostly 22–23 Dec), not fresh 26-Dec confirmations. The audit does not upgrade any evidence status or assert that a source URL is live.
 
 ## Material findings requiring follow-up
 
-1. **Historical listing links:** eight `source_url` cells contain prose/source descriptions rather than HTTP(S) URLs. The descriptions are retained as evidence notes, but the field is not a usable source link. Add a separate source-reference field or replace each only after the primary source URL is confirmed.
+1. **Historical listing links and field alignment:** eight rows have prose/source descriptions rather than HTTP(S) values in `source_url`: HLE-0007 (VFS-0073), HLE-0022 (VFS-0086), HLE-0031 (VFS-0094), HLE-0032 (VFS-0095), HLE-0041 (VFS-0103), HLE-0042 (VFS-0104), HLE-0049 (VFS-0111) and HLE-0050 (VFS-0112). In several of these rows, actual URLs appear in `source_page_or_clause` or `source_title`, and date/evidence/status text appears shifted across later columns. Treat these eight records as field-alignment exceptions; do not use their current `source_url` cell as a link or automatically remap them without source-by-source review.
 2. **Issuer verification source fields:** four cells are not clean URL lists: one numeric value (`2`), one mixed count-plus-URLs field, and two narrative descriptions in URL columns. Do not treat these as links; preserve the text and normalize only with row-level evidence.
 3. **Annual-report coverage:** `issuer-year-coverage.csv` contains 352 issuer-financial-year workqueue rows, but only 16 rows have a document URL. The existing provenance audit records 331 annual-report rows not yet checked, 5 access restricted and 16 reviewed. This is a workqueue, not 352 completed annual-report verifications.
 4. **Issuer/RTA contact directory:** 71 mixed contact/mandate evidence rows contain URL evidence in only 3 rows. The prior provenance audit states that 68 historical-name entries lack a verified current issuer/RTA contact. Do not present this as 71 verified issuer mandates.
