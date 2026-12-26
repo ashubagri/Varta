@@ -562,3 +562,18 @@ Inspected `old-shares-problem-solver.html`, `tools/test_forgotten_shareholders_e
 - GitHub code search and targeted source inspection are useful discovery aids but do not prove that every repository reference, historical commit, archive, build artifact or external mirror has been scanned.
 
 **Next:** inventory all test/workflow/build dependencies, then perform the repository and Git-history S1/C1 scan with findings safely redacted. Keep PR #158 draft and main unchanged.
+
+
+## Run 23 — evidence completeness and Old Shares dependency follow-up (26 December 2026)
+
+A fresh structured review of the current inventory and dependency graph found:
+
+- The public asset inventory contains 60 data rows. All 13 declared columns are populated in every row. This is **field completeness only**; it does not establish that the classifications, licensing, content scans or consumer maps are independently complete or correct.
+- The dependency graph contains 73 data rows. Eight rows for the Old Shares Problem Solver had empty evidence cells. The corresponding eight main-branch CSV contents and the consumer page were fetched. Evidence entries now record exact source blob identifiers, content sizes, bounded scan outcomes and the consumer loader region.
+- Targeted pattern scans of those eight CSVs and the consumer source found no email, PAN-like, Aadhaar-like, private-key or common GitHub-token pattern. Phone-like numeric heuristic hits occurred in four files and are explicitly unresolved for semantic review; these must not be treated as confirmed personal phone numbers or as cleared false positives.
+- The eight evidence entries do not establish full row-by-row provenance, source licensing, semantic personal-data clearance, or complete workflow/test/build dependencies. Those remain open acceptance work.
+- The 39-register Individual Wealth Finder still performs full-browser retrieval; client-side filtering is not selective server-side delivery.
+
+No public data, application behaviour, crawler policy, print/save function or accessibility control was changed. No S1/C1 exposure was confirmed by this bounded eight-file scan. The historical Run 03 S1 alert remains unresolved pending recovery of its exact path.
+
+The inventory and graph are still partial. Do not describe this audit as exhaustive or legally reviewed.
