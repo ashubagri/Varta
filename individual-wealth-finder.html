@@ -59,7 +59,17 @@
 <section class="panel" id="resultsPanel" hidden>
 <h2>2. Public evidence results</h2>
 <p id="resultSummary" role="status" aria-live="polite" aria-atomic="true"></p>
+<div id="evidenceNavigator" hidden>
+  <div class="grid" role="group" aria-label="Filter public evidence">
+    <div><label for="evidenceTrack">Research track</label><select id="evidenceTrack"><option value="all">All research tracks</option><option value="identity-actions">Identity &amp; corporate actions</option><option value="dividends-iepf">Dividends &amp; IEPF</option><option value="exchange-history">Exchange &amp; listing history</option><option value="issuer-rta">Issuer, RTA &amp; filing records</option><option value="other">Other public evidence</option></select></div>
+    <div><label for="evidenceStatus">Evidence status</label><select id="evidenceStatus"><option value="all">All evidence statuses</option><option value="Verified">Verified</option><option value="Partial">Partial</option><option value="Conflicting">Conflicting</option><option value="Unresolved">Unresolved</option><option value="Restricted / inaccessible">Restricted / inaccessible</option><option value="Not checked">Not checked</option></select></div>
+  </div>
+  <p id="researchPath" class="safe" role="status" aria-live="polite"></p>
+  <div class="toolbar" aria-label="Evidence worksheet controls"><p id="evidencePageStatus" class="muted" aria-live="polite"></p><button id="exportEvidence" type="button" class="secondary">Download filtered evidence as CSV</button></div>
+</div>
 <div id="results" class="results" aria-label="Public issuer evidence results"></div>
+<div id="evidencePagination" class="toolbar" hidden><button id="evidencePagePrevious" type="button" class="secondary">Previous results</button><button id="evidencePageNext" type="button" class="secondary">Next results</button></div>
+<p id="evidenceFilterEmpty" class="notice" hidden>No records match these filters. Change the research track or evidence status; this is not a no-holding finding.</p>
 <p id="noResults" class="notice" hidden>No public issuer record matched the company clue in the currently loaded VARTA registers. This does not mean that shares or dividends do not exist. Try the exact old legal name, a former name, or check directly with the issuer/RTA and official portals.</p>
 </section>
 <section class="panel" id="coveragePanel" hidden>
@@ -149,6 +159,77 @@
     {file:"data/forgotten-shareholders/official-data-access-register.csv",kind:"Official dataset access / restriction register",scope:"meta",labelFields:[],matchFields:[],name:"dataset_or_service",detail:"access_classification",date:"reviewed_on",status:"access_classification",url:"official_source"},
     {file:"data/forgotten-shareholders/rta-directory.csv",kind:"Public RTA provider directory seed",scope:"meta",labelFields:[],matchFields:[],name:"rta_name",detail:"status",date:"",status:"status",url:"official_website"}
   ];
+  let currentFound=[];
+  let currentFiltered=[];
+  let currentPage=0;
+  const evidencePageSize=20;
+  function researchTrackFor(kind){
+    const value=String(kind||"").toLowerCase();
+    if(/dividend|iepf|suspense/.test(value))return "dividends-iepf";
+    if(/rta|issuer-year|filing index/.test(value))return "issuer-rta";
+    if(/delisting|listing|exchange|sebi|cse|bse|nse/.test(value))return "exchange-history";
+    if(/identity|alias|successor|corporate action|company legal-history|security history/.test(value))return "identity-actions";
+    return "other";
+  }
+  const evidenceTrackLabels={"identity-actions":"Identity & corporate actions","dividends-iepf":"Dividends & IEPF","exchange-history":"Exchange & listing history","issuer-rta":"Issuer, RTA & filing records","other":"Other public evidence"};
+  function applyEvidenceFilters(){
+    const track=byId("evidenceTrack").value,status=byId("evidenceStatus").value;
+    currentFiltered=currentFound.filter(item=>(track==="all"||researchTrackFor(item.source.kind)===track)&&(status==="all"||classifyEvidenceStatus(item.row[item.source.status]||item.row.evidence_status||item.row.verification_status||item.row.identity_status||item.row.record_status||"Not stated")===status));
+    currentPage=0;renderEvidencePage();
+  }
+  function renderEvidencePage(){
+    const total=currentFiltered.length,pages=Math.max(1,Math.ceil(total/evidencePageSize));
+    currentPage=Math.min(currentPage,pages-1);
+    const start=currentPage*evidencePageSize,visible=currentFiltered.slice(start,start+evidencePageSize);
+    byId("results").innerHTML=visible.map(x=>renderCard(x.source,x.row,x.match,x.sourceRow)).join("");
+    byId("evidenceFilterEmpty").hidden=total>0||currentFound.length===0;
+    byId("evidencePagination").hidden=total<=evidencePageSize;
+    byId("evidencePagePrevious").disabled=currentPage===0;
+    byId("evidencePageNext").disabled=currentPage>=pages-1;
+    byId("evidencePageStatus").textContent=total?"Showing "+(start+1)+"–"+Math.min(start+visible.length,total)+" of "+total+" filtered evidence records ("+currentFound.length+" total matches).":"No records in this filtered view.";
+    const counts={};
+    currentFound.forEach(item=>{const track=researchTrackFor(item.source.kind);counts[track]=(counts[track]||0)+1;});
+    const pathOrder=["identity-actions","dividends-iepf","exchange-history","issuer-rta","other"];
+    const path=pathOrder.filter(track=>counts[track]).map(track=>evidenceTrackLabels[track]+" ("+counts[track]+")");
+    byId("researchPath").textContent="Suggested research trail: establish the legal issuer and name history; verify the security / corporate-action chain; distinguish issuer-held dividends from IEPF transfers; check exchange lifecycle; then confirm the current issuer/RTA route. Evidence found here: "+path.join(" · ")+". Keep different CINs, ISINs and conflicting records separate until primary documents resolve them.";
+    byId("evidenceNavigator").hidden=currentFound.length===0;
+  }
+  function csvCell(value){
+    let v=String(value==null?"":value);
+    if(/^[\\s]*[=+@-]/.test(v))v="\u0027"+v;
+    return "\u0022"+v.replace(/\u0022/g, "\u0022\u0022")+"\u0022";
+  }
+  function exportEvidenceWorksheet(){
+    const headers=["Research track","Register","Source file","Source row","Issuer label","Matched field","Matched value","Match reason","Record type / detail","Date / period","Raw evidence status","Normalised evidence status","Source title / reference","Publisher / authority","CIN","ISIN","BSE scrip","NSE symbol","CSE scrip","Source URL","What this record does not prove","Next verification"];
+    const lines=[headers];
+    currentFiltered.forEach(item=>{
+      const row=item.row,src=item.source;
+      const rawUrl=row.disclosure_source_url||row[src.url]||row.primary_source_urls||row.other_source_urls||"";
+      const values=[
+        evidenceTrackLabels[researchTrackFor(src.kind)],src.kind,src.file,item.sourceRow,
+        row[src.name]||row.new_legal_name||row.issuer_name||row.current_issuer_name||row.canonical_issuer_label||row.candidate_entity_name||row.historical_issuer_name||row.notice_name||row.historical_notice_name||row.company_name||row.company_name_as_published||"Issuer not stated",
+        item.match.field,item.match.value,item.match.reason,
+        row[src.detail]||row.record_type||row.relationship_type||row.event_type||row.disclosure_type||"",
+        row[src.date]||row.disclosure_date||row.effective_date||row.publication_date||row.financial_year||"",
+        row[src.status]||row.evidence_status||row.verification_status||row.identity_status||row.record_status||"Not stated",
+        classifyEvidenceStatus(row[src.status]||row.evidence_status||row.verification_status||row.identity_status||row.record_status||"Not stated"),
+        row.source_title||row.disclosure_source_title||row.evidence_source||row.source_authority||row.source_name||row.notice_reference||"",
+        row.source_publisher||row.publisher||row.source_authority||row.authority||row.exchange_name||row.exchange||"",
+        row.cin||row.CIN||row.candidate_CIN||row.candidate_cin||row.later_cin||row.new_cin||"",
+        row.isin||row.ISIN||row.old_isin||row.new_isin||row.later_isin||"",
+        row.bse_scrip_code||row.bse_scrip||"",row.nse_symbol||row.NSE_symbol||"",row.cse_scrip_code||"",
+        safeExternalUrl(rawUrl),
+        row.what_it_does_not_prove||row.what_this_record_does_not_prove||row.what_remains_unverified||row.limitations||"",
+        row.next_verification||row.next_research_step||row.next_check||row.conflict_or_gap||""
+      ];
+      lines.push(values);
+    });
+    const csv=lines.map(line=>line.map(csvCell).join(",")).join("\r\n")+"\r\n";
+    const blob=new Blob(["\ufeff",csv],{type:"text/csv;charset=utf-8"});
+    const url=URL.createObjectURL(blob),link=document.createElement("a");
+    link.href=url;link.download="varta-public-evidence-worksheet.csv";link.hidden=true;
+    document.body.appendChild(link);link.click();link.remove();URL.revokeObjectURL(url);
+  }
   function parseCSV(s){const rows=[];let row=[],field="",quoted=false;for(let i=0;i<s.length;i++){const c=s[i],n=s[i+1];if(quoted){if(c==='"'&&n==='"'){field+='"';i++;}else if(c==='"')quoted=false;else field+=c;}else if(c==='"')quoted=true;else if(c===","){row.push(field);field="";}else if(c==="\n"){row.push(field);rows.push(row);row=[];field="";}else if(c!=="\r")field+=c;}if(field||row.length){row.push(field);rows.push(row);}const headers=rows.shift()||[];return rows.filter(r=>r.some(v=>v!=="")).map(r=>Object.fromEntries(headers.map((h,i)=>[h,r[i]||""])));}
   async function load(src){
     try{
@@ -267,6 +348,11 @@
       +(secondaryUrl?'<p><a href="'+esc(secondaryUrl)+'" target="_blank" rel="noopener noreferrer">Open issuer/RTA claim instructions</a></p>':"")
       +'<p class="muted">Issuer-level evidence only; personal ownership and individual entitlement are not established.</p></article>';
   }
+  byId("evidenceTrack").addEventListener("change",applyEvidenceFilters);
+  byId("evidenceStatus").addEventListener("change",applyEvidenceFilters);
+  byId("evidencePagePrevious").addEventListener("click",()=>{if(currentPage>0){currentPage--;renderEvidencePage();}});
+  byId("evidencePageNext").addEventListener("click",()=>{if((currentPage+1)*evidencePageSize<currentFiltered.length){currentPage++;renderEvidencePage();}});
+  byId("exportEvidence").addEventListener("click",exportEvidenceWorksheet);
   byId("find").addEventListener("click",async()=>{
     byId("find").disabled=true;byId("find").setAttribute("aria-busy","true");
     const company=byId("company").value.trim().toLowerCase();
@@ -291,11 +377,13 @@
       const distinctIssuerKeys=new Set(found.map(x=>x.row.cin||x.row.CIN||x.row.candidate_CIN||x.row.candidate_cin||x.row.issuer_id||x.row.varta_id||"").filter(Boolean));
       const duplicateWarning=distinctIssuerKeys.size>1?" Multiple distinct issuer identities appear in these results; keep them separate and verify each source.":"";
       byId("resultSummary").textContent=found.length+" public issuer-level record(s) matched the company-name fields across "+available.length+" of "+loaded.length+" registers. "+(loaded.length-available.length? (loaded.length-available.length)+" register(s) were unavailable; coverage is partial. ":"")+(holder||variants||family||familyRelation!=="unknown"||address||certificateClue||byId("holdingType").value!=="unknown"||byId("holderStatus").value!=="unknown"?"Your personal clues were not transmitted or used for matching. ":"")+"A company-name match is a lead only."+duplicateWarning;
-      byId("results").innerHTML=found.slice(0,40).map(x=>renderCard(x.source,x.row,x.match,x.sourceRow)).join("");
+      currentFound=found;
+      byId("evidenceTrack").value="all";byId("evidenceStatus").value="all";
+      currentPage=0;applyEvidenceFilters();
       byId("noResults").hidden=found.length>0;
     }catch(e){byId("resultSummary").textContent="The public evidence registers could not all be loaded. Please retry later or use the official search links below. No personal clue was sent.";byId("noResults").hidden=false;byId("coveragePanel").hidden=false;byId("coverageSummary").textContent="Coverage unavailable: one or more public registers failed to load. No absence-of-holding conclusion is possible.";byId("coverageRows").innerHTML="<tr><td colspan='4'>Source register unavailable; retry later.</td></tr>";}finally{byId("find").disabled=false;byId("find").removeAttribute("aria-busy");}
   });
-  byId("clear").addEventListener("click",()=>{fields.forEach(id=>{if(byId(id).tagName==="SELECT")byId(id).selectedIndex=0;else byId(id).value="";});byId("resultsPanel").hidden=true;byId("coveragePanel").hidden=true;byId("coverageRows").innerHTML="";byId("results").innerHTML="";byId("privacyStatus").textContent="Clues cleared from this page. Nothing was saved."});
+  byId("clear").addEventListener("click",()=>{fields.forEach(id=>{if(byId(id).tagName==="SELECT")byId(id).selectedIndex=0;else byId(id).value="";});byId("resultsPanel").hidden=true;byId("coveragePanel").hidden=true;byId("coverageRows").innerHTML="";byId("results").innerHTML="";byId("evidenceNavigator").hidden=true;byId("evidencePagination").hidden=true;byId("evidenceFilterEmpty").hidden=true;currentFound=[];currentFiltered=[];currentPage=0;byId("privacyStatus").textContent="Clues cleared from this page. Nothing was saved."});
 })();
 </script>
 </body></html>
