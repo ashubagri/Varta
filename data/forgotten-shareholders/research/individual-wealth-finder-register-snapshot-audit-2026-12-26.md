@@ -77,6 +77,22 @@ The accompanying CSV carries forward, for each of the 39 registers, the prior so
 
 **Important:** this 26-Dec pass re-fetched the repository CSVs and checked their structure; it did **not** re-fetch all 39 external source URLs. Therefore the external source access results and recheck dates remain the prior recorded observations (mostly 22–23 Dec), not fresh 26-Dec confirmations. The audit does not upgrade any evidence status or assert that a source URL is live.
 
+## External primary-source spot checks — 26-Dec-2026
+
+A follow-on live URL spot check was performed on 10 source endpoints. Results are endpoint-specific and do not imply that every row-level URL in every register was revalidated.
+
+- **SEBI 1999 Vanishing Companies notice — accessible.** The page is dated 14-Sep-1999 and describes show-cause notices and an opportunity to respond; it is not a final fraud finding or proof of current status.
+- **MCA OGD RoC-wise Company Master resource — unsuitable endpoint today.** The URL resolves to a sandbox/demo page that says no records were found and warns that content may be incomplete or inaccurate. The previously recorded MCA dataset cutoff of 3-Nov-2023 must remain a separate historical metadata claim until the real downloadable resource is revalidated.
+- **MCA IEPF services — reader internal error.** Not classified as a dead URL; no new confirmation of current portal content.
+- **BSE 2017 and 2023 notice archive pages — reader internal errors.** Not classified as dead links; primary notice contents were not freshly confirmed in this spot check.
+- **CSE 217-company Rule 21(2)(b) notice — accessible as a six-page PDF scan.** Text extraction returned no lines, so pages 1–2 were visually inspected. Page 1 shows the CSE notice reference CSE/LD/15801/2023, date 23-Mar-2023 and the stated 217-company scope. Page 2 confirms serial 33 Chain Impex/scrip 13059 and serial 34 Chinar Exports/scrip 13179. The first page also visibly confirms serial 3 Abner Pharmaceuticals/scrip 11160, serial 23 Bharatpur Nutritional Products/scrip 14025 and serial 24 Bhutta Printing/scrip 12081. This does not verify all 217 rows or any holder's security continuity.
+- **SEBI RTA directory — accessible and current-dated.** It states registered intermediaries as on 25-Dec-2026 and 80 records. This verifies the provider directory is dynamic, but does not prove an issuer-specific RTA mandate.
+- **CDSL RTA list — reader internal error.** No new confirmation.
+- **NSE Scheme Document index — accessible page shell.** The Scheme Document section is visible, but no scheme rows/document records were extracted from the rendered page; underlying scheme/NCLT evidence remains necessary.
+- **SEBI 1999 debarment Annexure B — accessible, historical.** The page labels a 49-company Annexure B, but the browser cache is old (about 1.7 years); it cannot support a current compliance status.
+
+These outcomes are recorded per register in `external_url_status`. An internal error or reader limitation is not treated as proof that a URL is dead. An accessible page is not automatically treated as sufficient primary evidence for every row.
+
 ## Material findings requiring follow-up
 
 1. **Historical listing links and field alignment:** eight rows have prose/source descriptions rather than HTTP(S) values in `source_url`: HLE-0007 (VFS-0073), HLE-0022 (VFS-0086), HLE-0031 (VFS-0094), HLE-0032 (VFS-0095), HLE-0041 (VFS-0103), HLE-0042 (VFS-0104), HLE-0049 (VFS-0111) and HLE-0050 (VFS-0112). In several of these rows, actual URLs appear in `source_page_or_clause` or `source_title`, and date/evidence/status text appears shifted across later columns. Treat these eight records as field-alignment exceptions; do not use their current `source_url` cell as a link or automatically remap them without source-by-source review.
