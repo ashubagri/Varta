@@ -388,12 +388,12 @@ def main():
             pagination_csv = (
                 "record_id,issuer_name,record_type,financial_year,disclosure_date,dividend_year_or_period,"
                 "unpaid_amount,amount_unit,transfer_due_date,security_or_share_note,evidence_status,"
-                "source_title,source_url,review_note,cin\\n"
+                "source_title,source_url,review_note,cin\n"
                 + "".join(
                     f"PAG-{i:02d},Synthetic Pagination Issuer 839299 Limited,Public dividend disclosure,2025-26,"
                     f"2026-06-30,2025-26,1000,INR,2026-09-30,Public issuer record {i},Partial,"
                     f"Synthetic pagination source,https://example.com/source-{i},Synthetic public record,"
-                    f"L12345MH2020PLC000001\\n"
+                    f"L12345MH2020PLC000001\n"
                     for i in range(1, 26)
                 )
             )
@@ -414,7 +414,7 @@ def main():
             evidence_download = download_info.value
             with open(evidence_download.path(), encoding="utf-8-sig") as evidence_file:
                 evidence_csv = evidence_file.read()
-            assert evidence_csv.count("\\n") == 26, "Evidence worksheet must include all 25 matched public rows"
+            assert evidence_csv.count("\n") == 26, "Evidence worksheet must include all 25 matched public rows"
             for sentinel in sentinel_values.values():
                 assert sentinel.lower() not in evidence_csv.lower(), f"Private clue exported: {sentinel}"
             assert "Synthetic Pagination Issuer 839299 Limited" in evidence_csv
