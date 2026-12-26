@@ -619,7 +619,7 @@ class ForgottenShareholdersEvidenceTests(unittest.TestCase):
         self.assertIn("corporate-action-history.csv", page)
         self.assertIn("issuer-dividend-disclosures.csv", page)
         self.assertIn("company-name-successor-events.csv", page)
-        self.assertIn("not complete national coverage", page.lower())
+        self.assertIn("not a nationwide personal-investor search", page.lower())
 
 
     def test_entitlement_checker_searches_public_issuer_event_and_dividend_registers(self):
@@ -1292,6 +1292,7 @@ class ForgottenShareholdersEvidenceTests(unittest.TestCase):
             limits = row["limitations"].lower()
             self.assertTrue(
                 "historical roc statement only" in limits
+                or "historical liquidation statement" in limits
                 or "historical filing status" in limits
                 or "punctuation differs" in limits
                 or "preserve as unresolved" in limits
