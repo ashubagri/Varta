@@ -5,6 +5,7 @@ on:
 
 permissions:
   contents: write
+  pull-requests: write
 
 concurrency:
   group: varta-ogd-company-master-sync
@@ -18,8 +19,20 @@ jobs:
     env:
       DATA_GOV_IN_API_KEY: ${{ secrets.DATA_GOV_IN_API_KEY }}
     steps:
+      - name: Create least-privilege VARTA GitHub App token
+        id: app_token
+        uses: actions/create-github-app-token@fee1f7d63c2ff003460e3d139729b119787bc349
+        with:
+          app-id: ${{ secrets.VARTA_APP_ID }}
+          private-key: ${{ secrets.VARTA_APP_PRIVATE_KEY }}
+          owner: ${{ github.repository_owner }}
+          repositories: Varta
+          permission-contents: write
+          permission-pull-requests: write
       - name: Check out VARTA
         uses: actions/checkout@v4
+        with:
+          token: ${{ steps.app_token.outputs.token }}
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
@@ -70,26 +83,30 @@ jobs:
             echo ""
             echo "Candidates are discovery leads only. They do not prove CIN continuity, historical exchange admission, ISIN continuity, IEPF filing or shareholder entitlement."
           } >> "$GITHUB_STEP_SUMMARY"
-      - name: Commit CSE candidate checkpoint, including partial results
+      - name: Publish candidate checkpoint for review
         if: always()
+        env:
+          GH_TOKEN: ${{ steps.app_token.outputs.token }}
         run: |
           set -euo pipefail
-          candidate=data/forgotten-shareholders/cse-217-ogd-company-master-candidates.csv
+          candidate="data/forgotten-shareholders/cse-217-ogd-company-master-candidates.csv"
           if [ ! -f "$candidate" ]; then
-            echo "No candidate checkpoint was written; nothing to commit."
+            echo "No candidate checkpoint was written; no PR is needed."
+            exit 0
+          fi
+          git add "$candidate"
+          if git diff --cached --quiet; then
+            echo "Candidate checkpoint unchanged; no PR is needed."
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add "$candidate"
-          if git diff --cached --quiet; then
-            echo "CSE candidate checkpoint unchanged; no commit required."
-            exit 0
-          fi
-          git commit -m "Refresh CSE 217 MCA OGD candidate checkpoint"
-          git fetch origin main
-          git rebase origin/main
-          git push origin HEAD:main
+          git commit -m "Stage CSE 217 MCA OGD candidate checkpoint"
+          branch="automation/cse-ogd-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
+          git push origin "HEAD:refs/heads/$branch"
+          gh pr create --base main --head "$branch" \
+            --title "Review CSE 217 MCA OGD candidate checkpoint" \
+            --body "Automated candidate output from workflow run ${GITHUB_RUN_ID}. This is a review-only checkpoint; no direct write to main. Candidates are discovery leads, not proof of CIN continuity, historical exchange admission, ISIN continuity, IEPF filing or shareholder entitlement. Review source vintage, row counts and partial/failure status before merging."
       - name: Upload issuer candidate checkpoint
         if: always() && hashFiles('data/forgotten-shareholders/cse-217-ogd-company-master-candidates.csv') != ''
         uses: actions/upload-artifact@v4

@@ -62,7 +62,11 @@ class CSEOGDCandidateTests(unittest.TestCase):
         self.assertIn("secrets.DATA_GOV_IN_API_KEY", workflow)
         self.assertNotIn("echo $DATA_GOV_IN_API_KEY", workflow)
         self.assertIn("if: always()", workflow)
-        self.assertIn("Commit CSE candidate checkpoint, including partial results", workflow)
+        self.assertIn("Publish candidate checkpoint for review", workflow)
+        self.assertIn('git push origin "HEAD:refs/heads/$branch"', workflow)
+        self.assertIn("gh pr create --base main --head", workflow)
+        self.assertIn("steps.app_token.outputs.token", workflow)
+        self.assertNotIn("git push origin HEAD:main", workflow)
 
 if __name__ == "__main__":
     unittest.main()
