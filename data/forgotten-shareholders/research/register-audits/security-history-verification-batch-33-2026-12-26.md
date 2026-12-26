@@ -35,3 +35,13 @@
 ## Next
 
 Continue SEC-0011–SEC-0015. Inspect each underlying source; preserve access blockers and mismatches. For SEC-0006, resolve the Frontline scrip conflict through original BSE evidence before changing the identifier.
+
+## Security-history follow-up batch 34 — 26-Dec-2026
+- Re-examined existing SEC-0011 and SEC-0015 against current primary source pages; no records added or removed.
+- SEC-0011: MCA-hosted EES company list and MCA Defaulters List both directly show ACME SPINNERS LIMITED with CIN L01711KA1992PLC013218. A separate official MCA OGD candidate output reports U01711KA1992PLC013218 for the exact name. The two official observations remain a CONFLICT; no conversion date or certificate inferred. Sources: https://www.mca.gov.in/LLP/dca/EES_Companies_List/CompanyListA_F.pdf#page=35 and https://www.mca.gov.in/LLP/dca/Defaulters_List/CompanyListA_F.pdf#page=37. Retrieved/rechecked 2026-12-26.
+- SEC-0015: CSE profile for scrip 13069 reports initial listing 05-Aug-1995 and SUSPENDED; CSE company database reports 03-Aug-1995 and De-listed. The CSE notice dated 23-Mar-2023 includes scrip 13069 in its Rule 21(2)(b) list of 217 companies being delisted. Status/date discrepancies retained; notice inclusion is not an individually specified implementation date. Sources: https://www.cse-india.com/listi/company/420 ; https://www.cse-india.com/listi/database/390 ; https://www.cse-india.com/upload/cse_notice/NOTICE_FOR_217_DELISTED_COMPANIES.pdf#page=2. Retrieved/rechecked 2026-12-26.
+- SEC-0012: IDBI Direct page confirms BSE code 539692, ISIN Demat INE064T01018 and reports Interactive Financial Services Ltd → Ideaum Technologies Ltd dated 14-Feb-2017. This is a broker-published secondary record, not an ROC certificate or original exchange notice; legal name-change status remains unverified. https://idbidirect.in/Markets/CompanyInformation/Name-Change/Interactive_Fin ; retrieved 2026-12-26.
+- SEC-0013: BSE notice endpoint was inaccessible during this run. Existing scrip/effective-date observation remains attributed to the prior recorded BSE notice reference; no new document inspection or ISIN verification claimed.
+- SEC-0014: no primary BSE admission/delisting document retrieved; secondary scrip lead remains unverified.
+- Register structure retained: 139 data rows, 14 columns, 139 unique record IDs; changed IDs SEC-0011 and SEC-0015 only; zero insertions/deletions. No holder data or restricted attachments accessed.
+- Register commit: 22298b33e1ece38da5877a57d2371e906b5d80ca. Audit update follows. Branch remains isolated; main untouched. PR #161 remains Draft; exact-head CI to be checked after audit commit.
