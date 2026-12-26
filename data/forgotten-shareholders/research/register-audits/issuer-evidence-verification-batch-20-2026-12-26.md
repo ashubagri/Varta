@@ -2,7 +2,7 @@
 
 **Checked:** 26 December 2026 (IST)  
 **Baseline:** main `b87ffb76c5bc8c4f2848a637bf6fbb1029d0b499`; work remains on the dedicated verification branch.  
-**Scope:** Four existing issuer records. VFS-0096 is absent from the register and was not fabricated or added.
+**Scope:** Four existing issuer records. A later full-file re-scan found VFS-0096 present at the tail of the CSV; it is audited separately in batch 22. VFS-0105 remains absent and was not fabricated or added.
 
 ## Findings
 
@@ -37,10 +37,11 @@
 A full ID scan of the 136-row issuer register found:
 - 136 data rows and 136 unique VARTA IDs.
 - Highest observed ID is VFS-0137.
-- VFS-0096 and VFS-0105 are absent.
-- VFS-0137 is present, and the physical CSV row order is not a reliable proxy for VFS ID order.
+- VFS-0105 is absent.
+- VFS-0096 and VFS-0137 are present; VFS-0096 is reviewed in batch 22 and VFS-0137 is reserved for separate review.
+- The physical CSV row order is not a reliable proxy for VFS ID order.
 
-No missing row was invented, no ID was renumbered, and VFS-0137 was not merged into this batch. Reconcile the two absent IDs and the VFS-0137 record against the repository's authoritative source/history before asserting a continuous 001–136 sequence.
+No missing row was invented, no ID was renumbered, and VFS-0137 was not merged into this batch. Reconcile the absent VFS-0105 ID and the VFS-0137 record against the repository's authoritative source/history before asserting a continuous 001–136 sequence.
 
 ## Validation and acceptance
 
