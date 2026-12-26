@@ -196,7 +196,7 @@
   }
   function csvCell(value){
     let v=String(value==null?"":value);
-    if(/^[\\s]*[=+@-]/.test(v))v="\u0027"+v;
+    if(/^\s*[=+@-]/.test(v))v="\u0027"+v;
     return "\u0022"+v.replace(/\u0022/g, "\u0022\u0022")+"\u0022";
   }
   function exportEvidenceWorksheet(){
