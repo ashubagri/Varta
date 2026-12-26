@@ -2,7 +2,7 @@
 
 **Checked:** 26 December 2026 (IST)  
 **Baseline:** main `b87ffb76c5bc8c4f2848a637bf6fbb1029d0b499`; work remains on the dedicated verification branch.  
-**Scope:** Four existing issuer records. VFS-0105 is absent from the register and was not fabricated or added.
+**Scope:** Four existing issuer records. VFS-0105 is absent from the register and was not fabricated or added. A later full-file re-scan confirmed VFS-0096 is present at the tail of the CSV and it is audited separately in batch 22.
 
 ## Findings
 
@@ -39,7 +39,7 @@
 
 ## Register ID-integrity exception
 
-The register contains 136 data rows and 136 unique IDs, but the observed ID set is not contiguous: VFS-0096 and VFS-0105 are absent, while VFS-0137 is present. No missing rows or IDs were fabricated, and no IDs were renumbered. VFS-0137 remains a separate existing record to review after the 001–136 sequence.
+The register contains 136 data rows and 136 unique IDs, but the observed ID set is not contiguous: VFS-0105 is absent, while VFS-0137 is present. VFS-0096 is present in the current full-file snapshot and is audited in batch 22. No missing row was fabricated and no ID was renumbered. VFS-0137 remains a separate existing record to review after the 001–136 sequence.
 
 ## Validation and acceptance
 
