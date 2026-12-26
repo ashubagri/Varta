@@ -577,3 +577,21 @@ A fresh structured review of the current inventory and dependency graph found:
 No public data, application behaviour, crawler policy, print/save function or accessibility control was changed. No S1/C1 exposure was confirmed by this bounded eight-file scan. The historical Run 03 S1 alert remains unresolved pending recovery of its exact path.
 
 The inventory and graph are still partial. Do not describe this audit as exhaustive or legally reviewed.
+
+## 10. Run 11 — commercial prospect file inspection and live-state correction
+
+**Reviewed:** 26 December 2026 (Asia/Kolkata).  
+**Main:** `b87ffb76c5bc8c4f2848a637bf6fbb1029d0b499`; recursive tree `1f75698cf0a629d1f157a349e695d537f001a12e`, 499 entries / 480 blobs, not truncated.  
+**PR #158 live head at inspection:** `b1756f355886ddcd67185ea32533302c0522003b`; base is the exact current main; comparison 97 ahead / 0 behind; GitHub reported mergeable=true and Draft=true. The Run 23 handoff's header records `ad2395a80abbc712cd8785c3a7bad3b6c3b5c8f9` as PR head, but that is the parent of the actual PR head, not the live head. Correct future handoffs from the live PR metadata.
+
+### Commercial prospect research file
+
+Inspected `data/forgotten-shareholders/commercial/first-25-prospect-research-list.md` (main blob `432f53a2ef189436c1717d4f585f926ce608e8f3`, 9,841 bytes). The file contains 25 prospect entries, outreach rationale/priority sequencing and eight contact-email fields. The eight email domains include free/public-mail providers. The table context identifies organisations, not named natural-person recipients; individual identity, consent and publication basis are not established. No phone, PAN-like, Aadhaar-like, bank-account, private-key or GitHub-token pattern was detected in this file. Do not reproduce email values in public audit or handoff.
+
+**Classification:** R1 — unpublished commercial prospect research and prioritisation. This is a confirmed public exposure of internal targeting/outreach strategy and contact-route data. It is not classified as confirmed S1 because the inspected context does not establish that the addresses identify named natural persons. Treat contact linkage and consent as unresolved and require privacy review. No source licence/permission to republish the prospect compilation or contact details was established.
+
+No application-code consumer was found in the targeted code search. The Markdown file remains directly retrievable from the public repository/raw URL. No file was moved, deleted, redacted or access-restricted. Inventory row added with exact blob, size, URL, bounded scan, decision and rollback reference.
+
+### Scope limitation
+
+This is a bounded file-level result. It does not clear the remaining claimant/case-adjacent research, Git history, forks, caches, Actions artifacts or external mirrors. The historical Run 03 S1 alert remains unresolved until its original exact path is recovered. No S1/C1 exposure is newly confirmed by this inspection.
