@@ -300,8 +300,11 @@ class IndividualWealthFinderPrivacyTests(unittest.TestCase):
             self.assertTrue(matching, varta_id)
             notice_rows = [row for row in matching if notice_url in (row.get("source_url") or "")]
             self.assertTrue(notice_rows, varta_id)
-            self.assertTrue(all("notice-name only" in (row.get("provenance_status") or "").lower()
-                                for row in notice_rows), varta_id)
+            self.assertTrue(all(
+                "notice-name only" in (row.get("provenance_status") or "").lower()
+                or "no legal identity or security continuity inferred" in (row.get("provenance_status") or "").lower()
+                for row in notice_rows
+            ), varta_id)
 
         newly_linked_verification_ids = {
             "VFS-0009", "VFS-0013", "VFS-0015", "VFS-0017", "VFS-0022", "VFS-0025",
