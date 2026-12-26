@@ -1095,7 +1095,8 @@ class ForgottenShareholdersEvidenceTests(unittest.TestCase):
         by_id = {row["record_id"]: row for row in rows}
         self.assertEqual(by_id["DIV-0044"]["issuer_name"], "ACC LIMITED")
         self.assertIn("not evidence", by_id["DIV-0044"]["security_or_share_note"].lower())
-        self.assertEqual(by_id["DIV-0045"]["unpaid_amount"], "3414704.55")
+        self.assertEqual(by_id["DIV-0045"]["unpaid_amount"], "")
+        self.assertIn("WITHDRAWN", by_id["DIV-0045"]["security_or_share_note"])
         self.assertIn("shares transferred are reported separately", by_id["DIV-0045"]["security_or_share_note"].lower())
         self.assertEqual(by_id["DIV-0046"]["issuer_name"], "INFOSYS LIMITED")
         self.assertIn("14,35,117 Infosys shares held by IEPF", by_id["DIV-0046"]["security_or_share_note"])
