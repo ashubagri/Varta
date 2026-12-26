@@ -595,3 +595,41 @@ No application-code consumer was found in the targeted code search. The Markdown
 ### Scope limitation
 
 This is a bounded file-level result. It does not clear the remaining claimant/case-adjacent research, Git history, forks, caches, Actions artifacts or external mirrors. The historical Run 03 S1 alert remains unresolved until its original exact path is recovered. No S1/C1 exposure is newly confirmed by this inspection.
+
+
+## Run 27 — urgent inventory coverage reconciliation (26 December 2026)
+
+**Reviewed main:** `b87ffb76c5bc8c4f2848a637bf6fbb1029d0b499`.  
+**Reviewed PR head before this audit update:** `9be322bbbd1e063a811f1ab792f2b9f4e59043ad`.
+
+A deterministic path comparison was performed between the complete, non-truncated main tree and the current 61-row public asset inventory.
+
+- The main tree contains 232 files under `data/forgotten-shareholders/` with `.csv`, `.json`, `.md` or `.txt` extensions.
+- The inventory contains 61 unique paths.
+- 173 of those 232 data-directory files are not represented in the inventory.
+- This is a coverage gap, not a finding that all 173 files contain sensitive data. Many are handoffs, protocols, templates or research notes and require classification rather than automatic restriction.
+- The inventory also contains two entries outside this exact extension/path subset; therefore the arithmetic is a scoped reconciliation, not a complete count of every inventory row against every tracked blob.
+
+### Bounded content inspection
+
+The following 14 main-branch files were fetched and scanned for common email, PAN-like, Aadhaar-like, Indian mobile-number, long numeric and common GitHub/AWS/private-key patterns:
+
+- Five case-intelligence operating-model/schema/template/security-design files.
+- CSE 217 issuer research queue and MCA OGD candidate output.
+- Issuer verification, security-history, year-coverage, dividend-disclosure, RTA contact-directory and identity-evidence registers.
+- IEPF issuer filing index.
+
+No PAN-like, Aadhaar-like, private-key or common GitHub/AWS credential marker was detected in these 14 files. Pattern counts for long numbers and phone-like strings include likely financial/issuer identifiers and require semantic review; they are not confirmed personal-data findings. One email-pattern match in the issuer-year coverage register appears in a corporate research row; its role and publication basis require field-level review before any privacy clearance. The RTA directory contains public contact fields, but official source/provenance and contact accuracy remain separate review questions.
+
+The case-intelligence files inspected are operating model, schema, blank dossier template, synthetic example ledger and security architecture; they are not populated claimant dossiers. This does not clear other case-adjacent files, the complete repository, Git history, forks, mirrors, caches or Actions artifacts.
+
+### Required correction to project status
+
+The prior 61-row inventory must not be described as a complete file-by-file inventory. The next substantial batch must classify the 173 missing data-directory paths and then reconcile the remaining tracked public assets. No file access was changed and no data was moved, deleted or rewritten.
+
+### Immediate next actions
+
+1. Prioritise all 173 missing data-directory paths by actual content, beginning with case/claimant-adjacent and public-downloadable registers.
+2. Add inventory rows only after the corresponding file is actually inspected; label uninspected items explicitly as pending rather than inferring their contents from filenames.
+3. Resolve the historical Run 03 S1 alert through repository history/object evidence.
+4. Complete consumer mapping and selective-response prototype work; do not treat inventory completion alone as protection acceptance.
