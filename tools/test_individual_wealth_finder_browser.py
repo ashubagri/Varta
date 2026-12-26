@@ -375,6 +375,50 @@ def main():
             guidance_text = page.locator("#language-guidance").inner_text().lower()
             assert "radico khaitan" not in guidance_text and "abhishek cements" not in guidance_text
 
+            # Evidence navigator filters by research track and status without merging distinct issuers.
+            page.locator("#evidenceTrack").select_option("dividends-iepf")
+            page.locator("#evidenceStatus").select_option("Conflicting")
+            assert page.locator("#results article.result").count() == 1
+            assert "Showing 1–1 of 1 filtered evidence records" in page.locator("#evidencePageStatus").inner_text()
+            page.locator("#evidenceTrack").select_option("all")
+            page.locator("#evidenceStatus").select_option("all")
+            assert page.locator("#results article.result").count() == 2
+
+            # More than one page of evidence must be reachable; export contains public evidence only.
+            pagination_csv = (
+                "record_id,issuer_name,record_type,financial_year,disclosure_date,dividend_year_or_period,"
+                "unpaid_amount,amount_unit,transfer_due_date,security_or_share_note,evidence_status,"
+                "source_title,source_url,review_note,cin\\n"
+                + "".join(
+                    f"PAG-{i:02d},Synthetic Pagination Issuer 839299 Limited,Public dividend disclosure,2025-26,"
+                    f"2026-06-30,2025-26,1000,INR,2026-09-30,Public issuer record {i},Partial,"
+                    f"Synthetic pagination source,https://example.com/source-{i},Synthetic public record,"
+                    f"L12345MH2020PLC000001\\n"
+                    for i in range(1, 26)
+                )
+            )
+            page.route("**/issuer-dividend-disclosures.csv", lambda route: route.fulfill(
+                status=200, content_type="text/csv", body=pagination_csv
+            ))
+            page.locator("#company").fill("Synthetic Pagination Issuer 839299 Limited")
+            page.locator("#find").click()
+            page.wait_for_function("document.querySelector('#resultSummary').textContent.includes('25 public issuer-level record(s) matched')", timeout=30000)
+            assert page.locator("#results article.result").count() == 20, "First page must show 20 records"
+            assert "1–20 of 25" in page.locator("#evidencePageStatus").inner_text()
+            assert not page.locator("#evidencePageNext").is_disabled()
+            page.locator("#evidencePageNext").click()
+            assert page.locator("#results article.result").count() == 5, "Second page must expose the remaining five records"
+            assert "21–25 of 25" in page.locator("#evidencePageStatus").inner_text()
+            with page.expect_download() as download_info:
+                page.locator("#exportEvidence").click()
+            evidence_download = download_info.value
+            with open(evidence_download.path(), encoding="utf-8-sig") as evidence_file:
+                evidence_csv = evidence_file.read()
+            assert evidence_csv.count("\\n") == 26, "Evidence worksheet must include all 25 matched public rows"
+            for sentinel in sentinel_values.values():
+                assert sentinel.lower() not in evidence_csv.lower(), f"Private clue exported: {sentinel}"
+            assert "Synthetic Pagination Issuer 839299 Limited" in evidence_csv
+            assert "https://example.com/source-1" in evidence_csv
             # Clear removes all clue values and closes the results panel.
             page.locator("#clear").click()
             for field in sentinel_values:
