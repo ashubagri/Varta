@@ -65,7 +65,7 @@
     <div><label for="evidenceStatus">Evidence status</label><select id="evidenceStatus"><option value="all">All evidence statuses</option><option value="Verified">Verified</option><option value="Partial">Partial</option><option value="Conflicting">Conflicting</option><option value="Unresolved">Unresolved</option><option value="Restricted / inaccessible">Restricted / inaccessible</option><option value="Not checked">Not checked</option></select></div>
   </div>
   <p id="researchPath" class="safe" role="status" aria-live="polite"></p>
-  <div class="toolbar" aria-label="Evidence worksheet controls"><p id="evidencePageStatus" class="muted" aria-live="polite"></p><button id="exportEvidence" type="button" class="secondary">Download filtered evidence as CSV</button></div>
+  <div class="toolbar" aria-label="Evidence worksheet controls"><p id="evidencePageStatus" class="muted" aria-live="polite"></p><button id="exportEvidence" type="button" class="secondary">Download filtered evidence as CSV</button></div><p class="muted">The worksheet contains only matched public issuer evidence, source references and verification gaps. Personal clues entered above are never included.</p>
 </div>
 <div id="results" class="results" aria-label="Public issuer evidence results"></div>
 <div id="evidencePagination" class="toolbar" hidden><button id="evidencePagePrevious" type="button" class="secondary">Previous results</button><button id="evidencePageNext" type="button" class="secondary">Next results</button></div>
@@ -168,7 +168,7 @@
     if(/dividend|iepf|suspense/.test(value))return "dividends-iepf";
     if(/rta|issuer-year|filing index/.test(value))return "issuer-rta";
     if(/delisting|listing|exchange|sebi|cse|bse|nse/.test(value))return "exchange-history";
-    if(/identity|alias|successor|corporate action|company legal-history|security history/.test(value))return "identity-actions";
+    if(/identity|alias|successor|corporate action|company legal-history|security history|company-master/.test(value))return "identity-actions";
     return "other";
   }
   const evidenceTrackLabels={"identity-actions":"Identity & corporate actions","dividends-iepf":"Dividends & IEPF","exchange-history":"Exchange & listing history","issuer-rta":"Issuer, RTA & filing records","other":"Other public evidence"};
@@ -357,7 +357,7 @@
     byId("find").disabled=true;byId("find").setAttribute("aria-busy","true");
     const company=byId("company").value.trim().toLowerCase();
     const holder=byId("holderName").value.trim(),variants=byId("nameVariants").value.trim(),family=byId("familyName").value.trim(),familyRelation=byId("familyRelation").value,address=byId("oldAddress").value.trim(),certificateClue=byId("certificateClue").value.trim();
-    byId("resultsPanel").hidden=false;byId("results").innerHTML="";byId("noResults").hidden=true;
+    byId("resultsPanel").hidden=false;byId("results").innerHTML="";byId("noResults").hidden=true;currentFound=[];currentFiltered=[];currentPage=0;byId("evidenceNavigator").hidden=true;byId("evidencePagination").hidden=true;byId("evidenceFilterEmpty").hidden=true;
     if(!company){
       byId("resultSummary").textContent="No company clue entered. VARTA cannot perform a private nationwide investor-name search. Use the official personal-search links below; your name clues remain only in this tab.";
       byId("noResults").hidden=false;byId("find").disabled=false;byId("find").removeAttribute("aria-busy");return;
