@@ -25,12 +25,14 @@ Existing configured record NAME-0004 only. No new issuer cohort or event ID was 
 
 ## Structural validation
 - Before: 14 data rows, 19 columns, 14 unique event IDs.
-- After: to be confirmed from the committed branch file after audit commit.
+- After: 14 data rows, 19 columns, 14 unique event IDs; changed ID set versus main: NAME-0004 only. No duplicate keys, insertions or deletions.
 - Expected changed ID set: NAME-0004 only.
 
 ## Repository safety
 - Main baseline before work: bd012745047c529006a6ddcc92ec378c5cb03a49.
 - Verification branch before register update: 56ad8eac76f6876b6ebfaed7ea336cd86a88410a.
 - Register commit: 588263a2f55dea2c95779e723c41eece74853266.
+- Audit commit: 7fe7ea6356f3e0cb11231292e39aa0a67b0abb7b.
+- Main remained bd012745047c529006a6ddcc92ec378c5cb03a49; after the two commits, the branch compares 89 commits ahead and 1 behind main. The PR remains open and Draft.
 - Main was not modified. No merge, rebase, force-push, deletion or deployment.
-- Exact-head CI must be checked after the final audit commit; no test result is claimed by this note.
+- Exact-head CI lookup after the audit commit: VARTA site checks run 52007494396 is in progress; push-triggered GitLab mirror run 52007488869 is queued; no pull_request run was returned. No test pass is claimed.
