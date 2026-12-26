@@ -34,8 +34,6 @@
    https://nsdl.co.in/downloadables/NSDL-Updates/NSDL%20Update%20-%20June%2019.pdf#page=5
 9. **Issuer-originated BSE filing**, 30-May-2018, Ganesh Foundry & Castings Limited. Submitted to BSE and signed by the company; identifies BSE scrip 513448 and CIN L27106BR1988PLC003002. This confirms those identifiers as stated in the filing on that date, not the later BSE compulsory-delisting date.  
    https://bsmedia.business-standard.com/_media/bs/data/announcements/bse/30052018/fb8e115a-5f95-46e4-b105-978bcadb9e6e.pdf
-10. **SEBI — ISIN directory, D**. Lists DHAR? (not relevant to this batch). No SEBI ISIN mapping is adopted for Elite, Epic or Gemini in this pass.
-
 ## Register corrections made
 
 - **VFS-0117–0118:** added direct CSE database and 2023 notice evidence; no CIN/ISIN inferred.
