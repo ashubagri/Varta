@@ -1,0 +1,48 @@
+# Individual Wealth Finder — consolidated acceptance evidence register
+
+**Register date:** 27 December 2026 (IST)  
+**Repository:** `ashubagri/Varta`  
+**Baseline main SHA:** `bd012745047c529006a6ddcc92ec378c5cb03a49`  
+**Status:** Working evidence ledger; **not an acceptance declaration**.  
+**Companion CSV:** `individual-wealth-finder-consolidated-acceptance-evidence-register-2026-12-27.csv`
+
+## Purpose
+
+This ledger is the single work-control index for the six remaining Finder acceptance areas. Each CSV row represents one discrete register/source, test, conflict, independent review or indexing action. It points to prior evidence, records what that evidence actually proves, and specifies the next action. Update the existing row when the same item is rechecked; create a new row only for a genuinely new source/test/conflict. Never create a duplicate work item simply because it appears in another PR or report.
+
+## Snapshot and evidence anchors
+
+- Current main: `bd012745047c529006a6ddcc92ec378c5cb03a49` (verified 27-Dec-2026).
+- PR #168 — [39-register snapshot/provenance audit](https://github.com/ashubagri/Varta/pull/168), head `36b55584b6c602d1760d4a733d38078f2056560f`, based on current main. Structural result: 39/39 files fetched and parsed; 2,859 mixed-grain rows; zero exact duplicate full rows within each file; 2,065 row observations have syntactically valid HTTP(S) URL fields; 12 malformed URL-field cells across two registers. URL presence is not live-source validation.
+- PR #161 — [issuer evidence verification batches](https://github.com/ashubagri/Varta/pull/161), head `a1f5279611a54f58ddea57a78d898a7d71395436`, based on older main `b87ffb76c5bc8c4f2848a637bf6fbb1029d0b499`; 136/136 existing issuer-verification rows reviewed, but security-history, successor/name events, IEPF filings, RTA evidence and annual-report coverage remain. Branch/base divergence must be reconciled before integration.
+- PR #167 — [Finder evidence navigator](https://github.com/ashubagri/Varta/pull/167), head `02a3b23299a230828fbfe1e74e91187d7368737c`, based on current main; exact-head workflow `51930711716` passed its stated CI/browser suite. It is Draft and not deployed.
+- Prior [21-Dec acceptance report](https://github.com/ashubagri/Varta/blob/main/data/forgotten-shareholders/research/individual-wealth-finder-final-acceptance-report-2026-12-21.md) records deployment/live browser PASS for older SHA `0589518f4685e08daa7021934f2deff49482014a`, but expressly withholds full acceptance because provenance, lineage and independent review are incomplete. Those results do not automatically pass current main.
+
+## How to use the register
+
+- **PASS** means the exact scoped test was run on the exact stated SHA and evidence is linked.
+- **PARTIAL** means some structural or bounded checks passed but the whole criterion is not met.
+- **OPEN** means work is required; no completion claim.
+- **BLOCKED** means a specific dependency currently prevents execution.
+- **NOT STARTED** means no qualifying evidence of the requested work.
+- **CONFLICT** is not a success/failure label; conflicts remain unresolved until primary evidence decides them.
+- Freshness and provenance are separate columns. A retrieval date alone does not prove a source is authoritative; a URL alone does not prove that it resolves or supports a row.
+- Keep historical event date, source publication date, source data cutoff, retrieval date and VARTA review date distinct.
+- Preserve source errors as access outcomes; a browser-reader internal error is not a dead-link finding.
+- Do not infer legal identity, successor security, ownership, entitlement, current listing status or investor holdings from name similarity, a candidate CIN/ISIN, a notice cohort or an index entry.
+- Do not add personal investor clues or restricted records to this public register.
+
+## Known high-priority work queues
+
+1. Annual-report coverage: 352 rows; prior audited state 331 unchecked, 5 access-restricted, 16 reviewed; 336 rows lacked a document URL in the prior audit. Recount on the chosen exact baseline before starting a new batch.
+2. Issuer/RTA routing: 71 mixed contact/mandate rows; only 3 URL-bearing; 68 historical-name routes still need current issuer-specific RTA confirmation. Provider directories are not issuer mandates.
+3. IEPF filing evidence: 164 form-status rows across 82 VFS IDs; original issuer-specific IEPF-2/IEPF-4 filing receipts remain unverified.
+4. Historical listing/security: eight malformed URL-field cells in `historical-listing-evidence.csv`; preserve rather than auto-remap. CSE 217-company notice has only bounded visual inspection to date.
+5. OGD company-master candidate sources: sandbox/demo endpoint is not reliable current company evidence; underlying dataset cutoff remains 2023-11-03 despite later catalogue update.
+6. Conflicts listed individually in the CSV include ACC former-name discrepancy, Frontline scrip mismatch, CIN-prefix conflict, CSE listing date/status discrepancy, Hi-Tech/Gujarat Winding legal history, Suven/Cohance certified ROC gap, Naisargik ISIN, Interactive Financial security lifecycle, Infosys historic ISIN chain, SecUR/Suumaya chronology, Ganesh Foundry BSE orders and VFS-0105 ID integrity.
+
+## Acceptance rule
+
+The Finder remains **not fully accepted** until the exact current accepted main SHA has a verified Pages deployment and live desktop/mobile test; all 39 registers have row-level source freshness/provenance dispositions; historical issuer/successor-security conflicts are resolved or explicitly quarantined with a justified disposition; independent privacy, false-positive and accessibility reviews are documented; and a final report is published. Google indexing requests are tracked separately and may be made only after live eligibility checks; a submitted request is not proof of indexing.
+
+No merge, deployment, main write or production change is authorised by this register. Existing Draft PRs remain separate workstreams until their base/head divergence and evidence are reconciled.
