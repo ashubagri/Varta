@@ -54,3 +54,14 @@ A retrospective audit note now preserves Runs 9–11, researched on 26-Dec but n
 **Correction:** SEC-0065–SEC-0069 were already present in the 26-Dec main snapshot. The prior-session record does not establish that they were newly researched yesterday. The earlier assistant attribution was unsupported and is corrected in REC-01.
 
 The register now contains 125 unique item IDs (79 original + 27 security-history assessments + 1 correction + 18 fresh source rechecks). The 39-register provenance status remains PARTIAL: targeted source rechecks do not substitute for full row-level source retrieval across all 39 registers.
+
+## Live page and Google Search Console recheck — 27-Dec-2026
+
+- Static fetch of `individual-wealth-finder.html` and `forgotten-shareholders.html` returned page content; both declared canonicals match the requested URLs, robots directive is `index,follow`, and the Finder includes a responsive viewport declaration. This is not an interactive browser test and does not independently prove which SHA GitHub Pages deployed.
+- Google Search Console URL Inspection through the connected property reports:
+  - Individual Wealth Finder: **Submitted and indexed**, successful fetch, Google canonical matches user canonical; last crawl 22-Dec-2026.
+  - Forgotten Shareholders hub: **Submitted and indexed**, successful fetch, Google canonical matches user canonical; last crawl 18-Dec-2026.
+  - Five English guides — `forgotten-shareholder-search-guide.html`, `forgotten-shares-inherited-family.html`, `old-physical-share-certificates.html`, `company-name-change-merger-old-shares.html`, `unclaimed-dividend-iepf-search.html` — each report **URL is unknown to Google**.
+- The Search Console connector available here is read-only for URL Inspection; it has no request-indexing action. TinyFish wallet remains `-$0.424`, so the dynamic browser request path cannot start. **No new indexing request was submitted.**
+- These findings are recorded in CSV item SRC-29 and update IDX-01/IDX-03. The live desktop/mobile interactive acceptance test remains open.
+
