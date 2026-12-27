@@ -69,3 +69,13 @@ The register now contains 125 unique item IDs (79 original + 27 security-history
 ## Exact-main Pages deployment gate — verified
 
 GitHub Actions Pages build/deployment run **51927798790** completed successfully on exact main SHA `bd012745047c529006a6ddcc92ec378c5cb03a49` on 26-Dec-2026. On 27-Dec, static live fetches of the Finder and Forgotten Shareholders hub returned content; the requested URLs match declared canonical URLs, robots is `index,follow`, and responsive viewport metadata is present. **TST-01 is now PASS** for exact-main deployment and static live reachability. It does not pass TST-02/TST-03: interactive desktop/mobile browser acceptance remains open.
+
+## CI browser regression and independent-review packet — 27-Dec-2026
+
+GitHub Actions [run 52055392499](https://github.com/ashubagri/Varta/actions/runs/52055392499) completed SUCCESS on PR #169 head `e33452575744e88c27c2de5c81cb5f9d6330e5e0`. The workflow passed HTML/local-link checks, sitemap validation, browser dependency installation, mobile/tablet checks and the Finder privacy/failure-state Playwright test.
+
+The Playwright script starts a **local HTTP server** from the checked-out repository. It is not a live GitHub Pages browser session. It tests 360/390/768/1280/1366px, 14 synthetic scenarios, personal clue non-leakage into URL/request body/localStorage/sessionStorage, no-result/partial-source failure/clear states, labels, skip link, landmarks, focus, live regions and contrast. The Python unit-test step is configured `continue-on-error` due known baseline failures; the workflow's overall success is not a clean unit-suite pass.
+
+TST-02 and TST-03 are PARTIAL for local PR-checkout browser testing; live published desktop/mobile interaction remains outstanding. TST-06 is PASS for automated local CI regression only.
+
+A reviewer packet is prepared at `data/forgotten-shareholders/research/independent-review-handoff-2026-12-27.md`. It defines separate privacy, false-positive and accessibility scopes, synthetic-only data rules, evidence requirements, reviewer independence declarations, sign-off template and fail-closed acceptance rules. No independent review is claimed to have occurred.
