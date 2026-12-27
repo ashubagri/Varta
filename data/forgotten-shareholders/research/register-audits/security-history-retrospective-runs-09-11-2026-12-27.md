@@ -99,3 +99,12 @@ Official CSE/SEBI source pages were fetched again on 27-Dec-2026. These checks c
 5. MCA public-notice and historical-company-list URLs attempted earlier returned HTTP 403; this is an access block, not proof that records do not exist.
 
 The consolidated CSV adds 16 source recheck rows (SRC-11–SRC-26) and updates freshness fields on 19 existing SEC assessment rows where the corresponding source was re-fetched. No main-branch register was changed.
+
+## Original PDF visual checks — 27-Dec-2026
+
+Two primary PDFs were visually inspected after the HTML/text fetch returned no readable PDF lines:
+
+1. **CSE notice CSE/LD/15801/2023**, dated 23-Mar-2023, six pages. Page 1 (PDF page 1) and page 2 (PDF page 2) visually confirm the notice states 217 companies are being delisted under SCRR Rule 21(2)(b), and identify the serial/scrip/name combinations recorded in SRC-27, including SEC-0021–0027, SEC-0038, SEC-0041, SEC-0043, SEC-0045, SEC-0046, SEC-0048, SEC-0050–SEC-0057 and the pre-existing SEC-0065–SEC-0069 rows. This is notice inclusion evidence only; it does not prove individual implementation/effective dates, current legal status, ISIN continuity or entitlement.
+2. **SEBI Completion of Recovery Certificate 4382/2021 against Ankit Yarns Limited**, dated 07-Dec-2026. The original PDF states the recovery certificate was drawn on 17-Dec-2021 for Rs.6,14,699 plus interest/costs in a SCORES authentication/investor-grievance matter; because the amount due was paid, the certificate was completed on 07-Dec-2026. This does not prove every investor complaint is resolved or trading has resumed.
+
+The consolidated CSV adds SRC-27 and SRC-28 and updates SEC-0022's freshness/provenance fields. The CSE PDF check is limited to the first two pages; the remaining pages and all 217 entries were not inspected.
