@@ -98,4 +98,4 @@ Official CSE/SEBI source pages were fetched again on 27-Dec-2026. These checks c
 4. MCA CIN/current status, BSE/DSE crosswalks, NSDL/CDSL lifecycle, issuer-specific RTA mandate and investor entitlement remain separate checks.
 5. MCA public-notice and historical-company-list URLs attempted earlier returned HTTP 403; this is an access block, not proof that records do not exist.
 
-The consolidated CSV adds 16 source recheck rows (SRC-11–SRC-26) and updates freshness fields on 18 existing SEC assessment rows where the corresponding source was re-fetched. No main-branch register was changed.
+The consolidated CSV adds 16 source recheck rows (SRC-11–SRC-26) and updates freshness fields on 19 existing SEC assessment rows where the corresponding source was re-fetched. No main-branch register was changed.
