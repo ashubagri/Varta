@@ -63,3 +63,39 @@ The earlier assistant status message incorrectly said yesterday's five new sourc
 3. For each future batch, record exact register blob SHA, changed IDs, row/column counts, unique IDs, insertions/deletions and exact-head CI.
 4. Runs 7/8 (Batches 34/35) and Run 13 (Batch 37, SEC-0080/0081) already have separate commits on the verification branch; do not recreate them.
 5. PR #161 still requires base/head reconciliation before integration. No main write, merge or deployment is authorised here.
+
+## Fresh primary-source retrievals — 27-Dec-2026
+
+Official CSE/SEBI source pages were fetched again on 27-Dec-2026. These checks confirm only what the page text states; they do not prove legal identity continuity, operative delisting, dissolution, ownership or entitlement.
+
+### CSE and SEBI rechecks for SEC-0021–SEC-0027
+
+- CSE profile `/listi/company/100`: Anand Cotspin scrip 11095, listing 21-Aug-1994, SUSPENDED.
+- CSE database `/listi/database/100`: Anand Cotspin scrip 011095, listing 19-Aug-1994, De-listed. Conflict reconfirmed, not resolved. CSE's profile notes data was collated under a SEBI directive dated 04-Feb-2014; retrieval date is not the source's underlying data date.
+- CSE database `/listi/database/110`: Arihant Thermoware scrip 011274, listing 28-Sep-1994, De-listed.
+- CSE profile `/listi/company/160`: ASEAN 11139 (10-Jul-1996, SUSPENDED); Asha Agro 11107 (28-Sep-1993, SUSPENDED); Ashok Fashions 11044 (19-Dec-1992, SUSPENDED).
+- CSE database `/listi/database/170`: ASEAN 11139 (08-Jul-1996, De-listed); Asha 11107 (28-Sep-1993, De-listed); Ashok 11044 (17-Dec-1992, De-listed). ASEAN and Ashok conflicts remain.
+- SEBI ISIN directory `isin_a.html`: active fully-paid entries returned for Anand INE532301012; Ankit INE002101017; Arihant INE006601012; ASEAN INE403501013; Asha INE009401014; Ashok INE010501018. These are separate ISIN observations; no CSE scrip or old physical certificate crosswalk is established. The retrieved directory text exposed no publication date.
+
+### CSE database rechecks for SEC-0038–SEC-0057
+
+- `/listi/database/250`: Bemco Jacks 012153, listing 13-Nov-1986, De-listed.
+- `/listi/database/290`: Best Boards 012158 (26-Feb-1988); Bharatpur Nutritional 014025 (26-Feb-1997); Bhutta Printing 012081 (06-May-1994); Bhuvan Tripura 012053 (20-Jan-1995); all De-listed.
+- `/listi/database/310`: repeated Bhutta/Bhuvan entries; not independent corroboration.
+- `/listi/database/340`: Bonanza Pharmaceuticals 012021 (26-Feb-1997); Boss Technologies 012218 (26-Feb-1997); Brother Floratech India 012115 (02-Sep-1996); all De-listed.
+- `/listi/database/350`: repeated Bonanza/Boss/Brother entries.
+- `/listi/database/370`: Carbon Composites India 013050 (05-Apr-1993); Cauvery Software Engineering System 013076 (08-Sep-1993); Cawnpore Sugar Works 013020 (26-Feb-1997); all De-listed.
+- `/listi/database/390`: repeated Carbon/Cauvery/Cawnpore entries.
+- `/listi/database/400`: Cawnpore 013020; Chain Impex 013059 (05-Feb-1994); Chinar Exports 013179 (16-Jun-1994); all De-listed.
+- `/listi/database/410`: repeated Chain/Chinar entries.
+- `/listi/database/420`: Chinar Exports 013179, listing 16-Jun-1994, De-listed.
+
+### Remaining limits
+
+1. These CSE pages are database/profile observations, not original operative delisting orders.
+2. Anand, ASEAN, Ashok, Cawnpore, Chain and Chinar profile/database discrepancies remain open. Database-side values are freshly re-observed; no conflict is auto-resolved.
+3. Active SEBI ISIN directory entries are separate evidence. No CSE scrip/ISIN/physical-certificate equivalence is inferred.
+4. MCA CIN/current status, BSE/DSE crosswalks, NSDL/CDSL lifecycle, issuer-specific RTA mandate and investor entitlement remain separate checks.
+5. MCA public-notice and historical-company-list URLs attempted earlier returned HTTP 403; this is an access block, not proof that records do not exist.
+
+The consolidated CSV adds 16 source recheck rows (SRC-11–SRC-26) and updates freshness fields on 18 existing SEC assessment rows where the corresponding source was re-fetched. No main-branch register was changed.
