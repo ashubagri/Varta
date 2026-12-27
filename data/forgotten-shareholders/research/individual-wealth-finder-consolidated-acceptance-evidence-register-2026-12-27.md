@@ -46,3 +46,11 @@ This ledger is the single work-control index for the six remaining Finder accept
 The Finder remains **not fully accepted** until the exact current accepted main SHA has a verified Pages deployment and live desktop/mobile test; all 39 registers have row-level source freshness/provenance dispositions; historical issuer/successor-security conflicts are resolved or explicitly quarantined with a justified disposition; independent privacy, false-positive and accessibility reviews are documented; and a final report is published. Google indexing requests are tracked separately and may be made only after live eligibility checks; a submitted request is not proof of indexing.
 
 No merge, deployment, main write or production change is authorised by this register. Existing Draft PRs remain separate workstreams until their base/head divergence and evidence are reconciled.
+
+## Reconciled prior-session security research (27-Dec update)
+
+A retrospective audit note now preserves Runs 9–11, researched on 26-Dec but not committed because the issuer-verification branch had diverged from main: [security-history retrospective Runs 9–11](register-audits/security-history-retrospective-runs-09-11-2026-12-27.md). The companion CSV adds 27 discrete rows for SEC-0021–SEC-0027, SEC-0038–SEC-0047 and SEC-0048–SEC-0057, plus correction item REC-01. These are retrospective summaries, explicitly not freshly rechecked in this turn; no claim is promoted to VERIFIED.
+
+**Correction:** SEC-0065–SEC-0069 were already present in the 26-Dec main snapshot. The prior-session record does not establish that they were newly researched yesterday. The earlier assistant attribution was unsupported and is corrected in REC-01.
+
+The register now contains 107 unique item IDs (79 original + 27 security-history assessments + 1 correction). The 39-register provenance status remains PARTIAL: preserving research notes does not substitute for fresh row-level source retrieval.
