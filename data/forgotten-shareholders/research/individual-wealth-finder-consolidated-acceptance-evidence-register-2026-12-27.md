@@ -65,3 +65,7 @@ The register now contains 125 unique item IDs (79 original + 27 security-history
 - The Search Console connector available here is read-only for URL Inspection; it has no request-indexing action. TinyFish wallet remains `-$0.424`, so the dynamic browser request path cannot start. **No new indexing request was submitted.**
 - These findings are recorded in CSV item SRC-29 and update IDX-01/IDX-03. The live desktop/mobile interactive acceptance test remains open.
 
+
+## Exact-main Pages deployment gate — verified
+
+GitHub Actions Pages build/deployment run **51927798790** completed successfully on exact main SHA `bd012745047c529006a6ddcc92ec378c5cb03a49` on 26-Dec-2026. On 27-Dec, static live fetches of the Finder and Forgotten Shareholders hub returned content; the requested URLs match declared canonical URLs, robots is `index,follow`, and responsive viewport metadata is present. **TST-01 is now PASS** for exact-main deployment and static live reachability. It does not pass TST-02/TST-03: interactive desktop/mobile browser acceptance remains open.
