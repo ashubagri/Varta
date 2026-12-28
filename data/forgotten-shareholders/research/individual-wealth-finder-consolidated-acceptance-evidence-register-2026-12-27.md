@@ -49,11 +49,11 @@ No merge, deployment, main write or production change is authorised by this regi
 
 ## Reconciled prior-session security research (27-Dec update)
 
-A retrospective audit note now preserves Runs 9–11, researched on 26-Dec but not committed because the issuer-verification branch had diverged from main: [security-history retrospective Runs 9–11](register-audits/security-history-retrospective-runs-09-11-2026-12-27.md). The companion CSV adds 27 retrospective rows for SEC-0021–SEC-0027, SEC-0038–SEC-0047 and SEC-0048–SEC-0057, plus correction item REC-01 and 18 fresh source recheck rows SRC-11–SRC-28. Nineteen security-history assessment rows now carry 27-Dec source-retrieval observations. These are retrospective summaries, explicitly not freshly rechecked in this turn; no claim is promoted to VERIFIED.
+A retrospective audit note now preserves Runs 9–11, researched on 26-Dec but not committed because the issuer-verification branch had diverged from main: [security-history retrospective Runs 9–11](register-audits/security-history-retrospective-runs-09-11-2026-12-27.md). The companion CSV adds 27 retrospective rows for SEC-0021–SEC-0027, SEC-0038–SEC-0047 and SEC-0048–SEC-0057, plus correction item REC-01 and 20 fresh source recheck rows SRC-11–SRC-30. Nineteen security-history assessment rows now carry 27-Dec source-retrieval observations. These are retrospective summaries, explicitly not freshly rechecked in this turn; no claim is promoted to VERIFIED.
 
 **Correction:** SEC-0065–SEC-0069 were already present in the 26-Dec main snapshot. The prior-session record does not establish that they were newly researched yesterday. The earlier assistant attribution was unsupported and is corrected in REC-01.
 
-The register now contains 125 unique item IDs (79 original + 27 security-history assessments + 1 correction + 18 fresh source rechecks). The 39-register provenance status remains PARTIAL: targeted source rechecks do not substitute for full row-level source retrieval across all 39 registers.
+The register now contains 127 unique item IDs (79 original + 27 security-history assessments + 1 correction + 20 fresh source rechecks). The 39-register provenance status remains PARTIAL: targeted source rechecks do not substitute for full row-level source retrieval across all 39 registers.
 
 ## Live page and Google Search Console recheck — 27-Dec-2026
 
