@@ -99,3 +99,26 @@ A reviewer packet is prepared at `data/forgotten-shareholders/research/independe
 - **Independent reviews remain NOT STARTED:** no signed independent privacy, false-positive or accessibility review has been produced.
 
 **Release decision:** NOT ACCEPTED. The current-main live browser gate has passed, but protected main, final-main structural validation, row-level provenance completion, independent sign-offs and the final exact-SHA acceptance report remain mandatory. Re-run current-main live tests after any later production commit.
+
+
+## 30-Dec-2026 — branch reconciliation, source triage and reviewer blockers
+
+### Candidate branch reconciliation
+- PR #169 branch was reconciled with current main `b986a004fa5dd1e59a35fc9f57e0b2b369aaa74f` as a second parent; merge commit `b9bdab44e8ec7380253a59ca3e0b25b46ed2dc0c`. Subsequent ledger/source-triage commits are on this reconciled branch.
+- PR #170 branch was reconciled with the same main SHA as a second parent; merge commit `c5e7846720c25372420ee7c0b9c4a164597c5cef`.
+- Both candidate trees were retained. Main's current tree SHA equals the original baseline tree SHA, so the two main-only commits introduced no net tree changes to be merged into the candidate branches.
+- Exact-head CI was triggered for both reconciled candidates. PR #170's structural validator passed on run `52684407838`; its HTML/mobile/privacy job was still running at the latest check. PR #169's site-check run `52684401667` was still running at the latest check. Do not mark either full run passed until all jobs complete.
+
+### Annual-report source backlog — bounded cohort triage
+- Added `SRC-31` for VFS-0023, Girish Hotels Resorts and Health Farm Ltd., covering five FY rows (FY2021-22 to FY2025-26).
+- Added `SRC-32` for VFS-0068, Welcome Coir Industries Ltd., covering five FY rows (FY2021-22 to FY2025-26).
+- Official MCA records found: Girish Hotels' registration/CIN in the MCA 1991 registration list; Welcome Coir's name/CIN in an MCA director-defaulter list. Neither document proves current status or the target annual-report filing status.
+- Secondary sources report old filing dates for Girish Hotels and strike-off/old filing status for Welcome Coir; Welcome Coir also has inconsistent historical BSE code/ISIN versus "not currently traded" secondary data. These are explicitly treated as leads only.
+- Updated ten issuer-year research notes and the companion audit file `register-audits/annual-report-source-triage-girish-welcome-coir-2026-12-30.md`. Annual-report status remains `Not yet checked`; no document URL or filing date was invented; no row was counted as completed. The 331-row unchecked annual-report backlog is not reduced by these triage records.
+
+### Independent reviews and repository protection
+- Created issue [#171 — obtain three independent Finder sign-offs](https://github.com/ashubagri/Varta/issues/171), covering privacy/data handling, false-positive/identity resolution, and accessibility. These reviews remain NOT STARTED until independent human reviewers submit dated, SHA-specific evidence and findings. Implementer self-review and AI-generated reports do not count.
+- Created issue [#172 — protect main](https://github.com/ashubagri/Varta/issues/172). Latest check confirms `main.protected=false`, protection disabled, required status-check enforcement off, and no repository rulesets. Owner/admin action is required.
+- PR #169 and PR #170 remain Draft and unmerged. Keep them that way until protected main, independent diff review and exact-head checks are satisfied.
+
+**Release status remains NOT ACCEPTED.** Live published Finder desktop/mobile acceptance is PASS on main SHA `b986a004fa5dd1e59a35fc9f57e0b2b369aaa74f`; full 39-register source provenance and independent reviews remain incomplete.
