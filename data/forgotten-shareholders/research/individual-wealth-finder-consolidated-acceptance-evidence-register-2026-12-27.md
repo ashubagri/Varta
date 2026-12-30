@@ -25,7 +25,9 @@ This ledger is the single work-control index for the six remaining Finder accept
 - **OPEN** means work is required; no completion claim.
 - **BLOCKED** means a specific dependency currently prevents execution.
 - **NOT STARTED** means no qualifying evidence of the requested work.
-- **CONFLICT** is not a success/failure label; conflicts remain unresolved until primary evidence decides them.
+- **CONFLICT** identifies an unresolved identity/security question with no safe canonical mapping.
+- **QUARANTINED** means a conflict has an explicit fail-closed disposition: observations remain separate and cannot participate in canonical identity/security joins until specified primary evidence is obtained. Quarantine is not proof of absence or legal resolution.
+- **CORRECTED** means the scoped integrity question is resolved by traceable evidence; separate legal/security continuity questions may remain open.
 - Freshness and provenance are separate columns. A retrieval date alone does not prove a source is authoritative; a URL alone does not prove that it resolves or supports a row.
 - Keep historical event date, source publication date, source data cutoff, retrieval date and VARTA review date distinct.
 - Preserve source errors as access outcomes; a browser-reader internal error is not a dead-link finding.
