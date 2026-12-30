@@ -130,3 +130,11 @@ A reviewer packet is prepared at `data/forgotten-shareholders/research/independe
 - Board Report (printed p.19) states that FY2017-18 final dividend and FY2018-19 interim dividend with corresponding shares were transferred to IEPF during FY2025-26; it lists unclaimed dividends for FY2019-20 through FY2024-25.
 - Corporate Governance (printed p.52) reports 2 holders and 1,510 shares transferred into and outstanding in the unclaimed suspense account at 31-Mar-2026. MAS Services Limited and the IEPF nodal officer are identified in the shareholder-information section.
 - This confirms the issuer's disclosure, not the underlying IEPF-2/IEPF-4 filing receipts or any individual's entitlement. The annual-report review row already existed; this recheck does not reduce the 331-row unchecked annual-report queue.
+
+
+## 30-Dec-2026 — Aditya Alkaloids primary-source recheck
+
+- Added `SRC-34` and a bounded audit for VFS-0002 covering FY2021-22 to FY2025-26.
+- Official SEBI director-debarment and Southern East Region vanishing-company records corroborate the historical ADITYA ALKALOIDS LTD name and Hyderabad/incorporation context; the 25-Jul-2003 Lok Sabha answer includes it among 161 companies against which prosecutions had been launched.
+- This does not establish conviction, current legal status, annual-report filing, operative BSE delisting, BSE code/ISIN lifecycle or continuity with a similarly named private-company candidate. No annual-report PDF was retrieved; all five FY statuses remain `Not yet checked`.
+- No current CIN, security, successor or RTA mapping was promoted. The annual-report unchecked count is not reduced by this source triage.
