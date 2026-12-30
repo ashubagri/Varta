@@ -138,3 +138,11 @@ A reviewer packet is prepared at `data/forgotten-shareholders/research/independe
 - Official SEBI director-debarment and Southern East Region vanishing-company records corroborate the historical ADITYA ALKALOIDS LTD name and Hyderabad/incorporation context; the 25-Jul-2003 Lok Sabha answer includes it among 161 companies against which prosecutions had been launched.
 - This does not establish conviction, current legal status, annual-report filing, operative BSE delisting, BSE code/ISIN lifecycle or continuity with a similarly named private-company candidate. No annual-report PDF was retrieved; all five FY statuses remain `Not yet checked`.
 - No current CIN, security, successor or RTA mapping was promoted. The annual-report unchecked count is not reduced by this source triage.
+
+
+## 30-Dec-2026 — Alps Motor Finance BSE status chronology
+
+- Added `SRC-35` for VFS-0004 and updated the issuer-verification record plus five issuer-year coverage research notes.
+- BSE's official 24-Aug-2015 press release states BSE scrip 538423 was suspended from trading effective 26-Aug-2015. IDBI Capital's delisted-shares page reproduces the BSE trading-member notice dated 22-Aug-2024 identifying Alps Motor Finance Limited, scrip 538423, with compulsory delisting effective 26-Aug-2024 after suspension exceeding six months.
+- The original BSE notice/order and public exit/valuation notice are still required. Secondary profiles show ISIN `INE729P01022`, but no depository/BSE primary ISIN lifecycle record was retrieved; do not promote it to verified.
+- Current MCA legal status, dissemination-board status, RTA mandate, annual-report filing evidence and holder entitlement remain open. The five annual-report statuses were not changed.
