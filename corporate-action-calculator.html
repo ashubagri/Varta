@@ -22,7 +22,22 @@
 <button id="addEvent">Add event to worksheet</button></section>
 <section class="panel"><h2>Event ledger</h2><div class="scroll"><table><thead><tr><th>Date</th><th>Action</th><th>Ratio</th><th>Evidence</th><th>Source / note</th><th></th></tr></thead><tbody id="events"><tr><td colspan="6">No events added.</td></tr></tbody></table></div><button id="calculate">Calculate verified chain</button><button class="secondary" id="export">Export event ledger CSV</button><p id="calcResult" class="result" aria-live="polite">Enter verified events to calculate.</p><p id="calcNote" aria-live="polite">Pending or conflicting events are excluded. The result is not a claim entitlement or market valuation.</p></section>
 <section class="panel"><h2>Calculation rules</h2><ul><li>Split and bonus: multiply by the documented new-to-old share ratio.</li><li>Consolidation: apply the documented resulting-share ratio.</li><li>Merger and demerger: calculate only the specified successor entitlement entered as a ratio; multiple successor securities should be entered as separate worksheets.</li><li>Rights issues are not included in free-share entitlement; subscription, renunciation and payment must be modelled separately.</li><li>Fractional entitlements, cash-in-lieu, record-date eligibility, taxes and unpaid dividends require the actual scheme/issuer terms and manual review.</li></ul></section>
-</main><footer class="site-footer"><div class="container"><p>© 2026 VARTA Awakening</p></div></footer>
+</main>
+<section class="varta-help-cta" aria-labelledby="varta-help-title" style="max-width:1000px;margin:28px auto;padding:22px 18px;border:1px solid #cbd5e1;border-radius:14px;background:#f8fafc">
+  <span class="eyebrow">VARTA investor assistance · Free self-help first</span>
+  <h2 id="varta-help-title">Can VARTA help me?</h2>
+  <p>VARTA can help organise public company evidence, explain what it establishes and what remains unresolved, identify documents to locate, and point you to the next official step. A public company or name match is only a research lead; it does not prove your personal ownership or entitlement.</p>
+  <ul>
+    <li><strong>What is verified?</strong> Review the source-linked facts and dates on this page. Treat only the specific facts supported by those sources as verified.</li>
+    <li><strong>What may still be missing?</strong> Personal folio status, current balance, payment history, legal heirship and entitlement generally require confirmation from the issuer, RTA, depository or IEPFA.</li>
+    <li><strong>What should I locate?</strong> Keep relevant old certificates, dividend records, company letters, annual reports and succession papers privately. Do not publish or send unredacted documents through a public enquiry.</li>
+    <li><strong>What is the next step?</strong> Use the relevant VARTA tools and then confirm personal records with the responsible official institution.</li>
+  </ul>
+  <p><a href="investor-help-desk.html" style="display:inline-block;padding:11px 16px;border-radius:8px;background:#174b8c;color:#fff;font-weight:700;text-decoration:none">Request help from VARTA →</a></p>
+  <p style="font-size:.9rem;color:#475569">Public research guides and self-help are free. Any separate personal assistance must have a written scope and disclosed charge before you agree. Never share PAN, Aadhaar, OTP, bank details, signatures, full folio/DP-client IDs or complete certificate identifiers in a public enquiry. VARTA does not guarantee recovery.</p>
+</section>
+
+<footer class="site-footer"><div class="container"><p>© 2026 VARTA Awakening</p></div></footer>
 <script>
 (function(){
 const $=id=>document.getElementById(id);let events=[];
