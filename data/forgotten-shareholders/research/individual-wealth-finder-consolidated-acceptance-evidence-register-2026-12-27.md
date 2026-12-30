@@ -2,7 +2,8 @@
 
 **Register date:** 27 December 2026 (IST)  
 **Repository:** `ashubagri/Varta`  
-**Baseline main SHA:** `bd012745047c529006a6ddcc92ec378c5cb03a49`  
+**Original baseline main SHA:** `bd012745047c529006a6ddcc92ec378c5cb03a49`  
+**Latest verified main SHA (30-Dec-2026):** `b986a004fa5dd1e59a35fc9f57e0b2b369aaa74f`  
 **Status:** Working evidence ledger; **not an acceptance declaration**.  
 **Companion CSV:** `individual-wealth-finder-consolidated-acceptance-evidence-register-2026-12-27.csv`
 
@@ -81,3 +82,20 @@ The Playwright script starts a **local HTTP server** from the checked-out reposi
 TST-02 and TST-03 are PARTIAL for local PR-checkout browser testing; live published desktop/mobile interaction remains outstanding. TST-06 is PASS for automated local CI regression only.
 
 A reviewer packet is prepared at `data/forgotten-shareholders/research/independent-review-handoff-2026-12-27.md`. It defines separate privacy, false-positive and accessibility scopes, synthetic-only data rules, evidence requirements, reviewer independence declarations, sign-off template and fail-closed acceptance rules. No independent review is claimed to have occurred.
+
+
+## 30-Dec-2026 release-candidate verification update
+
+**Current main SHA:** `b986a004fa5dd1e59a35fc9f57e0b2b369aaa74f`.
+
+- **TST-01 PASS:** live acceptance workflow `52682690286` waited for the Pages deployment of this exact main SHA before testing.
+- **TST-02 PASS:** published Finder desktop journey passed at 1366×900, including hub-to-Finder navigation, page structure, official hand-off links, Hindi/Marwari guidance, synthetic lookup, privacy checks and Clear/reset.
+- **TST-03 PASS:** published Finder mobile journey passed at 390×844 with no horizontal overflow.
+- The same live run exercised the Blue Diamond / Bhuvan Tripura false-positive regression and confirmed the two issuer result sets did not cross-attach.
+- **TST-04 PARTIAL:** PR #170 exact-head run `52683088038` passed both workflow jobs. Its strict validator covered all 39 configured CSVs and 2,859 mixed-grain rows. The branch remains unmerged, so the result is not yet a final-main result.
+- PR #170 head: `76f5c032d3c3d27f64ebe0ba92c1dc3bc2271497`; PR #169 ledger update head: `549c21af96968366f2b063a1de2d040a78a9e9d8`. Both remain Draft and unmerged, and both need base reconciliation and human diff review.
+- **CTL-01 BLOCKED:** GitHub's branch endpoint currently reports `main.protected=false`; the repository rulesets collection is empty. Protected main is not configured. The owner/admin must enable and verify the required branch rules before candidate integration.
+- **Source-evidence gate remains PARTIAL:** all 39 register-level provenance rows remain PARTIAL. Structural parsing, URL syntax and browser success do not establish row-by-row primary-source authority, freshness, or claim support. The annual-report, issuer/RTA and IEPF filing evidence queues remain open.
+- **Independent reviews remain NOT STARTED:** no signed independent privacy, false-positive or accessibility review has been produced.
+
+**Release decision:** NOT ACCEPTED. The current-main live browser gate has passed, but protected main, final-main structural validation, row-level provenance completion, independent sign-offs and the final exact-SHA acceptance report remain mandatory. Re-run current-main live tests after any later production commit.
