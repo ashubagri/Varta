@@ -146,3 +146,11 @@ A reviewer packet is prepared at `data/forgotten-shareholders/research/independe
 - BSE's official 24-Aug-2015 press release states BSE scrip 538423 was suspended from trading effective 26-Aug-2015. IDBI Capital's delisted-shares page reproduces the BSE trading-member notice dated 22-Aug-2024 identifying Alps Motor Finance Limited, scrip 538423, with compulsory delisting effective 26-Aug-2024 after suspension exceeding six months.
 - The original BSE notice/order and public exit/valuation notice are still required. Secondary profiles show ISIN `INE729P01022`, but no depository/BSE primary ISIN lifecycle record was retrieved; do not promote it to verified.
 - Current MCA legal status, dissemination-board status, RTA mandate, annual-report filing evidence and holder entitlement remain open. The five annual-report statuses were not changed.
+
+
+## 30-Dec-2026 — Advance Bio-Coal primary regulatory recheck
+
+- Added `SRC-36` and a bounded audit for VFS-0003. The issuer-verification narrative now includes SEBI's official enforcement archive entry for an unserved show-cause notice dated 07-Jan-2014 in the matter of Advance Bio Coal (India) Limited, published 24-Dec-2019.
+- The official SEBI 1999 notice and Lok Sabha 2000 answer corroborate historical issuer name/regulatory context. The SCN landing page does not expose the notice text or outcome.
+- Candidate CIN `L10102GJ1994PLC023901` and BSE scrip `531271` remain secondary leads. No current status, conviction, BSE delisting date, ISIN, successor or RTA mapping was promoted.
+- No annual-report PDF was reviewed; FY2021-22 to FY2025-26 remain `Not yet checked`.
