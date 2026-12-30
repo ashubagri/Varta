@@ -122,3 +122,11 @@ A reviewer packet is prepared at `data/forgotten-shareholders/research/independe
 - PR #169 and PR #170 remain Draft and unmerged. Keep them that way until protected main, independent diff review and exact-head checks are satisfied.
 
 **Release status remains NOT ACCEPTED.** Live published Finder desktop/mobile acceptance is PASS on main SHA `b986a004fa5dd1e59a35fc9f57e0b2b369aaa74f`; full 39-register source provenance and independent reviews remain incomplete.
+
+
+### Additional primary-source recheck — Jullundur Motor Agency FY2025-26
+- Added `SRC-33` after reopening the exact 136-page NSE-hosted annual-report PDF.
+- The NSE filing letter (printed p.1) identifies JMA scrip `JMA` and CIN `L35999HR1998PLC033943`.
+- Board Report (printed p.19) states that FY2017-18 final dividend and FY2018-19 interim dividend with corresponding shares were transferred to IEPF during FY2025-26; it lists unclaimed dividends for FY2019-20 through FY2024-25.
+- Corporate Governance (printed p.52) reports 2 holders and 1,510 shares transferred into and outstanding in the unclaimed suspense account at 31-Mar-2026. MAS Services Limited and the IEPF nodal officer are identified in the shareholder-information section.
+- This confirms the issuer's disclosure, not the underlying IEPF-2/IEPF-4 filing receipts or any individual's entitlement. The annual-report review row already existed; this recheck does not reduce the 331-row unchecked annual-report queue.
