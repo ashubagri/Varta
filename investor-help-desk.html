@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0f172a">
+<title>Investor Help Desk | Find Your Next Step | VARTA</title>
+<meta name="description" content="Free, privacy-first help for forgotten Indian shares, old physical certificates, unclaimed dividends, IEPF transfers, inherited holdings and historical company changes.">
+<link rel="canonical" href="https://ashubagri.github.io/Varta/investor-help-desk.html">
+<meta name="robots" content="index,follow"><link rel="stylesheet" href="css/style.css">
+<meta property="og:type" content="website"><meta property="og:site_name" content="VARTA"><meta property="og:title" content="Investor Help Desk | VARTA"><meta property="og:description" content="Tell VARTA what happened to your old shares. Get a practical, free starting route and prepare a safe enquiry.">
+<style>
+.help{max-width:1080px;margin:auto;padding:28px 18px}.help p,.help li{line-height:1.7;color:#475569}.help .hero{padding:30px 0 20px}.help .lead{max-width:850px;font-size:1.08rem}.help .panel{border:1px solid #dbe3ec;border-radius:15px;background:#fff;padding:20px;margin:16px 0}.help .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.help label{display:block;font-weight:700;margin:12px 0 5px}.help select,.help input,.help textarea{box-sizing:border-box;width:100%;padding:12px;border:1px solid #94a3b8;border-radius:9px;font:inherit;background:#fff}.help button,.help .button-link{display:inline-block;border:0;border-radius:9px;padding:12px 17px;background:#174b8c;color:#fff;font-weight:700;text-decoration:none;cursor:pointer;margin:8px 8px 0 0}.help button.secondary,.help .button-link.secondary{background:#475569}.help .safe{padding:14px 16px;border-left:4px solid #0f766e;background:#f0fdfa;border-radius:8px}.help .warn{padding:14px 16px;border-left:4px solid #b45309;background:#fff7ed;border-radius:8px}.help .result{background:#f8fafc;border:1px solid #cbd5e1;border-radius:12px;padding:17px;margin-top:15px}.help .result h3{margin-top:0}.help .steps{padding-left:22px}.help .muted{font-size:.92rem;color:#64748b}.help a{overflow-wrap:anywhere}.help :focus-visible{outline:3px solid #d97706;outline-offset:3px}
+@media(max-width:700px){.help{padding:20px 13px}.help .grid{grid-template-columns:1fr}.help button,.help .button-link{width:100%;box-sizing:border-box;text-align:center;margin-right:0}}
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"VARTA Investor Help Desk","url":"https://ashubagri.github.io/Varta/investor-help-desk.html","description":"Free, privacy-first guidance for forgotten shares and unclaimed dividends."}</script>
+</head>
+<body>
+<a class="skip-link" href="#main-content">Skip to main content</a>
+<header class="site-header"><div class="container header-wrap"><a href="index.html" class="brand">VARTA</a><nav class="main-nav" aria-label="Primary navigation"><a href="index.html">Home</a><a href="forgotten-shareholders.html">Forgotten Shareholders</a><a href="individual-wealth-finder.html">Wealth Finder</a><a href="company-history-tracker.html">Company History</a><a href="investor-help-desk.html" aria-current="page">Investor Help Desk</a></nav></div></header>
+<main class="help" id="main-content">
+<section class="hero"><span class="eyebrow">Free investor self-help · Privacy first</span><h1>Tell us what happened to your old shares.</h1><p class="lead">Choose the problem you are facing. VARTA will show you a practical starting route, the records to look for and the relevant tools. You can then prepare a structured enquiry for VARTA if you want help understanding the evidence.</p><p><strong>No payment is required to use VARTA's public research guides and self-help tools.</strong></p></section>
+<section class="panel" aria-labelledby="diagnostic-title">
+<h2 id="diagnostic-title">1. Identify your situation</h2>
+<p>Use broad, non-sensitive details only. This diagnostic runs in your browser; it does not submit your answers to VARTA.</p>
+<div class="grid">
+<div><label for="problem">What do you need help with?</label><select id="problem">
+<option value="unknown">I suspect my family had shares, but I do not know the company</option>
+<option value="certificate">I have an old physical share certificate</option>
+<option value="dividend">I have unpaid or missing dividends</option>
+<option value="iepf">I think shares or dividends moved to IEPF</option>
+<option value="namechange">The company changed its name, merged or was delisted</option>
+<option value="inheritance">The shareholder has passed away / I am an heir</option>
+<option value="demat">I need help with dematerialisation, duplicate or transmission</option>
+<option value="conflict">The issuer, quantity or successor-company records conflict</option>
+</select></div>
+<div><label for="company">Company name (optional)</label><input id="company" maxlength="120" autocomplete="off" placeholder="Type only the company name"></div>
+<div><label for="clue">What evidence do you have?</label><select id="clue"><option value="none">No documents yet</option><option value="certificate">Old certificate or photocopy</option><option value="dividend">Dividend warrant / bank entry / letter</option><option value="folio">Old folio reference (do not enter the number)</option><option value="annual">Annual report / company notice / IEPF reference</option><option value="family">Family papers or succession documents</option><option value="mixed">More than one type of record</option></select></div>
+<div><label for="stage">Where are you in the process?</label><select id="stage"><option value="starting">Just starting / trying to identify the holding</option><option value="research">Company or security identified, entitlement unclear</option><option value="contacted">Already contacted the company or RTA</option><option value="iepfclaim">IEPF-5 filed / documents submitted</option><option value="objection">Received an objection or deficiency</option><option value="stuck">Case is delayed or unresolved</option></select></div>
+</div>
+<button id="showRoute" type="button">Show my next steps</button>
+<div id="routeResult" class="result" hidden aria-live="polite"></div>
+</section>
+<section class="panel">
+<h2>2. Open the relevant free VARTA tools</h2>
+<div class="grid">
+<div><h3>Find the company and public evidence</h3><p>Search the current limited issuer cohort and see the evidence status. A company match does not prove personal ownership.</p><a href="individual-wealth-finder.html">Open Individual Wealth Finder →</a></div>
+<div><h3>Investigate company history</h3><p>Check historical names, lifecycle events, security identifiers and successor relationships where evidence is available.</p><a href="company-history-tracker.html">Open Company History Tracker →</a></div>
+<div><h3>Understand the issue</h3><p>Classify the problem and identify the likely official route without entering personal identifiers.</p><a href="old-shares-problem-solver.html">Open Old Shares Problem Solver →</a></div>
+<div><h3>Build a recovery checklist</h3><p>Generate a status-based checklist for RTA, IEPF, physical certificates, transmission and other routes.</p><a href="recovery-pathway.html">Open Recovery Pathway Builder →</a></div>
+<div><h3>Prepare correspondence</h3><p>Draft a letter/email, document list and follow-up tracker. Verify every recipient from the issuer or official authority.</p><a href="claim-assistance.html">Open Claim Assistance Builder →</a></div>
+<div><h3>Reconstruct corporate actions</h3><p>Review bonus, split, merger and other evidenced events. Indicative calculations are not proof of entitlement.</p><a href="corporate-action-calculator.html">Open Corporate Action Calculator →</a></div>
+</div>
+</section>
+<section class="panel">
+<h2>3. Prepare an enquiry to VARTA</h2>
+<p>After reviewing the route above, create a concise enquiry summary. It contains only the broad choices and company name you entered here. It does not include private shareholder identifiers or documents.</p>
+<label for="enquiry">Enquiry summary</label><textarea id="enquiry" rows="7" readonly placeholder="Select your situation and generate next steps first."></textarea>
+<button id="copyEnquiry" type="button" class="secondary">Copy enquiry summary</button>
+<a class="button-link" href="https://www.linkedin.com/in/ashu-bagri-50153220/" target="_blank" rel="noopener noreferrer">Contact VARTA on LinkedIn ↗</a>
+<p class="muted">The LinkedIn link opens Ashu Bagri's public profile. Copy the enquiry summary and send it as a message. This website does not transmit or store your enquiry.</p>
+</section>
+<section class="panel">
+<h2>What VARTA can and cannot do</h2>
+<ul>
+<li><strong>Can:</strong> help you navigate public company records, explain evidence gaps, organise the likely process and prepare questions or draft correspondence.</li>
+<li><strong>Cannot currently:</strong> search every private investor folio nationwide, access restricted investor-wise IEPF records, confirm your personal share balance, determine legal heirship or guarantee recovery.</li>
+<li><strong>Official decision-makers:</strong> the issuer, RTA, depository/DP, MCA/IEPFA, exchange or competent authority confirms ownership, entitlement and claim outcome.</li>
+</ul>
+<div class="safe"><strong>Privacy rule:</strong> Never send PAN, Aadhaar, OTP, bank details, signatures, full folio/DP-client IDs, certificate numbers or unredacted documents through a public form or LinkedIn message. Do not pay anyone who promises guaranteed recovery or asks for an OTP.</div>
+<div class="warn"><strong>Important:</strong> VARTA's self-help and public research pages are free. Any separate personal research service must be explicitly scoped and priced in writing before you agree. Never pay a fee merely to access government IEPF services or file an official IEPF-5 claim.</div>
+</section>
+<p><a href="forgotten-shareholders.html">← Back to India's Forgotten Shareholders</a></p>
+</main>
+<footer class="site-footer"><div class="container"><p>© 2026 VARTA — India's Knowledge &amp; Conversation Network</p><p><a href="privacy.html">Privacy</a> · <a href="commercial-disclosure.html">Commercial disclosure</a> · <a href="about.html">About VARTA</a></p></div></footer>
+<script>
+(function(){
+'use strict';
+const $=id=>document.getElementById(id);
+const routes={
+unknown:{title:'Start with company discovery—not a paid recovery promise.',steps:['Write down any family clues you already know privately: approximate investment period, city, employer, broker, bank, company sector or old correspondence.','Ask family members to check old files, dividend warrants, demat statements and tax papers.','Use VARTA’s company-history and issuer research as a lead only. If the company is unknown, there is not yet enough evidence for a personal match.','For investor-level checks, use official issuer/RTA, IEPFA and other relevant official services.'] ,links:[['Individual Wealth Finder','individual-wealth-finder.html'],['Forgotten shareholder search guide','forgotten-shareholder-search-guide.html']]},
+certificate:{title:'Start by identifying the exact issuer and certificate clues.',steps:['Read the legal company name, certificate number area, folio label, distinctive-number range, face value and share class. Keep full identifiers private.','Check whether the company changed its name, merged, split, was suspended or delisted. Require primary evidence before linking successor securities.','Contact the issuer/current RTA using contact details from its latest official website or annual report. Ask for the current certificate validation/demat/duplicate process.','Do not post or email original certificates or unredacted scans to an unverified intermediary.'],links:[['Old physical share certificate guide','old-physical-share-certificates.html'],['Company History Tracker','company-history-tracker.html']]},
+dividend:{title:'Separate unpaid dividends still with the issuer from amounts transferred to IEPF.',steps:['Identify the issuer, financial year, dividend type and record/payment evidence.','Check the issuer’s latest unclaimed-dividend statement and official IEPF records. An issuer disclosure is not proof of an individual payment or transfer.','If the amount remains with the issuer, follow the issuer/RTA claim process. If transferred to IEPF, check the official IEPF-5 route.','Keep a dated ledger of each dividend and source; do not add amounts from different folios without evidence.'],links:[['Unclaimed dividend and IEPF guide','unclaimed-dividend-iepf-search.html'],['Claim Assistance Builder','claim-assistance.html']]},
+iepf:{title:'Verify the transfer before preparing an IEPF claim.',steps:['Search the official IEPFA/MCA services using the permitted personal and issuer information. VARTA does not access the restricted investor-wise database.','Match the issuer, folio/security, financial year and transfer evidence; check whether shares, dividend or both were transferred.','Read the current MCA IEPF-5 instructions and issuer’s IEPF nodal-officer checklist.','File only through the official portal when the route applies. Retain the SRN, acknowledgement and dispatch proof.'],links:[['Official MCA IEPF-5 instructions','https://www.mca.gov.in/content/mca/global/en/help-faq/faqs/iepf-website/iepf-5-Claimant.html'],['IEPF search guidance','unclaimed-dividend-iepf-search.html']]},
+namechange:{title:'Reconstruct the legal and security identity chain before assuming continuity.',steps:['Record the old and current legal names, CIN if known, exchange, scrip code and ISIN clues separately.','Check MCA/ROC, issuer scheme documents, exchange notices and court/NCLT orders.','Distinguish a company name change, merger, delisting, suspension and successor-security allotment; they are not interchangeable.','Do not calculate current shares until each corporate action and allotment/entitlement step is evidenced.'],links:[['Company name change and merger guide','company-name-change-merger-old-shares.html'],['Company History Tracker','company-history-tracker.html']]},
+inheritance:{title:'First identify the holding; then establish the legal claimant route.',steps:['Locate the original folio/certificate, dividend records, demat statements and issuer correspondence.','Identify all holders and the issuer’s current RTA; ask for the current transmission checklist.','Depending on facts, documents may include death certificate, nomination, succession certificate, probate, letters of administration, affidavits, indemnities or NOCs. Do not assume one universal checklist.','If the shares/dividend are already with IEPF, follow the current IEPF-5 claimant instructions and issuer verification steps.'],links:[['Inherited shares guide','forgotten-shares-inherited-family.html'],['Claim Assistance Builder','claim-assistance.html']]},
+demat:{title:'Confirm the correct issuer/RTA process before sending any documents.',steps:['Ask the issuer/RTA for its current procedure for dematerialisation, duplicate certificates, transmission or signature mismatch.','Check the latest SEBI forms and issuer-specific checklist; requirements vary by case and security.','Use your DP for demat account/CML questions. Verify any attestation requirements with the DP.','Send originals only if the official recipient confirms they are required and gives a verified address.'],links:[['Old physical share certificate guide','old-physical-share-certificates.html'],['Claim Assistance Builder','claim-assistance.html']]},
+conflict:{title:'Pause the claim calculation until the evidence conflict is resolved.',steps:['Keep each candidate issuer, CIN, scrip code and ISIN separate; do not merge similar names based on spelling alone.','Prioritise original exchange notices, MCA/ROC filings, scheme/court orders, issuer annual reports and depository records.','Record the conflict, source date and what each source actually proves. A secondary database is a lead, not final proof.','Ask the issuer/RTA for written confirmation of the historical security and current claim route.'],links:[['Company History Tracker','company-history-tracker.html'],['Individual Wealth Finder','individual-wealth-finder.html']]}
+};
+function render(){
+ const p=$('problem').value,route=routes[p],company=$('company').value.trim(),clue=$('clue').selectedOptions[0].text,stage=$('stage').selectedOptions[0].text;
+ const root=$('routeResult');root.hidden=false;root.replaceChildren();
+ const h=document.createElement('h3');h.textContent=route.title;root.append(h);
+ const ol=document.createElement('ol');ol.className='steps';route.steps.forEach(s=>{const li=document.createElement('li');li.textContent=s;ol.append(li)});root.append(ol);
+ const lp=document.createElement('p');lp.append(document.createTextNode('Relevant next tools: '));route.links.forEach((x,i)=>{if(i)lp.append(document.createTextNode(' · '));const a=document.createElement('a');a.href=x[1];a.textContent=x[0];if(x[1].startsWith('http')){a.target='_blank';a.rel='noopener noreferrer'}lp.append(a)});root.append(lp);
+ const text='VARTA investor-help enquiry\nProblem: '+$('problem').selectedOptions[0].text+'\nCompany (if known): '+(company||'Not yet known')+'\nEvidence available: '+clue+'\nCurrent stage: '+stage+'\n\nI have reviewed the VARTA self-help route. I would like help understanding which public evidence and official next steps may apply. Please tell me whether this is within VARTA’s current research coverage.\n\nI have not included PAN, Aadhaar, OTP, bank details, signatures, full folio/DP IDs or certificate identifiers.';
+ $('enquiry').value=text;
+}
+$('showRoute').addEventListener('click',render);
+$('copyEnquiry').addEventListener('click',async()=>{const v=$('enquiry').value;if(!v){$('enquiry').focus();return;}try{await navigator.clipboard.writeText(v);$('copyEnquiry').textContent='Copied';}catch(e){$('enquiry').focus();$('enquiry').select();$('copyEnquiry').textContent='Select and copy the text';}});
+})();
+</script>
+</body></html>
