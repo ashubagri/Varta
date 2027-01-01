@@ -186,6 +186,17 @@ class IndividualWealthFinderPrivacyTests(unittest.TestCase):
         self.assertIn("Official routes and guidance last checked: 20 December 2026", self.html)
         self.assertIn("VARTA does not collect fees or accept claims", self.html)
 
+    def test_evidence_navigator_filters_paginates_and_exports_public_rows_only(self):
+        for element_id in ("evidenceNavigator", "evidenceTrack", "evidenceStatus", "researchPath", "evidencePageStatus", "evidencePagePrevious", "evidencePageNext", "exportEvidence", "evidenceFilterEmpty"):
+            self.assertIn('id="' + element_id + '"', self.html)
+        for function_name in ("researchTrackFor", "applyEvidenceFilters", "renderEvidencePage", "exportEvidenceWorksheet", "csvCell"):
+            self.assertIn("function " + function_name, self.html)
+        self.assertIn("const evidencePageSize=20", self.html)
+        self.assertNotIn("found.slice(0,40)", self.html)
+        self.assertIn("currentFiltered.forEach(item=>", self.html)
+        self.assertIn("varta-public-evidence-worksheet.csv", self.html)
+        self.assertIn("Personal clues entered above are never included", self.html)
+        self.assertIn("Keep different CINs, ISINs and conflicting records separate", self.html)
     def test_results_are_explicitly_not_proof_of_ownership(self):
         for phrase in ("not proof of ownership", "does not prove personal ownership",
                        "verified holding", "verified entitlement", "no recovery or claim approval is guaranteed"):
