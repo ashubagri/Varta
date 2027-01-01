@@ -69,3 +69,9 @@ The NSE-hosted 77th Annual Report FY2025-26 was reviewed for the Board Report, d
 ## 7. VARTA treatment
 
 VFS-0124 can now be treated as a source-backed current NSE issuer profile for identity, exchange/security, capital chronology, current RTA and aggregate annual-report IEPF disclosures. Do not describe it as an investor-level claim match, do not infer any shareholder's entitlement, and do not claim original IEPF-2/IEPF-4 filing verification. No BSE code, successor issuer or successor ISIN is asserted.
+
+## 8. Additional issuer website IEPF document index check (01-Jan-2027)
+
+The issuer's current Unpaid Dividend page was opened and lists historical public PDFs, including unpaid-dividend datasets through 31-Mar-2025, 31-Mar-2024 and 31-Mar-2023, plus shareholder-wise share-transfer lists for FY2018-19, FY2017-18, FY2016-17, FY2015-16, FY2014-15, FY2013-14, FY2012-13, FY2010-11 and FY2009-10: https://www.jmaindia.com/unpaid-dividend.php
+
+The document links open Google Drive preview pages that returned a sign-in/loading screen in this review. Their PDF contents were not accessed, so the presence of the links is recorded as a publisher index observation only. Do not claim that the linked PDFs have been reconciled with MCA IEPF-2/IEPF-4 filing receipts, or use them to infer any individual's share transfer, unpaid dividend or ownership. No shareholder names, folios or other personal data were copied.
