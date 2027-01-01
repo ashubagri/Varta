@@ -47,3 +47,7 @@ For FY2023-24, FY2024-25 and FY2025-26, annual-report review is classified **Not
 5. Confirm whether any residual unpaid dividend or IEPF filing exists; do not infer its absence from dissolution.
 
 No current share trading, holder entitlement, residual asset or recovery outcome is asserted.
+
+## Register update
+
+The NCLT dissolution event is recorded as EVT-0038 and SEC-0143. The three post-dissolution workqueue rows (FY2023-24, FY2024-25 and FY2025-26) are classified Not applicable rather than Reviewed. FY2021-22 and FY2022-23 remain unreviewed pending primary annual-report retrieval. The unresolved ISIN conflict is preserved.
