@@ -104,3 +104,9 @@ The FY2022-23 row has been marked reviewed in the workqueue. Original MCA IEPF-2
 ## CIN-prefix conflict correction
 
 The FY2021-22 annual report itself reports CIN `L92110GJ1994PLC021216`, while the 10-Jun-2025 issuer BSE filing and FY2024-25 annual report report `L74110GJ1994PLC021216` for the same company name, BSE scrip 539910 and ISIN INE833C01012. The earlier VARTA identity note's description of L92110 as a transcription error is withdrawn. Both prefixes are now recorded as conflicting primary issuer observations in issuer-identity-evidence.csv and issuer-security-history.csv. No assumption is made that the difference is a typo, activity-code change or separate legal entity. MCA-certified current master data and CIN history are required to resolve it.
+
+## CIN transition evidence — MCA incorporation register check
+
+A further primary-source search located the MCA-hosted *List of Companies/LLPs registered during 1994*. Entry 2811 records KOME-ON COMMUNICATION LTD with original CIN `L92110GJ1994PLC021216`, registered 03-Feb-1994: https://www.mca.gov.in/Ministry/pdf/llpreg_1994.pdf#page=54. The FY2021-22 annual report repeats that original CIN. The company's current official About page and 2025 issuer filings use `L74110GJ1994PLC021216` for the same company name, BSE scrip 539910 and ISIN INE833C01012: https://komeon.co.in/about-company/.
+
+This makes an original-to-current CIN prefix transition strongly indicated, rather than a workbook typo or separate issuer. However, the formal ROC certificate/order or certified MCA master history recording when/how the prefix changed has not been retrieved. Both values remain in issuer-identity-evidence.csv and issuer-security-history.csv; no effective date or legal mechanism is invented.
