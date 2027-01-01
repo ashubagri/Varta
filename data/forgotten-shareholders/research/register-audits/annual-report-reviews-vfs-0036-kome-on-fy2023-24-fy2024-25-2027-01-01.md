@@ -71,3 +71,16 @@ No investor-wise names, folios, DP/client IDs, PAN, signatures, proxy details or
 
 ## Validation dependency
 The IWF browser test previously hard-coded 23 dated issuer disclosures. PR #185 changes that assertion to derive the expected count from the checked-out CSV. This PR is based on PR #185's test-fix branch; keep that dependency in place until the test-fix PR is merged.
+
+## FY2022-23 — 30th Annual Report
+
+**Issuer-hosted report:** https://komeon.co.in/wp-content/uploads/2026/02/Annual-Report-2022-23.pdf
+
+- The report identifies Kome-On Communication Limited, CIN L74110GJ1994PLC021216, and states shares were listed at BSE. The shareholder-information section records BSE stock code **539910**, listing/trading approval in July 2016 and ISIN **INE833C01012**.
+- The Directors' Report states no dividend was declared for FY2022-23 due to inadequate profits. The shareholder-information section states the dividend history for the last five years was Nil.
+- Searchable report text contained no IEPF reference and no separate unclaimed-share suspense disclosure. This does not prove no historic IEPF transfer or no holder entitlement.
+- Paid-up equity share capital reported at ₹15,00,81,070. No differential-voting shares, employee stock options or sweat equity were issued.
+- The reference-information section names Satellite Corporate Services Pvt. Ltd. as RTA.
+- The report's AGM notice and appended sections were signed/issued in 2026, even though the audited year is FY2022-23. It repeats the issuer's later BSE show-cause/delisting-order/revocation narrative. This later narrative is recorded as issuer disclosure as at 24-Feb-2026, not as an event during FY2022-23. The original BSE order and post-April-2026 status remain unverified.
+
+The FY2022-23 row has been marked reviewed in the workqueue. Original MCA IEPF-2/IEPF-4 receipts and investor-wise transfer data remain unverified.
