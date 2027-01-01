@@ -125,3 +125,5 @@ This is an Annual Secretarial Compliance Report, not the FY2025-26 annual report
 - The report's Annexure-1 identifies current CIN L74110GJ1994PLC021216, supporting the current-CIN evidence; the original CIN L92110GJ1994PLC021216 remains recorded as the incorporation CIN in the MCA 1994 register. The formal ROC change certificate/effective date is still not retrieved.
 
 The report was added as a separate issuer-level evidence observation and the BSE suspension/revocation status was updated in the verification and security-history registers. FY2025-26 annual report review remains open.
+
+The BSE suspension date stated in the FY2025-26 Annual Secretarial Compliance Report is separately recorded as EVT-0040 / SEC-0144: issuer reports suspension under a non-compliance notice dated 16-Aug-2024. The underlying BSE notice is not yet retrieved, so this remains an issuer-reported event, not an independently verified exchange order.
