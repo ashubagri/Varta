@@ -51,3 +51,6 @@
 4. Preserve the distinction between issuer-level disclosures and any individual shareholder's ownership, entitlement, payment or transfer.
 
 No folio, PAN, Aadhaar, DP/client ID, certificate number, holder name, proxy signature or other investor-identifying fields were copied from the report.
+
+## Validation note
+This PR does not add dated public-disclosure rows; the IEPF disclosure count remains unchanged by this branch. Browser acceptance remains subject to the current-main test suite and all required checks.
