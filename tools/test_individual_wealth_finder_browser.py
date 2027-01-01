@@ -290,7 +290,7 @@ def main():
             # The latest supplemental issuers must resolve from the public issuer evidence.
             for company, expected, source_title in [
                 ("ACC Limited", "seven dividend periods", "ACC Limited Annual Report 2025-26"),
-                ("Birla Corporation Limited", "34,14,704.55", "Birla Corporation Limited Annual Report 2025-26"),
+                ("Birla Corporation Limited", "withdrawn", "Birla Corporation FY2025-26 Annual Report — official issuer link located; PDF retrieval blocked"),
                 ("Infosys Limited", "14,35,117", "Infosys Limited Integrated Annual Report 2025-26"),
             ]:
                 page.locator("#company").fill(company)

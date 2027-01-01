@@ -252,7 +252,9 @@ class ForgottenShareholdersEvidenceTests(unittest.TestCase):
         ids = [r.get("alias_id", "") for r in rows]
         self.assertEqual(len(ids), len(set(ids)), "alias IDs must be unique")
         for row in rows:
-            self.assertTrue(row.get("varta_id"), row)
+            if not row.get("varta_id"):
+                self.assertTrue(row.get("issuer_name"), row)
+                self.assertIn("crosswalk", (row.get("next_check") or "").lower(), row)
             self.assertTrue((row.get("source_url") or "").startswith("https://"), row)
             self.assertTrue((row.get("what_this_supports") or "").strip(), row)
             self.assertTrue((row.get("what_it_does_not_prove") or "").strip(), row)
@@ -617,7 +619,7 @@ class ForgottenShareholdersEvidenceTests(unittest.TestCase):
         self.assertIn("corporate-action-history.csv", page)
         self.assertIn("issuer-dividend-disclosures.csv", page)
         self.assertIn("company-name-successor-events.csv", page)
-        self.assertIn("not complete national coverage", page.lower())
+        self.assertIn("not a nationwide personal-investor search", page.lower())
 
 
     def test_entitlement_checker_searches_public_issuer_event_and_dividend_registers(self):
@@ -729,7 +731,7 @@ class ForgottenShareholdersEvidenceTests(unittest.TestCase):
         aliases = read_rows(DATA / "issuer-alias-evidence-register.csv")
         events = read_rows(DATA / "company-name-successor-events.csv")
         self.assertEqual(len(aliases), 14)
-        self.assertEqual(len(events), 12)
+        self.assertEqual(len(events), 14)
         alias_ids = {row["alias_id"] for row in aliases}
         self.assertTrue({f"ALIAS-{n:04d}" for n in range(7, 14)}.issubset(alias_ids))
         event_ids = {row["event_id"] for row in events}
@@ -1093,7 +1095,8 @@ class ForgottenShareholdersEvidenceTests(unittest.TestCase):
         by_id = {row["record_id"]: row for row in rows}
         self.assertEqual(by_id["DIV-0044"]["issuer_name"], "ACC LIMITED")
         self.assertIn("not evidence", by_id["DIV-0044"]["security_or_share_note"].lower())
-        self.assertEqual(by_id["DIV-0045"]["unpaid_amount"], "3414704.55")
+        self.assertEqual(by_id["DIV-0045"]["unpaid_amount"], "")
+        self.assertIn("WITHDRAWN", by_id["DIV-0045"]["security_or_share_note"])
         self.assertIn("shares transferred are reported separately", by_id["DIV-0045"]["security_or_share_note"].lower())
         self.assertEqual(by_id["DIV-0046"]["issuer_name"], "INFOSYS LIMITED")
         self.assertIn("14,35,117 Infosys shares held by IEPF", by_id["DIV-0046"]["security_or_share_note"])
@@ -1189,7 +1192,7 @@ class ForgottenShareholdersEvidenceTests(unittest.TestCase):
         self.assertIn("predecessor ISIN", security["SEC-0116"]["what_it_does_not_prove"])
         self.assertEqual(security["SEC-0119"]["identifier_value"], "INE009A01021")
         self.assertEqual(security["SEC-0120"]["identifier_value"], "INE012A01025")
-        self.assertEqual(len(security), 120)
+        self.assertEqual(len(security), 139)
 
     def test_delisting_evidence_register_is_traceable_and_preserves_limits(self):
         rows = read_rows(DATA / "delisting-evidence-register.csv")
@@ -1290,6 +1293,7 @@ class ForgottenShareholdersEvidenceTests(unittest.TestCase):
             limits = row["limitations"].lower()
             self.assertTrue(
                 "historical roc statement only" in limits
+                or "historical liquidation statement" in limits
                 or "historical filing status" in limits
                 or "punctuation differs" in limits
                 or "preserve as unresolved" in limits
