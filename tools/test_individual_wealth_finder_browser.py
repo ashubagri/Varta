@@ -4,6 +4,7 @@ Uses synthetic sentinel values only. Verifies browser-local handling, fixed publ
 CSV requests, no URL/storage leakage, clear/no-result/error states and keyboard navigation, landmarks, live status, contrast and labels.
 """
 from functools import partial
+import csv
 import json
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
@@ -12,6 +13,12 @@ from threading import Thread
 
 ROOT = Path(__file__).resolve().parents[1]
 PAGE = "individual-wealth-finder.html"
+
+
+def public_disclosure_count():
+    path = ROOT / "data" / "forgotten-shareholders" / "iepf-public-disclosures.csv"
+    with path.open(newline="", encoding="utf-8") as handle:
+        return sum(1 for _ in csv.DictReader(handle))
 
 
 class QuietHandler(SimpleHTTPRequestHandler):
@@ -27,6 +34,7 @@ def main():
     server = ThreadingHTTPServer(("127.0.0.1", 0), partial(QuietHandler, directory=str(ROOT)))
     Thread(target=server.serve_forever, daemon=True).start()
     base = f"http://127.0.0.1:{server.server_port}"
+    expected_disclosures = public_disclosure_count()
     try:
         with sync_playwright() as p:
             browser = p.chromium.launch()
@@ -402,7 +410,7 @@ def main():
                 assert page.locator("#issuerRowsText").inner_text() == "164"
                 assert page.locator("#iepf2ChecksText").inner_text() == "82"
                 assert page.locator("#verifiedForms").inner_text() == "0"
-                assert "23 dated public issuer disclosure(s) shown." in page.locator("#disclosureCount").inner_text()
+                assert page.locator("#disclosureCount").inner_text() == f"{expected_disclosures} dated public issuer disclosure(s) shown."
                 assert page.locator("#count").get_attribute("role") == "status"
                 assert page.locator("table caption").inner_text() == "Issuer-level IEPF filing research workqueue"
                 assert page.get_by_role("navigation", name="Primary navigation").count() == 1
