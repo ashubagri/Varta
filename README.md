@@ -10,6 +10,10 @@
 📝 **Contribute knowledge:** https://ashubagri.github.io/Varta/contribute.html  
 🔐 **Join or sign in:** https://ashubagri.github.io/Varta/login.html
 
+## Research access and reuse
+
+VARTA preserves free individual investor research while requiring prior written permission for systematic extraction, bulk republication, AI dataset creation from protected VARTA compilation, or commercial replication. Read the [Public Research Access & Reuse Policy](research-use-policy.html). The technical baseline and read-only exposure audit are documented in [docs/RESEARCH-PROTECTION-ARCHITECTURE.md](docs/RESEARCH-PROTECTION-ARCHITECTURE.md) and [docs/RESEARCH-EXPOSURE-AUDIT.md](docs/RESEARCH-EXPOSURE-AUDIT.md). The policy is a draft pending Indian legal review; no claim is made that copying can be technically prevented.
+
 ## Official media and reference kit
 
 - [VARTA Awakening Media & Reference Kit](https://ashubagri.github.io/Varta/press.html) — official project description, editorial principles, founder profile and verified links.

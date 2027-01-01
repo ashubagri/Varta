@@ -1,5 +1,7 @@
 # Radico Khaitan / Rampur / Khaitan Soya — historical shareholder case
 
+> **Public-data boundary:** This page is limited to issuer-level corporate-action research and official public sources. It must not contain claimant names, folio or certificate numbers, distinctive numbers, personal addresses, personal contact details, identity documents, bank details, signatures, or investor-wise restricted records. For current registrar contact routes, use the official issuer websites linked below and independently verify current details. Individual entitlement must be established privately with the issuer/RTA/IEPFA.
+
 **Research date:** 15 December 2026  
 **Purpose:** Reconstruct the public corporate-action lineage arising from the 1997 restructuring of the original Rampur Distillery / Radico Khaitan business.  
 **Scope boundary:** This is an issuer-level public-record reconstruction, not a holder-level entitlement confirmation. No investor-wise MCA/IEPFA data or personal shareholder information was accessed.
@@ -57,8 +59,6 @@ Current issuer details:
 - ISIN: INE944F01028
 - Current face value: ₹2
 - RTA: KFin Technologies Limited
-- RTA email: einward.ris@kfintech.com
-- Toll-free: 1800-309-4001
 - Current investor page: https://www.radicokhaitan.com/investor-relations/
 
 FY2025–26 annual-report checks:
@@ -86,8 +86,6 @@ Current issuer details:
 - The FY2024–25 annual report lists CSE and MSEI; it does not list BSE or NSE.
 - Current face value: ₹10
 - RTA: MAS Services Limited
-- RTA email: investor@masserv.com
-- Telephone: 011-26387281 / 82 / 83
 - Issuer website: https://rampurfert.com/
 
 **Illustrative calculation for 100 original pre-restructuring shares:** 16 Rampur Fertilizers shares, subject to confirmation that the 1997 allotment was actually made and that no holder-specific adjustment applies.
@@ -133,8 +131,6 @@ Current issuer details:
 - ISIN: INE745B01028
 - Current face value: ₹1
 - RTA: Ankit Consultancy Private Limited
-- RTA email: investor@ankitonline.com
-- Telephone: 0731-2551745 / 46, 4281333
 - Current annual-report archive: https://www.kcfl.co.in/investors/annual-reports
 
 The FY2025–26 annual report records 3,385,299 shares (3.49% of capital) held by the IEPF Authority as at 31 March 2026. This is a company-wide total, not the number attributable to the 1997 soya allotment. The report also identifies IEPF dividend transfers; claimant-specific status must be checked through Ankit/IEPFA.
