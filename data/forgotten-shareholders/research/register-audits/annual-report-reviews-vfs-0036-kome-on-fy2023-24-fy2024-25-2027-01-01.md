@@ -110,3 +110,18 @@ The FY2021-22 annual report itself reports CIN `L92110GJ1994PLC021216`, while th
 A further primary-source search located the MCA-hosted *List of Companies/LLPs registered during 1994*. Entry 2811 records KOME-ON COMMUNICATION LTD with original CIN `L92110GJ1994PLC021216`, registered 03-Feb-1994: https://www.mca.gov.in/Ministry/pdf/llpreg_1994.pdf#page=54. The FY2021-22 annual report repeats that original CIN. The company's current official About page and 2025 issuer filings use `L74110GJ1994PLC021216` for the same company name, BSE scrip 539910 and ISIN INE833C01012: https://komeon.co.in/about-company/.
 
 This makes an original-to-current CIN prefix transition strongly indicated, rather than a workbook typo or separate issuer. However, the formal ROC certificate/order or certified MCA master history recording when/how the prefix changed has not been retrieved. Both values remain in issuer-identity-evidence.csv and issuer-security-history.csv; no effective date or legal mechanism is invented.
+
+## FY2025-26 Annual Secretarial Compliance Report — separate primary source
+
+**Issuer-hosted 12-page report, signed 16-Apr-2026:** https://komeon.co.in/wp-content/uploads/2026/04/Annual-secretarial-compliance-report-FY-2025-26_Komeon.pdf
+
+This is an Annual Secretarial Compliance Report, not the FY2025-26 annual report. The annual-report workqueue row therefore remains Not yet checked.
+
+- Page 1 says BSE suspended the company's shares under a non-compliance notice dated 16-Aug-2024; BSE issued a show-cause notice 10-Jun-2025; the company replied 20-Jun-2025; after a Delisting Committee hearing, BSE issued an order dated 11-Dec-2025 granting four months until April 2026 for compliance.
+- The report says that, as of 16-Apr-2026, the company had complied with all applicable statutory/regulatory requirements that were pending as at 10-Mar-2026, including those identified by BSE's SOP and Delisting Team. However, the report's exception table still records promoter shareholding not in demat form; management was processing dematerialisation and assured compliance as soon as possible.
+- The report states the company was in the process of completing pending compliance for revocation of trading suspension. It does not contain a final BSE revocation/restoration order. Do not claim trading resumed.
+- Annexure-1 (PDF pages 7–11) marks the historical pending periods under Regulations 74(5), 31, 13(3), 76, 27(2), 29(1)(a), 33, 23(9), 7(3), 24A, 40(9) and 34 as Complied. This updates the earlier FY2024-25 secretarial-audit pending schedule, but is the auditor's reported reconciliation, not independent retrieval of each BSE filing.
+- The report lists SEBI IEPF Regulations 2009 as Not Applicable during the review period. This is a regulatory-scope statement only; it does not establish absence of historical unpaid dividend or absence of MCA IEPF-2/IEPF-4 filing receipts.
+- The report's Annexure-1 identifies current CIN L74110GJ1994PLC021216, supporting the current-CIN evidence; the original CIN L92110GJ1994PLC021216 remains recorded as the incorporation CIN in the MCA 1994 register. The formal ROC change certificate/effective date is still not retrieved.
+
+The report was added as a separate issuer-level evidence observation and the BSE suspension/revocation status was updated in the verification and security-history registers. FY2025-26 annual report review remains open.
