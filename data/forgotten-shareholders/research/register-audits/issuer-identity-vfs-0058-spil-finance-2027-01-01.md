@@ -47,3 +47,7 @@ FY2021-22 through FY2025-26 remain **Not yet checked**. No issuer-hosted or BSE-
 - Do not confuse this company with similarly named SPIL Financial Services Limited (a different Delhi entity).
 
 No director or promoter personal details, shareholder names, folios or individual financial data were copied.
+
+## Register treatment
+
+Primary SEBI/MCA cohort evidence has been added to issuer-identity-evidence.csv and issuer-verification-register.csv. The candidate CIN is recorded in issuer-security-history.csv as secondary-only (SEC-0145). FY2021-22 through FY2025-26 remain Not yet checked; no annual report was marked reviewed, not applicable or restricted based on secondary profile data.
