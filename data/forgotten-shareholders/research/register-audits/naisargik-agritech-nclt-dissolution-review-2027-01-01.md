@@ -51,3 +51,11 @@ No current share trading, holder entitlement, residual asset or recovery outcome
 ## Register update
 
 The NCLT dissolution event is recorded as EVT-0038 and SEC-0143. The three post-dissolution workqueue rows (FY2023-24, FY2024-25 and FY2025-26) are classified Not applicable rather than Reviewed. FY2021-22 and FY2022-23 remain unreviewed pending primary annual-report retrieval. The unresolved ISIN conflict is preserved.
+
+## Additional IBBI process corroboration
+
+- IBBI's official public-process register records the voluntary-liquidation public announcement on 05-Oct-2020, last date for claims 29-Oct-2020, applicant Naisargik Agritech (India) Limited and insolvency professional Prashant Bharatkumar Patel: https://ibbi.gov.in/claims/pub-process/L01119GJ1994PLC023336
+- IBBI's official NCLT order index separately classifies the 05-Jul-2023 order as “DISSOLUTION-VOLUNTARY LIQUIDATION”: https://ibbi.gov.in/orders/nclt?nclt=29&page=30
+- IBBI's liquidation-summary table records commencement 30-Sep-2020, dissolution 05-Jul-2023, realisation of assets 0.00, liquidation expenses 0.00 and surplus “-” for Naisargik Agritech. The table's amount unit/rounding is not relied on to infer that no member distribution occurred; the NCLT order separately records cash/bank/loan-advance balances and the liquidator's statement that proceeds were distributed among members.
+
+The commencement event is recorded as EVT-0039. The three verified company-history events now include BSE delisting, liquidation commencement and NCLT dissolution. None proves any individual shareholder's claim or receipt.
