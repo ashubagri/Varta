@@ -84,3 +84,19 @@ The IWF browser test previously hard-coded 23 dated issuer disclosures. PR #185 
 - The report's AGM notice and appended sections were signed/issued in 2026, even though the audited year is FY2022-23. It repeats the issuer's later BSE show-cause/delisting-order/revocation narrative. This later narrative is recorded as issuer disclosure as at 24-Feb-2026, not as an event during FY2022-23. The original BSE order and post-April-2026 status remain unverified.
 
 The FY2022-23 row has been marked reviewed in the workqueue. Original MCA IEPF-2/IEPF-4 receipts and investor-wise transfer data remain unverified.
+
+## FY2021-22 — 29th Annual Report
+
+**Issuer-hosted report submitted to BSE on 07-Oct-2022:** https://komeon.co.in/wp-content/uploads/2026/02/Annual-Report_2021-22.pdf
+
+- Directors' Report states no dividend was declared for FY2021-22 due to inadequate profits; shareholder-information section reports dividend history for the previous five years as Nil.
+- Searchable report text contains no IEPF reference and no separate unclaimed-share suspense disclosure. This does not prove absence of older unpaid dividend or any IEPF filing.
+- Paid-up equity share capital was ₹15,00,81,070. The report names Satellite Corporate Services Pvt. Ltd. as RTA and records BSE stock code 539910, July-2016 listing/trading approval, ISIN INE833C01012 and CIN L92110GJ1994PLC021216.
+- **CIN-prefix conflict:** the FY2021-22 report uses L92110GJ1994PLC021216; the issuer's 10-Jun-2025 BSE filing uses L74110GJ1994PLC021216 for the same issuer name, BSE scrip and ISIN. The later L74110 value is not silently back-projected into this historic report. Obtain certified MCA CIN/name history before resolving this discrepancy.
+- The secretarial audit notes non-compliance with Section 138(1) (no internal auditor), promoter shares not held in demat as required, website not updated under Companies Act/LODR, and delayed SAST/PIT compliance. These are the auditor's reported FY2021-22 findings, not an assessment of current compliance.
+
+## Remaining Kome-On annual-report gaps
+
+- **FY2021-22:** now reviewed using the issuer-hosted 29th Annual Report.
+- **FY2025-26:** the issuer's Investor Relationship page displays an “Annual Report 2025-26” label without a linked PDF. A third-party Tulsian AI page dated 18-Aug-2026 summarises the 33rd Annual Report and includes a cloud-hosted “Download Report” link that was not accessible in this review: https://news.tulsian.ai/news/company-results/kome-on-communication-limited-33rd-annual-report-2025-26.html. That secondary summary says the company reported completion of pending compliance requirements and payment of fines, with a revocation application awaiting BSE approval. This is a secondary lead only; FY2025-26 remains **Not yet checked** until the actual issuer/BSE report and underlying BSE status are retrieved.
+- The official investor page is https://komeon.co.in/investor/; it lists annual-report PDFs for FY2019-20, FY2021-22, FY2022-23, FY2023-24 and FY2024-25, and an unlinked FY2025-26 label. No FY2020-21 PDF link is listed in the Annual Reports section, although FY2020-21 secretarial-compliance and AGM records appear elsewhere on the page.
