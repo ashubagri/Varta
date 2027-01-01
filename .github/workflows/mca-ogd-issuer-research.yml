@@ -46,7 +46,7 @@ jobs:
           fi
       - name: Upload issuer-level candidate research output
         if: always() && hashFiles('data/forgotten-shareholders/ogd-company-master-candidates.csv') != ''
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: mca-ogd-company-master-candidates
           path: data/forgotten-shareholders/ogd-company-master-candidates.csv

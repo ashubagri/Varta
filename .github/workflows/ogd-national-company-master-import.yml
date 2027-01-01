@@ -89,7 +89,7 @@ jobs:
             --timeout 60 --retries 5 --retry-base-delay 5 --delay 1
       - name: Upload verified pages and resumable manifest
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: mca-national-company-master
           path: artifacts/mca-national-company-master/
