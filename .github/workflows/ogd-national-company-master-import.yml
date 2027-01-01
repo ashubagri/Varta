@@ -72,7 +72,7 @@ jobs:
             core.info('No unexpired prior snapshot artifact found; starting a fresh snapshot.');
       - name: Restore previous verified snapshot pages
         if: (github.event_name == 'workflow_dispatch' && inputs.resume_run_id != '') || (github.event_name == 'schedule' && steps.resume.outputs.run_id != '')
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v8
         with:
           name: mca-national-company-master
           run-id: ${{ github.event_name == 'schedule' && steps.resume.outputs.run_id || inputs.resume_run_id }}
