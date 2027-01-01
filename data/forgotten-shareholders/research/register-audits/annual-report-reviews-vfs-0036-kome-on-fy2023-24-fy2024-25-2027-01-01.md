@@ -68,3 +68,6 @@ This is a **company-reported description of the BSE process**, not the underlyin
 | FY2024-25 | Reviewed — revised report | No original filing verified; annual-report wording only | Separate disclosure not located in searchable text | Satellite Corporate Services Pvt. Ltd. named |
 
 No investor-wise names, folios, DP/client IDs, PAN, signatures, proxy details or individual entitlements were copied. The report's pending-compliance schedule is preserved as issuer/auditor-reported evidence and must be checked against original BSE records before being treated as cured or still outstanding.
+
+## Validation dependency
+The IWF browser test previously hard-coded 23 dated issuer disclosures. PR #185 changes that assertion to derive the expected count from the checked-out CSV. This PR is based on PR #185's test-fix branch; keep that dependency in place until the test-fix PR is merged.
