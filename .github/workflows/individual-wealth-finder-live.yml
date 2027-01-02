@@ -1,4 +1,4 @@
-name: Individual Wealth Finder live acceptance
+name: VARTA public-site live acceptance
 
 on:
   workflow_dispatch:
@@ -94,7 +94,7 @@ jobs:
           else:
               sys.exit("Timed out waiting for successful Pages deployment for this SHA")
           PY
-      - name: Test the published Finder journey
+      - name: Test the published public enquiry journey
         env:
           VARTA_BASE_URL: https://ashubagri.github.io/Varta
-        run: python tools/test_individual_wealth_finder_live.py
+        run: python tools/test_public_site_live.py
