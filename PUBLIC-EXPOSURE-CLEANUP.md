@@ -46,3 +46,16 @@ No history rewrite is included in this PR. Preserve the private repository snaps
 - Confirm sitemap and local links remain valid.
 - Confirm no remaining internal-only files or references are shipped in the public tree.
 - Review open PRs that still contain the removed files before merging this cleanup PR.
+
+
+## Repository-wide reference inventory — 2 January 2027
+
+A read-only GitHub inventory found:
+- 67 open pull requests.
+- At least 100 branch refs on the first API page; pagination beyond that page was not available through this connector call.
+- Zero GitHub forks reported by repository metadata.
+- The public repository has a GitLab mirror workflow that mirrors **all branches and tags** to `gitlab.com/ashubagri/varta` on pushes. The mirror's current visibility and retention were not independently verified.
+
+This means a current-tree cleanup PR cannot complete historical exposure remediation by itself. Open PR refs, branch refs, tags, the GitLab mirror, existing clones and third-party caches may continue to expose earlier objects. The GitLab mirror needs to be paused or separately coordinated before any repository-wide history rewrite; do not disable or change the workflow automatically because it is a production backup path.
+
+A full rewrite requires a complete branch/tag inventory, review of all 67 open PRs, confirmation of the mirror's ownership/visibility/retention, a coordinated maintainer window, fresh private backups, and a plan for contributors to reclone or reset. No such destructive operation has been performed.
