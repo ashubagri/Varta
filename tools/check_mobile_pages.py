@@ -24,6 +24,7 @@ PAGES = [
     "pre-iepf-watchlist.html", "recovery-pathway.html", "recipient-verification.html",
     "sample-issuer-history-report.html", "unclaimed-assets.html", "unclaimed-dividend-delisting.html",
     "unclaimed-dividend-iepf-search.html", "company-name-change-merger-old-shares.html",
+    "national-product-blueprint.html", "evidence-completion-audit-2026-12-18.html",
 ]
 RETIRED = set(PAGES) - {"index.html", "partner.html", "forgotten-shareholders.html", "site-index.html"}
 VIEWPORTS = [(360, 800), (390, 844), (768, 1024)]
