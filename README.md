@@ -16,7 +16,7 @@
 
 ## Public knowledge library
 
-- [India's Forgotten Shareholders](https://ashubagri.github.io/Varta/forgotten-shareholders.html) — free public-interest research and guidance on historic company shares, unclaimed dividends, IEPF and official investor-help routes.
+- [India's Forgotten Shareholders](https://ashubagri.github.io/Varta/forgotten-shareholders.html) — an overview of VARTA's confidential, individually scoped shareholder research service for historical shares, unclaimed dividends and inherited holdings.
 
 These are important public editorial pages for readers and search engines. The canonical sitemap is available at [sitemap.xml](https://ashubagri.github.io/Varta/sitemap.xml).
 
@@ -37,7 +37,7 @@ These are important public editorial pages for readers and search engines. The c
 
 ## Grow VARTA
 
-A practical, zero-budget launch and community-growth checklist is maintained in [GROWTH_PLAN.md](GROWTH_PLAN.md). It focuses on reliability, useful recurring discussions, genuine community participation, and search discoverability—not vanity metrics or paid promotion.
+A public overview of VARTA's purpose, features and community participation is provided on this page. Internal growth plans and research operations are maintained separately.
 
 Public crawl guidance and a sitemap are provided in [robots.txt](robots.txt) and [sitemap.xml](sitemap.xml). Sitemap submission is a hint to search engines, not a guarantee of indexing.
 
