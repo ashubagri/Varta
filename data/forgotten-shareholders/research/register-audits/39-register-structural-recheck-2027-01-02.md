@@ -71,3 +71,12 @@
 - It does not certify privacy, false-positive resolution, accessibility or live Finder behavior.
 
 The full provenance/freshness review remains open. Main was not changed; the repairs and audit refresh are proposed in this draft branch only.
+
+## Source-level recheck completed during this audit
+
+**Register:** `sebi-vanishing-notice-1999.csv` (70 rows).  
+**Primary source:** SEBI, *Vanishing Companies - Public Notice*, dated 14-Sep-1999: https://www.sebi.gov.in/media/public-notices/sep-1999/vanishing-companies-public-notice_18732.html
+
+The official SEBI page was opened directly on 2027-01-02. Its title/date are at lines 6-7; notice scope and the nature of the allegations/returned notices are at lines 13-23; the 70 numbered issuer-name entries are at lines 26-345; the date and SEBI publisher are at lines 354-356. The current CSV was fetched and checked: 70 data rows, 70 unique VFS IDs, and all 70 source_url fields point to this same official SEBI page. The previous exact 70/70 canonical-name crosswalk was recorded in the 2026-12-23 audit; this run reconfirms source accessibility and register structure, not a fresh legal-identity or listing review.
+
+The provenance audit row is updated with the 2027-01-02 source recheck. The source remains only a historical notice-name lead; it does not establish fraud, current status, exchange listing, security identity, ownership or entitlement.
