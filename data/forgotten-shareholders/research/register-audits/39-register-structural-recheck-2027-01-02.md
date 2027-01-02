@@ -80,3 +80,23 @@ The full provenance/freshness review remains open. Main was not changed; the rep
 The official SEBI page was opened directly on 2027-01-02. Its title/date are at lines 6-7; notice scope and the nature of the allegations/returned notices are at lines 13-23; the 70 numbered issuer-name entries are at lines 26-345; the date and SEBI publisher are at lines 354-356. The current CSV was fetched and checked: 70 data rows, 70 unique VFS IDs, and all 70 source_url fields point to this same official SEBI page. The previous exact 70/70 canonical-name crosswalk was recorded in the 2026-12-23 audit; this run reconfirms source accessibility and register structure, not a fresh legal-identity or listing review.
 
 The provenance audit row is updated with the 2027-01-02 source recheck. The source remains only a historical notice-name lead; it does not establish fraud, current status, exchange listing, security identity, ownership or entitlement.
+
+## Row-level URL-field coverage profile — ten registers
+
+For the ten registers whose register-level primary_source_url field was blank in the provenance audit, the row-level URL fields were counted. These are multi-source registers, so an empty register-level URL does not mean the rows have no source links.
+
+| Register | Rows | Row-level URL coverage | Distinct URLs |
+|---|---:|---:|---:|
+| issuer-year-coverage.csv | 352 | document_url 16 nonblank / 336 blank | 16 |
+| issuer-identity-evidence.csv | 115 | source_url 115 / 115 nonblank | 95 |
+| issuer-security-history.csv | 139 | source_url 139 / 139 nonblank | 124 |
+| historical-listing-evidence.csv | 63 | source_url 63 / 63 nonblank | 57 |
+| delisting-evidence-register.csv | 155 | source_url 155 / 155 nonblank | 23 |
+| issuer-iepfevidence-register.csv | 18 | source_url 18 / 18 nonblank | 18 |
+| nse-70-cohort-index-crosscheck-2026-12-11.csv | 70 | source_url 70 / 70 nonblank | 1 |
+| nse-delisting-committee-order-index.csv | 30 | source_url 30 / 30 nonblank | 7 |
+| nse-delisting-committee-orders-2016-2018.csv | 74 | source_url 74 / 74 nonblank | 2 |
+| nse-delisting-committee-orders-2020.csv | 27 | source_url 27 / 27 nonblank | 8 |
+
+This is a field-coverage profile only. URLs were not opened in this sub-check, so reachability, publisher authority, document authenticity, source vintage and whether each row's evidence actually supports its claim remain open. In the workqueue, 336 blank annual-report document_url fields are retrieval gaps, not proof of non-filing.
+
